@@ -117,17 +117,8 @@ with 24 distinct checks failing; `the_scan_bracketed_its_minimum` fails 2,979 ti
 ### Reconciliation with Figure 3a and Tables A8 and A11
 
 `census.py` ends with a line-by-line comparison against the counts printed in the paper.
-Three differences are recorded there:
+Two differences are recorded there:
 
-- **Supported and inconclusive.** Figure 3a prints 9,973 `supported` and 62
-  `inconclusive`. Eleven chain records account for the difference: the nine pose records
-  of three receptors (triphenylsulfonium, tetraphenylphosphonium, tetraphenylarsonium)
-  whose every pose stopped `inconclusive` at `uma_complex`, and two
-  `electrochemical_sensor_codesign` records (ethylenediammonium, stopped at `uma_complex`;
-  spermine tetracation, stopped at `pyscf_complex` on
-  `basis_refinement_is_stable_enough_for_delta_correction`). The rule above counts them
-  `inconclusive`; Figure 3a and Table A8 count them `supported`. The same record adds one
-  firing and one check to the named-check table (1,157 firings over 15 checks).
 - **GPU record count.** Table A11 counts 6,664 JSON files. Two of them are index files
   rather than engine records (the list of 33 `ang_buffer_vessel` frameworks refused before
   dispatch, and the pack3 analyte code map), so the GPU store holds 6,662 records.

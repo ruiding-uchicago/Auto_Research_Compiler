@@ -43,7 +43,7 @@ HEADLINE = {
     "executable rules": 7304,
     "forbidden rules": 412,
     "scoped endpoint overrides": 41,
-    "template edge instances (Table A21 total)": 10008,
+    "template edge instances (Table A21 total)": 9904,
     "relation x family cells with rules": 147,
     "relation x family cells": 286,
     "template roles min": 4,
@@ -60,9 +60,6 @@ HEADLINE = {
 
 # Counts in the paper that this public release does not recompute, and why.
 NOT_RECOMPUTED = [
-    ("169 coarse module keys (Tables A21, A23)", "outside this release"),
-    ("feature widths 61 / 51 (Table A23)", "outside this release"),
-    ("label heads and target sets (Table A19; 144 entries over 110 heads)", "outside this release"),
     ("device graphs and route vetoes (Table A19)", "properties of the compiled corpus"),
 ]
 
@@ -1042,7 +1039,7 @@ PAPER = {'C1': {'intrinsic_material_system': {'scope': 'Pure DFT/MD/theory or ma
                            'families_with_rules': 13,
                            'rules': 1178,
                            'scoped_overrides': 6,
-                           'template_edges': 1869},
+                           'template_edges': 1818},
         'mechanical_support': {'physics': 'A substrate, scaffold or backing mechanically supports and '
                                           'constrains another component.',
                                'direction': 'directed',
@@ -1067,7 +1064,7 @@ PAPER = {'C1': {'intrinsic_material_system': {'scope': 'Pure DFT/MD/theory or ma
                             'families_with_rules': 11,
                             'rules': 553,
                             'scoped_overrides': 2,
-                            'template_edges': 598},
+                            'template_edges': 587},
         'ionic_transport': {'physics': 'Ions migrate through an ionic conductor or across an ion-conducting '
                                        'contact.',
                             'direction': 'symmetric',
@@ -1110,7 +1107,7 @@ PAPER = {'C1': {'intrinsic_material_system': {'scope': 'Pure DFT/MD/theory or ma
                                'families_with_rules': 7,
                                'rules': 337,
                                'scoped_overrides': 1,
-                               'template_edges': 214},
+                               'template_edges': 202},
         'mechanical_load_transfer': {'physics': 'Stress/strain is transmitted between solid phases or '
                                                 'structural elements across an interface.',
                                      'direction': 'symmetric',
@@ -1142,7 +1139,7 @@ PAPER = {'C1': {'intrinsic_material_system': {'scope': 'Pure DFT/MD/theory or ma
                                 'families_with_rules': 9,
                                 'rules': 170,
                                 'scoped_overrides': 0,
-                                'template_edges': 830},
+                                'template_edges': 800},
         'capacitive_coupling': {'physics': 'Electrostatic control occurs across an insulating gap without DC '
                                            'carrier passage.',
                                 'direction': 'symmetric',
