@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or data, please cite the ARC paper below."
 title: "Autonomous Research Compiler (ARC): scientific components"
 type: software
+repository-code: "https://github.com/ruiding-uchicago/Auto_Research_Compiler"
 authors:
   - family-names: Ding
     given-names: Rui
@@ -37,3 +38,9 @@ preferred-citation:
       given-names: Yuxin
       affiliation: "Department of Computer Science, University of Chicago"
   year: 2026
+  doi: "10.48550/arXiv.2612.08604"
+  url: "https://arxiv.org/abs/2612.08604"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.08604"
+      description: "arXiv identifier"

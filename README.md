@@ -1,5 +1,10 @@
 # Autonomous Research Compiler (ARC)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.08604-b31b1b.svg)](https://arxiv.org/abs/2612.08604)
+
+Paper: *The Autonomous Research Compiler for Physics-Verified Device Design*,
+[arXiv:2612.08604](https://arxiv.org/abs/2612.08604).
+
 The Autonomous Research Compiler (ARC) compiles 1,388,735 full-text scientific papers into
 5,550,692 typed device graphs and runs a physics-verified closed research loop over them.
 Before reading any paper, ARC fixes a schema of 13 device families, 93 device architectures,
@@ -76,9 +81,14 @@ cd scikgfm && python -m scikgfm.predict --tsv path/to/triples.tsv \
 
 ```bibtex
 @misc{ding2026arc,
-  title  = {The Autonomous Research Compiler for Physics-Verified Device Design},
-  author = {Ding, Rui and Chen, Junhong and Chen, Yuxin},
-  year   = {2026}
+  title         = {The Autonomous Research Compiler for Physics-Verified Device Design},
+  author        = {Ding, Rui and Chen, Junhong and Chen, Yuxin},
+  year          = {2026},
+  eprint        = {2612.08604},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2612.08604},
+  url           = {https://arxiv.org/abs/2612.08604}
 }
 ```
 
