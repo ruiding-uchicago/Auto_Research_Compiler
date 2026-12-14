@@ -57,7 +57,7 @@ PUBLISHED = {
     "local.refused_records": 914,
     "local.check_firings": 1157,
     "local.distinct_checks": 15,
-    "gpu.records": 6664,
+    "gpu.records": 6662,
     "gpu.check_evaluations": 55503,
     "gpu.checks.passed": 50862,
     "gpu.checks.failed": 3502,

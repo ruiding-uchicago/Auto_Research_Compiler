@@ -36,6 +36,9 @@ The verdict vocabulary is closed at five values:
 
 ### Three classes of check
 
+In the code and in stored records, checks are held under the identifier `gate` (for example
+the `gates` list of every record).
+
 Workers never assign verdicts. Each worker emits named checks, and every check has one of
 three kinds and one of four statuses (`passed`, `failed`, `warning`, `not_applicable`):
 

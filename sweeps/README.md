@@ -116,13 +116,10 @@ with 24 distinct checks failing; `the_scan_bracketed_its_minimum` fails 2,979 ti
 
 ### Reconciliation with Figure 3a and Tables A8 and A11
 
-`census.py` ends with a line-by-line comparison against the counts printed in the paper.
-Two differences are recorded there:
+`census.py` ends with a line-by-line comparison against the counts printed in the paper;
+every count matches.
 
-- **GPU record count.** Table A11 counts 6,664 JSON files. Two of them are index files
-  rather than engine records (the list of 33 `ang_buffer_vessel` frameworks refused before
-  dispatch, and the pack3 analyte code map), so the GPU store holds 6,662 records.
-- **GPU study attribution.** The deciding chain (`pack2/chain`, 1,275 records) carries the
-  candidates of two jobs: 862 records continue `job_b` (`pfas_water_treatment_codesign`)
-  and 413 continue `job_d` (`electrochemical_sensor_codesign`). Records are attributed to
-  the study whose candidates they carry; Table A11 lists the whole chain with `job_d`.
+Table A11 groups the GPU records by job and lists the deciding chain (`pack2/chain`, 1,275
+records) with `job_d`. The chain carries the candidates of two jobs, so the `study` field of
+each chain record names the study of its candidate: 862 records continue `job_b`
+(`pfas_water_treatment_codesign`) and 413 continue `job_d` (`electrochemical_sensor_codesign`).

@@ -10,8 +10,8 @@ agreement_gate.py scores.
 
 Scoring is ULTRA's own tasks.all_negative / strict_negative_mask / compute_ranking on the same
 target graph the zero-shot evaluation builds (same overlap filter), with each graph scored by the
-fold checkpoint that held it out. --tgt-cap -1 caps every target's message-passing graph at
-100,000 edges; --tgt-cap 0 scores the full context.
+fold checkpoint that held it out. --tgt-cap 0 (the default) scores the full context, as in the
+paper; --tgt-cap -1 caps every target's message-passing graph at 100,000 edges.
 
     python evaluation/dump_topm.py --all --device cuda
     python evaluation/dump_topm.py --target zif_orr --device cpu
@@ -78,7 +78,7 @@ def _ultra_index(dataset_id):
 
 
 @torch.no_grad()
-def dump_kg(kg, ckpt, topm=20, device_name="cuda", batch_size=4, tgt_cap=-1):
+def dump_kg(kg, ckpt, topm=20, device_name="cuda", batch_size=4, tgt_cap=0):
     qp = os.path.join(paths.QUERIES, f"{kg}.jsonl")
     if not os.path.exists(qp):
         return {"kg": kg, "skipped": "no query file"}
@@ -155,7 +155,7 @@ def main():
     ap.add_argument("--ckpt", help="explicit checkpoint; default: the fold checkpoint that held the graph out")
     ap.add_argument("--topm", type=int, default=20)
     ap.add_argument("--batch-size", type=int, default=4)
-    ap.add_argument("--tgt-cap", type=int, default=-1, help="-1 cap at 100k edges, 0 full context")
+    ap.add_argument("--tgt-cap", type=int, default=0, help="0 full context (default), -1 cap at 100k edges")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
