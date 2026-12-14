@@ -65,8 +65,9 @@ not included.
 
 ### `scikgfm/`
 
-No graph data ships in this repository. The six fold checkpoints were pretrained on the
-150-graph panel; [`scikgfm/DATA_SOURCES.md`](scikgfm/DATA_SOURCES.md) credits every source graph
+No graph data ships in this repository. The released fold-F checkpoint was pretrained on the
+118 graphs of the fold-F mixture, which includes ShareAlike sources, so the checkpoint is
+distributed under CC BY-SA 4.0; [`scikgfm/DATA_SOURCES.md`](scikgfm/DATA_SOURCES.md) credits every source graph
 with its URL, license and build script, marks ShareAlike sources and the sources flagged
 "check terms before use", and records the one non-public target graph.
 

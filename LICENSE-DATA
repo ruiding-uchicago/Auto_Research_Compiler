@@ -19,7 +19,7 @@ benchmark/scores.csv, benchmark/scores.md
                                    the per-brief score table
 sweeps/records.jsonl.gz            the 18,236 sweep records
 figures/data/                      the compiled inputs of Figure 3
-scikgfm/checkpoints/               the six SciKGFM fold checkpoints and their manifests
+scikgfm/checkpoints/               the SciKGFM fold-F checkpoint and its manifest (CC BY-SA 4.0)
 scikgfm/configs/folds.json         the six-fold rotation and pretraining hyperparameters
 scikgfm/results/                   the SciKGFM result tables
 verifier/studies/index.json        the registry of the 38 co-design studies
@@ -35,7 +35,10 @@ Third-party content
 Material inside these paths that derives from third-party sources keeps the license of its
 source. THIRD_PARTY.md lists every such source and its license, including the C2DB-derived
 fields of sweeps/records.jsonl.gz (CC BY-SA 4.0), the JARVIS-DFT values (NIST open license),
-the EPA DSSTox substances (public domain), and the RASPA3 guest definitions (MIT).
+the EPA DSSTox substances (public domain), and the RASPA3 guest definitions (MIT). The SciKGFM
+checkpoint in scikgfm/checkpoints/ is licensed under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/) because its pretraining mixture includes
+ShareAlike sources.
 
 =======================================================================
 

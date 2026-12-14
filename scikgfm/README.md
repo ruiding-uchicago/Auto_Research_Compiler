@@ -7,12 +7,12 @@ verdicts come from the verification stage, not from SciKGFM.
 
 The model is 168,705 parameters, hidden dimension 64, six layers per sub-model, and uses the
 [ULTRA](https://github.com/DeepGraphLearning/ULTRA) architecture unmodified, which isolates the
-pretraining corpus as the sole experimental variable. Six fold checkpoints ship here, one per fold of
-the rotation; any newly compiled graph is scored by a single forward pass with zero retraining,
+pretraining corpus as the sole experimental variable. The fold-F checkpoint ships here; any newly
+compiled graph is scored by a single forward pass with zero retraining,
 completing in 0.8 s.
 
 This directory holds the model code, the public data pipeline, the six-fold pretraining recipe, the
-confidence-gated evaluation protocol and the six checkpoints. It distributes no graph data.
+confidence-gated evaluation protocol and the fold-F checkpoint. It distributes no graph data.
 
 ## Pretraining panel
 
@@ -105,7 +105,7 @@ training/           fold definitions, split builder, overlap filter, pretraining
 evaluation/         zero-shot panel, query panel, top-m dump, confidence gate, agreement gate
 data_pipeline/      download and build scripts for the 149 public panel graphs
 third_party/ULTRA/  vendored ULTRA (MIT) with the changes recorded in NOTICE.md
-checkpoints/        the six fold checkpoints and SHA256SUMS
+checkpoints/        the fold-F checkpoint, its manifest and SHA256SUMS
 configs/folds.json  fold membership and frozen pretraining hyperparameters
 results/            the result tables of Section 4.4 and Appendix A.21 as CSV
 DATA_SOURCES.md     source URL, license and build script for every panel graph
@@ -141,18 +141,15 @@ Score one query against a graph in ULTRA format or a plain triples TSV:
 export SCIKGFM_CKPT_DIR=$PWD/checkpoints
 
 python -m scikgfm.predict --tsv path/to/triples.tsv \
-    --fold A --head "mof:zif-8" --relation contains_element --topk 20
-
-python -m scikgfm.predict --dataset $SCIKGFM_DATA/ultra/zif_orr__tgt \
-    --fold B --head "zif_orr:2" --relation has_half_wave_potential --topk 20
+    --fold F --head "mof:zif-8" --relation contains_element --topk 20
 
 python -m scikgfm.predict --tsv path/to/triples.tsv \
-    --fold A --head "mof:zif-8" --relation contains_element --explain "elem:zn"
+    --fold F --head "mof:zif-8" --relation contains_element --explain "elem:zn"
 ```
 
-`--fold` takes `A` through `F` or a checkpoint path. Pick the fold that holds your graph out when the
-graph is in the panel (`zif_orr` is held out by fold B); `configs/folds.json` and
-`results/panel_150_graphs.csv` both record which fold that is. Every ranking carries
+`--fold` takes `F`, the released checkpoint, or a checkpoint path. Fold F scores the 25 panel graphs it
+holds out zero-shot; `configs/folds.json` and `results/panel_150_graphs.csv` record fold membership,
+and `training/` rebuilds the other five folds. Every ranking carries
 `top_k_entropy`, the softmax entropy of the top-k score distribution that the confidence gate
 thresholds. `--explain CANDIDATE` returns the weighted relation paths that drive the score of one
 candidate instead of a ranking. From Python:
@@ -198,10 +195,10 @@ python evaluation/dump_topm.py --all
 python evaluation/confidence_gate.py
 ```
 
-Steps 1 and 2 reproduce 149 of the 150 graphs. A fold checkpoint trained on the public 149 is not
-bit-identical to the one shipped here, because folds A through E of the published checkpoints include
-the non-public target graph; `training/scikgfm_pretrain.py` drops it from the mixture automatically
-and reports the reduced graph count.
+Steps 1 and 2 reproduce 149 of the 150 graphs. Fold F's pretraining mixture contains only public
+graphs, so `training/scikgfm_pretrain.py --fold F` uses the same mixture as the released checkpoint.
+The mixtures of folds A through E include the non-public target graph; the script drops it
+automatically and reports the reduced graph count.
 
 The reranking study (Appendix A.21.3, Tables A41 and A42) needs reranked candidate lists from a
 frontier vendor. The vendor drivers are not part of this repository. `evaluation/agreement_gate.py`
@@ -215,17 +212,13 @@ python evaluation/agreement_gate.py --forward-dir DIR_FWD --reversed-dir DIR_REV
 
 ## Checkpoints
 
-Each checkpoint is a full training state (model weights plus optimizer state) of about 2.1 MB and
-holds the same 168,705 model parameters. The `.manifest.json` beside each one records its training
-mixture and signature.
+The released checkpoint is a full training state (model weights plus optimizer state) of about 2.1 MB
+and holds the 168,705 model parameters. The `.manifest.json` beside it records its training mixture
+and signature. The fold-F pretraining mixture includes ShareAlike-licensed graphs (marked in
+`DATA_SOURCES.md`), so the checkpoint is distributed under CC BY-SA 4.0.
 
 | Fold | File | Held out | SHA-256 |
 |---|---|---:|---|
-| A | `scikgfm_A_full.pth` | 25 | `7e23e7e10fbd6dd178efa9317fbcfa45ba496c3b35528e5445d1e10a9b625de5` |
-| B | `scikgfm_B_full.pth` | 25 | `c09760f911c64755ed488efaea3426fa1d8579f4468a1a0afd55d1b77c5e0f2e` |
-| C | `scikgfm_C_full.pth` | 25 | `9fefae1320d79d60a524d5f8ca64d4857233613a39667eac56a8114058124d96` |
-| D | `scikgfm_D_full.pth` | 25 | `5c28e028a21d86d1a24eb210b993ff94973bae4b4d690724f7db52eee24c8ef9` |
-| E | `scikgfm_E_full.pth` | 25 | `e0811da663adb9603f024be00f37e6fb6abec2f26e1d334daf7c9316610b4455` |
 | F | `scikgfm_F_full.pth` | 25 | `a38ddcc0c18551207784ecad23d7e211141506da7518a869f55ac51a209c4421` |
 
 ```bash

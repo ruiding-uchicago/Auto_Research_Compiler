@@ -41,11 +41,16 @@ def infer_dim_layers(state_dict: dict) -> tuple[int, int]:
 def checkpoint_path(fold_or_path: str) -> str:
     """'A'..'F' -> the fold checkpoint in SCIKGFM_CKPT_DIR; anything else is taken as a path."""
     if fold_or_path in FOLDS:
-        return os.path.join(paths.CKPT_DIR, f"scikgfm_{fold_or_path}_full.pth")
+        path = os.path.join(paths.CKPT_DIR, f"scikgfm_{fold_or_path}_full.pth")
+        if not os.path.exists(path):
+            raise FileNotFoundError(
+                f"{path} not found. This release ships the fold-F checkpoint; rebuild fold "
+                f"{fold_or_path} with training/scikgfm_pretrain.py --fold {fold_or_path}.")
+        return path
     return fold_or_path
 
 
-def load_model(fold_or_path: str = "A", device: str | torch.device = "cpu") -> Ultra:
+def load_model(fold_or_path: str = "F", device: str | torch.device = "cpu") -> Ultra:
     """Load a SciKGFM fold checkpoint (or any ULTRA-format checkpoint) in eval mode."""
     st = torch.load(checkpoint_path(fold_or_path), map_location="cpu", weights_only=False)
     sd = st["model"] if "model" in st else st

@@ -33,7 +33,7 @@ def main(argv=None):
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--tsv", help="head<TAB>relation<TAB>tail file")
     src.add_argument("--dataset", help="ULTRA-format dataset directory")
-    ap.add_argument("--fold", default="A", help="A..F, or a checkpoint path")
+    ap.add_argument("--fold", default="F", help="F (the released checkpoint), A..E after rebuilding, or a checkpoint path")
     ap.add_argument("--head", help="entity name (as written in the graph)")
     ap.add_argument("--head-id", type=int)
     ap.add_argument("--relation", help="relation name (as written in the graph)")

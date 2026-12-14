@@ -26,7 +26,7 @@ and the evaluation of the adapted chemistry critic.
 | [`benchmark/`](benchmark/) | **The physics-refereed co-design benchmark.** The 25 design briefs, the unedited answers of two frontier models, and the score table behind every reported mean. |
 | [`sweeps/`](sweeps/) | **Sweep records.** 18,236 verifier records from the widened parameter sweeps (11,574 local, 6,662 GPU), with `census.py` recomputing the verdict census and the named-check tables. |
 | [`figures/`](figures/) | **Figure scripts.** Figures 3 and 4 of the paper, drawn from `sweeps/` and `benchmark/` at run time. |
-| [`scikgfm/`](scikgfm/) | **SciKGFM.** The knowledge-graph foundation model: model and inference code, the build scripts for the 149 public panel graphs, the six-fold pretraining recipe, the confidence-gated evaluation, and the six fold checkpoints. |
+| [`scikgfm/`](scikgfm/) | **SciKGFM.** The knowledge-graph foundation model: model and inference code, the build scripts for the 149 public panel graphs, the six-fold pretraining recipe, the confidence-gated evaluation, and the fold-F checkpoint. |
 | [`sci_expert/`](sci_expert/) | **Sci-Expert.** The training recipe, the three-stage grading code and the results on 54 held-out benchmarks for the LoRA-adapted chemistry critic `Qwen3.5-9B-Sci`. |
 
 The universal device twin (model, weights, and training pipeline) and the literature compiler are not part of this release.
@@ -61,7 +61,7 @@ python3 figures/fig4_results.py  --out build/
 
 pip install -r scikgfm/requirements.txt
 cd scikgfm && python -m scikgfm.predict --tsv path/to/triples.tsv \
-    --fold A --head "mof:zif-8" --relation contains_element --topk 20
+    --fold F --head "mof:zif-8" --relation contains_element --topk 20
 ```
 
 ## Related repositories
