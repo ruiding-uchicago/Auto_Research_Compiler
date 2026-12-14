@@ -1,0 +1,292 @@
+{
+  "canonical_result_sha256": "d98edd469992310ed32c3c64178de1f3ee211d92186013594d30210e068bf13a",
+  "conditions": {
+    "mole_fractions": {
+      "CO": 0.01,
+      "CO2": 1e-12,
+      "N2": 0.983999999999,
+      "O2": 0.006
+    },
+    "pressure_Pa": 101325.0,
+    "temperature_K": 500.0
+  },
+  "nominal": {
+    "Au": {
+      "TOF_per_site_per_s": 6.855261222942489e-10,
+      "barriers_eV": {
+        "CO_plus_O": 0.0,
+        "O2_dissociation": 1.507023891715642
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 6.984919309616089e-10,
+          "CO_oxidation": 6.855261222942489e-10,
+          "O2_dissociation": 3.4276306114712383e-10,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -2.3834404663285068e+22,
+          -0.001983628598031447
+        ],
+        "log_theta_O_over_non_O": -13.908145336388722,
+        "normalized_residual": 4.975716903257898e-16,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 6.855261222942489e-10,
+          "CO_oxidation": 6.855261222942489e-10,
+          "O2_dissociation": 3.4276306114712445e-10
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 6.766248047628658e-17,
+          "O_balance_algebraic": 4.975716903257898e-16
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 7.218682152805106e-17,
+        "theta_O": 9.115255177204155e-07,
+        "theta_free": 0.9999990884744822
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "9639899a47b3ed2329d2dc18c89e22e1f6883aff44658573fc3cfc1f427d5abc"
+    },
+    "Cu": {
+      "TOF_per_site_per_s": 2.440562448245882e-15,
+      "barriers_eV": {
+        "CO_plus_O": 0.642579986160996,
+        "O2_dissociation": 0.0
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 2.4405390902648705e-15,
+          "CO_oxidation": 2.440562448245882e-15,
+          "O2_dissociation": 1.2202812241254553e-15,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -4.2516388219776634e+17,
+          -0.0006597576446861564
+        ],
+        "log_theta_O_over_non_O": 22.216355002766303,
+        "normalized_residual": 3.3374159833041865e-14,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 2.440562448245882e-15,
+          "CO_oxidation": 2.440562448245882e-15,
+          "O2_dissociation": 1.220281224122941e-15
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 0.0,
+          "O_balance_algebraic": 3.3374159833041865e-14
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 7.024474823836006e-22,
+        "theta_O": 0.9999999997753224,
+        "theta_free": 2.2467751623703931e-10
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "8d49f4f2963857931712f4f2c4eb4d8ac79463f123f00aa76eb22b791821ce56"
+    },
+    "Ni": {
+      "TOF_per_site_per_s": 1.257083707902378e-08,
+      "barriers_eV": {
+        "CO_plus_O": 1.1872600415170202,
+        "O2_dissociation": 0.0
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 1.2570837093495157e-08,
+          "CO_oxidation": 1.257083707902378e-08,
+          "O2_dissociation": 6.285418539511895e-09,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -106551041.51237191,
+          -0.13070595284424966
+        ],
+        "log_theta_O_over_non_O": 16.157080918538753,
+        "normalized_residual": 3.948010582632868e-16,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 1.257083707902378e-08,
+          "CO_oxidation": 1.257083707902378e-08,
+          "O2_dissociation": 6.28541853951189e-09
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 5.891029233705522e-17,
+          "O_balance_algebraic": 3.948010582632868e-16
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 1.1184626789801132e-09,
+        "theta_O": 0.9999999038235213,
+        "theta_free": 9.505801588767437e-08
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "428484963e885cb437320f0a86ec22a163d20bf31c203fe8520f18d23ed18b93"
+    },
+    "Pd": {
+      "TOF_per_site_per_s": 9.40935650396247,
+      "barriers_eV": {
+        "CO_plus_O": 0.8219656331345371,
+        "O2_dissociation": 0.0
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 9.4093565039625,
+          "CO_oxidation": 9.40935650396247,
+          "O2_dissociation": 4.7046782519812345,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -22228968.591317877,
+          -3776.5609908565766
+        ],
+        "log_theta_O_over_non_O": 5.989979824601978,
+        "normalized_residual": 7.30213326980349e-17,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 9.40935650396247,
+          "CO_oxidation": 9.40935650396247,
+          "O2_dissociation": 4.704678251981235
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 0.0,
+          "O_balance_algebraic": 7.30213326980349e-17
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 0.00017454105240196664,
+        "theta_O": 0.9975025383679287,
+        "theta_free": 0.002322920579669342
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "859a4c5e10efb7d598660792b997fe4d7888927654a46e49f0d5dcd64e9b6fca"
+    },
+    "Pt": {
+      "TOF_per_site_per_s": 1.980071084764087,
+      "barriers_eV": {
+        "CO_plus_O": 0.7502113743451215,
+        "O2_dissociation": 0.08949008186306617
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 1.9800710847639493,
+          "CO_oxidation": 1.980071084764087,
+          "O2_dissociation": 0.9900355423820438,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -677047426.2899247,
+          -661.374276261714
+        ],
+        "log_theta_O_over_non_O": 5.803846768381966,
+        "normalized_residual": 1.5671689102221136e-16,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 1.980071084764087,
+          "CO_oxidation": 1.980071084764087,
+          "O2_dissociation": 0.9900355423820435
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 0.0,
+          "O_balance_algebraic": 1.5671689102221136e-16
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 6.950070222302454e-06,
+        "theta_O": 0.9969931376736226,
+        "theta_free": 0.002999912256154933
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "20e81b7cfe9abf880985900606718a846fb1a89462c6d5db1858f7f98eb2bb05"
+    },
+    "Rh": {
+      "TOF_per_site_per_s": 0.0019180191627885211,
+      "barriers_eV": {
+        "CO_plus_O": 1.2166140564763273,
+        "O2_dissociation": 0.0
+      },
+      "coverages": {
+        "direct_flux_subtraction_diagnostic_per_site_per_s": {
+          "CO_adsorption": 0.0019180191627938825,
+          "CO_oxidation": 0.0019180191627885211,
+          "O2_dissociation": 0.0009590095813942612,
+          "note": "Direct forward-minus-reverse values are diagnostic only; the algebraically constrained net rates above avoid loss of significance at poisoned boundaries."
+        },
+        "jacobian_eigenvalues_real_per_s": [
+          -1605671.069398076,
+          -5.162594446947776
+        ],
+        "log_theta_O_over_non_O": 7.897224756092444,
+        "normalized_residual": 3.391624052114374e-16,
+        "rates_per_site_per_s": {
+          "CO_adsorption": 0.0019180191627885211,
+          "CO_oxidation": 0.0019180191627885211,
+          "O2_dissociation": 0.0009590095813942606
+        },
+        "relative_rate_balance": {
+          "CO_balance_algebraic": 0.0,
+          "O_balance_algebraic": 3.391624052114374e-16
+        },
+        "site_balance_error": 0.0,
+        "stable": true,
+        "theta_CO": 0.00033740155290914737,
+        "theta_O": 0.9996283642911848,
+        "theta_free": 3.4234155906074215e-05
+      },
+      "gates": {
+        "atom_balance": true,
+        "detailed_balance": true,
+        "site_balance": true,
+        "steady_state_residual": true,
+        "unique_stable_state": true
+      },
+      "record_sha256": "d23665962db93240cbc60ff425bf88bdc9fa9375bbd7897c17a7a112d1fe7ad9"
+    }
+  },
+  "ranking_by_nominal_intrinsic_TOF": [
+    "Pd",
+    "Pt",
+    "Rh",
+    "Ni",
+    "Au",
+    "Cu"
+  ],
+  "reaction": {
+    "name": "carbon_monoxide_oxidation",
+    "overall": "CO(g) + 0.5 O2(g) -> CO2(g)",
+    "surface_mechanism": [
+      "CO(g) + * <-> CO*",
+      "O2(g) + 2* <-> 2O*",
+      "CO* + O* <-> CO2(g) + 2*"
+    ]
+  },
+  "schema": "catalysis_v2.co_oxidation_screen.v1",
+  "status": "model_scenario_supporting_selected_validation_candidate"
+}

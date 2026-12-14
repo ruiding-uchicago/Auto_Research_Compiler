@@ -1,0 +1,14 @@
+{
+ "scope": "all physical edges whose source_ref and target_ref resolve to the same fine slot",
+ "requirements": [
+  "source_occurrence_id != target_occurrence_id",
+  "both occurrences independently established before edge emission",
+  "distinct relation roles or ordered positions are deterministically resolved",
+  "entity/alias canonicalization occurs before the self-loop check"
+ ],
+ "forbidden": "same canonical occurrence on both ends, including role clones created only to satisfy topology",
+ "failure": [
+  "Q_OCCURRENCE_AMBIGUOUS",
+  "Q_SELF_LOOP"
+ ]
+}

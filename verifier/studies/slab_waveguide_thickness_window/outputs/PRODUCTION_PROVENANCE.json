@@ -1,0 +1,10 @@
+{
+ "schema": "physroute.study_production_provenance.v1",
+ "study_id": "slab_waveguide_thickness_window",
+ "engine_id": "slab_mode_eigengate",
+ "worker": "workers/slab_mode_eigengate.py",
+ "worker_sha256": "8494ce8a3ea44a3adf03456b3697229b836e50758db0a236d1c16990c56a8466",
+ "records_produced": 29,
+ "how_this_hash_was_obtained": "tools/produce_records.py hashes the worker file before the first case and again after every case, and refuses to write any record if the two differ; on the run that produced the 29 records in this directory the guard reported the same hash at the start and at the end. That run predates this sidecar file by minutes -- the sidecar was added because the assembler had been hashing the worker at ASSEMBLY time instead, which is a different moment and, on a lane where another agent was editing this engine every few minutes, a different version: the first decision document recorded 959dda9bd100e7b4..., the hash of the worker at the moment the document was built, not of the worker that produced the records. The value above is the one the production guard printed and it is transcribed here by hand, which is why it is stated as provenance rather than as a check. What CAN be checked, and is: every record carries the same engine_version string, and `verify_window.py --rerun` re-runs the selected design against whatever worker is on disk now and compares the index.",
+ "what_to_do_when_the_worker_changes": "Nothing, unless --rerun stops reproducing the published index. The engine is expected to keep improving and no check in this study fails because its bytes moved."
+}

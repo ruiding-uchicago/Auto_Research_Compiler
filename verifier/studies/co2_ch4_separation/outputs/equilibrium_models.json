@@ -1,0 +1,1165 @@
+{
+  "IRMOF-1": {
+    "audit_profile_fits": {
+      "CO2": {
+        "Ka_per_Pa": 3.017780014807871e-08,
+        "Kb_per_Pa2": 7.754732063416107e-13,
+        "asymptotic_loading_mol_per_kg": 26.932312305105498,
+        "equation": "q(p)=n_m*p*(Ka+2*Kb*p)/(1+Ka*p+Kb*p^2)",
+        "fit_method": "profile n_m; solve positive Ka,Kb linearized normal equations",
+        "loading_unit": "mol/kg_framework",
+        "model": "Quadratic",
+        "model_selection": {
+          "rule": "use Quadratic only when all secant slopes are positive and the curve contains a later slope exceeding the lowest-pressure slope by 20 percent; otherwise use Langmuir",
+          "selected": "Quadratic"
+        },
+        "n_m_mol_per_kg": 13.466156152552749,
+        "objective_sse": 0.556769944267262,
+        "observed_mol_per_kg": [
+          0.08475960333333334,
+          0.849328,
+          4.618424,
+          11.383173333333332,
+          20.313779999999998,
+          24.854966666666666,
+          26.166143333333334
+        ],
+        "predicted_mol_per_kg": [
+          0.0061499855038567005,
+          0.24683176452317823,
+          4.4869339638160195,
+          11.791683703021217,
+          20.266427089722708,
+          24.82134011205001,
+          26.17287857222371
+        ],
+        "pressure_Pa": [
+          10000.0,
+          100000.0,
+          500000.0,
+          1000000.0,
+          2000000.0,
+          4000000.0,
+          7000000.0
+        ],
+        "pressure_unit": "Pa",
+        "r_squared": 0.9992612078498568,
+        "residuals_mol_per_kg": [
+          0.07860961782947663,
+          0.6024962354768217,
+          0.13149003618398059,
+          -0.40851036968788534,
+          0.04735291027729005,
+          0.033626554616656534,
+          -0.006735238890374973
+        ],
+        "rmse_mol_per_kg": 0.28202582056746456,
+        "zero_pressure_henry_slope_mol_per_kg_Pa": 4.063789691345574e-07,
+        "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+      },
+      "methane": {
+        "affinity_per_Pa": 7.493490185491583e-08,
+        "equation": "q(p)=q_sat*b*p/(1+b*p)",
+        "fit_method": "profiled q_sat plus bounded golden-section search in log(affinity)",
+        "loading_unit": "mol/kg_framework",
+        "model": "Langmuir",
+        "model_selection": {
+          "rule": "use Quadratic only when all secant slopes are positive and the curve contains a later slope exceeding the lowest-pressure slope by 20 percent; otherwise use Langmuir",
+          "selected": "Langmuir"
+        },
+        "objective_weighted_sse": 0.03765348250890872,
+        "observed_mol_per_kg": [
+          0.04432830000000001,
+          0.44236286666666663,
+          2.203587,
+          4.19625,
+          6.396481333333334,
+          9.719155
+        ],
+        "predicted_mol_per_kg": [
+          0.04630067912475392,
+          0.45990743309600257,
+          2.2331001542165043,
+          4.310528424861591,
+          6.248014629416972,
+          9.756152751091946
+        ],
+        "pressure_Pa": [
+          10000.0,
+          100000.0,
+          500000.0,
+          1000000.0,
+          1500000.0,
+          2500000.0
+        ],
+        "pressure_unit": "Pa",
+        "q_sat_mol_per_kg": 61.8341698544235,
+        "r_squared": 0.9994609815358023,
+        "residuals_mol_per_kg": [
+          -0.001972379124753912,
+          -0.01754456642933594,
+          -0.029513154216504134,
+          -0.1142784248615909,
+          0.14846670391636163,
+          -0.036997751091945474
+        ],
+        "rmse_mol_per_kg": 0.0792185610709476,
+        "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+        "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+      }
+    },
+    "bootstrap": {
+      "basis": "resample independent RASPA seed loadings at every pressure, refit both pure isotherms, and re-solve IAST",
+      "component_fit_summaries": {
+        "CO2": {
+          "Ka_per_Pa": {
+            "median": 3.2240535070369517e-08,
+            "percentile_95_interval": [
+              9.999999999999999e-18,
+              7.17526296824543e-08
+            ]
+          },
+          "Kb_per_Pa2": {
+            "median": 7.737894401853089e-13,
+            "percentile_95_interval": [
+              7.491899670861107e-13,
+              8.024059259448233e-13
+            ]
+          },
+          "interval_kind": "seed_resampling_percentile",
+          "n_m_mol_per_kg": {
+            "median": 13.467276974588112,
+            "percentile_95_interval": [
+              13.350654732256627,
+              13.54559295145886
+            ]
+          },
+          "samples": 400,
+          "zero_pressure_henry_slope_mol_per_kg_Pa": {
+            "median": 4.336500312805379e-07,
+            "percentile_95_interval": [
+              1.3350654732256628e-16,
+              9.718548642615347e-07
+            ]
+          }
+        },
+        "methane": {
+          "affinity_per_Pa": {
+            "median": 7.525015199355046e-08,
+            "percentile_95_interval": [
+              5.925361021966064e-08,
+              9.102831299937331e-08
+            ]
+          },
+          "interval_kind": "seed_resampling_percentile",
+          "q_sat_mol_per_kg": {
+            "median": 61.50126382769168,
+            "percentile_95_interval": [
+              51.9868591970951,
+              76.44782063860359
+            ]
+          },
+          "samples": 400,
+          "zero_pressure_henry_slope_mol_per_kg_Pa": {
+            "median": 4.635437094348266e-06,
+            "percentile_95_interval": [
+              4.52222663452515e-06,
+              4.741890802289987e-06
+            ]
+          }
+        }
+      },
+      "iast_state_intervals": [
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 0.03586372927931923,
+              "percentile_95_interval": [
+                0.0318895878907901,
+                0.04073484157042108
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 0.4059301196930418,
+              "percentile_95_interval": [
+                0.39663359625540157,
+                0.4145378241698785
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 0.5027612446649246,
+              "percentile_95_interval": [
+                0.44420802235149454,
+                0.5688007529230604
+              ]
+            }
+          },
+          "total_pressure_Pa": 100000.0
+        },
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 0.387375250473358,
+              "percentile_95_interval": [
+                0.36558430868841507,
+                0.4093799862577962
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 2.0423843557485455,
+              "percentile_95_interval": [
+                2.007502280711762,
+                2.072971389634757
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 1.0775393583121367,
+              "percentile_95_interval": [
+                1.0097684087306238,
+                1.1359157281547483
+              ]
+            }
+          },
+          "total_pressure_Pa": 500000.0
+        },
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 1.047286316844966,
+              "percentile_95_interval": [
+                1.0007124093633764,
+                1.0881325723650033
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 3.9875281352140584,
+              "percentile_95_interval": [
+                3.9443047017467165,
+                4.025714020783433
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 1.4877657972042528,
+              "percentile_95_interval": [
+                1.417408650827783,
+                1.5479241782379913
+              ]
+            }
+          },
+          "total_pressure_Pa": 1000000.0
+        }
+      ]
+    },
+    "fit_quality": {
+      "CO2": {
+        "passed": true,
+        "relative_RMSE_to_max_observed_loading": 0.009727660339645571
+      },
+      "methane": {
+        "passed": true,
+        "relative_RMSE_to_max_observed_loading": 0.008150766303340938
+      }
+    },
+    "independent_analytic_iast": [
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.09468776434591367,
+          "methane": 0.9053122356540863
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 0.04232908648783169,
+          "methane": 0.40470952277951694
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 158415.39932447812,
+          "methane": 93890.25868913354
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 0.4335207600354678,
+        "selectivity_first_over_second": 0.5926839126089034,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 0.43352076003546786,
+          "methane": 0.4335207600354678
+        },
+        "total_loading_mol_per_kg": 0.4470386092673487,
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.1678528274014775,
+          "methane": 0.8321471725985224
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 0.4103595006882859,
+          "methane": 2.0343982495447244
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 446819.9979772269,
+          "methane": 510726.96512669086
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 2.322311762786766,
+        "selectivity_first_over_second": 1.1430262016892114,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 2.3223117627867658,
+          "methane": 2.322311762786766
+        },
+        "total_loading_mol_per_kg": 2.4447577502330105,
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.2135629714392048,
+          "methane": 0.7864370285607952
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 1.0778476500778928,
+          "methane": 3.9691304979327744
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 702368.9499595704,
+          "methane": 1080823.9809810673
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 4.8155597582855325,
+        "selectivity_first_over_second": 1.538826539873782,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 4.8155597582855325,
+          "methane": 4.8155597582855325
+        },
+        "total_loading_mol_per_kg": 5.046978148010667,
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "material": "IRMOF-1",
+    "pure_isotherm_coverage": [
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 158415.39932447812,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 93890.25868913354,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 446819.9979772269,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 510726.96512669086,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 702368.9499595704,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 1080823.9809810673,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "pygaps": {
+      "assumption": "ideal adsorbed solution at the same temperature and adsorbent",
+      "engine": "pyGAPS",
+      "engine_version": "4.6.1",
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "iast_states": [
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 0.04232908648783177,
+            "methane": 0.404709522779517
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 0.5926839126089045,
+          "total_loading_mol_per_kg": 0.4470386092673488,
+          "total_pressure_Pa": 100000.0
+        },
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 0.4103595006882858,
+            "methane": 2.0343982495447244
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 1.143026201689211,
+          "total_loading_mol_per_kg": 2.44475775023301,
+          "total_pressure_Pa": 500000.0
+        },
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 1.077847650077893,
+            "methane": 3.9691304979327744
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 1.5388265398737824,
+          "total_loading_mol_per_kg": 5.046978148010668,
+          "total_pressure_Pa": 1000000.0
+        }
+      ],
+      "material": "IRMOF-1",
+      "method": "pyGAPS selected analytic fit to actual RASPA points followed by IAST",
+      "ok": true,
+      "temperature_K": 300.0
+    },
+    "pygaps_vs_analytic_cross_check": [
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 1.9671278961057476e-15,
+          "methane": 1.3716294800777377e-16
+        },
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 2.7054887793824855e-16,
+          "methane": 0.0
+        },
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 2.0600741200204385e-16,
+          "methane": 0.0
+        },
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "source_points": "outputs/raspa_pure_isotherms.json",
+    "temperature_K": 300.0
+  },
+  "MFI": {
+    "audit_profile_fits": {
+      "CO2": {
+        "affinity_per_Pa": 1.0513883254519356e-05,
+        "equation": "q(p)=q_sat*b*p/(1+b*p)",
+        "fit_method": "profiled q_sat plus bounded golden-section search in log(affinity)",
+        "loading_unit": "mol/kg_framework",
+        "model": "Langmuir",
+        "model_selection": {
+          "rule": "use Quadratic only when all secant slopes are positive and the curve contains a later slope exceeding the lowest-pressure slope by 20 percent; otherwise use Langmuir",
+          "selected": "Langmuir"
+        },
+        "objective_weighted_sse": 0.02422559953551837,
+        "observed_mol_per_kg": [
+          0.3233738,
+          1.6526116666666668,
+          2.5191243333333335,
+          2.744249,
+          2.9287336666666666,
+          3.0701656666666666,
+          3.1006133333333334
+        ],
+        "predicted_mol_per_kg": [
+          0.2949809171178422,
+          1.5891426421903985,
+          2.6050655878461266,
+          2.8313198871350833,
+          2.959854020905445,
+          3.0285990535046863,
+          3.0590485853157956
+        ],
+        "pressure_Pa": [
+          10000.0,
+          100000.0,
+          500000.0,
+          1000000.0,
+          2000000.0,
+          4000000.0,
+          7000000.0
+        ],
+        "pressure_unit": "Pa",
+        "q_sat_mol_per_kg": 3.100613336433947,
+        "r_squared": 0.9960881194144309,
+        "residuals_mol_per_kg": [
+          0.0283928828821578,
+          0.06346902447626834,
+          -0.08594125451279311,
+          -0.08707088713508337,
+          -0.031120354238778347,
+          0.04156661316198029,
+          0.041564748017537845
+        ],
+        "rmse_mol_per_kg": 0.05882856392642507,
+        "zero_pressure_henry_slope_mol_per_kg_Pa": 3.259948663667227e-05,
+        "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+      },
+      "methane": {
+        "affinity_per_Pa": 2.1751675793292834e-06,
+        "equation": "q(p)=q_sat*b*p/(1+b*p)",
+        "fit_method": "profiled q_sat plus bounded golden-section search in log(affinity)",
+        "loading_unit": "mol/kg_framework",
+        "model": "Langmuir",
+        "model_selection": {
+          "rule": "use Quadratic only when all secant slopes are positive and the curve contains a later slope exceeding the lowest-pressure slope by 20 percent; otherwise use Langmuir",
+          "selected": "Langmuir"
+        },
+        "objective_weighted_sse": 0.0012447582287666375,
+        "observed_mol_per_kg": [
+          0.05965287666666667,
+          0.4819906333333333,
+          1.4644713333333332,
+          1.8869033333333334,
+          2.1015756666666667,
+          2.3524963333333333
+        ],
+        "predicted_mol_per_kg": [
+          0.05894937628013786,
+          0.4947087882671949,
+          1.442615723962776,
+          1.8969589004786784,
+          2.1194629520023764,
+          2.3389399775251873
+        ],
+        "pressure_Pa": [
+          10000.0,
+          100000.0,
+          500000.0,
+          1000000.0,
+          1500000.0,
+          2500000.0
+        ],
+        "pressure_unit": "Pa",
+        "q_sat_mol_per_kg": 2.76905671882866,
+        "r_squared": 0.999709134259121,
+        "residuals_mol_per_kg": [
+          0.0007035003865288048,
+          -0.01271815493386158,
+          0.021855609370557305,
+          -0.010055567145345057,
+          -0.017887285335709713,
+          0.013556355808145959
+        ],
+        "rmse_mol_per_kg": 0.014403461555974646,
+        "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+        "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+      }
+    },
+    "bootstrap": {
+      "basis": "resample independent RASPA seed loadings at every pressure, refit both pure isotherms, and re-solve IAST",
+      "component_fit_summaries": {
+        "CO2": {
+          "affinity_per_Pa": {
+            "median": 1.0517045380909155e-05,
+            "percentile_95_interval": [
+              9.984744386000507e-06,
+              1.0979631248571866e-05
+            ]
+          },
+          "interval_kind": "seed_resampling_percentile",
+          "q_sat_mol_per_kg": {
+            "median": 3.100613336433947,
+            "percentile_95_interval": [
+              3.0749378782399384,
+              3.1387760031387764
+            ]
+          },
+          "samples": 400,
+          "zero_pressure_henry_slope_mol_per_kg_Pa": {
+            "median": 3.259571618371453e-05,
+            "percentile_95_interval": [
+              3.1269980341072665e-05,
+              3.376371913665718e-05
+            ]
+          }
+        },
+        "methane": {
+          "affinity_per_Pa": {
+            "median": 2.172173356200988e-06,
+            "percentile_95_interval": [
+              2.106277974445676e-06,
+              2.255590769670434e-06
+            ]
+          },
+          "interval_kind": "seed_resampling_percentile",
+          "q_sat_mol_per_kg": {
+            "median": 2.7704926215410697,
+            "percentile_95_interval": [
+              2.7352178505008067,
+              2.800343026767016
+            ]
+          },
+          "samples": 400,
+          "zero_pressure_henry_slope_mol_per_kg_Pa": {
+            "median": 6.01502989068766e-06,
+            "percentile_95_interval": [
+              5.8793198596959755e-06,
+              6.19436862501617e-06
+            ]
+          }
+        }
+      },
+      "iast_state_intervals": [
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 0.36744985323793056,
+              "percentile_95_interval": [
+                0.35470682274432724,
+                0.37814358727554953
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 0.3779453630058015,
+              "percentile_95_interval": [
+                0.3706396837425428,
+                0.3870221429592069
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 5.515248171364718,
+              "percentile_95_interval": [
+                5.275896240909543,
+                5.745251696578382
+              ]
+            }
+          },
+          "total_pressure_Pa": 100000.0
+        },
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 0.932326549344535,
+              "percentile_95_interval": [
+                0.9098072619449352,
+                0.9518749830383698
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 0.9141637609000774,
+              "percentile_95_interval": [
+                0.8972596400458579,
+                0.932686098419063
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 5.784883355310537,
+              "percentile_95_interval": [
+                5.55074471585468,
+                6.010649990947371
+              ]
+            }
+          },
+          "total_pressure_Pa": 500000.0
+        },
+        {
+          "bootstrap": {
+            "CO2_loading_mol_per_kg": {
+              "median": 1.1657423217512566,
+              "percentile_95_interval": [
+                1.1414890137505294,
+                1.187133373408925
+              ]
+            },
+            "methane_loading_mol_per_kg": {
+              "median": 1.1002160160292649,
+              "percentile_95_interval": [
+                1.0781705439917424,
+                1.1216548426631208
+              ]
+            },
+            "selectivity_CO2_over_methane": {
+              "median": 6.00233599924759,
+              "percentile_95_interval": [
+                5.778281363662668,
+                6.228841252798738
+              ]
+            }
+          },
+          "total_pressure_Pa": 1000000.0
+        }
+      ]
+    },
+    "fit_quality": {
+      "CO2": {
+        "passed": true,
+        "relative_RMSE_to_max_observed_loading": 0.018410139929049257
+      },
+      "methane": {
+        "passed": true,
+        "relative_RMSE_to_max_observed_loading": 0.0061226286952660025
+      }
+    },
+    "independent_analytic_iast": [
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.498520133981087,
+          "methane": 0.501479866018913
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 0.3746314955789611,
+          "methane": 0.3768556962967716
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 30089.05554167462,
+          "methane": 169498.33036127174
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 0.8690742262174613,
+        "selectivity_first_over_second": 5.633222024084781,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 0.8690742262174614,
+          "methane": 0.8690742262174613
+        },
+        "total_loading_mol_per_kg": 0.7514871918757327,
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.5099034907242819,
+          "methane": 0.49009650927571813
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 0.9437032939869449,
+          "methane": 0.9070455460464525
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 147086.6573073814,
+          "methane": 867176.141752325
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 2.935087337641022,
+        "selectivity_first_over_second": 5.895681890031005,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 2.935087337641022,
+          "methane": 2.935087337641022
+        },
+        "total_loading_mol_per_kg": 1.8507488400333973,
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "adsorbed_fraction": {
+          "CO2": 0.5189837221483751,
+          "methane": 0.4810162778516249
+        },
+        "component_loading_mol_per_kg": {
+          "CO2": 1.1760858689734939,
+          "methane": 1.090046610297708
+        },
+        "component_order": [
+          "CO2",
+          "methane"
+        ],
+        "gas_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "hypothetical_pure_pressure_Pa": {
+          "CO2": 289026.40602881124,
+          "methane": 1767091.9657779075
+        },
+        "method": "independent bisection of the Myers-Prausnitz equal-spreading-pressure equations",
+        "reduced_spreading_pressure_mol_per_kg": 4.368694427761483,
+        "selectivity_first_over_second": 6.113946438519383,
+        "spreading_pressure_check_mol_per_kg": {
+          "CO2": 4.368694427761483,
+          "methane": 4.368694427761483
+        },
+        "total_loading_mol_per_kg": 2.266132479271202,
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "material": "MFI",
+    "pure_isotherm_coverage": [
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 30089.05554167462,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 169498.33036127174,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 147086.6573073814,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 867176.141752325,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "components": {
+          "CO2": {
+            "IAST_hypothetical_pure_pressure_Pa": 289026.40602881124,
+            "maximum_RASPA_pure_pressure_Pa": 7000000.0,
+            "passed": true
+          },
+          "methane": {
+            "IAST_hypothetical_pure_pressure_Pa": 1767091.9657779075,
+            "maximum_RASPA_pure_pressure_Pa": 2500000.0,
+            "passed": true
+          }
+        },
+        "passed": true,
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "pygaps": {
+      "assumption": "ideal adsorbed solution at the same temperature and adsorbent",
+      "engine": "pyGAPS",
+      "engine_version": "4.6.1",
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "iast_states": [
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 0.374631495578961,
+            "methane": 0.3768556962967716
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 5.63322202408478,
+          "total_loading_mol_per_kg": 0.7514871918757327,
+          "total_pressure_Pa": 100000.0
+        },
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 0.9437032939869451,
+            "methane": 0.9070455460464527
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 5.895681890031004,
+          "total_loading_mol_per_kg": 1.8507488400333978,
+          "total_pressure_Pa": 500000.0
+        },
+        {
+          "component_loading_mol_per_kg": {
+            "CO2": 1.1760858689734939,
+            "methane": 1.0900466102977082
+          },
+          "gas_fraction": {
+            "CO2": 0.15,
+            "methane": 0.85
+          },
+          "selectivity_CO2_over_methane": 6.113946438519382,
+          "total_loading_mol_per_kg": 2.266132479271202,
+          "total_pressure_Pa": 1000000.0
+        }
+      ],
+      "material": "MFI",
+      "method": "pyGAPS selected analytic fit to actual RASPA points followed by IAST",
+      "ok": true,
+      "temperature_K": 300.0
+    },
+    "pygaps_vs_analytic_cross_check": [
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 1.4817534533627526e-16,
+          "methane": 0.0
+        },
+        "total_pressure_Pa": 100000.0
+      },
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 2.352906960692489e-16,
+          "methane": 2.447998404191047e-16
+        },
+        "total_pressure_Pa": 500000.0
+      },
+      {
+        "passed": true,
+        "relative_loading_difference": {
+          "CO2": 0.0,
+          "methane": 2.0370193607077734e-16
+        },
+        "total_pressure_Pa": 1000000.0
+      }
+    ],
+    "source_points": "outputs/raspa_pure_isotherms.json",
+    "temperature_K": 300.0
+  }
+}

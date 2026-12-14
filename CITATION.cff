@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the ARC paper below."
+title: "Autonomous Research Compiler (ARC): scientific components"
+type: software
+authors:
+  - family-names: Ding
+    given-names: Rui
+    affiliation: "Pritzker School of Molecular Engineering, University of Chicago; Chemical Sciences and Engineering Division, Argonne National Laboratory"
+  - family-names: Chen
+    given-names: Junhong
+    affiliation: "Pritzker School of Molecular Engineering, University of Chicago; Chemical Sciences and Engineering Division, Argonne National Laboratory"
+  - family-names: Chen
+    given-names: Yuxin
+    affiliation: "Department of Computer Science, University of Chicago"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - autonomous research
+  - device design
+  - physics verification
+  - device schema
+  - knowledge graphs
+preferred-citation:
+  type: article
+  status: preprint
+  title: "The Autonomous Research Compiler for Physics-Verified Device Design"
+  authors:
+    - family-names: Ding
+      given-names: Rui
+      affiliation: "Pritzker School of Molecular Engineering, University of Chicago; Chemical Sciences and Engineering Division, Argonne National Laboratory"
+    - family-names: Chen
+      given-names: Junhong
+      affiliation: "Pritzker School of Molecular Engineering, University of Chicago; Chemical Sciences and Engineering Division, Argonne National Laboratory"
+    - family-names: Chen
+      given-names: Yuxin
+      affiliation: "Department of Computer Science, University of Chicago"
+  year: 2026

@@ -1,0 +1,58 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "photonic_metasurface_codesign",
+  "source": "studies/photonic_metasurface_codesign/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "photonic_metasurface_codesign",
+    "FIXED": {
+      "ridge_refractive_index": 3.5,
+      "ridge_extinction_coefficient": 0.0,
+      "wavelength_um": 0.75,
+      "incidence_angle_deg": 0.0,
+      "fourier_orders": 101
+    },
+    "MEEP_RESOLUTION": 240,
+    "TOP_K_FOR_MEEP": 3,
+    "MAPPING_ADAPTER_ID": "volume_average_epsilon_to_homogeneous_slab_v1",
+    "MAPPING_FORMULA": "epsilon_eff = fill_factor * real((ridge_refractive_index + i * ridge_extinction_coefficient)^2) + (1-fill_factor) * 1; slab_refractive_index = sqrt(epsilon_eff)"
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 24,
+      "container": "str",
+      "help": ""
+    },
+    "FIXED": {
+      "type": "object",
+      "line": 25,
+      "container": "dict",
+      "help": ""
+    },
+    "MEEP_RESOLUTION": {
+      "type": "number",
+      "line": 38,
+      "container": "int",
+      "help": ""
+    },
+    "TOP_K_FOR_MEEP": {
+      "type": "number",
+      "line": 39,
+      "container": "int",
+      "help": ""
+    },
+    "MAPPING_ADAPTER_ID": {
+      "type": "string",
+      "line": 40,
+      "container": "str",
+      "help": ""
+    },
+    "MAPPING_FORMULA": {
+      "type": "string",
+      "line": 41,
+      "container": "str",
+      "help": ""
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "hydrogen_electrode_catalyst",
+  "source": "studies/hydrogen_electrode_catalyst/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "hydrogen_electrode_catalyst",
+    "BOLTZMANN_EV_PER_K": 8.617333262e-05,
+    "TEMPERATURE_K": 298.15,
+    "FARADAY": 96485.33212,
+    "EV_PER_CM1": 0.0001239841984,
+    "CANDIDATES": {
+      "13": {
+        "symbol": "Al",
+        "name": "aluminium",
+        "platinum_group": false,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": true,
+        "role": "an sp metal, carried to anchor the weak-binding leg of the volcano"
+      },
+      "28": {
+        "symbol": "Ni",
+        "name": "nickel",
+        "platinum_group": false,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": true,
+        "role": "the PGM-free hydrogen catalyst an ALKALINE electrolyser actually runs on, and the serious non-precious candidate in this set"
+      },
+      "29": {
+        "symbol": "Cu",
+        "name": "copper",
+        "platinum_group": false,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": true,
+        "role": "a coinage metal, not used as a hydrogen-electrode catalyst, and the metal this model puts closest to thermoneutral"
+      },
+      "45": {
+        "symbol": "Rh",
+        "name": "rhodium",
+        "platinum_group": true,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": false,
+        "role": "a platinum-group metal; attempted here and refused by the engine's own slab-thickness gate"
+      },
+      "46": {
+        "symbol": "Pd",
+        "name": "palladium",
+        "platinum_group": true,
+        "bulk_hydride_former": true,
+        "dissolves_in_the_acid_of_a_PEM": false,
+        "role": "a platinum-group metal used as an HOR catalyst, and the one metal here that absorbs hydrogen into its bulk at cathodic potentials"
+      },
+      "47": {
+        "symbol": "Ag",
+        "name": "silver",
+        "platinum_group": false,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": true,
+        "role": "a coinage metal, carried to anchor the weak-binding leg"
+      },
+      "77": {
+        "symbol": "Ir",
+        "name": "iridium",
+        "platinum_group": true,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": false,
+        "role": "the platinum-group metal a PEM electrolyser already carries on its ANODE for oxygen evolution, so its hydrogen-side behaviour is a live question"
+      },
+      "78": {
+        "symbol": "Pt",
+        "name": "platinum",
+        "platinum_group": true,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": false,
+        "role": "the incumbent on both electrodes, and the ONLY metal in this set with a measured hydrogen adsorption energy to check the model against"
+      },
+      "79": {
+        "symbol": "Au",
+        "name": "gold",
+        "platinum_group": false,
+        "bulk_hydride_former": false,
+        "dissolves_in_the_acid_of_a_PEM": false,
+        "role": "a coinage metal, carried to anchor the weak-binding leg"
+      }
+    },
+    "REFUSED_BY_THE_ENGINE": {
+      "45": "inconclusive"
+    },
+    "OUTSIDE_THE_ENGINE": {
+      "Ru": "hcp; one of the best HER metals known and the obvious missing candidate",
+      "Fe": "bcc, and magnetic; OC20's spin settings treat it differently from these",
+      "Co": "hcp, and magnetic",
+      "Mo": "bcc; MoS2 and Ni-Mo are the two most-studied PGM-free hydrogen catalysts and neither can be built here",
+      "W": "bcc; tungsten carbide is a classic Pt-substitute hydrogen catalyst"
+    },
+    "H2_ZPE_EV": 0.2728,
+    "H2_ENTROPY_J_PER_MOL_K": 130.68,
+    "H2_ENTROPY_500K_J_PER_MOL_K": 145.737,
+    "H2_THERMAL_ENTHALPY_J_PER_MOL": 8468.0,
+    "PT_MEASURED_EADS_EV": -0.45,
+    "PT_MEASURED_HALF_WIDTH_EV": 0.1,
+    "SITE_DEGENERACY_EV": 0.02,
+    "SITE_NAMES": [
+      "ontop",
+      "bridge",
+      "fcc",
+      "hcp"
+    ],
+    "SLAB": {
+      "facet_code": 0,
+      "adsorbate_code": 1,
+      "site_code": 2,
+      "supercell_size": 2,
+      "n_layers": 4,
+      "free_layers": 2,
+      "vacuum_angstrom": 10.0
+    },
+    "WORKER_TIMEOUT_S": 3600.0,
+    "PEMFC_ANODE_TEMPERATURE_K": 353.15,
+    "PMUTT_H2_FLOOR_K": 438.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 138,
+      "container": "str",
+      "help": ""
+    },
+    "BOLTZMANN_EV_PER_K": {
+      "type": "number",
+      "line": 140,
+      "container": "float",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 141,
+      "container": "float",
+      "help": ""
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 142,
+      "container": "float",
+      "help": ""
+    },
+    "EV_PER_CM1": {
+      "type": "number",
+      "line": 143,
+      "container": "float",
+      "help": ""
+    },
+    "CANDIDATES": {
+      "type": "object",
+      "line": 154,
+      "container": "dict",
+      "help": "--- the candidates ----------------------------------------------------------------- Every metal `uma_surface` will build a slab for. Not a curated subset: the engine's own domain, so that \"which is best\" is answered over everything available rather than over a list chosen after the numbers were seen.  `platinum_group` is what the PGM-free question is asked against. `bulk_hydride_former` and `diss"
+    },
+    "REFUSED_BY_THE_ENGINE": {
+      "type": "object",
+      "line": 191,
+      "container": "dict",
+      "help": "Attempted and refused by the engine, not skipped. The record is retained."
+    },
+    "OUTSIDE_THE_ENGINE": {
+      "type": "object",
+      "line": 195,
+      "container": "dict",
+      "help": "Not in the engine at all. Named because two of them are the metals a real PGM-free hydrogen catalyst is made of, so their absence is a hole in the answer and not a detail."
+    },
+    "H2_ZPE_EV": {
+      "type": "number",
+      "line": 210,
+      "container": "float",
+      "help": "1/2 h nu, nu = 4401.21 cm^-1"
+    },
+    "H2_ENTROPY_J_PER_MOL_K": {
+      "type": "number",
+      "line": 211,
+      "container": "float",
+      "help": "JANAF, 298.15 K, 1 bar"
+    },
+    "H2_ENTROPY_500K_J_PER_MOL_K": {
+      "type": "number",
+      "line": 212,
+      "container": "float",
+      "help": ""
+    },
+    "H2_THERMAL_ENTHALPY_J_PER_MOL": {
+      "type": "number",
+      "line": 215,
+      "container": "float",
+      "help": "H(298.15) - H(0) for H2, JANAF. The common CHE assembly omits this; including it is equally defensible. Here it is not a cosmetic difference: see `apex_crossover`."
+    },
+    "PT_MEASURED_EADS_EV": {
+      "type": "number",
+      "line": 222,
+      "container": "float",
+      "help": "--- the one measured anchor ---------------------------------------------------------- workers/uma_surface.py, EXPERIMENTAL_EADS[(78, 111, \"H\", \"fcc\")]: H/Pt(111) against 1/2 H2(g) at low coverage, from the dissociative heat of adsorption of H2 (Christmann, Ertl & Pignet, Surf. Sci. 54 (1976) 365). The ONLY external number any metal in this set can be checked against, and the model misses it by mo"
+    },
+    "PT_MEASURED_HALF_WIDTH_EV": {
+      "type": "number",
+      "line": 223,
+      "container": "float",
+      "help": ""
+    },
+    "SITE_DEGENERACY_EV": {
+      "type": "number",
+      "line": 226,
+      "container": "float",
+      "help": "The engine's own site-degeneracy threshold. Below this a site preference is not a result."
+    },
+    "SITE_NAMES": {
+      "type": "array",
+      "line": 227,
+      "container": "tuple",
+      "help": "index == site_code on (111)"
+    },
+    "SLAB": {
+      "type": "object",
+      "line": 233,
+      "container": "dict",
+      "help": "--- fixed surface construction, shared by both engines -------------------------------- Identical to the construction the certified cathodic-protection study used, which is why seven of this study's surface records and eight of its vibrational records are that study's own retained runs rather than repeats of them."
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 236,
+      "container": "float",
+      "help": ""
+    },
+    "PEMFC_ANODE_TEMPERATURE_K": {
+      "type": "number",
+      "line": 239,
+      "container": "float",
+      "help": "a PEM fuel cell runs hot; this study does not"
+    },
+    "PMUTT_H2_FLOOR_K": {
+      "type": "number",
+      "line": 240,
+      "container": "float",
+      "help": "5 * theta_rot, below which pmutt_thermo refuses H2"
+    }
+  }
+}

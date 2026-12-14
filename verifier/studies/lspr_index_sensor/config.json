@@ -1,0 +1,334 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "lspr_index_sensor",
+  "source": "studies/lspr_index_sensor/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "lspr_index_sensor",
+    "ENGINE": "meep_lspr_cylinder",
+    "WORKER_TIMEOUT_S": 5400.0,
+    "MATERIAL_CODE": {
+      "gold": 0,
+      "silver": 1
+    },
+    "WINDOW_NM": {
+      "gold": [
+        380.0,
+        950.0
+      ],
+      "silver": [
+        300.0,
+        800.0
+      ]
+    },
+    "WIDE_WINDOW_NM": {
+      "gold": [
+        330.0,
+        1100.0
+      ],
+      "silver": [
+        280.0,
+        950.0
+      ]
+    },
+    "DIAMETERS_NM": [
+      30.0,
+      40.0,
+      60.0,
+      80.0,
+      100.0,
+      140.0,
+      200.0
+    ],
+    "NOMINAL_HOST_PAIR": [
+      1.333,
+      1.45
+    ],
+    "ALTERNATIVE_HOST_PAIRS": [
+      [
+        1.0,
+        1.333
+      ],
+      [
+        1.333,
+        1.4
+      ]
+    ],
+    "PIXELS_ACROSS_DIAMETER": 13.0,
+    "RESOLUTION_FLOOR": 200,
+    "RESOLUTION_STEP": 50,
+    "RESOLUTION_BUMP": 1.25,
+    "TARGETED_BASE_RESOLUTION": {
+      "200.0": 250
+    },
+    "FOCUS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "silver",
+        30.0
+      ],
+      [
+        "silver",
+        100.0
+      ],
+      [
+        "gold",
+        60.0
+      ]
+    ],
+    "POLARISATION_CONTROLS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "silver",
+        100.0
+      ],
+      [
+        "gold",
+        60.0
+      ],
+      [
+        "gold",
+        140.0
+      ]
+    ],
+    "BOUNDARY_TARGETS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "silver",
+        100.0
+      ],
+      [
+        "gold",
+        60.0
+      ]
+    ],
+    "WINDOW_TARGETS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "gold",
+        60.0
+      ]
+    ],
+    "RESOLUTION_TARGETS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "silver",
+        100.0
+      ],
+      [
+        "gold",
+        60.0
+      ]
+    ],
+    "THREE_POINT_TARGETS": [
+      [
+        "silver",
+        40.0
+      ],
+      [
+        "gold",
+        60.0
+      ]
+    ],
+    "OBJECTIVES": [
+      "S*Qsca/W",
+      "S*Qext/W",
+      "S/W"
+    ],
+    "PRIMARY_OBJECTIVE": "S*Qsca/W",
+    "PUBLISHED_SENSITIVITY_RANGE_NM_PER_RIU": [
+      60.0,
+      200.0
+    ],
+    "PUBLISHED_SENSITIVITY_SOURCE": "UNVERIFIED remembered literature: bulk refractive-index sensitivities quoted for quasi-spherical gold and silver nanoparticles are of order 60-200 nm/RIU, with anisotropic shapes (rods, stars, shells) reaching several hundred. There is no web access in this environment and no copy of any such paper in this repository, so this range is an order-of-magnitude context check only. Nothing in the decision depends on it; the decisive external comparisons are the exact series and the quasi-static Frohlich limit, both of which are recomputed from the retained records.",
+    "REQUIRED_SUPPORTED_SECONDARIES": [
+      "near_field_intensity_enhancement_at_peak",
+      "extinction_linewidth_nm",
+      "quasistatic_sphere_frohlich_wavelength_nm",
+      "quasistatic_frohlich_wavelength_nm",
+      "exact_series_red_half_width_nm",
+      "extinction_red_half_width_nm",
+      "q_absorption_at_peak",
+      "q_extinction_at_peak",
+      "q_scattering_at_peak",
+      "exact_series_extinction_peak_wavelength_nm"
+    ],
+    "SIGNAL_KEY": {
+      "S*Qsca/W": "scattering_efficiency_at_peak",
+      "S*Qext/W": "extinction_efficiency_at_peak"
+    }
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 143,
+      "container": "str",
+      "help": ""
+    },
+    "ENGINE": {
+      "type": "string",
+      "line": 144,
+      "container": "str",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 145,
+      "container": "float",
+      "help": ""
+    },
+    "MATERIAL_CODE": {
+      "type": "object",
+      "line": 148,
+      "container": "dict",
+      "help": "--------------------------------------------------------------------------- the candidates"
+    },
+    "WINDOW_NM": {
+      "type": "object",
+      "line": 153,
+      "container": "dict",
+      "help": "Scan windows wide enough to contain the resonance AND its long-wavelength half width for every diameter on the grid. Gold's is redder because gold's resonance is redder and much broader; silver's stops at 800 nm because nothing of silver's dipolar resonance lives past it. The window is itself swept (WIDE_WINDOW_NM below)."
+    },
+    "WIDE_WINDOW_NM": {
+      "type": "object",
+      "line": 154,
+      "container": "dict",
+      "help": ""
+    },
+    "DIAMETERS_NM": {
+      "type": "array",
+      "line": 155,
+      "container": "tuple",
+      "help": ""
+    },
+    "NOMINAL_HOST_PAIR": {
+      "type": "array",
+      "line": 158,
+      "container": "tuple",
+      "help": "water to a concentrated sugar solution"
+    },
+    "ALTERNATIVE_HOST_PAIRS": {
+      "type": "array",
+      "line": 159,
+      "container": "tuple",
+      "help": ""
+    },
+    "PIXELS_ACROSS_DIAMETER": {
+      "type": "number",
+      "line": 164,
+      "container": "float",
+      "help": "The engine refuses a run with fewer than 12 pixels across the diameter. 13 is asked for here so that the smallest particles are not sitting exactly on the engine's own gate."
+    },
+    "RESOLUTION_FLOOR": {
+      "type": "number",
+      "line": 165,
+      "container": "int",
+      "help": ""
+    },
+    "RESOLUTION_STEP": {
+      "type": "number",
+      "line": 166,
+      "container": "int",
+      "help": ""
+    },
+    "RESOLUTION_BUMP": {
+      "type": "number",
+      "line": 167,
+      "container": "float",
+      "help": "the resolution axis"
+    },
+    "TARGETED_BASE_RESOLUTION": {
+      "type": "object",
+      "line": 172,
+      "container": "dict",
+      "help": "The first gold-200 run was only 41.0% away from the exact-series sensitivity at its published (finest) rung.  A targeted 250 px/um base rerun reduced that gap to 6.5%. Apply the same refinement to the paired silver candidate so the diameter comparison has one declared numerical rule rather than a material-specific exception."
+    },
+    "FOCUS": {
+      "type": "array",
+      "line": 177,
+      "container": "tuple",
+      "help": "The leading candidates, fixed BEFORE the FDTD ran, from the exact series' own landscape. Naming them in advance is what makes the request list static and the sweep shardable; it also stops the sweep axes from being chosen after seeing the answer."
+    },
+    "POLARISATION_CONTROLS": {
+      "type": "array",
+      "line": 178,
+      "container": "tuple",
+      "help": ""
+    },
+    "BOUNDARY_TARGETS": {
+      "type": "array",
+      "line": 179,
+      "container": "tuple",
+      "help": ""
+    },
+    "WINDOW_TARGETS": {
+      "type": "array",
+      "line": 180,
+      "container": "tuple",
+      "help": ""
+    },
+    "RESOLUTION_TARGETS": {
+      "type": "array",
+      "line": 181,
+      "container": "tuple",
+      "help": ""
+    },
+    "THREE_POINT_TARGETS": {
+      "type": "array",
+      "line": 182,
+      "container": "tuple",
+      "help": ""
+    },
+    "OBJECTIVES": {
+      "type": "array",
+      "line": 184,
+      "container": "tuple",
+      "help": ""
+    },
+    "PRIMARY_OBJECTIVE": {
+      "type": "string",
+      "line": 185,
+      "container": "str",
+      "help": ""
+    },
+    "PUBLISHED_SENSITIVITY_RANGE_NM_PER_RIU": {
+      "type": "array",
+      "line": 188,
+      "container": "tuple",
+      "help": "Remembered literature, unverified. Never allowed to decide anything."
+    },
+    "PUBLISHED_SENSITIVITY_SOURCE": {
+      "type": "string",
+      "line": 189,
+      "container": "str",
+      "help": ""
+    },
+    "REQUIRED_SUPPORTED_SECONDARIES": {
+      "type": "array",
+      "line": 299,
+      "container": "set",
+      "help": ""
+    },
+    "SIGNAL_KEY": {
+      "type": "object",
+      "line": 430,
+      "container": "dict",
+      "help": ""
+    }
+  }
+}

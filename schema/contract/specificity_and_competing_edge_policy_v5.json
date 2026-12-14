@@ -1,0 +1,55 @@
+{
+ "evaluation_scope": "same canonical root + same physical occurrence pair + overlapping evidence span",
+ "families": [
+  {
+   "id": "junction_vs_contact",
+   "policy": "same_evidence_suppression_with_independent_aspect_coexistence",
+   "specific": "space_charge_junction",
+   "generic": "electronic_contact",
+   "rule": "explicit junction suppresses adjacency-derived generic contact; independent conductive carrier-passage evidence permits co-emission"
+  },
+  {
+   "id": "charge_vs_energy",
+   "policy": "mechanism_exclusive_for_same_evidence",
+   "charge": "interfacial_charge_transfer",
+   "energy": "energy_transfer",
+   "rule": "net carrier crossing/injection/photogating -> charge; FRET/Dexter/PIRET/exciton transfer without net charge -> energy"
+  },
+  {
+   "id": "edl_vs_electrochemical_gating",
+   "policy": "regime_exclusive_for_same_pair",
+   "rule": "EDL/nonfaradaic -> capacitive; explicit bulk ion penetration/volumetric doping -> ionic; unresolved defaults to capacitive plus unresolved flag"
+  },
+  {
+   "id": "contact_vs_capacitive",
+   "policy": "intervening_insulator_decides",
+   "rule": "explicit dielectric/gap -> capacitive and forbids electronic contact; explicit conductive contact -> electronic contact"
+  },
+  {
+   "id": "ionic_vs_mass",
+   "policy": "carrier_identity_decides",
+   "rule": "mobile ion/ionic conduction -> ionic; neutral species diffusion -> mass; both may coexist only for independently resolved carriers/fluxes"
+  },
+  {
+   "id": "selective_vs_ionic",
+   "policy": "function_and_carrier_aspects",
+   "rule": "selective_permeation encodes selectivity across barrier; ionic_transport encodes ion conduction and requires independent evidence"
+  },
+  {
+   "id": "membership_vs_interface",
+   "policy": "mutually_exclusive_same_aggregate_part_pair",
+   "rule": "constituent_of cannot coexist with thermal_transport on aggregate-to-own-part membership evidence; a distinct physical interface may be represented only between distinct occurrences"
+  },
+  {
+   "id": "membership_vs_support",
+   "policy": "mutually_exclusive_same_occurrence_pair",
+   "rule": "a constituent is not an independent backing/support object for its aggregate; distinct support occurrences require separate evidence"
+  },
+  {
+   "id": "phase_contact_fallback",
+   "policy": "least_specific_fallback",
+   "rule": "suppress phase_contact on the same pair when binding, mass, ionic, selective or thermal transport is independently established unless a separate exposure/contact aspect is explicit"
+  }
+ ],
+ "post_build_assertion": "Every same-pair co-emission in a listed family must record policy ID, decision branch and separate evidence token sets where coexistence is allowed."
+}

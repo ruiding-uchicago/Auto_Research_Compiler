@@ -1,0 +1,46 @@
+{
+  "adsorption_pressures_Pa": [
+    500000.0,
+    1000000.0
+  ],
+  "bootstrap_samples": 400,
+  "constraints": {
+    "maximum_bed_framework_mass_kg": 1.0,
+    "maximum_compression_energy_J_per_mol_CO2_captured": 100000.0,
+    "maximum_pressure_drop_fraction": 0.05,
+    "minimum_CO2_t05_s": 10.0,
+    "minimum_IAST_selectivity_CO2_over_methane": 2.0,
+    "minimum_equilibrium_CO2_working_capacity_mol_per_kg": 0.1,
+    "minimum_methane_raffinate_purity": 0.9,
+    "minimum_methane_recovery": 0.4
+  },
+  "desorption_pressure_Pa": 100000.0,
+  "feed": {
+    "CO2": 0.15,
+    "methane": 0.85
+  },
+  "independent_seeds": 3,
+  "initialisation_cycles": 250,
+  "parallel_raspa_workers": 4,
+  "production_cycles": 1000,
+  "pure_pressure_grid_Pa": {
+    "CO2": [
+      10000.0,
+      100000.0,
+      500000.0,
+      1000000.0,
+      2000000.0,
+      4000000.0,
+      7000000.0
+    ],
+    "methane": [
+      10000.0,
+      100000.0,
+      500000.0,
+      1000000.0,
+      1500000.0,
+      2500000.0
+    ]
+  },
+  "temperature_K": 300.0
+}

@@ -1,0 +1,17 @@
+{
+ "scope": "source-native recovered topology_modes.required_rules",
+ "mode_selection": "exactly one compatible source_mode_id per canonical root and routed variant unless the frozen source module explicitly permits coexistence",
+ "within_mode_semantics": "all required triples sharing the selected source_mode_id are conjunctive and must be realized; they are never a rule-level any-of or exclusive choice",
+ "selection_evidence_order": [
+  "explicit architecture/topology phrase",
+  "resolved canonical order and occurrence roles",
+  "source-native applicability predicate"
+ ],
+ "ambiguous_or_no_compatible_mode": "Q_VARIANT_UNRESOLVED or Q_REQUIRED_EDGE_MISSING; never mix triples from incompatible modes",
+ "builder_fields": [
+  "topology_mode_group",
+  "source_mode_id",
+  "mode_rule_semantics",
+  "when.source_native_mode_or_path"
+ ]
+}

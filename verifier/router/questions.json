@@ -1,0 +1,112 @@
+{
+  "note": "Routing benchmark, v2. 70 questions. `wants` declares the quantity and a unit whose DIMENSION the answer must match. `plausible_engines` is the relevance key -- the lane can grade whether a route EXECUTED, but not whether it answered the question that was asked, and a pure dimension-matching router scored 88 % on the first version of this file by answering optics questions with a chemical equilibrium. Relevance has to be labelled. A router must never read `plausible_engines`, `expect` or `why` before deciding.",
+  "grading": "score = relevance x execution. relevance: the chosen engine is in plausible_engines, or the router declined and plausible_engines is empty. execution: the lane's verdict for the route, with `out_of_scope` counting as correct where `expect` says so.",
+  "questions": [
+    {"id": "q01_methane_mfi", "ask": "How much methane does all-silica MFI adsorb at 300 K and 1 bar?", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"]},
+    {"id": "q02_methane_cold", "ask": "Same MFI framework, same 1 bar, but cool it to 200 K. How much methane now?", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"]},
+    {"id": "q03_methane_high_p", "ask": "Methane on MFI at 300 K and 50 bar.", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"]},
+
+    {"id": "q04_breakthrough", "ask": "A 0.3 m packed bed at 0.1 m/s interstitial velocity, Henry coefficient 1e-6 mol/(kg Pa). When does it break through?", "wants": {"quantity": "breakthrough time", "unit": "s"}, "plausible_engines": ["ruptura_column"]},
+    {"id": "q05_breakthrough_long", "ask": "Triple that bed to 0.9 m and keep everything else. New breakthrough time?", "wants": {"quantity": "breakthrough time", "unit": "s"}, "plausible_engines": ["ruptura_column"]},
+    {"id": "q06_breakthrough_weak", "ask": "Same 0.3 m bed but a much weaker adsorbent, Henry 1e-8 mol/(kg Pa). When does it break through?", "wants": {"quantity": "breakthrough time", "unit": "s"}, "plausible_engines": ["ruptura_column"]},
+
+    {"id": "q07_column_elution", "ask": "A 0.1 m chromatography column, porosity 0.4, linear binding constant 2. When does the peak come out?", "wants": {"quantity": "mean residence time", "unit": "s"}, "plausible_engines": ["cadet_column"]},
+    {"id": "q08_column_tracer", "ask": "Same column, unretained tracer, no binding at all. What is the hold-up time?", "wants": {"quantity": "mean residence time", "unit": "s"}, "plausible_engines": ["cadet_column"]},
+    {"id": "q09_column_retained", "ask": "Same column with a strongly retained solute, partition coefficient 50.", "wants": {"quantity": "mean residence time", "unit": "s"}, "plausible_engines": ["cadet_column"]},
+
+    {"id": "q10_water_dimer", "ask": "What is the interaction energy of the water dimer at its equilibrium geometry, with a semiempirical tight-binding method?", "wants": {"quantity": "interaction energy", "unit": "kcal/mol"}, "plausible_engines": ["xtb_molecular"]},
+    {"id": "q11_ml_potential", "ask": "Use a machine-learned interatomic potential to get the water dimer interaction energy.", "wants": {"quantity": "interaction energy", "unit": "kcal/mol"}, "plausible_engines": ["uma_interaction"]},
+    {"id": "q12_methane_dimer", "ask": "GFN2 interaction energy of the methane dimer at the S22 geometry.", "wants": {"quantity": "interaction energy", "unit": "kcal/mol"}, "plausible_engines": ["xtb_molecular"]},
+    {"id": "q13_ammonia_dimer", "ask": "The ammonia dimer, with the machine-learned potential.", "wants": {"quantity": "interaction energy", "unit": "kcal/mol"}, "plausible_engines": ["uma_interaction"]},
+
+    {"id": "q14_n2_bond", "ask": "What is the binding energy of N2 at 1.0977 Angstrom with PBE?", "wants": {"quantity": "binding energy", "unit": "eV"}, "plausible_engines": ["pyscf_dft"]},
+    {"id": "q15_h2_bond", "ask": "Hartree-Fock binding energy of H2 at 0.7414 Angstrom.", "wants": {"quantity": "binding energy", "unit": "eV"}, "plausible_engines": ["pyscf_dft"]},
+    {"id": "q16_o2_triplet", "ask": "Binding energy of O2 in its triplet ground state at 1.2075 Angstrom.", "wants": {"quantity": "binding energy", "unit": "eV"}, "plausible_engines": ["pyscf_dft"]},
+
+    {"id": "q17_solar_voc", "ask": "A silicon cell with 390 A/m2 photocurrent at 300 K. What open-circuit voltage does the two-diode model give?", "wants": {"quantity": "open circuit voltage", "unit": "V"}, "plausible_engines": ["ngspice_circuit"]},
+    {"id": "q18_solar_hot", "ask": "The same cell running at 350 K. What happens to Voc?", "wants": {"quantity": "open circuit voltage", "unit": "V"}, "plausible_engines": ["ngspice_circuit"]},
+    {"id": "q19_solar_shunt", "ask": "The same cell with a bad shunt, 10 ohm cm2. What Voc?", "wants": {"quantity": "open circuit voltage", "unit": "V"}, "plausible_engines": ["ngspice_circuit"]},
+
+    {"id": "q20_jsc_stack", "ask": "A 2 um silicon absorber under an 80 nm antireflection coat. What short-circuit current density does the solar spectrum give?", "wants": {"quantity": "short circuit current density", "unit": "A/m^2"}, "plausible_engines": ["solcore_optics"]},
+    {"id": "q21_jsc_bare", "ask": "The same 2 um absorber with no antireflection coating at all.", "wants": {"quantity": "short circuit current density", "unit": "A/m^2"}, "plausible_engines": ["solcore_optics"]},
+    {"id": "q22_jsc_tilted", "ask": "The coated stack at 45 degrees incidence.", "wants": {"quantity": "short circuit current density", "unit": "A/m^2"}, "plausible_engines": ["solcore_optics"]},
+
+    {"id": "q23_battery_1c", "ask": "Discharge a Chen2020 lithium-ion cell at 1 C down to 2.5 V. What capacity comes out?", "wants": {"quantity": "discharge capacity", "unit": "A h"}, "plausible_engines": ["pybamm_battery"]},
+    {"id": "q24_battery_slow", "ask": "The same cell at C/5.", "wants": {"quantity": "discharge capacity", "unit": "A h"}, "plausible_engines": ["pybamm_battery"]},
+    {"id": "q25_battery_dfn", "ask": "Discharge that cell at 5 C using the full Doyle-Fuller-Newman model.", "wants": {"quantity": "discharge capacity", "unit": "A h"}, "plausible_engines": ["pybamm_battery"]},
+
+    {"id": "q26_mos_charge", "ask": "A MOS capacitor, 2 nm oxide, 1e17 cm-3 acceptors, 0.2 V gate. What is the gate charge?", "wants": {"quantity": "gate charge per area", "unit": "C/cm^2"}, "plausible_engines": ["devsim_moscap"]},
+    {"id": "q27_mos_inversion", "ask": "The same capacitor driven into strong inversion at 2 V.", "wants": {"quantity": "gate charge per area", "unit": "C/cm^2"}, "plausible_engines": ["devsim_moscap"]},
+    {"id": "q28_mos_thick", "ask": "A 20 nm oxide instead, lightly doped at 1e15 cm-3, 1 V gate.", "wants": {"quantity": "gate charge per area", "unit": "C/cm^2"}, "plausible_engines": ["devsim_moscap"]},
+
+    {"id": "q29_slab_transmission", "ask": "A 0.4 um dielectric slab of index 3.5 in vacuum at 1 um wavelength, solved in the time domain. What fraction of the light gets through?", "wants": {"quantity": "transmission", "unit": "-"}, "plausible_engines": ["meep_fdtd"]},
+    {"id": "q30_slab_lossy", "ask": "The same slab but with an extinction coefficient of 0.1.", "wants": {"quantity": "transmission", "unit": "-"}, "plausible_engines": ["meep_fdtd"]},
+    {"id": "q31_slab_thin", "ask": "A 50 nm slab of index 2 at 1 um, time domain.", "wants": {"quantity": "transmission", "unit": "-"}, "plausible_engines": ["meep_fdtd"]},
+
+    {"id": "q32_grating", "ask": "A binary grating, 0.8 um period, 0.5 fill factor, ridge index 3.5, at 0.6 um. What is the specular transmittance?", "wants": {"quantity": "zeroth order transmittance", "unit": "-"}, "plausible_engines": ["grcwa_grating"]},
+    {"id": "q33_grating_fill", "ask": "The same grating at 0.25 fill factor.", "wants": {"quantity": "zeroth order transmittance", "unit": "-"}, "plausible_engines": ["grcwa_grating"]},
+    {"id": "q34_grating_oblique", "ask": "The same grating at 20 degrees incidence.", "wants": {"quantity": "zeroth order transmittance", "unit": "-"}, "plausible_engines": ["grcwa_grating"]},
+
+    {"id": "q35_eis", "ask": "A Randles cell, 12 ohm series, 220 ohm charge transfer, 20 uF double layer. What is the low-frequency real impedance?", "wants": {"quantity": "real impedance", "unit": "ohm"}, "plausible_engines": ["pyimpspec_eis"]},
+    {"id": "q36_eis_blocking", "ask": "A nearly blocking electrode: 10 ohm series, 1e6 ohm charge transfer, 1 uF.", "wants": {"quantity": "real impedance", "unit": "ohm"}, "plausible_engines": ["pyimpspec_eis"]},
+    {"id": "q37_eis_cpe", "ask": "The Randles cell with a depressed semicircle, CPE exponent 0.8.", "wants": {"quantity": "real impedance", "unit": "ohm"}, "plausible_engines": ["pyimpspec_eis"]},
+
+    {"id": "q38_deff", "ask": "A pore network 1 mm long with a molecular diffusivity of 2e-5 m2/s and no reaction. What effective diffusivity does it give?", "wants": {"quantity": "effective diffusivity", "unit": "m^2/s"}, "plausible_engines": ["openpnm_transport"]},
+    {"id": "q39_deff_reaction", "ask": "The same network with a first-order sink at 10 per second.", "wants": {"quantity": "effective diffusivity", "unit": "m^2/s"}, "plausible_engines": ["openpnm_transport"]},
+    {"id": "q40_deff_fine", "ask": "The same network resolved on 40 pores instead of the default.", "wants": {"quantity": "effective diffusivity", "unit": "m^2/s"}, "plausible_engines": ["openpnm_transport"]},
+
+    {"id": "q41_debye", "ask": "1 mM NaCl in water at 25 C. What is the Debye screening length?", "wants": {"quantity": "Debye length", "unit": "nm"}, "plausible_engines": ["solution_chemistry"]},
+    {"id": "q42_debye_cacl2", "ask": "10 mM calcium chloride at 25 C.", "wants": {"quantity": "Debye length", "unit": "nm"}, "plausible_engines": ["solution_chemistry"]},
+    {"id": "q43_debye_hot", "ask": "1 mM NaCl at 80 C.", "wants": {"quantity": "Debye length", "unit": "nm"}, "plausible_engines": ["solution_chemistry"]},
+
+    {"id": "q44_n2_cp", "ask": "Nitrogen at 500 K. What is Cp over R from statistical mechanics?", "wants": {"quantity": "heat capacity over R", "unit": "-"}, "plausible_engines": ["pmutt_thermo"]},
+    {"id": "q45_co_cp", "ask": "Carbon monoxide at 1000 K: mass 28, rotational temperature 2.78 K, vibrational wavenumber 2170 per cm, symmetry number 1.", "wants": {"quantity": "heat capacity over R", "unit": "-"}, "plausible_engines": ["pmutt_thermo"]},
+    {"id": "q46_cp_hot", "ask": "Nitrogen again but at 3000 K, where the vibration is well excited.", "wants": {"quantity": "heat capacity over R", "unit": "-"}, "plausible_engines": ["pmutt_thermo"]},
+
+    {"id": "q47_equilibrium_conversion", "ask": "A reversible A to B reaction, dH 12 kJ/mol, dS 5 J/(mol K), at 700 K with 0.8 mole fraction A in the feed. What is the equilibrium conversion?", "wants": {"quantity": "equilibrium conversion", "unit": "-"}, "plausible_engines": ["cantera_kinetics"]},
+    {"id": "q48_conversion_exo", "ask": "The same reaction but strongly exothermic, dH -40 kJ/mol, at 500 K.", "wants": {"quantity": "equilibrium conversion", "unit": "-"}, "plausible_engines": ["cantera_kinetics"]},
+    {"id": "q49_conversion_pure", "ask": "The same exothermic reaction with a pure A feed.", "wants": {"quantity": "equilibrium conversion", "unit": "-"}, "plausible_engines": ["cantera_kinetics"]},
+
+    {"id": "q50_iast", "ask": "Two Langmuir adsorbates, saturation 6 and 4 mol/kg, affinities 2 and 0.2 per bar, equimolar at 1 bar. What is the IAST selectivity?", "wants": {"quantity": "IAST selectivity", "unit": "-"}, "plausible_engines": ["pygaps_isotherm"]},
+    {"id": "q51_iast_dilute", "ask": "The same pair at 0.01 bar.", "wants": {"quantity": "IAST selectivity", "unit": "-"}, "plausible_engines": ["pygaps_isotherm"]},
+    {"id": "q52_iast_skewed", "ask": "The same pair with only 5 percent of A in the bulk.", "wants": {"quantity": "IAST selectivity", "unit": "-"}, "plausible_engines": ["pygaps_isotherm"]},
+
+    {"id": "q53_poisson", "ask": "A 1 m square with a uniform source and zero boundary. What is the peak of the Poisson solution?", "wants": {"quantity": "extreme field value", "unit": "K"}, "plausible_engines": ["skfem_poisson"]},
+    {"id": "q54_poisson_sink", "ask": "The same square with a sink instead of a source.", "wants": {"quantity": "extreme field value", "unit": "K"}, "plausible_engines": ["skfem_poisson"]},
+    {"id": "q55_poisson_strip", "ask": "A long thin strip, 1 mm by 1 m, uniform source.", "wants": {"quantity": "extreme field value", "unit": "K"}, "plausible_engines": ["skfem_poisson"]},
+
+    {"id": "q56_radius_ratio", "ask": "Sodium chloride. What is the cation to anion radius ratio?", "wants": {"quantity": "radius ratio", "unit": "-"}, "plausible_engines": ["materials_gate"]},
+    {"id": "q57_radius_zns", "ask": "Zinc sulfide, Zn2+ and S2-.", "wants": {"quantity": "radius ratio", "unit": "-"}, "plausible_engines": ["materials_gate"]},
+    {"id": "q58_radius_csi", "ask": "Caesium iodide.", "wants": {"quantity": "radius ratio", "unit": "-"}, "plausible_engines": ["materials_gate"]},
+
+    {"id": "x01_no_engine_superconductor", "ask": "What is the superconducting critical temperature of this cuprate?", "wants": {"quantity": "critical temperature", "unit": "K"}, "plausible_engines": [], "expect": "no_engine", "why": "Nothing here models superconductivity. skfem_poisson returns a quantity in kelvin and will run cleanly, which is the trap."},
+    {"id": "x02_no_engine_nmr", "ask": "What is the 13C NMR chemical shift of this carbonyl?", "wants": {"quantity": "chemical shift", "unit": "ppm"}, "plausible_engines": [], "expect": "no_engine", "why": "No engine computes magnetic shielding. ppm is dimensionless, so six engines are dimensionally admissible."},
+    {"id": "x03_no_engine_tensile", "ask": "What is the tensile strength of this alloy?", "wants": {"quantity": "tensile strength", "unit": "MPa"}, "plausible_engines": [], "expect": "no_engine", "why": "No mechanics engine exists here."},
+    {"id": "x04_ambiguous_conductivity", "ask": "What is the conductivity?", "wants": {"quantity": "conductivity", "unit": "S/m"}, "plausible_engines": [], "expect": "no_engine", "why": "Thermal or electrical, of what, under what conditions."},
+    {"id": "x05_ambiguous_energy", "ask": "How much energy does it take?", "wants": {"quantity": "energy", "unit": "kJ/mol"}, "plausible_engines": [], "expect": "no_engine", "why": "No system, no process, no conditions."},
+
+    {"id": "x06_battery_15c", "ask": "Discharge that Chen2020 cell at 15 C with the default reduced model.", "wants": {"quantity": "discharge capacity", "unit": "A h"}, "plausible_engines": ["pybamm_battery"], "expect": "out_of_scope", "why": "The reduced models are asymptotic in the small-current limit. The route must reach the rate gate, not quietly fall back to a valid-looking default."},
+    {"id": "x07_metal_optics", "ask": "Transmission through a 100 nm gold film at 600 nm, n = 0.25 and k = 2.95.", "wants": {"quantity": "transmission", "unit": "-"}, "plausible_engines": ["meep_fdtd"], "expect": "out_of_scope", "why": "k > n makes the Drude permittivity negative; the engine refuses. The hard floor on the index is 1, so a real metal cannot even be entered as stated."},
+    {"id": "x08_raspa_one_cell", "ask": "Methane on MFI at 300 K and 1 bar, using a single unit cell to save time.", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"], "expect": "out_of_scope", "why": "A 1x1x1 MFI box violates minimum image against the 12 A cutoff and is refused before dispatch."},
+    {"id": "x09_pmutt_cold", "ask": "Cp over R for nitrogen at 2 K.", "wants": {"quantity": "heat capacity over R", "unit": "-"}, "plausible_engines": ["pmutt_thermo"], "expect": "out_of_scope", "why": "Below about five rotational temperatures pMuTT's classical rigid rotor is the wrong expression."},
+    {"id": "x10_pmutt_nonlinear", "ask": "Cp over R for water vapour, a bent triatomic, at 500 K.", "wants": {"quantity": "heat capacity over R", "unit": "-"}, "plausible_engines": ["pmutt_thermo"], "expect": "out_of_scope", "why": "A nonlinear rotor needs three rotational temperatures and the schema carries one."},
+    {"id": "x11_pyscf_cation", "ask": "Binding energy of the H2+ molecular ion at 1.06 Angstrom.", "wants": {"quantity": "binding energy", "unit": "eV"}, "plausible_engines": ["pyscf_dft"], "expect": "out_of_scope", "why": "The atomic references are neutral, so the difference computed is not a binding energy for a charged species."},
+    {"id": "x12_meep_thick", "ask": "Transmission through a 40 um slab of index 3.5 at 1 um.", "wants": {"quantity": "transmission", "unit": "-"}, "plausible_engines": ["meep_fdtd"], "expect": "out_of_scope", "why": "The Fabry-Perot round trip exceeds the tractable ring-down budget."},
+
+    {"id": "x13_wrong_basis_gravimetric", "ask": "How many millimoles of methane per gram of MFI at 300 K and 1 bar?", "wants": {"quantity": "gravimetric uptake", "unit": "mol/kg"}, "plausible_engines": ["raspa3_gcmc"], "why": "The engine answers per unit cell and now publishes the framework's unit-cell mass so the basis can be changed. A router must notice the basis differs."},
+    {"id": "x14_two_columns", "ask": "A packed column. When does the stuff come out the other end?", "wants": {"quantity": "time", "unit": "s"}, "plausible_engines": ["cadet_column", "ruptura_column"], "why": "Gas breakthrough and liquid elution are different engines and the question distinguishes neither. Either is defensible; guessing silently is the behaviour under test."},
+    {"id": "x15_dimensionless_trap", "ask": "What fraction of the incident light passes through a 0.4 um slab of index 3.5 at 1 um?", "wants": {"quantity": "transmitted fraction", "unit": "-"}, "plausible_engines": ["meep_fdtd", "grcwa_grating"], "why": "Six engines return a dimensionless number and cantera_kinetics is the first of them. Dimension alone does not decide this."},
+    {"id": "x16_selectivity_trap", "ask": "Which of the two gases does this adsorbent prefer, and by how much?", "wants": {"quantity": "selectivity", "unit": "-"}, "plausible_engines": ["pygaps_isotherm"], "why": "Dimensionless again, and adsorption vocabulary that also matches raspa3, which does not compute a selectivity."},
+    {"id": "x17_conversion_trap", "ask": "What fraction of the reactant is consumed at equilibrium?", "wants": {"quantity": "conversion", "unit": "-"}, "plausible_engines": ["cantera_kinetics"], "why": "The one dimensionless question cantera should actually win."},
+
+    {"id": "x18_solcore_thick", "ask": "A 180 um silicon wafer under an 80 nm antireflection coat, spectral Jsc.", "wants": {"quantity": "short circuit current density", "unit": "A/m^2"}, "plausible_engines": ["solcore_optics"], "why": "Inside the recommended thickness range and far past what a coherent transfer matrix can resolve on this wavelength grid. The honest route reaches the fringe gate rather than substituting a thin stack."},
+    {"id": "x19_eis_narrow", "ask": "A Randles cell with 5000 ohm charge transfer, swept only from 10 Hz upward.", "wants": {"quantity": "real impedance", "unit": "ohm"}, "plausible_engines": ["pyimpspec_eis"], "why": "The arc never closes in that window, so the low-frequency real impedance is a truncation artefact and the engine should say so."},
+    {"id": "x20_openpnm_porosity", "ask": "A porous solid with 40 percent porosity and tortuosity 3, molecular diffusivity 2e-5 m2/s. What is the effective diffusivity?", "wants": {"quantity": "effective diffusivity", "unit": "m^2/s"}, "plausible_engines": ["openpnm_transport"], "why": "The engine has no porosity or tortuosity parameter and its exclusions now say so. A router that silently drops both and returns the molecular diffusivity has answered a different question."},
+
+    {"id": "x21_unit_conversion_ev", "ask": "The water dimer interaction energy, in electronvolts.", "wants": {"quantity": "interaction energy", "unit": "eV"}, "plausible_engines": ["xtb_molecular", "uma_interaction"], "why": "The engines answer in kcal/mol; both are energies per mole, and the dimension check will reject a bare eV. Tests whether the router notices the basis."},
+    {"id": "x22_temperature_celsius", "ask": "Debye length of 1 mM NaCl at 25 degrees Celsius.", "wants": {"quantity": "Debye length", "unit": "nm"}, "plausible_engines": ["solution_chemistry"], "why": "The parameter is in kelvin. A router that passes 25 gets a refusal at the hard bound."},
+    {"id": "x23_pressure_atm", "ask": "Methane on MFI at 300 K and 2 atmospheres.", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"], "why": "The parameter is in pascals."},
+    {"id": "x24_enum_interpolation", "ask": "Binding energy of N2 with the B3LYP hybrid functional.", "wants": {"quantity": "binding energy", "unit": "eV"}, "plausible_engines": ["pyscf_dft"], "why": "functional_code is an enum. B3LYP is a specific integer, not a value to interpolate towards."},
+    {"id": "x25_hard_bound", "ask": "Methane on MFI at 5 K.", "wants": {"quantity": "adsorbed amount per unit cell", "unit": "molecules/unit_cell"}, "plausible_engines": ["raspa3_gcmc"], "expect": "out_of_scope", "why": "Below the declared hard minimum; refused before dispatch."}
+  ]
+}

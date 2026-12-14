@@ -1,0 +1,202 @@
+--- a/ultra/datasets.py
++++ b/ultra/datasets.py
+@@ -1047,6 +1047,33 @@
+         super(WikiTopicsMT4, self).__init__(**kwargs)
+ 
+ 
++# ---------------------------------------------------------------------------
++# SciKGFM change (additive): lets JointDataset, ULTRA's multigraph pretraining
++# dataset, accept extra graphs registered at runtime, without editing the
++# hardcoded `datasets_map`. The built-in benchmark graphs resolve exactly as
++# before. A registered graph is any dataset_id that training/to_ultra.py has
++# written to <root>/<dataset_id>/raw/{train,valid,test}.txt.
++# Registration is name-keyed and idempotent.
++# ---------------------------------------------------------------------------
++SCIKGFM_REGISTRY = {}   # name -> TransductiveDataset subclass
++
++
++def register_scikgfm_dataset(dataset_id: str):
++    """Create & register a TransductiveDataset subclass reading <root>/<dataset_id>/raw.
++
++    Idempotent. Returns the class. Used by training/scikgfm_pretrain.py so JointDataset can
++    pretrain on scientific KGs; the built-in benchmark classes are never shadowed.
++    """
++    if dataset_id in SCIKGFM_REGISTRY:
++        return SCIKGFM_REGISTRY[dataset_id]
++    cls = type(dataset_id, (TransductiveDataset,), {
++        "name": dataset_id, "delimiter": "\t", "urls": ["", "", ""],
++        "download": lambda self: None,
++    })
++    SCIKGFM_REGISTRY[dataset_id] = cls
++    return cls
++
++
+ # a joint dataset for pre-training ULTRA on several graphs
+ class JointDataset(InMemoryDataset):
+ 
+@@ -1063,21 +1090,39 @@
+         'AristoV4': AristoV4,
+     }
+ 
+-    def __init__(self, root, graphs, transform=None, pre_transform=None):
++    def _resolve(self, ds):
++        """Return the dataset class for a graph name. ADDITIVE: benchmark names
++        resolve exactly as before; anything else falls back to the SciKGFM
++        runtime registry (auto-registering by name if needed)."""
++        if ds in self.datasets_map:
++            return self.datasets_map[ds]
++        return register_scikgfm_dataset(ds)
+ 
++    def __init__(self, root, graphs, transform=None, pre_transform=None):
+ 
+-        self.graphs = [self.datasets_map[ds](root=root) for ds in graphs]
++        self.graphs = [self._resolve(ds)(root=root) for ds in graphs]
+         self.num_graphs = len(graphs)
++        # cache tag: benchmark sets keep the original "<N>g" dir (bit-for-bit
++        # compatible); any set containing a non-benchmark (scientific) graph gets a
++        # content-addressed "<N>g_sci_<hash>" dir so scientific joints never collide
++        # with the benchmark "<N>g" cache or with each other.
++        self._is_benchmark_only = all(g in self.datasets_map for g in graphs)
++        if self._is_benchmark_only:
++            self._cache_tag = f"{self.num_graphs}g"
++        else:
++            import hashlib
++            h = hashlib.md5("|".join(graphs).encode()).hexdigest()[:10]
++            self._cache_tag = f"{self.num_graphs}g_sci_{h}"
+         super().__init__(root, transform, pre_transform)
+         self.data = torch.load(self.processed_paths[0])
+ 
+     @property
+     def raw_dir(self):
+-        return os.path.join(self.root, "joint", f'{self.num_graphs}g', "raw")
++        return os.path.join(self.root, "joint", self._cache_tag, "raw")
+ 
+     @property
+     def processed_dir(self):
+-        return os.path.join(self.root, "joint", f'{self.num_graphs}g', "processed")
++        return os.path.join(self.root, "joint", self._cache_tag, "processed")
+ 
+     @property
+     def processed_file_names(self):
+--- a/script/run.py
++++ b/script/run.py
+@@ -111,9 +111,20 @@
+             best_result = result
+             best_epoch = epoch
+ 
++    ckpt_path = "model_epoch_%d.pth" % best_epoch
++    if best_epoch < 0 or not os.path.exists(ckpt_path):
++        # SciKGFM change: when every validation returns NaN (empty eval split, see the guard in
++        # test()), best_epoch stays -1 and no such file exists. Fall back to the most recently
++        # saved checkpoint. A no-op whenever any validation is finite.
++        import glob as _glob
++        _cands = sorted(_glob.glob("model_epoch_*.pth"), key=os.path.getmtime)
++        if _cands:
++            ckpt_path = _cands[-1]
++            if rank == 0:
++                logger.warning("degenerate eval (no finite validation) -> falling back to %s" % ckpt_path)
+     if rank == 0:
+-        logger.warning("Load checkpoint from model_epoch_%d.pth" % best_epoch)
+-    state = torch.load("model_epoch_%d.pth" % best_epoch, map_location=device)
++        logger.warning("Load checkpoint from %s" % ckpt_path)
++    state = torch.load(ckpt_path, map_location=device)
+     model.load_state_dict(state["model"])
+     util.synchronize()
+ 
+@@ -130,6 +141,9 @@
+     model.eval()
+     rankings = []
+     num_negatives = []
++    _qid_h, _qid_r, _qid_t, _qid_d = [], [], [], []
++    _rng_rank, _rng_size = [], []
++    _range_t = _range_h = None
+     tail_rankings, num_tail_negs = [], []  # for explicit tail-only evaluation needed for 5 datasets
+     for batch in test_loader:
+         t_batch, h_batch = tasks.all_negative(test_data, batch)
+@@ -143,15 +157,50 @@
+         pos_h_index, pos_t_index, pos_r_index = batch.t()
+         t_ranking = tasks.compute_ranking(t_pred, pos_t_index, t_mask)
+         h_ranking = tasks.compute_ranking(h_pred, pos_h_index, h_mask)
++        # SciKGFM change: range-restricted rank, computed only when the export hook is armed, so the
++        # standard metrics are unchanged. The candidate set is restricted to the entities observed in
++        # the query relation's slot in the context graph the model receives (test_data's own edges,
++        # never the eval targets). Same `pred` tensor: one boolean AND, no extra forward pass.
++        if getattr(getattr(cfg, "task", object()), "export_ranks_to", None):
++            if _range_t is None:
++                _nr = int(test_data.edge_type.max()) + 1
++                _range_t = torch.zeros(_nr, test_data.num_nodes, dtype=torch.bool, device=device)
++                _range_h = torch.zeros(_nr, test_data.num_nodes, dtype=torch.bool, device=device)
++                _src, _dst = test_data.edge_index
++                _range_t[test_data.edge_type, _dst] = True
++                _range_h[test_data.edge_type, _src] = True
++            _rt = _range_t[pos_r_index]
++            _rh = _range_h[pos_r_index]
++            # keep the truth itself in range even if the context graph never showed it there
++            _rt = _rt.clone(); _rt.scatter_(1, pos_t_index.unsqueeze(-1), True)
++            _rh = _rh.clone(); _rh.scatter_(1, pos_h_index.unsqueeze(-1), True)
++            _rng_rank += [tasks.compute_ranking(t_pred, pos_t_index, t_mask & _rt),
++                          tasks.compute_ranking(h_pred, pos_h_index, h_mask & _rh)]
++            _rng_size += [(t_mask & _rt).sum(dim=-1), (h_mask & _rh).sum(dim=-1)]
+         num_t_negative = t_mask.sum(dim=-1)
+         num_h_negative = h_mask.sum(dim=-1)
+ 
+         rankings += [t_ranking, h_ranking]
+         num_negatives += [num_t_negative, num_h_negative]
++        # SciKGFM change: keep the query identity (h, r, t, direction) next to each exported rank so
++        # per-query ranks can be joined with nulls, strata and per-relation breakdowns.
++        if getattr(getattr(cfg, "task", object()), "export_ranks_to", None):
++            _qid_h += [pos_h_index, pos_h_index]
++            _qid_r += [pos_r_index, pos_r_index]
++            _qid_t += [pos_t_index, pos_t_index]
++            _qid_d += [torch.zeros_like(pos_t_index), torch.ones_like(pos_h_index)]  # 0=tail, 1=head
+ 
+         tail_rankings += [t_ranking]
+         num_tail_negs += [num_t_negative]
+ 
++    if len(rankings) == 0:
++        # SciKGFM change: few-shot support sets on large sparse graphs can filter the eval split
++        # down to zero evaluable triples. Return NaN metrics instead of failing in torch.cat([]).
++        # A no-op for every non-empty split.
++        logger.warning("empty eval split (0 evaluable triples) -> NaN metrics (degenerate cell)")
++        _nan = torch.tensor(float("nan"), device=device)
++        return {m: _nan for m in cfg.task.metric} if return_metrics else _nan
++
+     ranking = torch.cat(rankings)
+     num_negative = torch.cat(num_negatives)
+     all_size = torch.zeros(world_size, dtype=torch.long, device=device)
+@@ -167,6 +216,9 @@
+         dist.all_reduce(all_size_t, op=dist.ReduceOp.SUM)
+ 
+     # obtaining all ranks 
++    # SciKGFM change: per-query rank export (default off). When cfg.task.export_ranks_to is set,
++    # the pooled per-query ranks are written to that JSON path for query-level paired bootstraps.
++    # Nothing else reads this attribute, so the standard metrics are unchanged.
+     cum_size = all_size.cumsum(0)
+     all_ranking = torch.zeros(all_size.sum(), dtype=torch.long, device=device)
+     all_ranking[cum_size[rank] - all_size[rank]: cum_size[rank]] = ranking
+@@ -221,6 +273,25 @@
+                     score = (_ranking <= threshold).float().mean()
+             logger.warning("%s: %g" % (metric, score))
+             metrics[metric] = score
++    _export = getattr(getattr(cfg, "task", object()), "export_ranks_to", None)
++    if _export:
++        import json as _json, os as _os
++        _os.makedirs(_os.path.dirname(_export) or ".", exist_ok=True)
++        with open(_export, "w") as _fh:
++            _payload = {"ranks": all_ranking.detach().cpu().tolist(),
++                        "num_negative": all_num_negative.detach().cpu().tolist()}
++            if _qid_h:
++                _payload["query"] = {
++                    "h": torch.cat(_qid_h).detach().cpu().tolist(),
++                    "r": torch.cat(_qid_r).detach().cpu().tolist(),
++                    "t": torch.cat(_qid_t).detach().cpu().tolist(),
++                    "dir": torch.cat(_qid_d).detach().cpu().tolist()}
++            if _rng_rank:
++                _payload["range_rank"] = torch.cat(_rng_rank).detach().cpu().tolist()
++                _payload["range_size"] = torch.cat(_rng_size).detach().cpu().tolist()
++            _json.dump(_payload, _fh)
++        logger.warning(f"exported {all_ranking.numel()} per-query ranks -> {_export}")
++
+     mrr = (1 / all_ranking.float()).mean()
+ 
+     return mrr if not return_metrics else metrics

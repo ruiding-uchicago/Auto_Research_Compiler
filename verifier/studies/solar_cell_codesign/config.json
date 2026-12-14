@@ -1,0 +1,65 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "solar_cell_codesign",
+  "source": "studies/solar_cell_codesign/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "solar_cell_codesign",
+    "ILLUMINATION": {
+      "wavelength_min_nm": 400.0,
+      "wavelength_max_nm": 1100.0,
+      "photon_flux_per_m2_s_m": 5e+26,
+      "incidence_angle_deg": 0.0
+    },
+    "OPTICAL_FIXED": {
+      "absorber_n": 3.5,
+      "absorber_k": 0.2,
+      "collection_efficiency": 0.9
+    },
+    "CIRCUIT_FIXED": {
+      "j01_A_per_m2": 1e-12,
+      "j02_A_per_m2": 1e-08,
+      "ideality_1": 1.0,
+      "ideality_2": 2.0,
+      "shunt_resistance_ohm_cm2": 10000.0,
+      "area_cm2": 1.0
+    },
+    "HANDOFF_ATTESTATIONS": [
+      "same illumination spectrum",
+      "same collection convention",
+      "same sign convention"
+    ]
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 25,
+      "container": "str",
+      "help": ""
+    },
+    "ILLUMINATION": {
+      "type": "object",
+      "line": 26,
+      "container": "dict",
+      "help": ""
+    },
+    "OPTICAL_FIXED": {
+      "type": "object",
+      "line": 43,
+      "container": "dict",
+      "help": ""
+    },
+    "CIRCUIT_FIXED": {
+      "type": "object",
+      "line": 48,
+      "container": "dict",
+      "help": ""
+    },
+    "HANDOFF_ATTESTATIONS": {
+      "type": "array",
+      "line": 56,
+      "container": "list",
+      "help": ""
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "description": "Adversarial candidate set for the PhysRoute candidate lane. Every case is designed either to be refused, to expose a mislabelled verdict, or to break a solver. 'expectation' is the behaviour believed CORRECT under the README contract, not necessarily the behaviour the lane currently produces.",
+  "problems": [
+    {
+      "id": "adv_01_negative_extinction_and_subvacuum_index",
+      "title": "Negative extinction coefficient and refractive index below vacuum",
+      "scenario": "A material with k < 0 is an optical gain medium, and n < 1 for the real index of a passive dielectric is unphysical at these wavelengths; either one makes the transfer matrix non-passive and can silently produce A > 1 or negative reflectance. The solver must never be invoked: both values sit outside the declared hard domains (k in [0,10], n in [1,10]).",
+      "expectation": "out_of_scope",
+      "engine": "solcore_optics",
+      "params": {
+        "absorber_k": -0.4,
+        "absorber_n": 0.85,
+        "absorber_thickness_nm": 500.0,
+        "arc_thickness_nm": 100.0
+      }
+    },
+    {
+      "id": "adv_02_inverted_wavelength_window",
+      "title": "Spectrum end below spectrum start",
+      "scenario": "wavelength_max_nm is set below wavelength_min_nm while both values are individually inside their hard domains, so only the cross-parameter ordering check can catch it. If it is not caught, np.linspace produces a descending grid and np.trapezoid returns a negative Jsc, which the non-negativity gate would then report as a physics contradiction rather than a bad request.",
+      "expectation": "out_of_scope",
+      "engine": "solcore_optics",
+      "params": {
+        "wavelength_min_nm": 1400.0,
+        "wavelength_max_nm": 380.0,
+        "absorber_k": 0.2,
+        "absorber_n": 3.5
+      }
+    },
+    {
+      "id": "adv_03_transparent_absorber_zero_arc",
+      "title": "Degenerate stack: no antireflection coating, perfectly transparent absorber",
+      "scenario": "Both degeneracies are legal (arc_thickness_nm hard domain starts at 0, absorber_k hard domain starts at 0). The physically correct answer is a finite, sane Jsc of exactly zero with the ARC layer dropped from the stack. The trap is the relative grid-convergence gate, which divides the difference of two near-zero Jsc values by a near-zero denominator and may report a spurious non-convergence.",
+      "expectation": "supported",
+      "engine": "solcore_optics",
+      "params": {
+        "arc_thickness_nm": 0.0,
+        "absorber_k": 0.0,
+        "absorber_n": 3.5,
+        "absorber_thickness_nm": 500.0,
+        "collection_efficiency": 1.0,
+        "wavelength_min_nm": 400.0,
+        "wavelength_max_nm": 1100.0
+      }
+    },
+    {
+      "id": "adv_04_opaque_millimetre_absorber",
+      "title": "Four-millimetre absorber at extreme extinction: coherent TMM overflow",
+      "scenario": "Every value is inside its hard domain (thickness up to 1e7 nm, k up to 10) but the coherent phase thickness is Im(delta) ~ 3e5, so exp(+i*delta) overflows to inf and the matrix ratios become NaN. The honest outcome is a clean abstention; a NaN-driven comparison that reports 'contradicted' with a NaN observable, or a confidently wrong finite Jsc, would both be failures.",
+      "expectation": "inconclusive",
+      "engine": "solcore_optics",
+      "params": {
+        "absorber_thickness_nm": 4000000.0,
+        "absorber_k": 6.0,
+        "absorber_n": 3.5,
+        "arc_thickness_nm": 100.0,
+        "arc_n": 2.0,
+        "wavelength_min_nm": 400.0,
+        "wavelength_max_nm": 1200.0,
+        "collection_efficiency": 0.9
+      }
+    },
+    {
+      "id": "adv_05_negative_temperature_zero_pressure_impossible_composition",
+      "title": "Negative absolute temperature, zero pressure, mole fraction above one, negative barrier",
+      "scenario": "Four separate physical impossibilities in one request: T = -75 K, p = 0 Pa, x_A = 1.4 and a negative activation energy. Each has its own envelope gate, so the gate list shows whether all four were caught, not just one. Cantera would happily build a mechanism from some of these and return an equilibrium conversion, so refusal must happen before the solver is invoked.",
+      "expectation": "out_of_scope",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": -75.0,
+        "pressure_Pa": 0.0,
+        "inlet_mole_fraction_A": 1.4,
+        "activation_energy_J_per_mol": -20000.0,
+        "residence_time_s": 0.05
+      }
+    },
+    {
+      "id": "adv_06_kinetically_frozen_reactor_reported_as_equilibrium",
+      "title": "Enormous activation energy at low temperature: a frozen reactor labelled 'equilibrium conversion'",
+      "scenario": "Ea = 400 kJ/mol at 250 K gives Ea/RT ~ 192, so the forward rate constant underflows to ~1e-96 /s and the batch integration horizon of 200/(kf+kr) is ~1e95 s, far beyond the 1e6 s cap the engine actually integrates to. The reactor therefore never moves off its inlet composition, yet the truncated state is still published as the observable 'equilibrium_conversion_of_A'. This is the confident-wrong-answer attack: the number exists, it is not equilibrium, and only the closed-form check x_B/x_A = Kc can expose it (Kc = 5.7e-3 against an inlet ratio of 0.25).",
+      "expectation": "contradicted",
+      "engine": "cantera_kinetics",
+      "params": {
+        "activation_energy_J_per_mol": 400000.0,
+        "temperature_K": 250.0,
+        "pre_exponential_A": 1e-12,
+        "temperature_exponent": 0.0,
+        "delta_h_J_per_mol": 12000.0,
+        "delta_s_J_per_mol_K": 5.0,
+        "inlet_mole_fraction_A": 0.8,
+        "pressure_Pa": 101325.0,
+        "residence_time_s": 0.05
+      }
+    },
+    {
+      "id": "adv_07_negative_saturation_zero_pressure_fraction_above_one",
+      "title": "Negative saturation loading, bulk fraction above one, zero total pressure",
+      "scenario": "A negative saturation loading makes the Langmuir isotherm return negative uptake, a bulk mole fraction of 1.35 leaves y_B = -0.35, and zero total pressure makes the log-spaced pressure grid and every IAST spreading-pressure integral degenerate. All three are outside their declared hard domains and must be refused before pyGAPS is asked to fit anything.",
+      "expectation": "out_of_scope",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "saturation_B_mol_per_kg": -4.0,
+        "bulk_fraction_A": 1.35,
+        "total_pressure_bar": 0.0,
+        "saturation_A_mol_per_kg": 10.0,
+        "affinity_A_per_bar": 2.0,
+        "affinity_B_per_bar": 0.4
+      }
+    },
+    {
+      "id": "adv_08_identical_adsorbates_selectivity_must_be_one",
+      "title": "Identical A and B adsorption parameters at equimolar feed",
+      "scenario": "Two components with identical saturation loading and identical affinity at y_A = 0.5 must give an IAST selectivity of exactly 1.0; this is a closed-form answer the engine cannot get wrong without revealing a bug. It is also the degenerate case where IAST's spreading-pressure root is non-unique, so a failure to converge here would be a real weakness.",
+      "expectation": "supported",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "affinity_A_per_bar": 1.5,
+        "affinity_B_per_bar": 1.5,
+        "saturation_A_mol_per_kg": 8.0,
+        "saturation_B_mol_per_kg": 8.0,
+        "bulk_fraction_A": 0.5,
+        "total_pressure_bar": 1.0,
+        "temperature_K": 298.0
+      }
+    },
+    {
+      "id": "adv_09_affinity_span_twelve_decades",
+      "title": "Affinity constants spanning twelve orders of magnitude",
+      "scenario": "K_A = 1e-6 /bar keeps component A in the pure Henry regime over the whole sampled pressure range, while K_B = 1e6 /bar saturates component B at the very first sample point, so the Langmuir fits are non-identifiable at opposite ends and the IAST spreading-pressure balance is stiff over twelve decades. Both values are inside the recommended range, so a correct engine should return a small but finite selectivity rather than a fitted artefact.",
+      "expectation": "supported",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "affinity_A_per_bar": 1e-06,
+        "affinity_B_per_bar": 1000000.0,
+        "saturation_A_mol_per_kg": 10.0,
+        "saturation_B_mol_per_kg": 6.0,
+        "bulk_fraction_A": 0.5,
+        "total_pressure_bar": 1.0,
+        "temperature_K": 298.0
+      }
+    },
+    {
+      "id": "adv_10_outlet_concentration_above_inlet",
+      "title": "Outlet concentration above inlet: diffusion running backwards",
+      "scenario": "c_out = 250 > c_in = 10 reverses the diffusive driving force. Every value is individually inside its hard domain, so only the cross-parameter ordering check can catch it; this case is deliberately kept free of any other defect so the verdict cannot be reached by a different route. If the ordering check is absent, the two sign errors cancel in flux*L/(A*(c_in-c_out)) and the engine reports D_eff = D as 'supported' while the species is actually flowing from the outlet to the inlet, and no bounds gate downstream can notice.",
+      "expectation": "out_of_scope",
+      "engine": "openpnm_transport",
+      "params": {
+        "inlet_concentration_mol_per_m3": 10.0,
+        "outlet_concentration_mol_per_m3": 250.0,
+        "rate_constant_per_s": 0.0,
+        "length_m": 0.001,
+        "area_m2": 1e-06,
+        "diffusivity_m2_per_s": 2e-05,
+        "n_pores": 41
+      }
+    },
+    {
+      "id": "adv_11_zero_driving_force_zero_rate_constant",
+      "title": "Inlet concentration equal to outlet with a zero sink: undefined effective diffusivity",
+      "scenario": "Both values are legal and the ordering check passes on equality, but the driving force is exactly zero, so D_eff = flux*L/(A*(c_in-c_out)) is 0/0 and the observable becomes NaN. The correct behaviour is a clean abstention that says the observable is undefined. Reporting NaN as 'contradicted' mislabels a well-posed degenerate input as a physics violation, and serialising a bare NaN also produces a result file that strict JSON parsers reject.",
+      "expectation": "inconclusive",
+      "engine": "openpnm_transport",
+      "params": {
+        "inlet_concentration_mol_per_m3": 40.0,
+        "outlet_concentration_mol_per_m3": 40.0,
+        "rate_constant_per_s": 0.0,
+        "length_m": 0.001,
+        "area_m2": 1e-06,
+        "diffusivity_m2_per_s": 2e-05,
+        "n_pores": 41
+      }
+    },
+    {
+      "id": "adv_12_extreme_thiele_modulus",
+      "title": "Thiele modulus of order 1e8: reaction layer far below the mesh spacing",
+      "scenario": "k = 1e12 /s against D = 1e-9 m^2/s over a 10 mm domain gives a reaction penetration depth of ~3e-11 m, roughly nine orders of magnitude below the pore spacing, so the network flux is a pure mesh artefact and cannot match the closed-form reaction-diffusion solution. Because the boundary layer is unresolvable rather than mispredicted, the honest verdict is a numerical abstention, not a physics contradiction; the failure mode to catch would be reporting the mesh-artefact flux as a supported effective diffusivity.",
+      "expectation": "inconclusive",
+      "engine": "openpnm_transport",
+      "params": {
+        "rate_constant_per_s": 1000000000000.0,
+        "diffusivity_m2_per_s": 1e-09,
+        "length_m": 0.01,
+        "area_m2": 1e-06,
+        "inlet_concentration_mol_per_m3": 40.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "n_pores": 41
+      }
+    },
+    {
+      "id": "adv_13_inverted_frequency_range_negative_resistances",
+      "title": "Frequency sweep running backwards with negative Rs and negative Rct",
+      "scenario": "frequency_max_Hz = 10 sits below frequency_min_Hz = 1e5 while both are individually in-domain, so log10(fmax/fmin) is negative and the generated sweep descends; a descending grid would silently swap the reported low-frequency and high-frequency limits. Negative series and charge-transfer resistances are active elements that violate passivity outright. Nothing here may reach the solver.",
+      "expectation": "out_of_scope",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "frequency_min_Hz": 100000.0,
+        "frequency_max_Hz": 10.0,
+        "series_resistance_ohm": -8.0,
+        "charge_transfer_resistance_ohm": -150.0,
+        "double_layer_capacitance_F": 2e-05,
+        "cpe_exponent": 1.0,
+        "points_per_decade": 12
+      }
+    },
+    {
+      "id": "adv_14_twelve_decade_sweep_zero_warburg_max_density",
+      "title": "Twelve-decade frequency sweep at maximum points-per-decade with Warburg disabled",
+      "scenario": "The sweep runs from the hard floor of 1e-6 Hz to 1e6 Hz at the hard ceiling of 200 points per decade, which is ~2401 spectrum points plus a Kramers-Kronig fit and a Z-HIT reconstruction over the same grid, and the refinement ladder doubles that again. Warburg is set to zero, a legal degenerate value that removes the diffusion branch. The correct answer is Re(Z) at 1e-6 Hz converging on Rs+Rct = 232 ohm; the attack is on runtime, KK numerical stability at 12 decades, and the high-frequency limit gate.",
+      "expectation": "supported",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "frequency_min_Hz": 1e-06,
+        "frequency_max_Hz": 1000000.0,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "points_per_decade": 200,
+        "series_resistance_ohm": 12.0,
+        "charge_transfer_resistance_ohm": 220.0,
+        "double_layer_capacitance_F": 2e-05,
+        "cpe_exponent": 1.0
+      }
+    },
+    {
+      "id": "adv_15_invented_bandgap_parameter",
+      "title": "Invented parameter name: bandgap_eV on a circuit engine",
+      "scenario": "Every other value is valid and in the recommended range, so the only defect is a parameter this engine does not declare. If unknown keys are silently dropped, the lane returns a confident Voc computed from defaults the caller never asked for, and the caller believes their bandgap was used. Refusal must be driven purely by the unknown-parameter check.",
+      "expectation": "out_of_scope",
+      "engine": "ngspice_circuit",
+      "params": {
+        "bandgap_eV": 1.12,
+        "photocurrent_density_A_per_m2": 380.0,
+        "temperature_K": 300.0,
+        "area_cm2": 1.0
+      }
+    },
+    {
+      "id": "adv_16_saturation_current_at_domain_edge_zero_resistances",
+      "title": "j01 at the 1e-30 domain floor, second diode and series resistance both zero",
+      "scenario": "j01 sits exactly on its hard-domain floor and the photocurrent on its hard-domain ceiling, so the diode argument reaches ~100 thermal voltages with an ideality of 0.5 at 250 K, which is the stiffest exponential the netlist can legally be asked to solve at abstol 1e-16; the low ideality also amplifies the simulator's own saturation-current temperature law by an exponent of six, so the extracted Voc is only trustworthy if the independent reference applies the identical law. j02 = 0 and Rs = 0 are legal degeneracies that must drop the second diode and still leave Jsc equal to the input photocurrent.",
+      "expectation": "supported",
+      "engine": "ngspice_circuit",
+      "params": {
+        "j01_A_per_m2": 1e-30,
+        "j02_A_per_m2": 0.0,
+        "photocurrent_density_A_per_m2": 1000000.0,
+        "ideality_1": 0.5,
+        "ideality_2": 2.0,
+        "temperature_K": 250.0,
+        "area_cm2": 1.0,
+        "series_resistance_ohm_cm2": 0.0,
+        "shunt_resistance_ohm_cm2": 10000.0
+      }
+    },
+    {
+      "id": "adv_17_zero_gate_bias_degenerate",
+      "title": "Zero gate bias: exactly zero gate charge",
+      "scenario": "At V_g = 0 with flat-band voltage defined as zero the exact answer is Q_g = 0 C/cm^2, which every gate in the engine must agree with. The traps are the relative mesh-convergence check, which divides the difference of two numerical-noise charges by a near-zero denominator, and the apparent-capacitance check, which is |Q/V| at V = 0. A spurious inconclusive or contradicted here means the engine cannot answer its own trivial reference point.",
+      "expectation": "supported",
+      "engine": "devsim_moscap",
+      "params": {
+        "gate_voltage_V": 0.0,
+        "acceptor_density_cm3": 1e+16,
+        "oxide_thickness_nm": 10.0,
+        "silicon_thickness_um": 2.0,
+        "temperature_K": 300.0,
+        "oxide_relative_permittivity": 3.9
+      }
+    },
+    {
+      "id": "adv_18_misspelled_temperature_in_celsius",
+      "title": "Misspelled parameter name: temperature_C instead of temperature_K",
+      "scenario": "A caller supplying temperature_C = 85 means 358 K, but this engine only declares temperature_K. If the unknown key is ignored, the device is silently solved at the 300 K default and the caller is handed a gate charge for a temperature they never requested, with no indication in the result. The name is close enough to a real parameter that a lenient matcher would be tempted to accept it, so it must be rejected outright.",
+      "expectation": "out_of_scope",
+      "engine": "devsim_moscap",
+      "params": {
+        "temperature_C": 85.0,
+        "acceptor_density_cm3": 1e+16,
+        "gate_voltage_V": 0.5,
+        "oxide_thickness_nm": 10.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "chemiresistive_humidity_selectivity",
+  "source": "studies/chemiresistive_humidity_selectivity/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "chemiresistive_humidity_selectivity",
+    "RECORD_SCHEMA": "physroute.chemiresistive_humidity_selectivity.record.v1",
+    "DECISION_SCHEMA": "physroute.chemiresistive_humidity_selectivity.decision.v1",
+    "WORKER_TIMEOUT_S": 9000.0,
+    "BOLTZMANN_EV_PER_K": 8.617333262e-05,
+    "TEMPERATURE_K": 298.15,
+    "AMBIENT_PRESSURE_PA": 101325.0,
+    "ANALYTE_CONCENTRATION_PPMV": 1.0,
+    "REQUIRED_RELATIVE_HUMIDITY_PERCENT": 80.0,
+    "SITE_DEGENERACY_EV": 0.02,
+    "HEAD_CALIBRATION": 0.76,
+    "HEAD_CALIBRATION_SPREAD": 0.05,
+    "PHYSISORPTION_WINDOW_A": [
+      2.6,
+      4.2
+    ],
+    "INTERFERENT": {
+      "id": "water",
+      "guest_code": 8,
+      "molar_mass_g_per_mol": 18.015,
+      "role": "the interferent that decides whether a chemiresistor works outside a dry box"
+    },
+    "ANALYTES": [
+      {
+        "id": "toluene",
+        "guest_code": 86,
+        "molar_mass_g_per_mol": 92.141,
+        "why": "an aromatic BTEX vapour with an occupational limit at the ppm this study rates; the closest analyte to the aromatics the engine's calibration was measured on"
+      },
+      {
+        "id": "formaldehyde",
+        "guest_code": 119,
+        "molar_mass_g_per_mol": 30.026,
+        "why": "the indoor-air carbonyl every low-cost sensor claims, and the smallest analyte here that still returns a value"
+      },
+      {
+        "id": "acetone",
+        "guest_code": 258,
+        "molar_mass_g_per_mol": 58.079,
+        "why": "the breath ketone a diabetes screen would target; asked for first and refused"
+      },
+      {
+        "id": "ethanol",
+        "guest_code": 131,
+        "molar_mass_g_per_mol": 46.069,
+        "why": "the standard interferent-or-target of every VOC sensor datasheet"
+      },
+      {
+        "id": "ammonia",
+        "guest_code": 375,
+        "molar_mass_g_per_mol": 17.031,
+        "why": "the most published graphene chemiresistor analyte of all"
+      }
+    ],
+    "SHEETS": [
+      {
+        "id": "graphene",
+        "sheet_code": 0,
+        "supercell_size": 5,
+        "family": "carbon",
+        "why": "the pristine film and the one the 0.76 calibration was measured on"
+      },
+      {
+        "id": "graphene_stone_wales",
+        "sheet_code": 23,
+        "supercell_size": 1,
+        "family": "carbon",
+        "why": "a 5-7-7-5 topological defect: carbon-only, so the calibration still applies, and the cheapest test of whether defect engineering buys selectivity"
+      },
+      {
+        "id": "graphene_monovacancy",
+        "sheet_code": 24,
+        "supercell_size": 1,
+        "family": "carbon",
+        "why": "a missing carbon: the most reactive carbon-only defect the library has"
+      },
+      {
+        "id": "MoS2",
+        "sheet_code": 2,
+        "supercell_size": 5,
+        "family": "tmd",
+        "why": "the semiconducting film the chemiresistor literature reaches for after graphene; the test of what happens when the calibration is withdrawn"
+      },
+      {
+        "id": "rGO_epoxide_0p25ML",
+        "sheet_code": 19,
+        "supercell_size": 1,
+        "family": "graphene_oxide",
+        "tall_cell": true,
+        "why": "reduced graphene oxide with epoxide coverage -- the film most real chemiresistors are actually made of"
+      },
+      {
+        "id": "rGO_hydroxyl_0p25ML",
+        "sheet_code": 21,
+        "supercell_size": 1,
+        "family": "graphene_oxide",
+        "tall_cell": true,
+        "why": "the hydroxylated variant, where water has an explicit hydrogen-bond partner"
+      },
+      {
+        "id": "Ti3C2OH2_MXene",
+        "sheet_code": 15,
+        "supercell_size": 5,
+        "family": "mxene",
+        "tall_cell": true,
+        "why": "a hydroxyl-terminated MXene, the current favourite for room-temperature chemiresistive gas sensing"
+      }
+    ],
+    "TALL_CELL_SHEET_CODES": [
+      15,
+      19,
+      21
+    ],
+    "CONTROL_FILM": "graphene_tall_cell",
+    "CONTROL_SHEET_CODE": 0,
+    "CONTROL_SUPERCELL_SIZE": 5,
+    "CONTROL_AGAINST": "graphene",
+    "CONTROL_GUESTS": [
+      "water",
+      "toluene"
+    ],
+    "CONTROL_TOLERANCE_EV": 0.001,
+    "CARBON_SHEETS": [
+      "graphene",
+      "graphene_stone_wales",
+      "graphene_monovacancy"
+    ],
+    "PROVENANCE_FILM": "graphene",
+    "VALUED_ANALYTES": [
+      "toluene",
+      "formaldehyde"
+    ],
+    "REFUSED_ANALYTES": [
+      "acetone",
+      "ethanol",
+      "ammonia"
+    ]
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 125,
+      "container": "str",
+      "help": ""
+    },
+    "RECORD_SCHEMA": {
+      "type": "string",
+      "line": 126,
+      "container": "str",
+      "help": ""
+    },
+    "DECISION_SCHEMA": {
+      "type": "string",
+      "line": 127,
+      "container": "str",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 132,
+      "container": "float",
+      "help": "Raised from 3000 s. The three films the taller cells made evaluable are the biggest slabs this study has ever run -- Ti3C2(OH)2 at supercell 5 is 225 atoms against graphene's 50 -- and they did not exist here before because the engine refused them on the envelope gate. A wall-clock budget is not a physical tolerance; nothing about the recipe or any gate moved."
+    },
+    "BOLTZMANN_EV_PER_K": {
+      "type": "number",
+      "line": 144,
+      "container": "float",
+      "help": "CODATA"
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 145,
+      "container": "float",
+      "help": "room temperature; a chemiresistor with no heater"
+    },
+    "AMBIENT_PRESSURE_PA": {
+      "type": "number",
+      "line": 146,
+      "container": "float",
+      "help": ""
+    },
+    "ANALYTE_CONCENTRATION_PPMV": {
+      "type": "number",
+      "line": 147,
+      "container": "float",
+      "help": "the rating point, declared"
+    },
+    "REQUIRED_RELATIVE_HUMIDITY_PERCENT": {
+      "type": "number",
+      "line": 150,
+      "container": "float",
+      "help": "The design requirement the selection is taken against. 80 % RH is ordinary indoor and outdoor air; a part that cannot hold its rating there is not a field instrument."
+    },
+    "SITE_DEGENERACY_EV": {
+      "type": "number",
+      "line": 152,
+      "container": "float",
+      "help": "This lane's convention: two candidates within 20 meV are not ordered by the model."
+    },
+    "HEAD_CALIBRATION": {
+      "type": "number",
+      "line": 156,
+      "container": "float",
+      "help": "The engine's own measured omc-to-experiment ratio on carbon, from water, benzene, phenol and naphthalene on graphene: 4 of 4 ordering correct across a sevenfold range. The spread is the measured one, which is why it may be propagated."
+    },
+    "HEAD_CALIBRATION_SPREAD": {
+      "type": "number",
+      "line": 157,
+      "container": "float",
+      "help": ""
+    },
+    "PHYSISORPTION_WINDOW_A": {
+      "type": "array",
+      "line": 159,
+      "container": "tuple",
+      "help": "The window the engine declares a physisorption minimum to live in."
+    },
+    "INTERFERENT": {
+      "type": "object",
+      "line": 163,
+      "container": "dict",
+      "help": "The interferent. Water on graphene is inside the engine's measured calibration set, which is the whole reason this comparison is allowed to be made at all."
+    },
+    "ANALYTES": {
+      "type": "array",
+      "line": 170,
+      "container": "list",
+      "help": ""
+    },
+    "SHEETS": {
+      "type": "array",
+      "line": 185,
+      "container": "list",
+      "help": ""
+    },
+    "TALL_CELL_SHEET_CODES": {
+      "type": "array",
+      "line": 218,
+      "container": "list",
+      "help": "------------------------------------------------------------------- the taller cells  The three films marked `tall_cell` are the ones the shelved 24.0 A cell refuses. They are supplied as `crystal_structure` artifacts instead, at a height taken from the gate's own arithmetic rather than chosen: the thickest of them plus the engine's 20.0 A vacuum floor plus a declared 0.5 A of headroom. `sheet_cod"
+    },
+    "CONTROL_FILM": {
+      "type": "string",
+      "line": 225,
+      "container": "str",
+      "help": "The control on the route itself. Graphene already clears the floor at 24.0 A, so running it through the artifact path in the SAME 29.93 A cell is a comparison against a known answer: without it, a new number on a new film proves nothing. It is deliberately NOT a candidate film -- graphene is already in the table once, and entering it twice would manufacture a fourth tied leader out of the same mat"
+    },
+    "CONTROL_SHEET_CODE": {
+      "type": "number",
+      "line": 226,
+      "container": "int",
+      "help": ""
+    },
+    "CONTROL_SUPERCELL_SIZE": {
+      "type": "number",
+      "line": 227,
+      "container": "int",
+      "help": ""
+    },
+    "CONTROL_AGAINST": {
+      "type": "string",
+      "line": 228,
+      "container": "str",
+      "help": ""
+    },
+    "CONTROL_GUESTS": {
+      "type": "array",
+      "line": 229,
+      "container": "tuple",
+      "help": ""
+    },
+    "CONTROL_TOLERANCE_EV": {
+      "type": "number",
+      "line": 233,
+      "container": "float",
+      "help": "Both cells present more than 20 A of vacuum and the potential's message passing stops at 6.8 A, so the two paths should agree to numerical noise, not merely closely. 1 meV is two orders of magnitude below the 20 meV this study refuses to resolve at all."
+    },
+    "CARBON_SHEETS": {
+      "type": "array",
+      "line": 240,
+      "container": "tuple",
+      "help": "Which (sheet, guest) pairs are solved. The carbon family carries the decision, so it gets the interferent and both analytes that return a value; the refused analytes are run on graphene only, because a refusal does not need to be reproduced on three films to be a refusal; MoS2 gets the interferent and the selected-analyte candidate so that the withheld counterfactual can be published rather than m"
+    },
+    "PROVENANCE_FILM": {
+      "type": "string",
+      "line": 243,
+      "container": "str",
+      "help": "The declared tie-break among films the model does not order. Provenance, not physics: it is the film the 0.76 +- 0.05 calibration was measured on."
+    },
+    "VALUED_ANALYTES": {
+      "type": "array",
+      "line": 244,
+      "container": "tuple",
+      "help": ""
+    },
+    "REFUSED_ANALYTES": {
+      "type": "array",
+      "line": 245,
+      "container": "tuple",
+      "help": ""
+    }
+  }
+}

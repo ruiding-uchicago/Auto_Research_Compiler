@@ -1,0 +1,74 @@
+[
+ {
+  "step": 1,
+  "name": "source_preflight",
+  "action": "verify source manifests/hashes, five-artifact availability, core/lexicon/builder hashes",
+  "failure": "Q_SOURCE_SCOPE_CONFLICT"
+ },
+ {
+  "step": 2,
+  "name": "canonical_root_resolution",
+  "action": "deduplicate raw system rows into canonical root-system clusters before graph routing",
+  "failure": "Q_ROUTE_NO_ROOT"
+ },
+ {
+  "step": 3,
+  "name": "skeleton_routing",
+  "action": "apply deterministic architecture ladder; labels/application words are priors only; permit multiple independent roots per paper",
+  "failure": "Q_ROUTE_AMBIGUOUS or Q_ROUTE_NO_ROOT"
+ },
+ {
+  "step": 4,
+  "name": "variant_routing",
+  "action": "select one closed variant/profile using explicit topology and deterministic guards",
+  "failure": "Q_VARIANT_UNRESOLVED or Q_UNSUPPORTED_ARCHITECTURE"
+ },
+ {
+  "step": 5,
+  "name": "entity_and_occurrence_resolution",
+  "action": "align explicit components/materials/species/process/conditions; merge same occurrence aliases and split only explicit physical occurrences",
+  "failure": "Q_ENTITY_UNRESOLVED or Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "step": 6,
+  "name": "slot_assignment",
+  "action": "priority: local role > routed topology > entity-bound triple/metric > layer order/neighbors > scoped dictionary > lexicon > coarse fallback > unresolved",
+  "failure": "Q_FINE_SLOT_ILLEGAL_FOR_SKELETON or Q_MINIMUM_SLOT_UNSATISFIED"
+ },
+ {
+  "step": 7,
+  "name": "required_edge_realization",
+  "action": "apply required rules/profiles first; endpoints must exist and pass global/scoped endpoint validation",
+  "failure": "Q_REQUIRED_EDGE_MISSING or Q_ENDPOINT_PAIR_ILLEGAL"
+ },
+ {
+  "step": 8,
+  "name": "any_of_edge_realization",
+  "action": "realize at least one edge in each required group using relation precedence; never fabricate a weaker edge",
+  "failure": "Q_ANY_OF_EDGE_GROUP_UNSATISFIED"
+ },
+ {
+  "step": 9,
+  "name": "conditional_and_shared_rules",
+  "action": "apply variant conditional rules, then shared process/condition/mechanism/target rules; merge provenance and suppress lower-specificity duplicates",
+  "failure": "Q_ENDPOINT_PAIR_ILLEGAL or Q_SEMANTIC_EDGE_OVERLAP"
+ },
+ {
+  "step": 10,
+  "name": "canonical_ordering",
+  "action": "sort established occurrences using explicit order before canonical partial order; never create nodes or bridge explicit unresolved interlayers",
+  "failure": "Q_CANONICAL_ORDER_AMBIGUOUS or Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "step": 11,
+  "name": "graph_validation",
+  "action": "check node/edge minima, self-loops, duplicates, endpoint contracts, semantic exclusions, single-component reachability of the physical graph, functional backbone and view leakage",
+  "failure": "Q_GRAPH_DISCONNECTED or the most specific canonical quarantine code from registry"
+ },
+ {
+  "step": 12,
+  "name": "deterministic_serialization",
+  "action": "canonical node/edge/graph ordering and hash-stamped output; no silent skip",
+  "failure": "fatal build error with canonical quarantine record"
+ }
+]

@@ -1,0 +1,1012 @@
+{
+ "schema": "physroute.application_studies.v1",
+ "studies": [
+  {
+   "id": "co2_ch4_separation",
+   "title": "CO2/CH4 adsorbent and fixed-bed co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "MFI at 5 bar, 0.50 m bed length and 0.04 m/s inlet velocity selected for wet-lab validation",
+   "scientific_solvers": [
+    "RASPA3 GCMC",
+    "pyGAPS IAST",
+    "independent analytic IAST",
+    "RUPTURA nonlinear binary column"
+   ],
+   "primary_output": "outputs/selected_design.json",
+   "verification": [
+    {
+     "runtime": "bash",
+     "args": [
+      "verify.sh"
+     ],
+     "timeout_seconds": 180
+    }
+   ],
+   "claim_boundary": "Rigid-framework, isothermal, single adsorption-step design selected for experimental validation; not a complete PSA cycle."
+  },
+  {
+   "id": "co_oxidation_catalyst",
+   "title": "CO-oxidation catalyst and packed-bed co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "Pd(111), 500 K, 2 mm particles and 0.50 m/s selected by the declared activity/productivity/pressure-drop score",
+   "scientific_solvers": [
+    "UMA-S-1p1 OC20 surface",
+    "Cantera thermochemistry",
+    "named reversible microkinetics",
+    "packed-bed mass transfer and Ergun pressure drop",
+    "candidate-lane thermochemistry, transport, DFT and FEM validation probes"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "timeout_seconds": 300
+    },
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "hash_manifest.py",
+      "--verify"
+     ],
+     "timeout_seconds": 60
+    }
+   ],
+   "claim_boundary": "Positive in-silico catalyst/reactor candidate; periodic slab DFT, transition states and experimental differential rates remain wet-lab/high-fidelity validation tasks."
+  },
+  {
+   "id": "pfos_bcd_rgfet_audit",
+   "title": "Experimentally anchored beta-CD/rGO PFOS ChemFET co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "Mono-amino-beta-CD/rGO remote gate at 4 ppt PFOS, Vg=-0.2 V and Vd=0.05 V selected for fabrication",
+   "scientific_solvers": [
+    "UMA-S-1p1 OMol CPU",
+    "GFN2-xTB ALPB water",
+    "PySCF counterpoise feasibility and delta checks",
+    "competitive binding and solution chemistry",
+    "ChemFET transduction and DEVSIM 2-D nMOS"
+   ],
+   "primary_output": "outputs/FINAL_DECISION.json",
+   "verification": [
+    {
+     "runtime": "uma_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py",
+      "-v"
+     ],
+     "timeout_seconds": 300
+    },
+    {
+     "runtime": "uma_python",
+     "args": [
+      "-B",
+      "verify_artifacts.py"
+     ],
+     "timeout_seconds": 60
+    }
+   ],
+   "claim_boundary": "A positive in-silico fabrication candidate with measured-data anchors; selectivity and adapter risk flags remain explicit wet-lab tests."
+  },
+  {
+   "id": "pfas_water_treatment_codesign",
+   "title": "PFAS adsorbent and aqueous fixed-bed co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "Phenylguanidinium-functionalized porous polymer, pH 7, 10 mM NaCl, 0.15 m bed and 1 mm/s selected for PFOA validation",
+   "scientific_solvers": [
+    "UMA molecular interaction",
+    "GFN2-xTB ALPB water",
+    "selective PySCF counterpoise and delta correction",
+    "pyGAPS IAST",
+    "CADET liquid column",
+    "OpenPNM transport validation"
+   ],
+   "primary_output": "outputs/FINAL_DECISION.json",
+   "verification": [
+    {
+     "runtime": "bash",
+     "args": [
+      "verify.sh"
+     ],
+     "timeout_seconds": 120
+    },
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Positive PFOA treatment candidate; molecular electronic energies rank candidates but are not labelled aqueous free energies, and regeneration is a wet-lab protocol assumption."
+  },
+  {
+   "id": "solar_cell_codesign",
+   "title": "Thin-film absorber, antireflection coating and photovoltaic circuit co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "500 nm absorber with 70 nm n=2 ARC and a 300 K low-series-resistance circuit selected",
+   "scientific_solvers": [
+    "Solcore coherent optics",
+    "native ngspice two-diode photovoltaic circuit"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 60
+    },
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Positive optical/electrical device candidate under the declared constant-n,k and flat-flux model; not a first-principles band-structure prediction."
+  },
+  {
+   "id": "battery_cell_eis_codesign",
+   "title": "Lithium-ion material proxy, cell and EIS protocol co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "LiF-rich interphase proxy, Chen2020 DFN at 1C and a coupled 0.094 Hz-940 kHz EIS protocol selected",
+   "scientific_solvers": [
+    "pymatgen materials gate",
+    "PyBaMM DFN/SPMe",
+    "pyimpspec causal EIS"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "test_study.py"
+     ],
+     "timeout_seconds": 180
+    }
+   ],
+   "claim_boundary": "Positive coupled material/cell/EIS candidate using explicit model-form adapters and a published cell parameter set; interphase transport, ageing, thermal runaway and measured EIS remain validation work."
+  },
+  {
+   "id": "photonic_metasurface_codesign",
+   "title": "Periodic photonic metasurface co-design",
+   "decision_status": "design_selected",
+   "decision_summary": "0.70 um period, 0.55 fill, 0.14 um thickness and n=3.5 ridge selected at 0.75 um wavelength",
+   "scientific_solvers": [
+    "GRCWA periodic grating",
+    "Meep FDTD effective-slab validation"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 60
+    },
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Positive GRCWA-selected geometry; the homogeneous Meep mapping is an independent model-form comparison rather than an identical-geometry validation."
+  },
+  {
+   "id": "electrochemical_sensor_codesign",
+   "title": "Molecular-to-device PFOA impedimetric-sensor co-design",
+   "decision_status": "scientific_abstention_with_conditional_design",
+   "decision_summary": "SELECTION WITHDRAWN. With the common non-electronic correction calibrated against Springs & Haake (JACS 99 (1977) 3135, Ka = 0.37 M^-1 guanidinium/acetate) instead of declared at +0.35 eV, PFOA occupancy at 500 nM falls from 3.76e-02 to 1.38e-08 and the previously reported 49.2 percent impedance increase becomes 1.5e-07. The electrode, electrolyte and blank readout stand; what is published is the receptor requirement, Ka >= 1.87e4 M^-1, which the modelled monovalent guanidinium misses by 5.8 decades and which two measured pre-organised receptors clear by 1.1 and 3.0 decades",
+   "scientific_solvers": [
+    "UMA-S-1p1 OMol CPU molecular pre-relaxation",
+    "GFN2-xTB implicit-water refinement",
+    "PySCF counterpoise basis refinement",
+    "delta-corrected competitive binding",
+    "pyEQL solution chemistry",
+    "ChemFET bound-charge transduction",
+    "DEVSIM MOS-capacitor electrostatics",
+    "content-addressed model-form adapters",
+    "pyimpspec causal EIS"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "test_study.py"
+     ],
+     "timeout_seconds": 180
+    }
+   ],
+   "claim_boundary": "No sensor is claimed. A receptor specification plus the electrode, electrolyte and blank readout that set it. The correction is calibrated against a SOLUTION-PHASE bimolecular association, so a surface-tethered receptor inherits a solution standard state; the residual is known in sign (immobilisation strengthens binding) and unknown in size, which makes the stated requirement conservative and the modelled occupancy a lower bound."
+  },
+  {
+   "id": "pfas_gc5a_receptor_screen",
+   "title": "Full GC5A-6C/PFAS charged-host fail-closed control",
+   "decision_status": "scientific_abstention",
+   "decision_summary": "Retained as the portfolio negative control for proton-state and convergence failures",
+   "scientific_solvers": [
+    "UMA-S-1p1 OMol CPU",
+    "GFN2-xTB ALPB water"
+   ],
+   "primary_output": "outputs/FINAL_SCREEN.json",
+   "verification": [
+    {
+     "runtime": "uma_python",
+     "args": [
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*.py",
+      "-v"
+     ],
+     "timeout_seconds": 600
+    },
+    {
+     "runtime": "uma_python",
+     "args": [
+      "-B",
+      "verify_artifacts.py"
+     ],
+     "timeout_seconds": 60
+    }
+   ],
+   "claim_boundary": "Negative-control evidence only; not counted among the 22 positive application designs."
+  },
+  {
+   "id": "li_metal_sei_coating",
+   "title": "Artificial-SEI coating chemistry for a lithium-metal anode",
+   "decision_status": "design_selected",
+   "decision_summary": "Li2O selected over LiF on a computed lithium-vacancy migration barrier of 0.219 eV against 0.633 eV, seven decades of conductivity, reversing the composition-heuristic selection in battery_cell_eis_codesign",
+   "scientific_solvers": [
+    "UMA-S-1p1 OMat climbing-image nudged elastic band",
+    "Birch-Murnaghan equation of state on the same potential",
+    "Nernst-Einstein transport closure with a declared vacancy fraction"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "A bulk single-crystal vacancy-hop barrier on two chemistries. The chemistry ranking is computed and survives both the supercell ladder and any common vacancy fraction; the absolute conductivity and any thickness read off it carry an assumed vacancy fraction that is set by deposition and spans four decades. No grain boundaries, no space charge, no amorphous phase, no interface with the metal, and no electronic structure -- so the electrochemical stability window and the electronic leakage current, the two things that would disqualify a lithium conductor outright, are outside this study."
+  },
+  {
+   "id": "rgo_fet_channel_selection",
+   "title": "2-D FET channel selection and the natural-organic-matter interference floor",
+   "decision_status": "design_selected",
+   "decision_summary": "Graphene selected over MoS2 on a computed series gate capacitance of 1.98 against 9.96 uF/cm2 -- a 5.0x signal advantage, because gate shift is Q/C -- with rGO a 1.43x practical penalty; and a 0.673 eV physisorption floor on the bare channel set by a humic-acid fragment",
+   "scientific_solvers": [
+    "analytic Gouy-Chapman-Stern in series with a finite-temperature 2-D quantum capacitance",
+    "UMA-S-1p1 OMc rigid flat-orientation physisorption scan"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "A capacitance from band structure and a physisorption energy from a rigid flat-orientation scan, both in vacuum on a clean sheet. No receptor, no solvent, no coverage, no defects and no self-consistent operating point."
+  },
+  {
+   "id": "sic_companion_die",
+   "title": "Companion-die body doping and package dissipation beside a hot SiC module",
+   "decision_status": "design_selected",
+   "decision_summary": "N_A = 1e18 cm-3 with a 3 nm oxide selected on the smallest thermal threshold drift over a 300-475 K excursion -- -118 mV with an n+ poly gate against a 150 mV budget -- allowing 2.6e8 W/m3 of package dissipation. The doping ordering survives every flat-band convention; the pass/fail does not, and both are reported",
+   "scientific_solvers": [
+    "DEVSIM MOS-capacitor electrostatics",
+    "scikit-fem steady Poisson heat conduction, inverted"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Equilibrium MOS electrostatics on silicon plus a steady linear heat solve, with the threshold assembled in closed form from the engine's published Fermi potential and oxide capacitance. No leakage, no mobility, no traps, no transient and no transfer characteristic."
+  },
+  {
+   "id": "sweat_chloride_sensor",
+   "title": "Sweat-chloride readout for cystic-fibrosis triage: electrode versus receptor ISFET",
+   "decision_status": "design_selected",
+   "decision_summary": "The readout choice is CONDITIONAL on the receptor's charge centroid: below about 0.94 nm the ISFET wins (up to 44.97 mV at 0.3 nm against the electrode's 16.55), above it the electrode does. The ISFET reads BACKWARDS below Kd = 21.8 mM, and no receptor at any affinity reads forwards once the centroid exceeds 2.94 nm. At the sibling study's 0.05/nm2 density the electrode wins at every centroid.",
+   "scientific_solvers": [
+    "pyEQL solution chemistry (Debye length and activity coefficient)",
+    "closed-form Langmuir occupancy with exponential Debye screening"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Debye screening and Langmuir occupancy in a single binary electrolyte, with the electrode arm computed on activity. No receptor affinity is predicted, no transistor is simulated, no drift or noise floor is modelled. The product is a receptor specification, not a device."
+  },
+  {
+   "id": "ang_buffer_vessel",
+   "title": "Adsorbed-natural-gas buffer vessel: fin pitch, fin material and fill duration",
+   "decision_status": "design_selected",
+   "decision_summary": "The budget permits a 120 s fill, and five (pitch, conductivity) pairs achieve it: 5 mm at every conductivity, 10 mm with a ceramic or aluminium fin. No single pair is named -- pricing fin material against internal volume is not something this lane computes, and an earlier tie-break rule that looked reasonable selected 20 mm/aluminium when its last two clauses were swapped. The bare-bed 5 mm entry is the marginal one at 6 % margin and it DROPS OUT at the literature heat of adsorption, so 'no fin needed' is contingent on the force field being 10 % low. Q_st comes out of the GCMC engine at 18.59 kJ/mol against a literature 20-21; the capacity penalty is measured at the warmed temperature, not extrapolated from it (which overstates 2.1-2.6x), and is taken over the hot-charge/cold-discharge cycle because the same-temperature comparison gives a NEGATIVE loss.",
+   "scientific_solvers": [
+    "RASPA3 grand-canonical Monte Carlo (methane in all-silica MFI)",
+    "van 't Hoff fit of the Henry-limit loadings for the isosteric heat",
+    "scikit-fem steady Poisson conduction on a long fin channel (aspect 8, the analytic 0.125 limit rather than a square's 0.0737)",
+    "first-order lumped matching against the adiabatic ceiling"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "A rigid-framework short-GCMC isotherm, a van't Hoff heat from its Henry limit, and a steady linear conduction solve matched asymptotically against an adiabatic ceiling. No transient thermal solve, no gas-phase convection, no pressure drop, no cycling and no sorbent selection: the engine is fixed to methane in all-silica MFI. What is chosen is a fin pitch, a fin material and a fill duration for that bed."
+  },
+  {
+   "id": "cathodic_protection_setpoint",
+   "title": "Cathodic-protection set-point for plated high-strength fasteners: what the surface model settles and what it does not",
+   "decision_status": "design_selected",
+   "decision_summary": "Of seven platable fcc metals only SILVER clears the commonly cited -1.100 V CSE over-protection guidance by more than the model's own 121 mV half-width, and it clears it by 127 mV, so even that is a narrow call. Copper, nickel and platinum are eliminated by 236-658 mV. Palladium is excluded by declared rule as a hydride former, and the record states the rule changed nothing here because palladium fails on score anyway. GOLD is unresolved -- it lands inside the half-width. ALUMINIUM cannot be quoted at all: the engine's own site scan, which is in every retained record, puts ontop 125 mV below the fcc hollow the study requested, and recomputing there moves its ceiling 92 mV. The nominal is taken at pH 9, inside the alkaline range the protecting current itself creates, not at the pH 7 where the agreement with the field number looks best; a sibling gas-reference convention moves every ceiling 44 mV, which is why no headline agreement is claimed. The external number is flagged UNVERIFIED against the standard text.",
+   "scientific_solvers": [
+    "UMA-S-1p1 / OC20 hydrogen adsorption energy on fcc(111), with the engine's own four-site scan, 3x3 coverage probe and 3/4/5-layer ladder read back (uma_surface)",
+    "UMA-S-1p1 harmonic partial Hessian for ZPE and vibrational entropy (uma_vibrations)",
+    "pmutt statistical thermodynamics for the gas-phase H2 reference, retained as a correct refusal at 298 K and a validation at 500 K",
+    "computational hydrogen electrode with an ideal Langmuir isotherm"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Seven fcc metals, hydrogen at a single fcc-hollow site on the close-packed facet at quarter monolayer, one UMA-S-1p1 adsorption energy and one harmonic partial Hessian each, assembled through the computational hydrogen electrode and an ideal Langmuir isotherm. No solvent, no electrolyte, no double layer, no field-dependent adsorption, no coverage-dependent binding, no steps or grain boundaries, no absorption into the bulk, and no kinetics of any kind. Iron and zinc are outside the engine. What is produced is the potential at which a clean ideal facet of each finish reaches a stated hydrogen coverage, and a tier ordering among finishes that is invariant to both swept constants."
+  },
+  {
+   "id": "hydrogen_electrode_catalyst",
+   "title": "Hydrogen-electrode catalyst screen for PEM fuel cells and electrolysers: what dG_H settles, and the apex it cannot",
+   "decision_status": "design_selected",
+   "decision_summary": "Of the nine fcc metals uma_surface will build, RHODIUM is refused by the engine's own slab-thickness gate (92 mV over the 3/4/5-layer ladder) and is retained as a refusal. Of the eight that ran, three are ELIMINATED on computed physics: nickel, gold and silver sit 156, 301 and 364 mV further from thermoneutral than the model's own minimum, outside the 119 mV by which the model misses the one measured number in its chain (H/Pt(111) = -0.45 +- 0.10 eV; computed -0.331). NO SINGLE METAL IS NAMED. The model's |dG_H| minimum is COPPER, 14 mV inside platinum -- a tenth of the error bar and below the 22 mV the engine's own finite-size intervals on that pair combine to -- so the apex is a tier and the wrong metal leads it. The shortlist {Cu, Pt} is the intersection of the apex tier over all four corners of the two choices the physics does not settle: the gas-reference convention (worth -43.9 mV, and it drops palladium out of the tier) and whether each metal is quoted on the uniform slab or at the site the engine's own scan prefers (iridium and aluminium are WITHDRAWN on that scan rather than eliminated; recomputed at its own minimum iridium becomes the model's minimum). Because the objective is |dG_H| and these metals straddle zero, a shift COMMON to every metal is not common-mode in the ranking: the crossover is +7.1 mV, and both the convention and the 298 -> 353 K move to PEM operating temperature (at least +33 mV, a bound) exceed it in opposite directions. The platinum-group-free answer is a number: NICKEL, at +142 mV of thermodynamic overpotential against platinum, the only non-PGM penalty the model resolves; copper's presence in the shortlist is a statement about resolution, not a recommendation. HOR and HER are NOT distinguished, and the study derives why (both need |dG_H|/e, opposite in sign only) rather than omitting it. The volcano ordering is flagged UNVERIFIED: no primary source for it is in this repository.",
+   "scientific_solvers": [
+    "UMA-S-1p1 / OC20 hydrogen adsorption energy on fcc(111) for nine metals, with the engine's own four-site scan, 3x3 coverage probe and 3/4/5-layer ladder read back (uma_surface)",
+    "UMA-S-1p1 harmonic partial Hessian for ZPE, vibrational entropy and, from the published wavenumbers, the vibrational thermal energy the engine's own Gibbs-correction field drops (uma_vibrations)",
+    "pmutt statistical thermodynamics for the gas-phase H2 reference, retained as a correct refusal at 298 K and a validation at 500 K",
+    "computational hydrogen electrode, with the two-step Volmer/Heyrovsky free-energy diagram used to derive |dG_H|/e as the thermodynamic overpotential"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 180
+    }
+   ],
+   "claim_boundary": "Eight fcc metals plus one the engine refused, hydrogen at 0.25 monolayer on the close-packed facet, one UMA-S-1p1 adsorption energy and one harmonic partial Hessian each, assembled through the computational hydrogen electrode at 298.15 K and 0 V RHE with a tabulated gas-phase H2 reference. What is produced is a thermodynamic descriptor and a tier ordering on it. No solvent, no electrolyte, no double layer, no field-dependent adsorption, no coverage dependence, no steps or defects, no support, no bulk absorption, no dissolution or Pourbaix stability, and no kinetics: no barrier, no exchange current, no Tafel slope. Ru, Fe, Co, Mo and W are outside the engine and Rh was refused by it. The reaction direction -- oxidation at a fuel-cell anode versus evolution at an electrolyser cathode -- is NOT distinguished by this calculation."
+  },
+  {
+   "id": "sky_window_shield",
+   "title": "Sky-window convection shield for a radiative cooler: slit film against plain film",
+   "decision_status": "design_selected",
+   "decision_summary": "A sub-wavelength slit film beats the same film unpatterned by 5.52 points of band-mean transmittance over 8-13 um AT ZERO ABSORPTION, where the absorbed fraction is zero to round-off in both arms and negative in some records. So the gain is reflection suppression -- effective index 1.5 -> 1.18 -- and not material removal. Two caveats now carried in the record rather than the prose: every number here is TM, because the engine hard-codes that excitation, and TM is the flattering polarisation (the TE effective index is 1.27, so it gets less suppression); and the TM gain CHANGES SIGN above 45 degrees, because the plain film's Brewster angle is 56.3 and the slit film's is 49.7, so past ~50 degrees the plain film is the better TM transmitter. The period must stay below 8 um: at 10 um the slit film is 14.9 points worse and at 14 um 67 points worse, scattering 83 % of the light out of the line of sight. The fill factor is not selected here -- the optical objective is monotone in it, so optics alone argues for no shield at all. No cooling power is reported. All 614 records carry a recommended-range warning gate, and the decision names them.",
+   "scientific_solvers": [
+    "grcwa rigorous coupled-wave analysis of a 1D sub-wavelength slit film (446 records)",
+    "MEEP finite-difference time domain as an independent numerical check on the unpatterned arm, agreeing to 4.2e-05",
+    "second-order effective-medium indices for both polarisations"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 120
+    }
+   ],
+   "claim_boundary": "Zeroth-order transmittance of a 1D sub-wavelength slit film and of the same film unpatterned, at normal incidence, over 8-13 um in 0.25 um steps, at a single refractive index with the extinction coefficient, fill factor, period and thickness each swept. Rigorous coupled-wave analysis throughout, with a finite-difference time-domain cross-check on the unpatterned arm. No angular average, no polarisation average, no dispersion in n, no real polymer optical data, no air flow, no radiative balance and no cooling power. What is claimed is a transmittance difference between two shields made of the same material."
+  },
+  {
+   "id": "lspr_index_sensor",
+   "title": "Metal and particle diameter for a plasmonic refractive-index sensor, decided by 2-D FDTD against the exact cylindrical-harmonic series",
+   "decision_status": "design_selected",
+   "decision_summary": "silver at 40 nm diameter selected: S = 89.7 nm/RIU, linewidth 68.0 nm, Q_sca 2.48, S*Qsca/W = 3.273 RIU^-1",
+   "scientific_solvers": [
+    "MEEP 2-D FDTD scattering and absorption of a dispersive metal nanocylinder on a three-level resolution ladder (meep_lspr_cylinder)",
+    "exact 2-D cylindrical-harmonic (Mie) series at the same Rakic Drude-Lorentz permittivity",
+    "quasi-static Frohlich condition Re(eps) = -n_host^2 from the same permittivity"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 600
+    }
+   ],
+   "claim_boundary": "A ranking of metal and diameter for a 2-D single-cylinder plasmonic refractive-index sensor, decided by an FDTD engine and reproduced from the exact cylindrical-harmonic series. Absolute resonance wavelengths are those of an infinite cylinder and are not predictions for colloidal spheres; no substrate, ensemble, surface chemistry or detection limit in real units is computed here."
+  },
+  {
+   "id": "voltammetric_readout_protocol",
+   "title": "Voltammetric readout protocol for a blocked-electrode affinity sensor, and the mediator, receptor and fabrication specifications it implies",
+   "decision_status": "design_selected",
+   "decision_summary": "Sampled-current chronoamperometry at a 10 ms sampling time selected over linear-sweep voltammetry at every scan rate in the grid. Five of twelve candidate protocols are admissible and NOT ONE is a sweep: every sweep fails on its kinetic floor, 1.3 to 5.0 % of apparent blocked area against a 1 % requirement, because a quasi-reversible peak current moves when the electrode's own rate constant moves and a fouled electrode is then indistinguishable from a bound receptor. The selected step reaches 0.227 % and needs patterned receptor domains of 7.94 um radius against 52.1 um for the best sweep. The technique choice survives all 36 perturbations; the timing moves under 7 of them. Measured Matsuda-Ayabe frontier: the peak current is 1 % below reversible at Lambda = 18.9 against the external textbook 15, agreement to 1.26x. Deliverables are specifications, not a detection limit: mediator k0 >= 1.3e-4 to 1.9e-3 m/s (scan-rate dependent) to unlock the sweep branch at all, receptor Kd <= 7.1e-10 M at an 8 pM target, and receptor domains >= 7.94 um radius or there is no area-exclusion signal to measure.",
+   "scientific_solvers": [
+    "Crank-Nicolson 1-D semi-infinite diffusion with potential-step, Nernstian and implicit-Robin Butler-Volmer electrode boundary conditions (voltammetry_diffusion)",
+    "analytic Gouy-Chapman-Stern in series with a finite-temperature 2-D quantum capacitance (sheet_gate_capacitance)"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 180
+    }
+   ],
+   "claim_boundary": "A protocol choice and three specifications -- mediator rate constant, receptor affinity, receptor domain radius -- computed from one-dimensional semi-infinite diffusion with a lumped double-layer charging term. No two-dimensional blocked electrode, so the area-exclusion crossover itself is a stated requirement rather than a computed one; no measured electrode; no receptor affinity predicted; and no detection limit quoted, because the lane's only route to an absolute binding constant is miscalibrated by about seven orders of magnitude."
+  },
+  {
+   "id": "mems_pressure_diaphragm",
+   "title": "Thickness and side length of a square silicon pressure-sensor diaphragm, decided at its own model boundary",
+   "decision_status": "design_selected",
+   "decision_summary": "A 1.00 mm square silicon diaphragm 20 um thick selected for a 100 kPa full scale with a 300 kPa proof pressure: peak in-plane bending stress 67.4 MPa at full scale, 202 MPa at proof, a factor of 4.95 against an assumed 1.0 GPa etched-silicon fracture strength, and a centre deflection of 0.159 of its thickness at proof against a 0.2 small-deflection ceiling. The binding constraint is a REFUSAL, not a computed stress: the 12 and 15 um candidates and the 1.2 mm side length are eliminated because the engine returns out_of_scope with no number at proof pressure, where a diaphragm built in on four edges starts carrying load in membrane tension rather than bending and the linear answer would be too large in the flattering direction. Load linearity confirmed exactly (tenfold pressure gives tenfold deflection and stress), the deflection and stress exponents measured between independent solves against the Kirchhoff -3, -2, 4 and 2, an independent higher-level mesh landing inside the published refinement interval, and the same assembled operator confronted with the exact uniaxial-bar solution to 5e-14 relative and with Timoshenko beam theory to 0.995x.",
+   "scientific_solvers": [
+    "3-D linear isotropic small-strain finite elements on 20-node serendipity hexahedra with a mesh refinement ladder (skfem_elasticity)",
+    "Kirchhoff thin-plate theory, tabulated clamped-rectangle coefficient",
+    "Timoshenko beam theory with the k = 5/6 rectangular shear factor",
+    "exact uniaxial homogeneous-stress solution of the same 3-D equations"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A thickness and a side length for a square silicon diaphragm clamped on all four edges under uniform pressure, chosen to maximise the peak in-plane bending stress that a piezoresistive bridge would transduce, subject to the linear model still applying at the proof pressure and to a declared fracture margin. Static, linear, isotropic and small-strain throughout: no piezoresistance and therefore no electrical output in mV or mV/V, no resistor placement, no bridge, no crystal anisotropy in a material that is cubic, no residual film stress, no temperature, no etch tolerance on the one dimension that controls the sensitivity as its inverse square, and no fatigue. The fracture strength is a single declared 1.0 GPa from the 0.5-2 GPa band quoted for etched silicon and is the weakest input here; every safety factor is published beside the proof stress it came from so it can be recomputed. What is claimed is the mechanical stress and deflection of the diaphragm and which members of this family a linear model is entitled to describe -- not the sensor's output."
+  },
+  {
+   "id": "pem_mea_cathode_gdl",
+   "title": "Cathode gas-diffusion-layer thickness and rated current density for a PEM fuel-cell MEA, decided where two loss terms pull opposite ways",
+   "decision_status": "design_selected",
+   "decision_summary": "A 150 um porosity-0.70 carbon-paper cathode GDL rated at 1.0 A/cm^2 for a PEMFC MEA at 80 C on ambient-pressure fully humidified air, behind a DECLARED 1.0 mm channel / 1.0 mm land flow field: 11.62 mV cathode concentration overpotential under the conservative tortuosity closure plus a 6.67 mV peak in-plane ohmic rise in the paper, 18.29 mV worst case against a declared 25 mV allowance that turns out not to bind. The GDL thickness is bounded from BELOW by a computed loss -- in-plane electron conduction scales as 1/t -- and from ABOVE by a refusal: at 1.0 A/cm^2 the 175, 200 and 250 um candidates are inside 80 % of their own oxygen-transport limit under the fibrous Tomadakis-Sotirchos closure, so no overpotential and no total loss are published for them, and the withheld counterfactuals (14.97, 14.96 and 15.59 mV) are all BELOW the selected design's, which is exactly why refusing rather than extrapolating changes the answer. The two closures do not merely shift a number: Bruggeman alone permits all three and would rate the MEA a quarter higher at 1.25 A/cm^2 on a 100 um GDL, so the 15.5 % measured spread between two named literature correlations is what sets the wall. Controls: the in-plane solve reproduces the exact i*w^2/(8*sigma*t) channel span to 3.2e-7, an open channel returns the bulk diffusivity to 9e-14, a source-and-conductivity rescaling that removes the engine's only envelope warning changes the answer by 1.2e-13, a doubled pore network and a finer mesh both land inside the published intervals, and the transport engine is confirmed strictly monotone in porosity at fixed tortuosity. A saturation ladder measures where the study's own model expires: no tested liquid saturation sustains the rating, and at 0.84 the demanded tortuosity leaves the engine's hard domain and it returns out_of_scope with no number.",
+   "scientific_solvers": [
+    "1-D pore-network Fickian oxygen diffusion on a refinement ladder over the worst-case under-land path (openpnm_transport)",
+    "steady thin-sheet in-plane electron conduction solved as a Poisson problem with the lands as the Dirichlet boundary, on a mesh refinement ladder against its exact double Fourier series (skfem_poisson)",
+    "Bruggeman tortuosity closure, tau = porosity^-0.5",
+    "Tomadakis-Sotirchos fibrous-medium tortuosity closure with an 0.11 percolation threshold, tau = ((porosity - 0.11)/0.89)^-0.785",
+    "exact 1-D channel-span potential rise i*w^2/(8*sigma*t) and the Nernstian cathode concentration overpotential"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A cathode gas-diffusion-layer thickness and a rated current density for a PEM fuel-cell MEA at 80 C on ambient-pressure fully humidified air, chosen on two cathode-side loss terms that pull the thickness in opposite directions: steady single-phase Fickian oxygen diffusion over a 1-D worst-case under-land path solved on a pore network under two named literature tortuosity closures, and steady in-plane electron conduction across the channel span solved as a thin-sheet Poisson problem with the lands as the contacted boundary. Seven thicknesses from 75 to 250 um and four ratings from 0.5 to 1.25 A/cm^2, with a declared 1.0 mm channel and 1.0 mm land that is an INPUT and is not selected, at a declared porosity of 0.70 that is also not selected. Cross-checked against the exact i*w^2/(8*sigma*t) channel-span solution, against the open-channel diffusivity identity, on a doubled pore network and on a finer mesh. Dry throughout: no liquid water, no two-phase flow and no saturation-dependent transport, and a saturation ladder is retained that measures where that model expires. No membrane hydration and no proton conductivity, no ORR kinetics and no cell voltage, no ionomer-film or agglomerate oxygen resistance in the catalyst layer, no compression, no contact resistance at the land, no thermal field, no microporous layer, no freeze start and no measured MEA. What is claimed is those two loss terms, the current density the oxygen supply to the middle of the land can sustain, and which members of this GDL family a dry single-phase model is entitled to certify at all."
+  },
+  {
+   "id": "chemiresistive_humidity_selectivity",
+   "title": "Sensing film, rated analyte and maximum operating humidity for a 2-D chemiresistive gas sensor, decided on selectivity against water rather than on a response magnitude",
+   "decision_status": "design_selected",
+   "decision_summary": "A bare-graphene chemiresistive film rated for toluene at 1 ppm in air at 298.15 K, and rated to 100 %RH -- that is, to saturated air, with 1575x headroom over it. The selectivity margin over water is 0.554 eV under the enthalpic closure and 0.492 eV once the differential translational entropy loss is charged against the heavier analyte; the rating is taken on the lower edge of 0.455 eV after the engine's measured 0.76 +- 0.05 head calibration is propagated, against the 20 meV this lane does not order inside. NO RESISTANCE CHANGE IS CLAIMED in any unit: the engine supplies neither the charge transferred per adsorbed molecule nor a carrier-density-to-conductance relation, so the response magnitude, the detection limit and the recovery time are all out of scope and the decision is a selectivity decision only. The interesting content is in what is REFUSED. Three of the seven candidate films -- rGO with epoxide coverage, rGO with hydroxyl coverage and hydroxyl-terminated Ti3C2 MXene, i.e. the films most real room-temperature chemiresistors are made of -- used to return out_of_scope on the vacuum-gap envelope gate with no number at all, because the sheet library builds every entry in a fixed 24.0 A out-of-plane cell and a 9.43 A thick MXene has only 14.6 A of vacuum in one. That was a library limitation and it is now gone: all three are supplied instead as crystal_structure artifacts in a 29.93 A cell (slab thickness plus the engine's own 20.0 A vacuum floor plus 0.5 A of declared headroom), no gate was weakened and no library, engine or registry entry changed, and the vacuum gate passes on all three. The route is controlled by putting graphene itself through the same intake in the same cell, where it reproduces the library-path binding energy to 2.2e-6 eV and the height to 1.3e-6 A. What that bought is not a rating, and that is the finding: all six new runs come back inconclusive on the HEIGHT-SCAN gates, because the engine scans 2.8-4.6 A above the slab's TOPMOST atom and a decorated or terminated basal plane puts an epoxide O or a hydroxyl H 1.3-2.0 A out of the plane, so the window sits above the well -- five of six land their minimum exactly on the 2.8 A endpoint and the sixth finds a 0.8 meV dimple a distant start does not return to. Underneath that, all three are off carbon anyway, so the 0.76 calibrated absolute would be withheld even if a minimum had been bracketed. So the study's gap to the technology has moved from 'the library cannot present these films to the solver' to 'the solver sees them and returns bounds it will not let anyone rank', and the fix that remains is an engine change (reference the scan to the basal plane) plus a wet-lab calibration off carbon, not a bigger cell. MoS2 returns a perfectly ordinary supported verdict with a value and NO calibrated absolute, because the engine withdraws its calibration off carbon, so it carries no humidity rating either; borrowing carbon's 0.76 for it is published as a counterfactual rather than used. The same counterfactual is now published for all three industry films, and none of them would have won even on the borrowed calibration: 0.359 eV for the MXene, 0.170 for hydroxyl rGO and 0.130 for epoxide rGO, against the selection's 0.455. Acetone and ethanol, the two analytes a breath-sensing group asks for first, come back inconclusive because their minima sit on the low endpoint of the engine's 2.8-4.6 A scan and the depth is a bound; acetone's withheld bound would have qualified at 159 %RH, which is exactly why it is refused rather than used. Ammonia, the most published graphene chemiresistor analyte of all, is refused twice over: its record is inconclusive, and its withheld lower-edge margin over water is only 14 meV, inside the 20 meV floor, so this model does not order ammonia against water at all. Formaldehyde is the second analyte that does return a value and it FAILS: its lower-edge margin of 0.135 eV puts its humidity limit at 0.62 %RH, a factor of 129 short of the declared 80 %RH requirement, so the same film cannot do it at 1 ppm. Among the three carbon films the model resolves one comparison and not the other: graphene_stone_wales is TIED with the selection at 4.5 meV, inside the 20 meV floor, so the largest margin is not a legitimate tie-break between them and graphene is taken on declared provenance -- it is the film the calibration was measured on and the only one whose record carries no supercell envelope warning -- while graphene_monovacancy is resolved BELOW the selection by 83.4 meV, past the floor, costing a factor of 26 in the analyte-to-water occupancy ratio. So a carbon monovacancy measurably HURTS humidity selectivity here, which is the opposite of what defect engineering is done for.",
+   "scientific_solvers": [
+    "UMA-S-1p1 OMc rigid flat-orientation physisorption height scan on a periodic frozen two-dimensional sheet (uma_sheet_adsorption)",
+    "single-site competitive Langmuir occupancy ratio in the Henry limit, closed form",
+    "enthalpic free-energy closure: equal adsorption entropy for analyte and interferent",
+    "Sackur-Tetrode differential translational entropy closure, charged against the heavier analyte",
+    "Buck (1981) saturation vapour pressure over liquid water"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A sensing film, one rated analyte at a declared 1 ppm in air, and the relative humidity up to which that rating holds at 298.15 K, for a chemiresistive gas sensor. The evidence is single-molecule physisorption energies on frozen two-dimensional sheets in vacuum, one rigid flat-orientation height scan per guest, turned into an occupancy ratio by a single-site competitive Langmuir relation that is this study's own closed-form arithmetic and is re-derived by its verifier rather than trusted. No resistance change in any unit: no charge transfer per adsorbed molecule and no carrier-density-to-conductance relation exist here, so there is no response magnitude, no detection limit and no signal-to-noise, and no kinetics, so no response or recovery time. No substrate, no grain boundaries, no coverage dependence, no oxygen or ozone pre-adsorption and no heater. Only the three carbon films carry a humidity rating at all, because that is the one family the engine's 0.76 +- 0.05 calibration was measured on, and the model does not order those three against each other. The four non-carbon films all reach the solver -- three of them only because they are supplied as 29.93 A crystal_structure cells rather than the library's 24.0 A ones, a change of intake and not of physics, controlled against graphene through the same intake -- and none of them is ranked: MoS2 has its calibrated absolute withheld off carbon, and rGO-epoxide, rGO-hydroxyl and Ti3C2(OH)2 are refused inconclusive because the engine's rigid height scan is referenced to the slab's topmost atom, so on a decorated basal plane their depths are bounds. What is claimed is which analyte a bare-carbon chemiresistive film can hold against ambient water vapour and up to what humidity -- not how large the resistance change is when it does, and not how any non-carbon film compares."
+  },
+  {
+   "id": "pemwe_mea_membrane_ptl",
+   "title": "Membrane thickness, certified turndown floor and the coarsest titanium PTL surface opening for a differential-pressure PEM water-electrolyser MEA",
+   "decision_status": "design_selected",
+   "decision_summary": "A 180 um PFSA membrane with a declared distributed platinum recombination catalyst, certified down to a 1.0 A/cm^2 minimum load (a 2:1 turndown from the DECLARED 2.0 A/cm^2 rating) on a 30 bar differential-pressure cathode at 80 C, paired with a sintered titanium anode PTL whose uncontacted surface openings are at most 400 um: 1.003 vol% hydrogen in the anode oxygen at the certified minimum load against a declared 1.6 vol% ceiling (half the 4 vol% H2-in-O2 flammability limit, divided by a 1.25 margin), plus 360 mV of membrane through-plane ohmic loss and 69.3 mV of anode catalyst-layer in-plane current spreading, 429.3 mV against a declared 450 mV anode allowance. The thickness is bounded from ABOVE by a computed loss -- membrane resistance is proportional to thickness -- and from BELOW by a refusal: at 1.0 A/cm^2 the 25, 50, 100 and 125 um candidates put the anode gas past the ceiling, so no ohmic loss, no total and no PTL pairing are published for them, and the withheld counterfactuals flatter them TWICE (totals 327.3, 377.3, 412.3 and 406.0 mV, all BELOW the selected design's, and PTL openings 800, 800, 700 and 600 um, all COARSER than the selected 400 um), which is exactly why refusing rather than extrapolating changes the answer. One refusal is made by the UNCERTAINTY rather than by the number: at a 0.5 A/cm^2 minimum load the 200 um membrane clears the ceiling at 1.5946 vol% but by only 0.34 %, a fifth of its own measured 1.41 % discretisation interval, so it is refused as unresolved -- and admitting it would have claimed a 4:1 turndown instead of 2:1. That interval exists only because the recombination sink makes the permeation a reaction-diffusion problem at a Thiele modulus of 2.08; with the sink off the engine reduces to the D*porosity/tortuosity identity, its interval collapses to 1.9e-14 and its own ladder gate drops to a warning. Controls: the reaction-diffusion solve reproduces D*phi*coth(phi) to 6.3e-3 and the anode flux is reached a second independent way through the engine's outlet-flux secondary agreeing to 6.3e-3, both inside the published interval; the spreading solve reproduces the double Fourier series to 4.8e-5 and the exact q*L^2/(8*sigma) slot limit to 3.2e-7; a porosity rescaling that removes the engine's only envelope warning changes nothing at all (0.0 relative); a length rescaling that makes the field problem solvable inside the engine's hard domain changes it by 2.1e-13; a doubled pore network and a finer mesh both land inside the published intervals. Three skfem_elasticity probes -- the membrane bridging a PTL opening, the titanium PTL bridging a flow-field channel, and the hydrated membrane in uniaxial clamping compression -- all return out_of_scope on the engine's own slenderness and small-strain envelope gates, so no compression limit, no intrusion and no PTL stiffness requirement is claimed.",
+   "scientific_solvers": [
+    "one-dimensional Fickian permeation of dissolved hydrogen through a dense membrane with a first-order platinum recombination sink, solved on a pore network as a reaction-diffusion problem on a refinement ladder against its closed form (openpnm_transport)",
+    "steady thin-sheet in-plane electron collection in the anode iridium-oxide catalyst layer across one uncontacted titanium PTL surface opening, solved as a Poisson problem with the surrounding titanium as the Dirichlet boundary, on a mesh refinement ladder against its exact double Fourier series (skfem_poisson)",
+    "static linear isotropic small-strain elasticity on the membrane and on the titanium PTL as clamped plates and in uniaxial compression, retained as three refused probes (skfem_elasticity)",
+    "exact reaction-diffusion slab solutions D*phi*coth(phi) at the cathode face and D*c0*phi/(L*sinh(phi)) at the anode face, and the exact q*L^2/(8*sigma) one-dimensional slot limit",
+    "Henry's law cathode-face dissolved-hydrogen concentration and the 4 vol% hydrogen-in-oxygen lower flammability limit halved and divided by a declared safety margin"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A membrane thickness, a certified minimum load and a ceiling on the anode porous-transport-layer surface opening for a differential-pressure PEM water-electrolyser MEA at 80 C with a 30 bar cathode and a DECLARED 2.0 A/cm^2 rating, decided on one safety rule and two anode-side ohmic terms that pull the thickness in opposite directions: one-dimensional Fickian permeation of dissolved hydrogen through a dense membrane with a first-order platinum recombination sink, solved on a pore network as a reaction-diffusion problem at a Thiele modulus near two, and steady in-plane electron collection in a 1.7 um iridium-oxide anode catalyst layer across one uncontacted titanium PTL surface opening, solved as a thin-sheet Poisson problem with the surrounding titanium as the Dirichlet boundary. Seven thicknesses from 25 to 250 um, four minimum loads from 0.5 to 2.0 A/cm^2 and seven openings from 100 to 800 um. The hydrogen permeability, the solubility, the recombination activity, the membrane proton conductivity and the catalyst-layer sheet conductance are DECLARED single properties and are not selected; the PTL opening is a reported ceiling and not an optimum. Cross-checked against the exact reaction-diffusion slab in both directions, against the double Fourier series and the exact q*L^2/(8*sigma) slot limit, on a doubled pore network, on a finer mesh, on a second length scale and on a porosity rescaling. No two-phase flow, no oxygen evacuation and no water starvation: the reason Fickian gas transport cannot be written for this anode at all is computed rather than asserted. No OER kinetics, no iridium loading, no membrane hydration model, no interfacial contact resistance at the titanium-oxide film, no cell voltage, no polarisation curve, no efficiency, no hydrogen production rate, no degradation and no measured MEA. No mechanics: PTL compression and membrane extrusion are retained as three elasticity probes that all return out_of_scope on the engine's own envelope gates, so no clamping limit and no PTL stiffness requirement is claimed. What is claimed is the hydrogen content of the anode gas at turndown with its measured interval, two anode ohmic terms, and which members of this membrane family a differential-pressure electrolyser is entitled to certify at all."
+  },
+  {
+   "id": "orr_oh_screening_tier",
+   "title": "OH-binding screening tier for an ORR cathode: which fcc metal facets earn a more expensive tier against matched Pt(111)",
+   "decision_status": "scientific_abstention_with_conditional_design",
+   "decision_summary": "NOTHING IS PROMOTED, and the reason is the finding. The screen asks which fcc metal facets bind *OH closely enough to matched Pt(111) to earn a more expensive tier, at a declared 200 mV window, on a UNIFORM atop site chosen so the comparison is like-for-like. The anchor is the certified lane's own two-leg matched Pt(111) OH pair, imported rather than recomputed because its request parameters are byte-identical: atop dG_OH = 1.146819 eV (electronic 0.983914 + partial-Hessian 0.162905) and bridge 1.251660 eV (0.997117 + 0.254543). Those two sites are 13.2 mV apart ELECTRONICALLY but 104.8 mV apart in dG_OH, because the harmonic correction is far more site-sensitive than the binding energy is -- and the engine puts ALL FOUR Pt sites inside the 20 meV floor (widest gap 17.4 mV), so the reference is a SET, not a site, and a promotion must survive every exercised leg. Two legs are exercised; fcc and hcp are a declared residual. Only ONE candidate produced a certified matched pair at the uniform site: aluminium, and it is refused by 1.60 eV -- ddG_OH = -1.597440 eV with a measured half-width of 91.8 mV assembled from the engine's own 4/5/6-layer thickness ladders and differential 3x3 coverage probes, plus a one-sided 85.0 mV term because atop sits that far above Al's own bridge minimum, giving [-1.774, -1.506] eV against a +-0.200 eV window. The other three are refused BY THE ENGINE on the same physical gate, adsorbate_stayed_at_the_requested_site: on Ni and Pd the vibration engine's own relaxation slid OH 1.454 and 1.426 A off atop -- 0.58 of a nearest-neighbour spacing, into the hollow those metals actually prefer, atop sitting 498.1 and 214.7 mV above their fcc and hcp minima -- while the surface engine had held the same site to 0.137 and 0.134 A, so the two engines disagree and that disagreement is published rather than reconciled; on Ag the surface engine's own off-centre stability test failed at 1.692 A drift even though atop IS Ag's scan minimum. So the uniform-site convention, adopted precisely to remove the prior ORR branch's declared defect that 'the site is not the same on every metal', is NOT CONSTRUCTIBLE on this potential: atop is certifiable only where it already sits at or near the metal's own minimum. The two conventions are mutually exclusive here -- like-for-like sites OR certifiable sites, not both -- which vindicates the prior branch's choice and measures what it cost. What is therefore selected is not a shortlist but a compute-next request: PALLADIUM, at its own hcp site. Its withheld ELECTRONIC-ONLY ddG_OH is +0.029801 eV, comfortably inside the window, against Ag at -0.252293 and Ni at -0.421964 which are outside it, so the refusal changed the answer decisively -- Pd is refused because its site cannot be certified, not because it binds wrongly. The queue is a SET and not a ranking, because those are electronic-only numbers carrying no vibrational term. Nothing is promoted at ANY window from 0.05 to 0.50 eV. The oxygen-reference negative control is exact: switching to the model's own O2 moves the engine's ELEMENTAL primary from -1.728986 to -1.965431 eV, a 236.4 mV shift larger than the whole promotion window, and leaves the WATER-REFERENCED quantity this study reads at 0.9839136153459531 under both references, bit for bit -- invariance by construction, since that quantity is adslab - slab - (E_H2O - 1/2 E_H2) and contains no O2 term at all. Twelve records, four imported; five of the nine buildable fcc metals, with Cu, Rh, Ir and Au declared not computed on compute budget and NOT counted as refusals. No activity, overpotential, limiting potential, turnover frequency or catalyst selection is published, and the *OH->*OOH scaling relation is declined rather than gated.",
+   "scientific_solvers": [
+    "UMA-S-1p1 OC20 adsorption energies on fcc(111) slabs with the potential's own relaxed lattice constant, a 4/5/6-layer slab-thickness ladder and a 3x3 coverage probe (uma_surface)",
+    "UMA-S-1p1 partial-Hessian harmonic zero-point energy and vibrational entropy for the adsorbate, with the Hessian slab rebuilt at the surface record's own cubic-fcc lattice constant (uma_vibrations)",
+    "the computational-hydrogen-electrode construction, taken as a DIFFERENCE against a matched anchor so that every gas-phase reference term, the liquid-water correction and the +eU term cancel identically",
+    "the engine's own oxygen-reference negative control, retained as a refused (inconclusive) record, which measures that switching the oxygen reference moves the ELEMENTAL primary by 236.4 mV and leaves the WATER-REFERENCED quantity this study reads bit-for-bit unchanged"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A SCREENING-TIER decision, not a catalyst selection. FIVE of the nine fcc close-packed facets this engine can build -- Cu, Rh, Ir and Au were not computed, for compute budget, and are named rather than dropped, so the set is a declared restriction and not a silently curated subset; Ir is the costliest omission because a PEM cell already carries it on the anode. Every record that WAS computed is cited, which its verifier enforces, so the set cannot have been narrowed after the numbers were seen -- OH only, 0.25 ML, at a UNIFORM atop site, from UMA-S-1p1 surface energies plus matched partial-Hessian harmonic corrections. The observable is ddG_OH against a site-matched, lattice-matched Pt(111) anchor, so every gas-phase reference term cancels and no absolute free energy is claimed; the engine's own oxygen-reference control measures that cancellation rather than asserting it. It selects which candidates earn a more expensive tier at a DECLARED and SWEPT compute-budget window, and refuses the rest; it selects no catalyst, names no winner, publishes no ordering among the promoted, and computes no activity, overpotential, limiting potential, turnover frequency or rate. *OOH is absent from this engine's adsorbate set, so the *OH->*OOH scaling relation and the volcano apex it would supply are DECLINED rather than gated -- a gate nothing in this chain could ever fail is not a gate -- and no number from that relation appears anywhere in the decision. The anchor is itself site-degenerate: the engine puts all four OH sites on Pt(111) within 17.4 mV, inside the 20 meV floor at which this model orders nothing, so the reference is a SET and a promotion must survive every exercised leg of it. Two legs are exercised and the other two are a declared residual. The Hessian is partial -- only the adsorbate is displaced, the metal contribution does not cancel, is largest on the light metals, and is NOT inside the published interval. Solvation and electrolyte effects are unmodelled and a metal-dependent solvation difference larger than the window would overturn the tier. Alloys, oxides and single-atom sites -- which is what a real ORR cathode is made of -- cannot be built by this engine at all and are named as a hole in the answer."
+  },
+  {
+   "id": "pem_membrane_hydration_floor",
+   "title": "Hydration floor for a PFSA fuel-cell membrane, decided on the water mobility measured inside it: the ensemble mean-square displacement at a declared lag, not a diffusion coefficient",
+   "decision_status": "design_selected",
+   "decision_summary": "A hydration floor of lambda = 12 water molecules per sulfonate for a Na+-form PFSA membrane at the DECLARED 80 C operating point that both studies/pemwe_mea_membrane_ptl and studies/pem_mea_cathode_gdl use, selected on a DECLARED allowance that the water inside the membrane may not lose more than 50% of the mobility it has at the wettest hydration level measured. THE OBSERVABLE IS A DISPLACEMENT, NOT A DIFFUSION COEFFICIENT: the ensemble mean-square displacement of water oxygens at a declared 500 ps lag, read straight off the multiple-origin MSD curve with no fit and no extrapolation, so it asserts nothing about the transport regime and is monotone in mobility, which is what a ranking decision needs. At the floor it is 465.3 A^2 with a measured [365.2, 565.5] A^2 interval from 3 INDEPENDENT SEEDS (+-21.5 %, the two-sided 95 % Student-t interval on their mean; each seed packs its own box as well as driving its own thermostat, so the interval contains configurational sampling and not only thermal noise). Measured axis: lambda 6 -> 181.7 A^2 (39% of the wettest, ensemble log-log slope 0.730), lambda 12 -> 465.3 A^2 (100% of the wettest, ensemble log-log slope 0.810). THE LOG-LOG MSD SLOPE IS PUBLISHED, NOT ASSUMED, and at lambda = 6, 12 it is below 0.90, so the water there is still SUB-DIFFUSIVE at this lag: the apparent diffusivity is an UPPER BOUND on the long-time coefficient (it is the slope of a MSD = a + 6Dt fit, not MSD/6t, so the intercept absorbs the cage plateau) and this study quotes no diffusion coefficient for those levels. The trap that makes this load-bearing is that the LINEAR fit of MSD against t has R^2 above 0.998 on every replica whatever the slope is, so a study that judged the regime by goodness of linear fit would have called every level diffusive. The experimental confrontation is on the DERIVED SECONDARY, because a displacement at a lag has no literature counterpart: the apparent diffusivity divided by bulk TIP3P measured in the same run, against PFG-NMR divided by measured bulk water. Both sides are ratios, so TIP3P's roughly 2.3-fold over-mobility cancels, and the ratio is far less temperature-sensitive than either coefficient, which is what lets a 353 K run be compared with a 303 K measurement at a factor-of-two tolerance. lambda 6: computed 0.0578, a factor 1.18 from the measured ratio; lambda 12: computed 0.1622, a factor 1.06 from the measured ratio. Force-field provenance is the load-bearing claim and it is checked every run: parmchk2 emits an EMPTY frcmod on this oligomer, so GAFF2 covers every bond, angle, torsion and atom type in a perfluorinated sulfonate ether chain with zero substituted or hand-written parameters. NOT selected and NOT claimed: any proton conductivity or area-specific resistance (a classical force field has no Grotthuss hopping and the counterion is Na+, so no proton transport is in these trajectories at all, and pemwe_mea_membrane_ptl's DECLARED 10 S/m is neither used nor re-derived here), any Fickian water flux or electro-osmotic drag, the water uptake isotherm, the membrane thickness, or any temperature other than the one that was run.",
+   "scientific_solvers": [
+    "all-atom molecular dynamics of hydrated Na+-form Nafion at declared hydration levels, with GAFF2 valence and Lennard-Jones parameters and AM1-BCC charges generated by AmberTools (parmchk2 emits an EMPTY frcmod on this oligomer, so no parameter was substituted, interpolated or hand-written), TIP3P water and Joung-Cheatham Na+; the observable is the ensemble mean-square displacement of water oxygens at a declared lag, read off the multiple-origin MSD curve with no fit and no extrapolation, and the uncertainty is the spread across independent seeds, each seed packing its own box as well as driving its own thermostat and barostat (nafion_water_diffusion)",
+    "the log-log MSD slope d ln MSD / d ln t, measured per replica and PUBLISHED AS A DIAGNOSTIC that never refuses: it is what says whether the apparent diffusivity MSD/6t may be read as a self-diffusion coefficient at all, and below an ensemble 0.90 the water is still sub-diffusive at that lag and the apparent diffusivity is an upper bound on the long-time coefficient (nafion_water_diffusion)",
+    "an equilibration test with three required parts -- a relative density drift over the second half of the constant-pressure window under 2.5 %, that drift not statistically significant (|t| <= 3), and a mean water displacement over the window above 0.60 nm -- which is the ONLY gate that refuses, because a displacement measured while the box is still shrinking is a displacement of the compression (nafion_water_diffusion)",
+    "bulk TIP3P water measured in the same run with the identical unwrapping and the identical fit, which both cancels the water model's known 2.3x over-mobility out of the benchmark ratio and checks this engine's own MSD machinery against a published number on a system that IS diffusive on this timescale (nafion_water_diffusion)",
+    "log-linear interpolation of the two endpoints quoted by Zawodzinski, Neeman, Sillerud & Gottesfeld, J. Phys. Chem. 95 (1991) 6040 (0.6e-6 cm^2/s at lambda = 2 and 5.8e-6 at lambda = 14, by PFG spin-echo 1H NMR on Nafion 117 at 30 C), divided by measured bulk water self-diffusion (Holz, Heil & Sacco, Phys. Chem. Chem. Phys. 2 (2000) 4740), as the confinement ratio the benchmark gate compares to"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "verify.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A hydration floor in lambda, and the ensemble water mean-square displacement at a DECLARED 500 ps lag with its measured seed interval, for a Na+-form PFSA ionomer at a DECLARED 353.15 K operating temperature, a DECLARED 1132 g/mol equivalent weight, a DECLARED 180 um membrane thickness taken from studies/pemwe_mea_membrane_ptl and a DECLARED 50% mobility allowance -- all of which are declared and NOT selected here. What is selected is the floor and the displacement. THE OBSERVABLE IS A DISPLACEMENT AT A LAG AND NOT A DIFFUSION COEFFICIENT: where the ensemble log-log MSD slope is below 0.9 the water is still SUB-DIFFUSIVE at that lag, so the apparent diffusivity in the diagnostics is an UPPER BOUND on the long-time self-diffusion coefficient and no diffusion coefficient is quoted for that hydration level. NOT selected, NOT computed and NOT claimed: the membrane's proton conductivity or area-specific resistance (a classical force field has no Grotthuss hopping and the counterion is Na+, so no proton transport is in these trajectories at all, and the 10 S/m that pemwe_mea_membrane_ptl declares is neither used nor re-derived here); any Fickian water flux, permeation coefficient or electro-osmotic drag number; the water uptake isotherm or whether a given lambda is reachable in an operating cell; the membrane's mechanical response, swelling stress or durability; the domain morphology of a real membrane, since the periodic box is smaller than the ionomer-peak spacing; and any temperature other than the one that was run."
+  },
+  {
+   "id": "degradable_ester_placement",
+   "title": "Cleavable tert-butyl ester placement on a luminescent polymer repeat unit: a shortlist of six placements selected on a thermal elimination barrier against a measured pyrolysis band and on a matched ester-versus-parent excitation shift",
+   "decision_status": "design_selected",
+   "decision_summary": "Six ester placements are selected as a shortlist from 33 declared ester/parent pairs. All 33 sit in the degradable barrier regime (E_a at or below the top of the measured gas-phase pyrolysis band for tert-butyl esters) and six also leave the brightest vertical excitation and the frontier gap of the emitting backbone unmoved. The ordering within the six is withheld on a measured run-to-run instability of the UMA saddle search.",
+   "scientific_solvers": [
+    "ester_elimination_barrier: concerted six-centre retro-ene (Ei) elimination barrier on a UMA-S-1p1 omol CI-NEB to ASE dimer saddle search, with a finite-difference imaginary-mode test that walks the saddle both ways to confirm it connects ester -> isobutylene + acid",
+    "GFN2-xTB as an independent check tier on every placement, which reproduces to 1e-11 across the two independent runs and therefore localises the run-to-run instability to the UMA saddle search rather than to the potential",
+    "conjugated_monomer_excitation: RDKit ETKDG conformer -> geomeTRIC optimisation -> ten-state TD-DFT, publishing the brightest vertical excitation and the frontier HOMO/LUMO gap for the ester and for its parent fragment at the same level of theory, scored on the matched difference",
+    "a three-rung refinement ladder -- CI-NEB at 9 images, dimer at fmax 0.1 eV/A, dimer at fmax 0.03 eV/A -- published as a gate that refuses (16 of 64 barrier jobs fail it) rather than as a tolerance quoted after the fact",
+    "an eleven-job quiet-machine re-run of the barrier leg, kept in full with both runs of every re-run job and nothing discarded to tidy the story (for ester054 the kept record is the WORSE verdict and for ester061 the better one), which is what measures the run-to-run term against the published interval",
+    "the measured gas-phase pyrolysis band for tert-butyl esters (Chuchani 1984, 163.9-174.3 kJ/mol over 240-290 C) as the degradable-regime edge, taken as a relative statement about the shelf rather than as a predicted onset temperature"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/analyse.py",
+      "--study",
+      "S1"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A SELECTED SHORTLIST of six ester placements simultaneously in a declared degradable barrier regime and optically innocent of the emitting backbone -- a set, NOT a single selected placement, NOT a barrier ordering, and not a polymer."
+  },
+  {
+   "id": "conjugated_monomer_descriptor_coverage",
+   "title": "Conjugated monomers whose brightest TD-DFT transition falls inside a 350-800 nm plate-reader window: 32 shelf monomers selected, with a matched-level cross-code validation against 31 published Gaussian 16 rows",
+   "decision_status": "design_selected",
+   "decision_summary": "32 of 144 shelf monomers are selected on a brightest vertical excitation inside the 350-800 nm measurement window. The criterion is validated code-against-code against 31 published Gaussian 16 reference rows at matched level of theory: 28 of 30 sit inside the pre-registered 12 nm window, with the residual reported and never subtracted.",
+   "scientific_solvers": [
+    "conjugated_monomer_excitation: SMILES -> RDKit ETKDG conformer -> geomeTRIC optimisation -> ten-state TD-DFT in PySCF, publishing the highest-oscillator-strength transition with HOMO, LUMO, frontier gap, oscillator strength and molar volume as named secondaries",
+    "a matched-level cross-code validation leg against 31 published Gaussian 16 rows, forced to their exact Pople level (B3LYP/6-31G(d,p) geometry, TD-DFT B3LYP/6-31+G(d,p)) so that the residual is code-versus-code and not a level shift, with the residual reported and never subtracted",
+    "the pre-registered rank-agreement test (Spearman rho >= 0.90 AND Kendall tau-b >= 0.75, both required), retained as a CONTRADICTED verdict together with the pair-resolution evidence that the reference set has no resolvable ordering to reproduce",
+    "the engine's own envelope gate on basis availability, which REFUSES rather than substitutes when a Pople basis does not exist for Br or Se in this PySCF, so that 12 of the 144 coverage monomers name def2-SVP in their own record instead of being silently re-based",
+    "a three-conformer probe on the eight smallest reference monomers at a 0.5 A prune threshold, retained and published as a NULL MEASUREMENT because six of the seven scored probes returned a single conformer"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/analyse.py",
+      "--study",
+      "S2"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A SELECTED CANDIDATE SET of 32 monomers, chosen on where their brightest computed transition falls relative to the window the campaign's own spectrometer measures, plus the cross-code residual that makes that criterion trustworthy."
+  },
+  {
+   "id": "electrochromic_colour_reachability",
+   "title": "Colour reachability of measured electrochromic solution spectra once the optical-density axis is restored: one sample and one dilution selected, and the CIEDE2000 cost of that axis",
+   "decision_status": "design_selected",
+   "decision_summary": "One measured sample and one dilution are selected: re-diluted along the optical-density axis, it reaches its colour target inside the pre-registered 2.3 dE00 threshold. The optical-density axis is material for every spectrum in the measured set.",
+   "scientific_solvers": [
+    "solution_colour_metric: absorbance -> transmittance T = 10^(2-A) -> CIE XYZ under D65 -> CIE L*a*b* -> CIEDE2000, closed form, with NO colour library imported anywhere in the engine",
+    "a 513-point one-dimensional scan over the optical-density scale factor, which is what makes min_achievable_delta_e a function of spectral shape alone and therefore exactly invariant to the swept dilution parameter",
+    "an exact object-colour-solid reachability test, used instead of a single-Gaussian-band test because the nearest single band to these targets is 1.86-24.8 dE00 away and would have called reachable colours unreachable",
+    "the Sharma, Wu & Dalal 34-pair CIEDE2000 verification set as a check leg, reproduced to 3.55e-15, plus a zero-uncovered-photopic-fraction test that passes on all 36 spectra",
+    "the observer x whitepoint convention grid (CIE 1931 2-degree and CIE 2015 2-degree against two whitepoint conventions)"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/analyse.py",
+      "--study",
+      "S3"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A SELECTED SAMPLE AND INSTRUMENT SETTING -- one measured spectrum re-diluted to a named optical density -- plus a reachability count and a measured cost for one erased experimental axis, over 36 spectra that were actually measured."
+  },
+  {
+   "id": "ecp_monomer_space_expansion",
+   "title": "Extending a 31-column DFT descriptor table from 31 to 286 conjugated monomers, and ranking comonomer pairs in the green colour region",
+   "decision_status": "design_selected",
+   "decision_summary": "The 31-column DFT descriptor table is computed for 286 monomers in the published column order, and 178 comonomer pairs are ranked in the green region by a published colour surrogate run unmodified over the enlarged inventory.",
+   "scientific_solvers": [
+    "conjugated_monomer_excitation: SMILES -> RDKit ETKDG conformer -> geomeTRIC optimisation -> ten-state TD-DFT at the reference Pople level, extended to also emit the ground-state dipole (measured at 0.024 % of the SCF) and the electronic spatial extent (0.026 %)",
+    "the shelf bounds helper, which read the monomer library and widened the declared monomer_code domain from 480 to 635 when 135 enumerated donor-acceptor cores were added -- adding data widened the contract with no code change",
+    "a published Set Transformer colour-surrogate checkpoint, loaded with zero missing keys; this study trains no model",
+    "solution_colour_metric: the CIEDE2000 chain used to score every comparison here, verified to 3.55e-15 against the Sharma/Wu/Dalal 34-pair set",
+    "a role-aware chemistry filter for direct C-H arylation, self-tested against 28 reference monomers"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_expansion.py"
+     ],
+     "timeout_seconds": 600
+    }
+   ],
+   "claim_boundary": "A DESCRIPTOR TABLE for 286 monomers in their own column format, and a ranked shortlist of comonomer pairs their own surrogate places in the green region."
+  },
+  {
+   "id": "schottky_contact_metallisation",
+   "title": "Which contact metallisation still gives an ohmic contact, and where the ohmic window closes: a barrier-height x doping surface for n-Si and n-4H-SiC against a declared 1e-6 ohm cm^2 target, with the window edge banded by the one shelf constant no gate in the engine constrains",
+   "decision_status": "design_selected",
+   "decision_summary": "TWO METALLISATION WINDOWS ARE SELECTED AND FIVE METALLISATIONS ARE PUBLISHED AS TIES, and which of those two things a candidate lands in is decided by a shelf constant the engine itself says no gate constrains. A contact metallisation is a design choice: given a semiconductor, an activated donor density and a temperature, which zero-field barrier height still delivers an ohmic contact? 329 runs of `schottky_contact_transport` -- 274 supported, 30 contradicted, 25 out_of_scope -- map rho_c over a barrier x doping surface against a target of rho_c <= 1.0e-6 ohm cm^2 at 300 K declared before the first run. SELECTED: n-Si at N_d = 8e19 cm^-3 with any metallisation of phi_b <= 0.70 eV (rho_c = 3.224777e-07 ohm cm^2), and n-4H-SiC at 1e20 cm^-3 with phi_b <= 0.80 eV (3.553096e-07). THE WINDOW CLOSES at 0.8320 eV on the selected silicon line and at 0.9206 eV on the SiC line, each located to a ten-meV step. The silicon window edge moves 0.521 eV between 1e19 and 8e19 cm^-3, about 0.57 eV per decade of activated doping, so the tier-1 ceiling is 0.25 eV at 1e19, 0.35 at 2e19, 0.55 at 5e19 and 0.70 at 8e19 cm^-3. WHAT DECIDES THE SELECTION IS NOT THE PUBLISHED INTERVAL. The engine's interval is a genuine three-rung energy-grid ladder -- [3.2248086e-07, 3.2247834e-07, 3.2247770e-07] ohm cm^2 at the selected point, a relative half-width of 4.8903e-06, monotone, non-degenerate, and responsive to its own knob over two decades (4.0912e-05 at 401 energy points to 3.1484e-07 at 4801, with rho_c unchanged to six figures). IT IS FIVE ORDERS OF MAGNITUDE NARROWER THAN THE DECISION. The engine's own exclusions state that NO GATE CONSTRAINS THE ABSOLUTE SCALE OF E_00, i.e. of the tunnelling mass, and that a 30 % error there is worth roughly a factor 8 in rho_c; its reviewer confirmed a 1.3x mutation of E_00 passing 16 of 16 applicable gates with the verdict `supported`. MEASURED HERE ON THE DESIGN SURFACE rather than asserted: a +30 % move in the silicon tunnelling mass is a factor 2.096 at the selected point and a factor 5.27 across the full band at the tie point, and it moves the window edge from 0.8320 to 0.7403 eV at 8e19 cm^-3 and from 0.6452 to 0.5775 eV at 5e19 -- a band 0.06 to 0.18 eV wide, comparable to the spread between the silicide barrier heights a process engineer chooses between, and 0.27 eV wide on 4H-SiC, whose tunnelling mass the engine calls the least certain entry in its shelf. THE PASS RULE WAS THEREFORE TIGHTENED BEFORE ANYTHING WAS SELECTED: a metallisation is selected only if it clears the target at the shelf mass AND at the shelf mass raised 30 %. Five candidates that clear only at the shelf mass are PUBLISHED AS TIES, not as passes. The most important is phi_b = 0.60 eV on 5e19 cm^-3 n-Si, the pairing most likely to be asked about: 6.154957e-07 ohm cm^2 at the shelf mass, 1.313232e-06 at +30 %, both `supported`, both with every applicable gate passing and escalation_required = False, and the engine offers the reader no warning that the narrow interval it publishes is a statement about a quadrature and not about the answer. TWO THINGS THE RUNS FOUND THAT WERE NOT EXPECTED. FIRST, THE ENGINE REFUSES THE DEEPEST-OHMIC CORNER OF ITS OWN DESIGN SPACE: the physical gate `the_contact_rectifies` demands a forward/reverse current ratio at or above one, and a genuinely ohmic contact does not rectify -- n-Si at 1e20 cm^-3 and phi_b = 0.30 eV gives rho_c = 7.809491e-09 ohm cm^2, the best contact anywhere in the grid, with a ratio of 0.709491 and the verdict `contradicted`. 30 of 329 runs are refused this way and all 30 are in the low-barrier heavily-doped corner, so the region the engine will certify shrinks exactly as the contact gets better; the caller's rectification_test_voltage_V knob cannot rescue them, because the ratio approaches one FROM BELOW as the bias falls (0.9192 at the clamped 0.370 V down to 0.9529 at 0.01 V) and the threshold itself is not a caller parameter. The consequence is carried honestly: the minus-30 % mass branch at the selected doping is entirely refused, so the lower edge of the selected window's mass band is reported as NOT CERTIFIABLE rather than interpolated from records the engine declined to stand behind. SECOND, THE III-V HALF OF THE QUESTION IS WITHDRAWN: n-GaAs above 2e18 cm^-3 and n-In0.53Ga0.47As above 1e18 cm^-3 are refused out_of_scope on the heavy-degeneracy ceiling, because a 0.041-0.067 m0 density-of-states mass makes the bulk degenerate two decades below silicon, and every III-V doping a real low-barrier contact uses is outside the envelope -- n-4H-SiC was added in its place. ALSO MEASURED AND CARRIED INTO THE RISK FLAGS: the image-force convention is worth a factor 6.029 in rho_c and 0.212 eV of effective barrier at the selected point, so the study's barrier axis is the ZERO-FIELD barrier and not the quantity a measured I-V returns; ionised_donor_fraction is exactly 1.0 on 327 of 329 records, so the engine's donor-ionisation model is asserted rather than solved everywhere in the design space and its freeze-out gate verified nothing on any selected row; tunnelling_fraction_of_the_zero_bias_conductance is 1.000000 at every selected point, so the Richardson gate -- the only gate that sees the absolute prefactor, and which the engine's corrected exclusions say tests two spellings of that prefactor rather than the shelf number behind it -- runs on a probe with no physics in common with the design space; and the supply-function gate inherits the 1e-4 escape in _wire.reference_gate on all 274 supported records. NOTHING HERE IS COMPARED WITH A MEASUREMENT. The engine's reference gates confront the Richardson closed form, the Padovani-Stratton asymptote and analytic limits of its own quadratures -- its tunnelling-law gate was renamed after review from `yu_1970_...` to `padovani_stratton_...` precisely so that no reader of a roll-up records a measurement that was never made -- and this lane holds no measured rho_c to confront. The ties cannot be broken from inside this engine: E_00 is DEFINED by the tunnelling mass, both Padovani-Stratton references and the depletion-field identity read the same shelf entry, and a measurement is what breaks them. As an unplanned bonus, 26 requests were run twice across different legs and every one returned an identical result_sha256.",
+   "scientific_solvers": [
+    "schottky_contact_transport: the bulk Fermi level from the normalised Fermi-Dirac integral F_{1/2} against Pearson-Bardeen-narrowed donor ionisation, the depletion-approximation parabolic barrier, the closed-form WKB action through it, and the transverse-momentum-integrated Tsu-Esaki integral, reported as 1/(dJ/dV) at zero bias in ohm cm^2. 329 runs: the design axes supplied on the primary grid are barrier_height_eV, donor_density_cm3 and temperature_K and nothing else, so request.supplied has exactly three keys there and that is what each evidence item's application_input_bindings records",
+    "the same engine's `tunnelling_mass_override` parameter, used as the study's second axis rather than left at its default. It is the caller-facing form of the hole the engine's own exclusions name -- 'The override exists precisely so the reader owns it' -- and moving it +/-30 % over the whole design surface is what separates the selected metallisations from the published ties",
+    "the same engine's `energy_grid_points` knob, swept 401 to 4801 at the selected point to establish that the published three-rung ladder is a real convergence measurement (two decades of response) and not a declared bar",
+    "the same engine's `image_force_code` branch, run on and off at the selected point to price the barrier-height convention at a factor 6.029",
+    "the engine's own published secondaries, read rather than re-derived: rho_c_sensitivity_to_barrier_height_factor, tunnelling_fraction_of_the_zero_bias_conductance, E00_over_kT, rectification_ratio, depletion_width_nm, peak_electric_field_V_per_cm and barrier_height_used_eV, which is what makes the image-force and mass levers measurable without touching the worker",
+    "no second engine. `devsim_moscap` and `devsim_fet` have no metal/semiconductor junction and no tunnelling integral, so there is no independent solver in this lane that computes rho_c; the independent_validation evidence is therefore a different REGIME of the same engine (temperature, grid, convention) and is labelled as such rather than presented as a second opinion"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_metallisation.py"
+     ],
+     "timeout_seconds": 600
+    }
+   ],
+   "claim_boundary": "TWO OHMIC-WINDOW CEILINGS and a located window edge, both in silico, both at 300 K, both on the engine's own shelf constants, and neither compared with any measurement. SELECTED: n-Si at 8e19 cm^-3 activated donors with a zero-field barrier at or below 0.70 eV (rho_c = 3.22e-07 ohm cm^2 at the shelf tunnelling mass, 6.76e-07 at the shelf mass raised 30 %, against a declared 1.0e-6 target), and n-4H-SiC at 1e20 cm^-3 with a barrier at or below 0.80 eV. The silicon window closes at 0.8320 eV at the shelf mass and at 0.7403 eV if the tunnelling mass is 30 % heavier. NOT CLAIMED: any named metal -- there is no barrier-height model in this engine, so a metallisation here is a barrier height and nothing else; any measured rho_c -- no experimental datum enters this study at any point and the engine's own reference gates confront closed forms and analytic limits of itself; any III-V contact -- both shelf III-Vs are refused out_of_scope at every useful doping and that half of the question is withdrawn; anything above 1e20 cm^-3 in silicon; anything about interface states, an interfacial oxide, barrier patchiness or spreading resistance; and any full I-V, ideality factor or anneal recipe. FIVE METALLISATIONS ARE PUBLISHED AS TIES rather than selected, including the 0.60 eV on 5e19 cm^-3 pairing that is the most likely thing to be asked, because a 30 % move in a shelf constant that NO GATE IN THIS ENGINE CONSTRAINS flips them from pass to fail. The published interval is the energy-grid discretization ladder and is five orders narrower than that decision; it is reported as the interval because it is the interval the engine measures, not because it is the bar."
+  },
+  {
+   "id": "core_shell_plasmon_tuning",
+   "title": "Which core radius, shell thickness and material pair put a core-shell nanosphere's extinction maximum on the 808 nm photothermal laser line in water, and how far each material pair can be tuned at all",
+   "decision_status": "design_selected",
+   "decision_summary": "THREE GEOMETRIES ARE SELECTED, and the choice that makes them a design is core radius against shell thickness. A photothermal colloid has to put its extinction maximum on the laser line it will be driven with; the 808 nm CW diode line was declared as the target BEFORE any candidate was ranked, and the shell thickness that lands on it was then solved by bisection against the engine's OWN published interval -- |peak - 808.0| <= that run's half_width, the joint wavelength-grid and multipole-order truncation ladder widened onto the engine's grid-free Brent maximum. Fourteen on-target geometries were solved and published in outputs/target_locus.csv; seven clear the 5 nm shell floor the engine's own exclusions demand (below roughly 5 nm of metal a local bulk permittivity is the wrong model and the engine will still return a confident number); and the non-dominated frontier of absorbed fraction against absorption cross section is THREE: silica core 70 nm with a 5.9904 nm gold shell (peak 807.9999033 nm, absorbed fraction 0.6471, C_abs 39899 nm^2), silica core 80 nm with a 7.1674 nm gold shell (807.9999967 nm, 0.5408, 43359 nm^2), and silica core 80 nm with a 5.5602 nm SILVER shell (807.9999464 nm, 0.4795, 43726 nm^2 -- the largest absorption cross section anywhere on the locus). Photothermal heating is the ABSORBED power, so the ranking is 1 - scattering_albedo_at_peak with the absorption cross section beside it, and the two run in opposite directions with size, which is why the answer is a frontier and not a winner. THE ARCHITECTURE ITSELF IS A RESULT: all six two-material pairs buildable from the engine's three material codes were mapped over a declared 17 x 11 geometry grid, 1122 runs, and only the two dielectric-core/metal-shell pairs reach 808 nm at all -- silica/gold spans 529.39 to 1295.35 nm and silica/silver 425.19 to 1314.86 nm, while gold/silica tops out at 697.33 nm (110.67 nm short), silver/gold at 632.17 nm (175.83 short), gold/silver at 583.18 nm (224.82 short) and silver/silica at 489.20 nm (318.80 short). Those four shortfalls are 56214, 80006, 110108 and 431674 times the red-edge runs' own published half-widths, so the metal-core exclusion is not a close call. THE INTERVAL IS NOT WHAT LIMITS THIS DESIGN AND THE STUDY SAYS SO IN THE SAME BREATH AS THE SELECTION: every selected candidate sits on 808.0 nm to better than 1.3e-03 nm, and the geometry sensitivity measured on this study's own records is four to five orders of magnitude larger -- +1 nm of shell moves the maximum by -26.95 to -42.72 nm and -1 nm by +34.87 to +58.45 nm, which is 26000 to 86000 half-widths, while +2 nm of core diameter moves it 7.6 to 9.2 nm. No synthesis controls a shell to the 0.00005 nm that would make the numerical interval binding, so THE PRODUCT IS THE LOCUS AND ITS SLOPE, to be re-tuned against a UV-vis measurement; neighbouring cores on the locus are a published TIE in wavelength and are separated only by the ranking quantity, which doubling the wavelength grid moves by under 1e-3 relative against a 0.106 gap. WHAT THE ENGINE DOES NOT MEASURE IS STATED RATHER THAN SMOOTHED OVER: the Rakic permittivity is bulk metal, the selected shells are thinner than the electron mean free path, and surface scattering shifts and broadens a real nanoshell by tens of nanometres -- three to four orders above the published interval, and no gate in the engine constrains the twelve shelved Drude-Lorentz coefficients. THE LOCUS ENDS AT A 100 nm CORE FOR A REASON THAT IS THE ENGINE WORKING: the bisection also converges at 120, 140, 160, 180 and 200 nm cores, and those runs come back out_of_scope on `the_published_maximum_is_the_only_one_in_the_window` because a second local maximum of Q_ext reaches a quarter of the global maximum and 'the resonance' stops being one number. They are kept in results/F_boundary/ rather than deleted. AND ONE FINDING IS ABOUT THE LANE, NOT THE PARTICLE: every record here carries three physlite warnings and escalation_required = true, because the Tier -1 screen reads a Mie EFFICIENCY (a cross section over the geometric cross section, 11.68 on the selected gold candidate) as a thermodynamic efficiency bounded by one. That is a naming collision, it fires on the engine's own reference geometry too, and it is reported here rather than silenced because a flag that fires on every clean run trains its reader to dismiss it.",
+   "scientific_solvers": [
+    "mie_coated_sphere: the exact Aden-Kerker coated-sphere series (Bohren & Huffman eq. 8.2) on scipy Bessel functions with the Rakic Drude-Lorentz permittivity on the shelf. 50 records in results/, every one verified against contract.verify; the published observable is the extinction peak wavelength and the ranking reads its `*_at_peak` secondaries, which in the shipped build are the series re-evaluated at the published peak rather than the grid-maximum column its reviewer found mislabelled in an earlier build",
+    "the engine's own four closed-form self-checks, re-run inside this study on its registered reference geometries: homogeneous collapse onto an independently coded one-layer Mie series (1.144e-16), Q_sca recomputed as the Gauss-Legendre angular integral of |S1|^2 + |S2|^2 (3.763e-16), the lossless optical theorem (1.420e-13) and convergence onto the coated-sphere dipole closed form (0.0231 nm peak gap). This leg is labelled independent_validation and is NOT the design",
+    "a bisection on shell thickness that solves the engine's published observable onto the declared 808.0 nm target to inside each run's own half_width -- the study's only numerical machinery of its own, and it adds no physics",
+    "the engine's own envelope gates as the boundary of the answer rather than as decoration: `the_published_maximum_is_the_only_one_in_the_window` is what ends the on-target locus at a 100 nm core, and `resonance_is_interior_to_the_scan_window` and `extinction_linewidth_is_contained_in_the_scan_window` are what bound the tuning ranges"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_plasmon_tuning.py"
+     ],
+     "timeout_seconds": 600
+    }
+   ],
+   "claim_boundary": "A GEOMETRY-TO-PEAK MAP of the exact Aden-Kerker coated-sphere series, and a three-member frontier of (core diameter, shell thickness, material pair) that the series puts on 808.0 nm in water. No measured spectrum is predicted: the published interval is the series' truncation error, sub-picometre, while the engine's own exclusions put its model error three to four orders of magnitude higher because the permittivity is bulk metal and the selected shells are thinner than the electron mean free path. The geometry sensitivity measured here -- 27 to 58 nm of peak per nanometre of shell -- is what a synthesis will meet, so the deliverable is the locus and its slope, to be re-tuned against UV-vis. One particle in an unbounded non-absorbing host: no ensemble, no aggregation, no substrate, no concentration, no eccentric or incomplete shell, no roughness, no quantum size effect. No photothermal conversion efficiency, no temperature rise, no dose, no synthesis route and no stability claim."
+  },
+  {
+   "id": "oxide_layer_impedance_discrimination",
+   "title": "Which single impedance frequency, and at which declared electrode condition, tells an oxide-dominated electrode from a charge-transfer-dominated one when the two have the same dc polarisation resistance",
+   "decision_status": "design_selected",
+   "decision_summary": "ONE MEASUREMENT SETTING IS SELECTED: read the real part of the impedance at 1.0 Hz, on an electrode whose bare-area fraction is DECLARED at or below 0.02. A cell that reads 31 kohm of polarisation resistance at an oxide-covered electrode is equally consistent with a passivating film carrying that resistance and with a sluggish faradaic reaction carrying it, and the two call for opposite interventions. The two candidates were therefore built DC-MATCHED -- an intact film (R_ox 40 kohm, R_ct 2.2 kohm) against a leaky film with a slow reaction (R_ox 4 kohm, R_ct 27.04 kohm), with R_s, C_ox, Q, alpha and the bare-area fraction held identical and the second's R_ct solved so that both closed-form dc real impedances are 30958.6666 ohm to 2.4e-9 relative. A dc or polarisation-resistance reading therefore separates them by exactly zero, and the choice of frequency is the whole content of the selection. Ranked over 235 supported forward runs (of 236; the one contradicted run is named in risk_flags) on S(f) = |dRe Z| / (sum of the two half-widths), where each half-width is THE ENGINE'S OWN measured sensitivity interval -- the envelope of Re Z over the elements its SVD identifiability analysis places above a 0.25 relative standard error at 1 % assumed noise, each perturbed by the declared 5 % element tolerance -- the decade grid from 0.01 Hz to 100 kHz and a 0.1-decade refinement both put the maximum at 1.0 Hz: 23939.7 ohm of separation against a 446.12 ohm half-width on the film electrode (1.511 % of 29516.15 ohm) and 0.0012 ohm on the faradaic one, i.e. 53.66 half-widths, with the LOW end of one interval still 23499.8 ohm above the HIGH end of the other. THE DELIVERABLE IS A BAND, NOT A POINT: every frequency from 0.5 to 1.585 Hz keeps at least 90 % of that margin, so a lock-in need only be set within a factor of 3.2. WHERE IT DOES NOT WORK IS PUBLISHED AS A TIE RATHER THAN AS A SMALL MARGIN: S crosses 1 between 16 kHz (1.016) and 20 kHz (0.839), and at 31.6 kHz the separation is 0.13 ohm against a combined half-width of 0.24 ohm with the two intervals overlapping outright -- above 20 kHz these two mechanisms are not separable by this measurement. The kilohertz region is the trap: the oxide corner sits at 497 Hz and looks like the obvious place to interrogate a film, but at 1 kHz both electrodes have fallen to within a few hundred ohm of R_s and the separation is 54 ohm. ACROSS THE ELECTRODE-CONDITION TIER 1 Hz is the best decade-grid frequency for every non-degenerate condition, S falling 184.5 (bare area 0.005), 53.7 (0.02), 26.8 (0.05), 15.9 (0.1), 7.5 (0.2, the engine's own soft ceiling for calling the electrode a film with defects), so the test survives the whole tier. bare_area_fraction = 0 LOOKS best at 26,203 half-widths and is excluded by pre-registration as an artefact: with the bare branch absent the fraction has an exactly zero Jacobian column, the pseudo-inverse gives it variance 0, it is ranked the most identifiable of the seven elements and never enters the perturbed set, so the interval collapses to 0.335 ohm -- a vanishing denominator, not a better electrode. THE MARGIN WAS SWEPT OVER THE INTERVAL KNOBS RATHER THAN QUOTED AT THEIR DEFAULTS: element tolerance 0.01 to 0.30 gives S from 268 to 7.9 (the dominant element changing from bare_area_fraction to R_ct), assumed noise 0.001 to 0.1 gives 52,497 to 24.7, so the smallest margin reachable through any declared setting is 7.9. THE SELECTION IS CONDITIONAL ON A DECLARED COVERAGE AND THE CONFOUND IS MEASURED, NOT WAVED AT: the film electrode's own 1 Hz reading runs from 41760 ohm at zero bare area to 4158 ohm at 0.4 and CROSSES the faradaic candidate's 5576 ohm at a bare-area fraction of 0.288, bracketed by archived records at 0.28 (5721.6 ohm) and 0.29 (5547.8 ohm) -- only 1.44x above the engine's own soft ceiling. No spectrum can close that gap, because the engine's exclusion measures f correlated with Q at -1.0000: the bare branch depends only on the product f*Q. TWO DEFECTS AN INDEPENDENT REVIEW OF THE ENGINE FOUND ARE CARRIED INTO THE RISK FLAGS BECAUSE THEY ARE THIS STUDY'S FOUNDATION, NOT FOOTNOTES. The published primary was UNGATED: reading the spectrum at f instead of 2*pi*f published 30766.21 ohm and scaling the extracted real part by 1.05 published 30991.96 ohm, each with all 17 worker and all 51 lane gates green and verdict supported. The published interval -- the denominator of every number above -- was ungated too: a flat primary +/- 1.5 % band passed everything, and the gate that was supposed to catch it was not merely weak but unfalsifiable. Both are now gated, to 1.2e-16 and 0.0 relative, and BOTH GATES ARE AGREEMENTS BETWEEN TWO ROUTES THROUGH THE SAME FILE: no measured impedance confronts either number, and since this study's observable is a DIFFERENCE of two such numbers, an extraction error common to both runs would cancel here and be invisible. What does carry the circuit algebra is the f = 1 collapse against an independently coded single-Randles closed form (3.39e-16) and the dc limit against the parallel-conductance closed form (2.4e-9), which is why the DC-matching rule is stated against the closed form. The Bazant-Thornton-Ajdari RC gate is NOT a third reference -- it is an exact algebraic identity given Nernst-Einstein and Debye-Huckel, and no electrolyte quantity enters the observable at all. AND NOTHING HERE HAS MEASURED A SPECTRUM: the engine is forward-only, both electrodes are declared circuits, and the claim has the form IF an electrode is one of these two circuits THEN 1 Hz separates them. The negative control is kept in the evidence: non_passive_control = 1 at the selected setting returns `contradicted` with `kramers_kronig_consistent` failed at 3.983 % against a 1 % tolerance, while the selected passive run measures 0.000516 % -- and on that control the passivity and non-inductive gates both PASS, so the causality screen is the only thing that catches it.",
+   "scientific_solvers": [
+    "oxide_stack_eis: the forward impedance of the nested Rs + (Rox||Cox) + (Rct||CPE) stack with a bare-area fraction, evaluated in closed form at the declared frequency, screened for Kramers-Kronig consistency and analysed for parameter identifiability by SVD. 236 runs, every one of them archived; 235 supported and 1 the declared non-causal control, which is contradicted on purpose",
+    "the engine's own `sensitivity_interval`, used as the ranking denominator rather than as a caveat: the measured excursion envelope over the elements its identifiability analysis declares unidentifiable, swept over both of the knobs that set it (assumed_relative_noise, element_tolerance_relative) instead of taken at their defaults",
+    "the engine's own `dc_real_impedance_closed_form_ohm` secondary, used to construct the comparator pair: the second electrode's charge-transfer resistance was solved so that the closed-form dc real impedance is unchanged, which is what makes the selection a choice of frequency rather than a resistance reading",
+    "tools/verify_discrimination.py, which recomputes the ranking, the band, the tier, both knob ladders and the confound crossing from the archived records and was demonstrated failing on six mutations, including a record whose observable was altered with both its own hash and its evidence hash re-stamped"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_discrimination.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A MEASUREMENT SETTING -- one frequency and one declared electrode condition -- for telling an oxide-dominated electrode from a charge-transfer-dominated one when the two have the same dc polarisation resistance, ranked in units of the engine's own sensitivity interval over 235 supported forward runs (of 236; the one contradicted run is named in risk_flags). NO SPECTRUM WAS MEASURED OR FITTED: the engine is forward-only, both electrodes are declared circuits, and no element value here is an estimate of anything real. The uncertainty is a sensitivity to a declared 5 % element tolerance on the elements the engine's own SVD analysis measures as unidentifiable -- not a confidence interval, not instrument noise, and not a statement that the topology is right for any electrode. The discrimination is CONDITIONAL on a declared bare-area fraction: at 0.288 an intact film reads the same selected number as the faradaic alternative, and no spectrum can determine that fraction because it enters only as the product f*Q. Above 20 kHz the study publishes a TIE rather than a selection. No diffusion impedance, no dc bias, no temperature dependence of any element, no pore geometry, no corrosion rate, no film thickness and no coverage measurement."
+  },
+  {
+   "id": "alloy_phase_competition_margin",
+   "title": "Which binary composition to cast as a single-phase disordered solid solution, chosen on the signed 0 K competing-phase margin of eleven nominated compositions against the convex hull of everything each one competes with",
+   "decision_status": "design_selected",
+   "decision_summary": "ONE COMPOSITION IS SELECTED: Cu-25 at.% Ni, as a disordered fcc substitutional solid solution, at a competing-phase margin of +7.322 meV/atom above the convex hull of its own competing phases. Eleven compositions were nominated across the three fcc-parent systems the engine declares and both elements were required at 25 at.% or more -- a solid-solution alloy, not a dilute doping. The ranking is the engine's signed margin, lowest first, because that margin IS the 0 K driving force toward decomposing or ordering into something else. NOTHING IN THE CANDIDATE SET SITS BELOW ITS HULL: every margin is positive, which is the expected answer at 0 K and is why the selection is the least-penalised composition and not a discovery of a stable random alloy. THE SELECTION IS RESOLVED BY THE ENGINE'S OWN MEASURED INTERVAL AND BY NOTHING ELSE: the separation to the runner-up (Cu-37.5 at.% Ni, +16.603) is 9.281 meV/atom against a combined seed half-width of 1.028 meV/atom, 9.0x. THE THREE-SEED INTERVAL WAS THEN SHOWN TO BE A FLOOR RATHER THAN A MEASURE: an independent triple of Monte Carlo seeds on the selected composition returned +8.475 meV/atom, 1.153 away from the first triple and 9x its own published half-width of 0.124, so this study publishes the SIX-SEED envelope 7.157..10.138 and the selection survives it -- the envelope's high edge still sits 5.86 meV/atom below the runner-up's own interval. DOUBLING THE CELL from 16 to 32 sites moves the selected margin by 0.98 meV/atom (13 %), 9x smaller than the separation. WHAT IS PUBLISHED AS A TIE IS PUBLISHED AS A TIE: Ni-75 at.% Al and Ti-25 at.% Al differ by 3.26 meV/atom against a combined half-width of 12.07 and are not ordered against each other, and the one adjacent pair the second potential REVERSES (Cu-50 at.% Ni against Cu-75 at.% Ni, separated by only 1.18x their combined interval) is published as unresolved rather than ranked. THE AGREEMENT THAT MATTERS IS AT THE TOP AND IT HOLDS: SevenNet 7net-0, evaluated as a single point on the UMA geometries, also places Cu-25 at.% Ni lowest (+15.682 against +18.225 for the runner-up), even though its absolute discrepancy on that candidate is 8.36 meV/atom -- comparable to the separation, which is why the ranking and not the absolute value is what this study claims. THE ALUMINIDES ARE REJECTED BY AN ORDER OF MAGNITUDE, correctly and without being told: equiatomic Ni-Al as a random solid solution sits +243.340 meV/atom above its hull because B2 NiAl is what that composition forms, and that number is the engine's reference case, reproduced here to 1.2e-04 meV/atom of the value its independent reviewer recomputed from a from-scratch convex envelope. BEFORE ANY CANDIDATE WAS RANKED, THE DEFECT THAT WOULD HAVE MADE THE RANKING MEANINGLESS WAS CHECKED: the engine's reviewer found that its sign-agreement gate had no dead band and flipped the lane verdict between `supported` and `inconclusive` on byte-identical input. It is fixed, and this study re-ran that exact case twice -- both runs return `supported` with +5.9604645663569045e-05 meV/atom, identical to every digit, with the sign gate reporting not_applicable inside its dead band instead of grading float noise. Both records are kept and the pair is re-checked by this study's verification, so a regression in that gate fails the study rather than silently reordering its candidates. WHAT THE SELECTED NUMBER IS NOT CONFRONTED WITH IS ANY MEASUREMENT: Cu-Ni has no published prototype band in the engine's table, its calorimetric solid-solution band is only read within composition_tolerance of equiatomic, and at x_Ni = 0.25 that gate reports not_applicable. The nearest external check in the study is the equiatomic run, +0.0260 eV/atom inside a band of +0.01..+0.15 -- a different composition. AND THE WINDOW DOES SOME OF THE WORK: the Cu-Ni margin falls monotonically toward the Cu-rich end over the sampled grid, so the 25 at.% floor is what stops the selection running to a dilute alloy. What the records decide, and a window cannot fake, is the choice between the two edges: Cu-rich beats Ni-rich by 19.7 meV/atom against a combined half-width of 0.39.",
+   "scientific_solvers": [
+    "alloy_formation_hull: elemental references and declared ordered prototypes (B2, L1_0, L1_2 at A3B and AB3) relaxed in positions and cell on the UMA-S-1p1 `omat` head, a pymatgen PhaseDiagram over PDEntry cell totals as the prototype hull, and the nominated composition realised as a quasirandom solid solution by a from-scratch Metropolis search on the squared Warren-Cowley short-range-order parameters of the first two neighbour shells -- scored against that hull from OUTSIDE it. 15 records, all `supported`",
+    "SevenNet 7net-0 inside the same engine, as a single-point second opinion on the geometries UMA relaxed: it supplies the sign-agreement gate and the model-discrepancy secondary, and it is what makes the ranking's stability under a change of potential a measurement rather than a hope",
+    "the engine's own replicate ladder over Monte Carlo seeds, which is the only interval this study quotes, plus an independent second triple of seeds and a 32-site cell run by this study to test what that interval covers",
+    "a from-scratch brute-force convex lower envelope written in tools/verify_alloy_margin.py -- no pymatgen, no shared code with the engine -- which rebuilds the hull every published margin is measured against from the prototype energies in the same record"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_alloy_margin.py"
+     ],
+     "timeout_seconds": 600
+    }
+   ],
+   "claim_boundary": "ONE COMPOSITION, chosen among eleven on the signed 0 K competing-phase margin of a quasirandom fcc solid solution against a PROTOTYPE hull, on the UMA-S-1p1 `omat` head with SevenNet 7net-0 as a single-point second opinion. No temperature, no entropy in the observable, no solvus, no miscibility-gap boundary, no kinetics, no processing route, no defect or grain structure, no mechanical or corrosion property. The hull is the declared prototype set only and is knowingly missing real phases in both aluminide systems, which makes those margins FLOORS. Magnetism is nowhere: Fe-Cr was refused by the engine as magnetically unstated and nickel's own ferromagnetism is unrepresented in the selected composition. No experimental value is reproduced anywhere in this study except the equiatomic Cu-Ni mixing enthalpy, and the selected composition is not that one."
+  },
+  {
+   "id": "solvent_selection_for_dissolution",
+   "title": "Which solvent dissolves linear HDPE at 5 vol% in an open ambient-pressure vessel: one dope solvent selected from sixteen shelf liquids and five mixtures, a temperature ranking published as a TIE because the engine's own interval does not support it, and thirteen candidates the engine refuses",
+   "decision_status": "design_selected",
+   "decision_summary": "DECALIN IS SELECTED, and the reason it wins is not the reason a first look would give. A 5 vol% linear-HDPE dope has to be made in an open, refluxing, AMBIENT-PRESSURE vessel -- the gel-spinning / high-temperature-dissolution setup rather than an autoclave. All sixteen solvents on this engine's own shelf and five pre-registered hydrocarbon mixtures were run at one fixed state (phi2 = 0.05, Xc = 0.70, lamella 25 nm, f_H = 0.5, chi_uncertainty = 0.05) with ONE chi declaration rule applied identically to all 21 -- Hansen's regular-solution form at prefactor 1.0 on the worker's own shelf deltas, recomputed from that shelf by the registered verification command so that no candidate's chi can have been tuned. THE ENGINE REFUSES 13 OF THE 21: water out_of_scope (no boundary inside the declared 200-800 K range at chi = 4.0994), and twelve contradicted on the Flory-Huggins spinodal -- melting the crystal is necessary and not sufficient, because above the spinodal the amorphous phase the crystal melts into is itself unstable and what you get is two liquids rather than a solution. Eight candidates return supported boundaries between 374.8740 and 386.0063 K, all of them under the lamellar melting point 404.4121 K, which is a structural ceiling: the boundary equals Tm_c at zero diluent, so the declared 423.15 K process ceiling of the rig CANNOT bind and says so rather than appearing to have been cleared. THE BINDING CONSTRAINT IS THE SOLVENT'S OWN BOILING POINT, which is this study's declared handbook datum and not engine output. Two mixtures (50/50 toluene/n-hexane at 382.6075 K, 50/50 decalin/n-hexane at 386.0063 K) have boundaries 40.7 and 44.1 K ABOVE their own lower boiling point and are out. Of the six that clear it, only decalin clears it by more than the upper end of the engine's OWN declared 20-40 K gap between a boundary at which dissolution is thermodynamically allowed and a temperature at which a real pellet actually goes into solution: headroom 80.441 K, against 30.849 K for p-xylene and 30.011 K for 50/50 decalin/p-xylene (both CONDITIONAL, the gap straddles them) and 8.926, 7.080 and 4.676 K for toluene, 70/30 toluene/p-xylene and 50/50 decalin/toluene. THOSE LAST THREE ARE THE THREE LOWEST BOUNDARIES IN THE WHOLE SCREEN, so the statistic this study pre-registered -- lowest boundary -- selects toluene, whose 8.93 K of headroom is inside a gap the engine says is 20-40 K. The ranking statistic was therefore changed to headroom AFTER the screen and that is declared in PREREGISTERED.json rather than tidied away; the admission rule did not move and toluene is still listed with its number intact. THE TEMPERATURE RANKING IS PUBLISHED AS A TIE, because the engine's own measured interval does not support it: the six ambient-admissible boundaries span 6.8852 K against chi-sensitivity half-widths of 1.3376-1.8657 K, single-linkage clustering of those bands returns ONE cluster containing all six with no tier boundary anywhere, 8 of the 15 pairs are not separated, and the three at the top of the headroom ranking -- decalin, p-xylene, 50/50 decalin/p-xylene -- are mutually tied at 1.1085, 0.2699 and 0.8386 K apart. The selection therefore rests on headroom, where decalin leads by 49.591 K, about 27x the largest half-width in the set, and on 13 refusals. TWO STATE VARIABLES NO GATE IN THIS ENGINE CONSTRAINS WERE MEASURED RATHER THAN ASSUMED SMALL: the basal fold surface energy over its honest published range 63-117 mJ/m^2 moves the decalin boundary 5.3885 K and the declared lamella thickness over 17.5-32.5 nm moves it 5.9234 K -- EACH LARGER THAN THE INTERVAL THE ENGINE PUBLISHES -- so any absolute boundary from this study is worth about +-6 K and not +-1.3 K. Both are COMMON-MODE and that is what licenses the ranking: repeated on toluene and p-xylene, the decalin-minus-toluene gap moves only 0.2314 K across the sigma_e range and 0.2536 K across the thickness range while each boundary moves ~5.5 K. Crystallinity 0.60->0.80 is worth -0.1222 K and phi2 0.02->0.10 is worth 0.3155 K at this dilution, which is a result about 5 vol% and does not generalise to a concentrated dope. CHI IS DECLARED AND NOT PREDICTED, and this study does not blur it: the engine computes no activity coefficient, so the ORDERING of the solvents is the Hansen rule's ordering carried through a melting-point-depression criterion, and what the engine contributes that the rule cannot is the crystal that has to melt, the spinodal refusal, the interval and the common-mode structure. THE RULE'S OWN FAILURE IS PUBLISHED: it declares chi = 1.0319 for HDPE/1,2-dichlorobenzene and 1.0308 for HDPE/cyclohexanone and the engine then refuses both, yet o-dichlorobenzene is a solvent the polyolefin literature routinely dissolves polyethylene in at high temperature -- Hansen's quarter-weighted polar and hydrogen-bonding axes supply 83 % of o-DCB's (dDelta)^2 against a purely dispersive polymer. The selected set is therefore a SUBSET and not a completion. The three solvents the rule kept are the three that literature uses, which is a sanity signal and NOT a validation: nothing in this study is compared with a measurement. The tightest reference leg is the engine's Flory-plot inversion at chi_enthalpic_fraction = 0, which recovers the shelf's PUBLISHED heat of fusion 4110 J/mol as 4109.999999999946 J/mol (1.31e-14 relative) on decalin and 4109.999999999973 on toluene -- and that leg is blind to the Gibbs-Thomson melting point by construction, because it fits (1/Tm - 1/Tm_c)/phi1 and an error in Tm_c divides out to first order. Finally, the engine's builder claimed one mutation survived its battery and an independent review measured FOUR survivors, one of them a dropped rho_c that is EXACTLY ZERO on HDPE because HDPE's rho_c is 1.000 -- the polymer this study uses -- so on this study's own polymer that factor is untestable rather than tested, and the risk flags say so instead of repeating the claim.",
+   "scientific_solvers": [
+    "polymer_solvent_miscibility: Flory's melting-point-depression criterion 1/T - 1/Tm_c = (R Vu/(dH_u V1))(phi1_eff - chi_mix(T) phi1_eff^2) with a Gibbs-Thomson lamellar Tm_c, an amorphous-phase enrichment phi1_eff = phi1/(phi1 + (1-Xc) phi2) and the single-liquid (Scott) mixing rule; solved in closed form and confronted in every run with an own-written bisection ladder and scipy.optimize.brentq. 37 records, all passing contract.verify, 24 supported",
+    "its Flory-Huggins spinodal chi_s = 0.5(1/phi1_eff + 1/(m phi2_eff)), which is what refuses 12 of the 21 candidates: melting is necessary and not sufficient. It is a SPINODAL and not a binodal, so the refusal is reliable and the pass is the weaker direction",
+    "its published sensitivity_interval -- the boundary re-solved twice more with both polymer-solvent chi values shifted coherently by the declared 0.05 -- which is the measured interval this study's tie is decided on, and NOT a discretization interval: the bisection ladder reproduces the closed form to ~5e-11 K and brentq to 0.0 K exactly",
+    "its independent Hansen regular-solution chi leg, run at prefactor 0.6 against a declaration rule at 1.0 so that the two differ by one documented modelling choice. IN THIS STUDY THAT IS A PREFACTOR SPREAD AND NOT TWO INDEPENDENT CHI MODELS, because both routes share the same Hansen quadratic form, and the study says so wherever it quotes it",
+    "its Flory-plot inversion at chi_enthalpic_fraction = 0, where the plot is exactly linear and the shelf's published heat of fusion 4110 J/mol comes back to 1.3e-14 relative -- the one leg in this engine that reaches a handbook number rather than a limit of its own algebra, and blind to Tm_c by construction",
+    "the engine's own shelf, read directly by tools/verify_selection.py to recompute all 42 declared chi values from the pre-registered Hansen rule: the anti-tuning check, demonstrated to fail on a genuine re-run whose chi was adjusted for one candidate",
+    "Hansen solubility parameters and normal boiling points as DECLARED inputs, not solver output: the chi declaration rule and the ambient-pressure ceiling are this study's, imposed on the engine's number, and the engine knows nothing about either"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_selection.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A RANKED SOLVENT SHORTLIST FOR ONE POLYMER AT ONE COMPOSITION, plus an explicit refused list with the reason for each refusal. CHI IS DECLARED, NOT PREDICTED -- that is the engine's honest position and this study does not blur it: every chi comes from one Hansen regular-solution rule applied identically to all 21 candidates, the engine computes no activity coefficient, and the ordering of the solvents is that rule's ordering carried through a melting-point-depression criterion. No solvent is claimed to be a good solvent for polyethylene on any evidence generated here. NO MEASURED DISSOLUTION OR MELTING-POINT-DEPRESSION DATA IS CONFRONTED ANYWHERE: the tightest reference leg recovers the shelf's own published heat of fusion from the shelf's own row, and the agreement of the selected set with what the polyolefin literature uses is a sanity signal, not a validation. EQUILIBRIUM THERMODYNAMICS ONLY -- no dissolution rate, no induction time, no stirring, no swelling front -- and the engine's own declared 20-40 K gap between an allowed boundary and a temperature at which a pellet actually dissolves is carried as a RANGE, which is why p-xylene comes out conditional rather than in or out. THE ABSOLUTE NUMBERS ARE SOFTER THAN THE RANKING: the fold surface energy and the lamella thickness are ungated and each moves every boundary further than the published interval, though common-mode, so a single boundary quoted from here carries roughly +-6 K and not the +-1.3 K the record's own interval states. THE SELECTION IS NOT A COMPLETION: the declaration rule refuses 1,2-dichlorobenzene, which the polyolefin literature dissolves polyethylene in, so admissible solvents may have been discarded before the engine saw them. Ambient-pressure boiling points are declared handbook data and no vapour-liquid equilibrium, composition drift, toxicity, flammability, cost or regulatory status enters this selection -- N-methyl-2-pyrrolidone is refused here on thermodynamics and would have been refused on REACH. The refusal is a SPINODAL and not a binodal, so 'admitted' means 'not spinodally unstable' rather than 'forms a stable solution'. One polymer (linear HDPE), one composition (5 vol%), one crystallinity, one lamella thickness: nothing here transfers to another polymer, to a concentrated dope, or to a solvent not on the engine's 16-row shelf."
+  },
+  {
+   "id": "stick_slip_connector_margin",
+   "title": "Which friction pair and which damping target keep a dry-friction clamp from juddering: the admissible (mu_k/mu_s, zeta) region for a declared force-drop-per-slip tolerance, the excluded and refused remainder, and the measured trade between the two knobs",
+   "decision_status": "design_selected",
+   "decision_summary": "ONE FRICTION-PAIR SPECIFICATION IS SELECTED AND NO DAMPING SPECIFICATION IS NEEDED, and the reason the second knob is not needed is the finding. A clamp, a bolted connector or a preload screw closed by a drive against dry friction does not let go smoothly: it sticks, releases, and each release drops the held force by a fraction of itself. `stick_slip_1dof` computes that fraction and confronts it with the quasi-static closed form r = 2 (1 - mu_k/mu_s) D(zeta) it derives itself. Run over a 15 x 7 grid -- friction ratio mu_k/mu_s from 0.30 to 0.98 against damping ratio zeta from 0.01 to 0.50, 105 cells, plus 24 more records in four supporting legs -- the admissible region for a declared judder tolerance of 0.05 per slip is MU_K/MU_S >= 0.98 AT EVERY DAMPING TARGET IN RANGE, worst case 0.039381 against the 0.05 bar, and for a tolerance of 0.10 it is MU_K/MU_S >= 0.95, worst case 0.098454. Both are ONE-KNOB specifications: the mount does not have to be held, specified or inspected, and that is worth more to a builder than the cell the damping-relaxed frontier would allow. THE TRADE BETWEEN THE TWO KNOBS IS WEAK AND THAT IS THE DECISION-RELEVANT RESULT. The whole damping lever -- zeta from 0.01 to 0.50, a 50-fold change and the entire recommended range -- is a factor 1.693 on the force drop, measured from the engine's own quasistatic_damping_factor secondary, and buys only 0.017598 of friction ratio at the tight tier (required ratio 0.974607 at zeta = 0.01 falling to 0.957009 at zeta = 0.50) and 0.035197 at the loose one (0.949215 to 0.914018, over the same zeta 0.01 -> 0.50 span). An earlier version of this sentence gave the loose-tier figure as 0.032; that is 0.0319, which is the tier-B relaxation over zeta 0.05 -> 0.50, a TEN-fold change, and it sat under a 50-fold label beside a tier-A sibling computed over the 50-fold span. It is withdrawn. decision.json now publishes both, under names that say which span each is. No damping WHATEVER can do better than a factor 2, because D(zeta) = (1 + exp(-pi zeta / sqrt(1 - zeta^2)))/2 is bounded below by one half. A juddering one-degree-of-freedom clamp is an interface-materials problem, not a mounting problem, and 89 of the 97 answered grid cells are excluded at the tight tier -- everything at mu_k/mu_s <= 0.95, including mu_k/mu_s = 0.90 at maximum damping. THE UNCERTAINTY IS THE ENGINE'S OWN AND IT IS TINY, WHICH IS WHY THE HONEST LIMIT IS NOT THE SOLVER. The published interval is the solve_ivp tolerance ladder at rtol 1e-6/1e-9/1e-12, two finest rungs, widened onto the computed closed form: half-width 1.5458e-06 on the ratio at the reference cell (1.667e-05 relative), which is 8.34e-07 in mu_k/mu_s, so a 1e-04 step in the friction ratio moves the answer by 120 half-widths and the selected specification clears its bar by 32,335 of them. No real dry-friction pair's ratio is known within four orders of magnitude of 8.34e-07, and this study measures no friction coefficient at all, so ANY candidate within ordinary coefficient scatter of the boundary is a tie in practice and is published as one: the binding uncertainty on this selection is the input, and the input is outside this engine. THE INTERVAL IS ONE-SIDED AND THE SELECTION RULE WAS PRE-REGISTERED AROUND IT. `high` is the closed form to the last bit and `low` is the lower integrator rung, so the whole width lies above the reported value -- by at least 210,591 times the width below it, measured across all 97 supported grid cells -- and `value +/- half_width` is a band that is half outside the interval. That is the engine reviewer's Problem 2, it is checked here rather than trusted, and it is worth EXACTLY ONE CELL: mu_k/mu_s = 0.91400 at zeta = 0.50 sits 1.49e-06 above the 0.10 bar with a half-width of 9.70e-06, so the symmetric reading would admit it and the correct low/high reading excludes it. Nobody should build to a 1.49e-06 margin and the study says so. WHAT THE INTEGRATOR CONTRIBUTED, STATED PLAINLY RATHER THAN OVERSTATED: the selection number IS the closed form, so the ranking and the boundary are algebra in it. The integration measures the SIGN and SIZE of the finite-drive correction -- always negative, at most 1.0086e-03 relative at the fastest admissible drive, Q = 1.70e-02 (record D_v3em05: 0.09262987711497077 against a closed form of 0.09272339465033791). An earlier version of this sentence said 5.05e-04, which is that record's relative HALF-WIDTH, exactly half the gap, because the interval is one-sided with low == value; it is withdrawn. That correction is what makes the closed form conservative rather than merely convenient; its envelope gates decide which cells can be answered at all, and they REFUSE SEVEN, all at mu_k/mu_s <= 0.40 with low damping, on `the_spring_stays_in_tension_until_the_mass_re_sticks`, so exactly the worst-juddering corner is unanswered rather than excluded; and its drive-rate ladder measures a convergence order of 1 and Richardson-extrapolates to the closed form, which is what establishes that the closed form is the q -> 0 limit and not a nearby formula. TWO CLAIMS WERE MEASURED INSTEAD OF ASSERTED. Leg C varies mu_static over a factor 8 at fixed ratio: the closed form is identical TO THE LAST BIT while the integrated value moves by 1.08e-05 and the quasi-static number scales exactly as 1/mu_static, so mu_k/mu_s really is the design axis and the absolute coefficients, the mass, the stiffness and the preload are a scale choice. Leg D varies the drive velocity over 300x: half-width / velocity is constant to 1 percent, so the interval is the quasi-static residual and not solver error, and the closed form does not move, so the selection is invariant to drive rate inside the engine's ceiling. ONE CELL CAME BACK INCONCLUSIVE AND IS PUBLISHED RATHER THAN DROPPED: mu_k/mu_s = 0.60 at zeta = 0.05 failed `the_tolerance_ladder_converged` on its monotone clause because at rtol 1e-12 the ladder has reached round-off (steps 7.1e-11 then 1.92e-10). The engine is right to refuse it; it is far outside both tiers and touches no admission decision. FINALLY, THE JUDDER TOLERANCES ARE DECLARED AND NOT DERIVED -- 0.05 and 0.10 were fixed before the first job ran and are choices -- and NO MATERIAL IS SELECTED. What is handed back is a required ratio, and a required mu_k/mu_s of 0.98 is a demanding specification: it says static and kinetic friction must agree within 2 percent, which is a far stronger requirement than either coefficient being large or small. Hitting it is tribology, outside this engine.",
+   "scientific_solvers": [
+    "stick_slip_1dof: a hybrid stick-slip integrator -- analytic stick phase, scipy.integrate.solve_ivp DOP853 slip phase with a terminal zero-velocity event, work integrals carried as ODE states -- on the nondimensional equation X'' = max(0, D - X) - mu_k/(mu_s - mu_k) - 2 zeta X', with a tension-only spring; 129 records, 118 supported, 10 out_of_scope, 1 inconclusive, 0 contradicted",
+    "the engine's own quasi-static closed form r = 2 (1 - mu_k/mu_s) D(zeta), derived in the worker's docstring from the damped-oscillator solution rather than quoted, and published on every record as the secondary closed_form_force_drop_ratio -- which is also the conservative end of every published interval and therefore the number this selection is made on",
+    "the engine's solve_ivp tolerance ladder at rtol 1e-6 / 1e-9 / 1e-12, two finest rungs published and widened onto that closed form: the only uncertainty statement in this study, and the one whose 8.34e-07 in mu_k/mu_s is shown to be four orders finer than knowledge of the input",
+    "the engine's second ladder, which halves the drive rate twice at the finest tolerance, measures the convergence order in the drive rate and Richardson-extrapolates to q = 0 -- the leg that licenses treating the closed form as the limit rather than as a plausible neighbour",
+    "the engine's four envelope gates, exercised on purpose: underdamped, mu_k < mu_s, spring-stays-in-tension and quasi-static-drive. Seven grid cells and three deliberate leg-E cases are refused by them, and those refusals are registered as negative controls rather than read as exclusions"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/analyse_margin.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A FRICTION-PAIR AND DAMPING SPECIFICATION for a single-degree-of-freedom dry-friction clamp at two declared judder tiers, plus the admissible frontier, the excluded region, the refused region and the measured trade between the two knobs. The selected numbers are the conservative end of the engine's own one-sided interval, which is the quasi-static closed form; the integration establishes that the finite-drive answer lies below it, by at most 1.0086e-03 relative at the fastest drive tested (the relative HALF-WIDTH there is 5.05e-04, half of that, because the interval is one-sided; an earlier version of this boundary quoted the half-width as the correction). NO MATERIAL IS SELECTED and no friction coefficient is measured, looked up or defended -- mu_k/mu_s is the design axis, and a required ratio of 0.98 or 0.95 is a specification handed back to tribology, not an answer from it. NO JUDDER TOLERANCE IS DERIVED: 0.05 and 0.10 are declared design bars, fixed before the first job ran. The model is one degree of freedom and one contact with a two-coefficient Coulomb law, a linear spring, linear viscous damping and a quasi-static drive: no rate-and-state friction, no velocity weakening, no Stribeck curve, no dwell-time dependence of mu_s, no contact compliance, no wear, no lubrication, no thermal softening, no normal-load modulation, no out-of-plane motion, no distribution over a rough interface, and NO STRUCTURAL FRICTIONAL INSTABILITY -- squeal, chatter and mode coupling need at least two coupled modes and this engine has one coordinate. Nothing here speaks to loosening, fatigue or wear life under repeated slip, and nothing here is validated against a measurement: the engine's model_validity block says experimental validation not performed, and the only confrontation any record contains is against a closed form the same engine derives. Seven of the 105 grid cells -- the lowest friction ratios at low damping, which is where the judder is worst -- are UNANSWERED rather than excluded, because the engine refuses them, and one more is inconclusive. At the admissible boundary the selection is limited by knowledge of the friction ratio, which is four orders of magnitude coarser than the engine's interval, so candidates within ordinary coefficient scatter of the boundary are a tie and are published as one."
+  },
+  {
+   "id": "slab_waveguide_thickness_window",
+   "title": "Which film thicknesses support the l = 0 TM branch of a hBN-like hyperbolic slab at 12.5 um, which of them have an index that is DETERMINED rather than merely returned, and the one thickness and grating period selected inside that window",
+   "decision_status": "design_selected",
+   "decision_summary": "ONE THICKNESS AND ONE GRATING PERIOD ARE SELECTED, and the window they sit in has both of its upper boundaries drawn by the engine rather than by a tolerance. The design variable of a hyperbolic slab waveguide is the film thickness: at 12.5 um on eps_in_plane = 4.9, eps_out_of_plane = -3.0 over eps_substrate = 2.1 the l = 0 TM volume-confined branch runs from N = 37.07 at 100 nm down to N = 2.02 at the fold, so thickness buys modal compression and costs launchability. SELECTED: 175 nm, tm_mode_effective_index = 21.116132134763248 +/- 1.2483e-07 (5.91e-09 relative), first-order grating period lambda0/N = 591.9645 nm, 49 gates passed, no escalation, and the independent finite-difference eigensolve -- the one leg of the engine's four that a dispersion-relation error cannot cancel out of -- Richardson-extrapolates to 3.61e-11 relative of it with a measured refinement ratio of 3.99997. It is the thinnest 25 nm ladder point whose WHOLE +/- 10 % thickness band stays launchable by a 500 nm grating: the engine's run at its thin end, 157.5 nm, gives a period of 532.2769 nm and at its thick end 651.8270 nm, so the coupler must cover 532-652 nm and clears the declared floor by 32.3 nm. THE UPPER EDGE OF THE WINDOW IS NOT THE FOLD, AND FINDING THAT OUT IS THE RESULT. The first pass took the window to 1148 nm, the last thickness the engine answers. The engine's own published interval says otherwise: above the closed-form pair onset at 730.028209291055 nm -- where the second, back-bent root of the SAME branch leaves the substrate light line, k_z(n_sub) d = phase_deficit(n_sub) -- branch l = 0 has TWO roots with the SAME node count, so neither the equation nor the field separates them and only the continuation from the analytic limit picks one. The engine reports that by widening the published interval onto the other member of the pair: 730 nm returns one root and a half-width of 5.65e-07 (1.22e-07 relative), 731 nm returns two and a half-width of 1.579 (34.3 % relative) with the root-tolerance ladder underneath it still 1.43e-07 wide. Two runs 1 nm apart, intervals six decades apart, and the closed-form onset between them. The 418 nm from 730 to 1148 nm is thickness where the engine returns a number and simultaneously says the number is not determined, so no design is placed there. THE FOLD IS THE EXISTENCE CEILING AND IT IS DRAWN BY REFUSAL: 1148 nm is answered at N = 2.0163783108094337 with continuation_steps = 400 and branch_scan_points = 6000 (CORRECTED from an earlier version of this entry, which said BOTH were required: re-measured all four ways, continuation_steps = 400 at the DEFAULT 600 scan points is ALSO supported, at 2.0163783108094346 +/- 0.050702637448453935, so only the step count is load-bearing. At 6000 scan points with the default 48 steps the request is inconclusive on the step guard, and so is the all-defaults run; the scan points move the value's sixteenth digit and the half-width's eighth and change no verdict. W08 pins both for digit reproducibility, W14 is the scan-only twin that shows the step count is the one that matters), while 1149 nm and 1200 nm come back out_of_scope on a_bound_tm_branch_exists_at_this_thickness with no value and no interval. THE TIE IN THE FOLD BAND IS PUBLISHED, NOT BROKEN: at 1000 nm the published half-width, 0.70701, is 1.32 times the entire index difference between 1000 nm and 1100 nm, and the two intervals overlap ([2.2498, 3.6638] against [2.0504, 2.7941]). Two candidate thicknesses 100 nm apart cannot be ranked against each other there and this study says so instead of picking one. INSIDE the window the same interval separates candidates completely: the selected point sits 8.5e+05 published half-widths above the runner-up and the closest-spaced pair on the ladder, 700 and 725 nm, is 6.2e+05 half-widths apart, so the ranking is not a preference. THE LOWER EDGE IS A DECLARED PROCESS CONSTRAINT AND IS LABELLED AS ONE: a hyperbolic slab has NO cutoff thickness -- k_z is real at every index and the branch survives to arbitrarily thin films -- so nothing in the engine refuses a thin slab. The floor is a 500 nm grating period (N <= 25), which the engine's own closed-form inversion places at 148.0170968 nm and the +/- 10 % rule lifts to 164.4634 nm; the runs at 148 nm (period 499.9418 nm, 58 pm short) and 150 nm (506.7455 nm) bracket the crossing, and the run at 144 nm (486.3402 nm) is what excludes every ladder point below 175 nm. The window's floor is published as a function of that declared period so a reader with another process re-reads it. AND THE DOMINANT UNCERTAINTY IS NOT THE SOLVER, WHICH WAS MEASURED RATHER THAN ASSERTED: +/- 5 % on eps_out_of_plane moves the index by -3.25 % / +3.17 % and the required period from 591.96 to 611.84 / 573.75 nm -- 5.5e+06 times the published half-width -- and moves the window itself to [159.16, 719.11] and [169.64, 740.23] nm. The selected 175 nm stays inside all three windows with margin, which is why it is selected rather than a thinner, more compressed point sitting on the floor. The permittivity, not the eigensolver, is what this design has to be re-run against.",
+   "scientific_solvers": [
+    "slab_mode_eigengate: the TM guided-mode dispersion of one uniaxial slab solved in its pole-free arctangent form k_z d = l pi + atan2(q_c, p) + atan2(q_s, p) by bisection on a physics-derived bracket, continued in thickness from the non-retarded analytic limit, with the branch label verified as the node count of the computed depth profile -- 29 records, every thickness in this study run through it and nothing interpolated between them",
+    "the same engine's independent finite-difference eigensolve of the differential equation itself, which shares no line with the transcendental form and is the only reference a systematic error in the dispersion relation cannot cancel out of: 3.61e-11 relative on the selected design at a measured refinement ratio of 3.99997",
+    "the same engine's exact closed-form inversion of that dispersion relation, used twice in this study -- once as the independent-validation record at 765.686970459 nm, where the tracker recovers N = 3 n_sub to 1.5e-13 and where the engine's own first version returned the back-bent root instead, and once to place the two window edges in closed form (the pair onset at 730.028209291055 nm and the 500 nm grating crossing at 148.0170968 nm)",
+    "the same engine's step guard and root-multiplicity gate, which are what force continuation_steps to be pinned per thickness (48 is not enough above 600 nm) and what make the near-fold answer conditional on pinning branch_scan_points too",
+    "no other engine, no fit, no surrogate and no external table: every number in the decision is either a declared input, an engine record's own field, or a ratio of two of those recomputed by tools/verify_window.py"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_window.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "A THICKNESS WINDOW AND ONE OPERATING THICKNESS for the l = 0 TM branch of one uniaxial slab at one frequency, with a first-order grating PERIOD and not a coupler. LOSSLESS: real permittivities only, so no propagation length, no lifetime, no quality factor, no linewidth -- and the objective's preference for thin films runs OPPOSITE to loss in a real flake, so this is the geometric part of a design whose loss budget is not in it. NO COUPLING EFFICIENCY: momentum matching only. ONE FREQUENCY, NON-DISPERSIVE: nothing here says how the window moves across the Reststrahlen band. ONE SLAB AND ONE SUBSTRATE, TM ONLY: no encapsulation, no oxide underlayer, no back reflector, no TE mode. THE PERMITTIVITIES ARE DECLARED, NOT MEASURED, and a +/- 5 % error in eps_out_of_plane moves the required period by +/- 3.2 %, millions of times the published half-width. THE LOWER EDGE IS A DECLARED PROCESS CONSTRAINT, not a refusal: only the upper edge (the pair onset, through the engine's published interval) and the existence ceiling (the fold, through its out_of_scope verdict) are the engine's own. THE INDEX IS NOT CLAIMED TO BETTER THAN ONE PART IN 1e6 whatever the half-width says: the engine names that hole and this study inherits it. NO DEVICE IS CLAIMED TO WORK -- the wet-lab step this is a candidate for is a measured permittivity on a real flake plus a near-field or grating-coupled dispersion measurement of the branch this window is drawn around."
+  },
+  {
+   "claim_boundary": "A TRUST TIER over six declared migrating-species/host pairs, cut on the two-potential barrier spread `uma_solid_migration_v2` publishes at run_check_potential=1, at one supercell (2,2,2), one image count (5), one hop per pair, and cell_mode=0. NO ABSOLUTE BARRIER IS CLAIMED for any pair. Since round 3 the engine does emit one confrontation on the observable, `the_barrier_is_near_the_published_range`, and it passes on both prototype pairs and abstains on the four supplied ones that carry no published range -- but its window is the tabulated range widened by 0.15 eV a side (0.40 eV wide on LiF), and on Li2O both potentials sit BELOW the tabulated range and pass anyway, so a pass is not an accuracy claim and the only tight external check any record carries is still on the lattice constant. NO DISCRETIZATION INTERVAL IS MEASURED; the published interval is model spread only, and v1's isotropic supercell difference on LiF (0.042 eV) is larger than most of the spreads here, so the total error is plausibly larger than the interval. NO RANKING OF THE SIX HOSTS AGAINST EACH OTHER is offered and the ordering inside tier A is published as a tie. NO CONDUCTIVITY, AREAL RESISTANCE OR THICKNESS from the secondaries may be used: they carry an assumed vacancy fraction worth four decades. No grain boundary, no space charge, no amorphous phase, no interface with lithium metal, no electrochemical stability window, no electronic leakage, no hop enumeration, and nothing measured in a laboratory. AND NO REVIEWER HAS CLEARED THE ENGINE: the two defects this study measured itself were both closed in round 3 and both remain in risk_flags with the measurement that closed them, and the supercell interval and the split's success path are still unmeasured by anybody. Nothing here is a statement that the engine is sound.",
+   "decision_status": "design_selected",
+   "decision_summary": "A TRUST TIER, NOT A BARRIER. Of 6 declared migrating-species/host pairs, 5 are selected into tier A -- may enter a barrier-ranked interphase-coating screen -- and 1 into tier B. The tier is cut on ONE quantity and not on the barrier: the spread between two independent machine-learned potentials run through the WHOLE recipe on the identical cell, UMA-S-1p1 (`omat` head, fairchem.core 2.4.0) and SevenNet-0 (sevenn 0.12.1), in one process, at run_check_potential=1. THE MEASURED TIER: Na_in_NaCl E_mig 0.659 eV, spread 0.0065 eV (0.11 decades), tier A; Li_in_Li2O E_mig 0.235 eV, spread 0.0232 eV (0.39 decades), tier A; Li_in_Li2S E_mig 0.318 eV, spread 0.0288 eV (0.48 decades), tier A; Na_in_NaF E_mig 0.779 eV, spread 0.0362 eV (0.61 decades), tier A; Li_in_LiCl E_mig 0.495 eV, spread 0.0845 eV (1.42 decades), tier A; Li_in_LiF E_mig 0.675 eV, spread 0.1386 eV (2.34 decades), tier B. THE BOUNDARIES ARE THE ENGINE'S OWN ARITHMETIC AND NOT AN ASSUMED ACCURACY BAR: 0.25 eV is where the engine itself warns, and its own reason is that at 298.15 K it publishes 16.9 decades of conductivity per eV, so 0.25 eV is 4.2 decades -- the same width as the four-decade vacancy-fraction window it warns about on every single run; 0.10 eV is a third of the 0.3 eV difference the engine names as what a barrier ranking is FOR ('a difference of 0.3 eV is five decades of conductivity and survives a common vacancy fraction'). THE ONE PAIR THAT MISSED TIER A IS THE ENGINE'S OWN REFERENCE CASE. Li_in_LiF has the widest spread of all six at 0.1386 eV -- UMA 0.6746 eV against SevenNet-0 0.5360 eV -- and LiF is v1's reference case, the one material in the engine's table carrying a measured lattice constant, a measured bulk modulus AND a published barrier range (0.63-0.73 eV), and the case the engine's own exclusions nominate as the first thing to run. UMA's number is inside that published range and SevenNet-0's is below its lower edge. Meanwhile Na_in_NaCl -- a SODIUM host, put in the declared set before any band ran as a transfer probe, on the written suspicion that two potentials trained mostly on lithium-containing data might agree only about lithium -- has the TIGHTEST spread of all six at 0.0065 eV. The naive expectation was the reverse on both axes, and neither answer was reachable by running the reference case alone, which is what the engine's exclusions ask for. 2 OF THE 6 TIER ASSIGNMENTS ARE PUBLISHED AS TIES, because the discretization contribution is not measured here or anywhere for these pairs -- bounding it needs four requests per pair and the per-axis decomposition has never been done by anyone -- and the only published number for its size is v1's own ISOTROPIC (2,2,2)->(3,3,3) difference on LiF, 0.042 eV. Li_in_LiF misses the 0.10 eV ceiling by 0.0386 eV, which is smaller than that; and Li_in_LiCl at 0.0845 eV would be tier B at 0.1265 eV. Both carry `tier_is_resolved_against_that_error = false`; the other 4 hold under 0.042 eV in both directions. What survives regardless is the ordering of magnitudes -- Li_in_LiF's spread is 21x Na_in_NaCl's. The within-tier ordering is NOT a ranking anyone should act on. THIS STUDY RAN THE ENGINE'S FIRST CONVERGED BANDS, after v2 shipped with the sentence 'NO CONVERGED BAND HAS BEEN RUN FOR THIS VERSION' in its own exclusions, and THE COST ARGUMENT THAT JUSTIFIED SHIPPING IT THAT WAY IS WRONG. A band is documented at 'order an hour', with run_check_potential doubling it and 'the lane cannot run two of these at once'. Measured: 413 s for the single-potential LiF control and 249-693 s for the six TWO-potential runs, each at roughly one core, and SEVEN ran side by side on a 16-core machine with no contention -- so a factor of about five per run, and the per-axis discretization study the engine says nobody can afford is a few hours of this hardware. THIS STUDY DOES NOT CLEAR THE ENGINE, it documents it. Two defects were MEASURED here in the round-2 code and BOTH WERE CLOSED IN ROUND 3; the flags are kept, with the closing measurement, because the tier is read by people who did not watch it being built. (1) A FIT THAT CONVERGED AT A MAXIMUM OF E(V) PUBLISHED A BARRIER AS `supported`, because nothing checked the sign of B0 and `bulk_modulus_is_the_right_size` is correctly declared never to fail a run, so a warning at -197.5 % did not move the verdict. Found with tools/probe_eos_guard.py's inverted parabola (V0 = 67.168298 A^3 inside the window, relaxed_scale 0.999252, B0 = -11.1 GPa) and confirmed END TO END in round 3 on the reference case's own seven LiF energies reflected about their mean: the round-2 code published barrier = 0.67462158203125 eV -- the reference barrier bit for bit -- verdict `supported`, 38 gates, ZERO failed, in 267.7 s. CLOSED by one raise condition inside the guard that already existed; the identical input now ends `inconclusive` in 9.3 s with `the_equation_of_state_fitted` the single failure and no barrier. The OTHER half of that finding had been fixed upstream while this study ran -- before then a monotone E(V) curve fitted to V0 = -1.99e8 A^3, `(negative numpy float64)**(1/3)` returned nan rather than raising, and the next call raised `ValueError: cannot convert float NaN to integer` from outside the guard, reproducing byte for byte the gates=[] record with a raw interpreter string that the guard had been added to remove. (2) `the_barrier_is_near_the_published_range` -- the only gate in the engine that confronts its OBSERVABLE against a published value -- existed in v1 and DID NOT EXIST IN v2, while v2's docstring said it was 'unchanged'. CLOSED in round 3: it is ported back, it grades EVERY barrier the run measured rather than the published tier alone (which was this study's own sharper point), and it is present and `passed` on all seven records here. WHAT IT DOES NOT BUY, measured, because a restored gate is not automatically a check: its window is the tabulated range widened by 0.15 eV a side, which on LiF is [0.4800, 0.8800] eV, 0.40 eV wide against a 0.67 eV barrier. SevenNet-0's 0.535980 eV is 0.0940 eV BELOW the tabulated 0.63 eV edge and still passes; on Li2O BOTH legs sit below the tabulated 0.30 eV edge and both pass. So NO leg became `contradicted`, no tier assignment moved, and the window was deliberately not narrowed to make a known excursion fail. The check tier's lattice constant and bulk modulus are still confronted by nothing. THE CODE IS PINNED FOR THE RECORDS NOW ON DISK: in the two earlier rounds the worker and the fragment were being edited by other agents while runs were in flight and `code_changed_during_the_run` was non-empty on all seven sidecars. The round-3 regeneration was launched only after every edit to both files was complete, and `code_changed_during_the_run` is EMPTY on all seven. Every barrier also reproduced BIT FOR BIT across three rounds spanning at least four worker versions, including across the equation-of-state patch. NO ABSOLUTE BARRIER IS CLAIMED FOR ANY PAIR.",
+   "id": "migration_barrier_potential_agreement",
+   "primary_output": "outputs/decision.json",
+   "scientific_solvers": [
+    "uma_solid_migration_v2: CI-NEB vacancy-migration barrier on UMA-S-1p1 (`omat` head, fairchem.core 2.4.0, local checkpoint) and again on SevenNet-0 (sevenn 0.12.1, local checkpoint), both in one process on one cell, with the spread between them published as a model_discrepancy_interval. Run at run_check_potential=1, cell_mode=0, (2,2,2), 5 images, split_double_hump=0 on all six declared pairs. THIS STUDY PRODUCED THE ENGINE'S FIRST CONVERGED BANDS; the engine shipped with 'NO CONVERGED BAND HAS BEEN RUN FOR THIS VERSION' in its own exclusions",
+    "the same engine's 7-point +-4 % Birch-Murnaghan equation-of-state leg, run on its own first as a pre-flight for all six pairs on both potentials (tools/probe_pair_eos.py): twelve for twelve converged with V0 inside the scanned window and a0 within 1.5 % of the measured lattice constant, which is what established that a supplied CUBIC cell fits at cell_mode=0 -- the engine's own exclusions had only measured the hexagonal case, where it does not",
+    "ase 3.27.0 for both intake paths: the engine's rocksalt/antifluorite prototypes for LiF and Li2O, and four supplied `crystal_structure` artifacts built by tools/pairs.py for LiCl, Li2S, NaF and NaCl, each carrying its measured lattice constant so the reference gate stays live on the supplied path",
+    "contract.build_result / decide_verdict through the real lane code path: the engine is not yet in src/engines.py, so tools/run_pair.py injects the registry fragment's own ENTRY into engines.ENGINES in memory and calls lane.run_one. Nothing under src/ was written"
+   ],
+   "title": "Which migrating-species/host pairs two independent machine-learned potentials agree with each other about, when uma_solid_migration_v2 is asked for a vacancy migration barrier -- a trust tier over six declared pairs, cut on the two-potential spread the engine measures in one request",
+   "verification": [
+    {
+     "args": [
+      "-B",
+      "tools/verify_agreement.py"
+     ],
+     "runtime": "lane_python",
+     "timeout_seconds": 600
+    }
+   ]
+  },
+  {
+   "id": "saw_layer_thickness_selection",
+   "title": "Which film and how thick, to land an existing silicon (001)/[100] SAW mask on 500.0 MHz: three (layer, thickness) pairs on the declared 4000 m/s target, ranked by the thickness tolerance each one demands, with zinc oxide excluded and poly(methyl methacrylate) refused at its own operating point",
+   "decision_status": "design_selected",
+   "decision_summary": "ONE FILM AND ONE THICKNESS ARE SELECTED, out of a shortlist of three that all reach the target, and the reason the selected one is not the one the pre-registered criterion ranks first is published rather than smoothed over. THE DESIGN PROBLEM: a Rayleigh-mode delay line is already committed to a silicon (001) wafer, [100] propagation and one mask with an 8.000 um interdigital period, so the only free parameters left are which film to deposit and how thick. The bare surface wave there is 4918.913175 m/s, which would put that mask near 615 MHz; the declared target is 4000.000 m/s exactly -- the same period times 500.0 MHz -- so the film has to slow the surface by 18.7 percent. THE FRONTIER, solved by secant on the engine's f*h to within 0.006 m/s of the target in every case: FUSED SILICA at f*h = 1301.32 m/s, a 2602.640 nm film, 4000.001453 m/s; GOLD at f*h = 61.543 m/s, a 123.086 nm film, 4000.005529 m/s; ALUMINIUM at f*h = 1002.99 m/s, a 2005.980 nm film, 4000.002365 m/s. Every one is a `supported` run with the engine's own measured two-solver interval attached, 0.0125 to 0.0380 m/s wide (3.1e-06 to 9.5e-06 relative). THE RANKING IS A MEASURED THICKNESS TOLERANCE, NOT A TASTE: each film's logarithmic thickness sensitivity S = |d ln v / d ln(f*h)| is measured from three independent supported runs on a pre-registered 0.9 / 1.1 stencil, giving gold 0.224002, fused silica 0.274264, aluminium 0.399067, each with an interval propagated from the engine's own published widths (9.5e-05, 4.0e-05, 1.2e-04). IT IS NOT A TIE AND THE ENGINE'S OWN INTERVAL SAYS SO: the closest pair is separated by 374 times the combined interval and the next by 791 times. THE TWO TOLERANCE MODELS DISAGREE, AND THAT IS THE DECISION. On the pre-registered proportional criterion gold wins by a factor 1.22. But the candidates' thicknesses differ by 21x, and for the same 0.1 percent frequency error (500 kHz at 500 MHz) the ABSOLUTE thickness budget is 0.548 nm of gold against 9.453 nm of fused silica and 5.028 nm of aluminium -- a factor of 17 the other way. Writing a deposition error as an absolute nm floor a plus a fraction p of the target thickness, gold is preferred only while a < 29.3 * p nm, i.e. a floor below 0.29 nm at p = 1 percent, which no deposition and metrology chain has. So FUSED SILICA AT 2602.640 nm IS SELECTED, the criterion change is declared with both rankings and the crossover published, and a reader whose process error really is proportional with no floor has every number needed to select gold instead. TWO CANDIDATES ARE REMOVED FOR TWO DIFFERENT REASONS, and both removals are records. Diamond is the SIGN CONTROL: it raises the velocity to 5608.255772 m/s, above the bare substrate, so no thickness of it reaches a target below the substrate's own value. Poly(methyl methacrylate) REACHES the target region -- 4078.615521 m/s at f*h = 355 m/s, supported -- and then the engine REFUSES the run at the target: at f*h = 363 m/s the_wavenumber_fixed_point_converged fails and the iterate, 4002.157686 m/s, is suppressed. The pre-registered rule is that a suppressed iterate is never used, so PMMA is not on the shortlist. THE FAILING GATE'S OWN EXPLANATION USED TO BE WRONG ON THAT REQUEST, and this study is what measured it: it blamed two branches inside one scan cell, while the same record reports a 296.36 m/s root gap against a 1.751 m/s scan spacing -- 169 cells, with the root-separation gate PASSING -- and a probe at 6000 scan points and 24 tracking rungs -- double and 2.4x the study settings -- reproduced the same refusal and the same suppressed value to 1.2e-08. The engine's round-3 revision withdrew that sentence: the gate now names both candidate causes and prints the root gap, the scan spacing and their ratio on every run. Re-verified on the same request after the change: same `inconclusive`, same suppressed 4002.1576859349507 m/s, and the detail now reads '296.3566356361671 m/s against a scan spacing of 1.750822264081753 m/s, i.e. 169 cells'. See FINDINGS/F1 and its round-3 addendum. ZINC OXIDE, the film a SAW engineer reaches for first, IS EXCLUDED BEFORE THE FIRST JOB RAN and no record in this study uses it: its hexagonal branch of the Voigt map was wrong-silent when the engine was reviewed (a 3 percent error in c13 returned `supported` with zero failed gates and the velocity wrong by 3.96e-04, 26x that run's own half-width), the reference leg added in response reads the same shelf constants it is checking, and ZnO's device value is the piezoelectric coupling this purely elastic engine does not model at all. THE INTERVAL IS THE ENGINE'S OWN AND IT WAS TESTED, NOT ASSUMED: re-running the selected point with the SAFE half-space truncated at 12 wavelengths instead of 6, 24 elements per wavelength instead of 16 and 4 mesh levels moved the velocity by -5.7e-05 m/s, 0.005 of its published half-width, and NARROWED the interval 3.59x -- the width is dominated by the truncation depth exactly as the engine's own documentation claims, so it is conservative. WHAT THE INTERVAL DOES NOT COVER is stated in the same breath: both solvers share the Voigt-to-tensor map, so the spread is blind to a wrong elastic constant, and the engine's own cubic benchmark leg deviates from the tabulated silicon surface-wave velocity by 4.24e-04 -- 136x the published half-width, 1.70 m/s at the target, 212 kHz of absolute centre-frequency placement, or 4.0 nm of equivalent silica thickness, which is 42 percent of the selected film's own 0.1 percent budget. That term is common-mode across the three candidates, which is why the RANKING rests on the 3e-06 spread while the ABSOLUTE frequency placement does not. THE DIRECTION IS PINNED TO [100] because the engine declares that no reference leg covers the in-plane rotation of the stiffness tensor, and this study's own records show why that matters: azimuth 30 is refused outright on the mirror-plane gate, and the azimuth-45 ([110]) request is `supported` at 4038.374858429629 m/s -- 0.96 percent away from the 4000.0014534910497 m/s the same film and thickness give at azimuth 0, with no reference leg confronting either -- while its verdict rests entirely on the bookkeeping of a check that cannot run: reverting one clause of the engine's zero-thickness-limit gate on a scratch copy turns a sibling azimuth-45 request from `inconclusive` into `contradicted` without moving the velocity a digit. That record is retained as the boundary of the claim and is not on the decision path. NOTHING HERE IS A DEVICE PREDICTION: no transducer, no metallisation, no piezoelectricity, no loss, no Q, no temperature coefficient, no film stress, and 86.6 percent of the mode energy sits inside a film whose deposited density will not be the shelf's bulk value. 500.0 MHz is v divided by the period, and gold -- the pre-registered criterion's winner -- is also the most acoustically lossy of the three in a way this engine cannot see, which is one more reason the selection did not follow it.",
+   "scientific_solvers": [
+    "saw_layered_dispersion: a from-scratch Stroh 6x6 partial-wave solver (sorted complex Schur invariant subspace for the radiation condition, QR-stabilised matrix exponential across the layer) cross-checked on every call against a from-scratch 1-D semi-analytical finite-element eigensolver, with the published interval being the spread between the two widened over the SAFE depth-mesh ladder",
+    "the engine's four pinned reference legs, which run on materials the caller cannot choose and fired on all 39 records of this study -- median relative errors re-measured after the round-3 regeneration: the isotropic Rayleigh secular root on fused silica (3.32e-09, range 1.78e-09 to 3.68e-09), the Love closed form for gold over fused silica (2.17e-09, range 2.17e-09 to 4.03e-09, graded at a round-3 love_limit_tolerance of 1e-06 where round 2 used 1e-04), the tabulated silicon (001)/[100] surface-wave velocity (4.241e-04 on every record, the number that bounds absolute frequency placement) and the exact transversely-isotropic secular equation on the shelf's hexagonal row (3.35e-09, range 2.51e-09 to 5.65e-09)",
+    "a secant solve on the engine's frequency-thickness product, three to four supported runs per candidate, landing every candidate within 0.006 m/s of the declared 4000.000 m/s target",
+    "a three-point 0.9 / 1.1 stencil in f*h per candidate, which is what makes the thickness sensitivity a measured quantity with an interval rather than a slope read off the engine's interval-free group-velocity secondary",
+    "the engine's own gates as the accept/reject rule: the_wavenumber_fixed_point_converged is what removed poly(methyl methacrylate), and the_sagittal_plane_is_a_mirror_plane_of_both_media is what closed the azimuth sweep"
+   ],
+   "primary_output": "outputs/decision.json",
+   "verification": [
+    {
+     "runtime": "lane_python",
+     "args": [
+      "-B",
+      "tools/verify_saw_selection.py"
+     ],
+     "timeout_seconds": 300
+    }
+   ],
+   "claim_boundary": "THREE (film, thickness) PAIRS THAT PUT AN EXISTING SILICON (001)/[100] MASK ON 500.0 MHz, one of them selected, with the thickness tolerance each demands. Fused silica 2602.640 nm is the selection; gold 123.086 nm and aluminium 2005.980 nm are the alternatives. What is claimed is a PHASE VELOCITY of the fundamental sagittal branch of a flat, bare, lossless, stress-free, perfectly welded single layer on a half-space at one frequency-thickness product, plus the measured thickness sensitivity of that velocity. NOT A DEVICE PREDICTION: no interdigital transducer, no metallisation, no piezoelectric coupling and no K^2, no loss, no Q, no temperature coefficient, no film stress, no leaky or pseudo-surface branch -- so 500.0 MHz is v divided by the period, not a predicted centre frequency, and loss and K^2, which usually decide a real film choice, are outside the engine. The direction is pinned to [100] because the rotated stiffness tensor is covered by no reference leg; [110] is not offered, and the azimuth-45 record is retained only as a boundary. Zinc oxide is EXCLUDED, for the hexagonal-coverage and piezoelectricity reasons in the risk flags. PMMA reaches the target region but the engine refuses the run at the target, so it is not on the shortlist and its suppressed velocity is not used. Diamond cannot reach the target at any thickness and is the sign control. The ranking rests on a two-solver spread of about 3e-06 relative, 136x narrower than the engine's own 4.24e-04 deviation from the tabulated silicon velocity: the ORDERING of the films is solid, the ABSOLUTE frequency placement is only as good as the elastic-constant table, and the candidate set is four slow rows of a seven-row shelf and not a survey of deposit-able films."
+  }
+ ]
+}

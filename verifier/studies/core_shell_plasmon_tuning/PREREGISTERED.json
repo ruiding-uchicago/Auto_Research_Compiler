@@ -1,0 +1,58 @@
+{
+ "study_id": "core_shell_plasmon_tuning",
+ "registered": "2026-09-26",
+ "question": "A photothermal-therapy colloid has to put its extinction maximum on the laser line it will be driven with. Given the exact Aden-Kerker series for a concentric two-layer sphere, WHICH core radius and shell thickness put the peak on the 808 nm diode line in water, which of the buildable material pairs can reach that line at all, and what is each pair's tuning range?",
+ "the_choice_being_made": {
+  "what_a_person_picks": "one core diameter, one shell thickness and one material pair to synthesise, out of a two-dimensional geometry space in which the engine's own observable moves by 900 nm",
+  "what_is_NOT_being_picked": "nothing about the engine. This study does not select a tolerance, a grid or a gate threshold, and 'the gates passed' is not the finding. The engine's reference numbers are re-run as an independent check that this build is the registered one, and that leg is labelled independent_validation, not the design."
+ },
+ "fixed_before_the_selection_leg_ran": {
+  "target_wavelength_nm": 808.0,
+  "why_808": "the 808 nm CW diode line is the standard NIR-I photothermal source, and it is inside the first tissue window. The target is declared from the instrument, not from anything the engine returned.",
+  "host_refractive_index": 1.333,
+  "scan_window_nm": [400.0, 1400.0],
+  "wavelength_grid_points": 401,
+  "why_this_one_window_for_every_candidate": "the window and the grid are instrument settings of the engine, not physics, and the published peak is the parabolic interpolant of a grid maximum -- so a window chosen per candidate would make the candidates incomparable. 400-1400 nm contains every peak in the declared geometry box together with its long-wavelength half width, and it is wide enough that a second maximum is SEEN rather than cropped out: the engine refuses a multi-peak spectrum as out of envelope, and that refusal is a result of this study, not an obstacle to be tuned away.",
+  "every_other_engine_parameter": "left at the registry default, including all five tolerances, the multipole margin of 12 and the 2 nm quasistatic reference diameter. No tolerance is loosened anywhere in this study.",
+  "acceptance_of_a_candidate_as_on_target": "|peak - 808.0| <= that run's OWN published uncertainty half_width, which is the engine's joint wavelength-grid and multipole-order truncation ladder widened onto its grid-free Brent maximum of the same analytic series. The shell thickness is solved by bisection against that criterion. No assumed bar, and no band of our own invention.",
+  "hard_constraints_on_a_selectable_candidate": [
+   "verdict `supported` with no failed gate -- in particular the engine's single-maximum envelope gate, `the_published_maximum_is_the_only_one_in_the_window`, must pass, so that 'the resonance' is one number",
+   "shell_thickness_nm >= 5.0, taken from the engine's OWN exclusion: 'Below roughly 5 nm of metal a local bulk permittivity is the wrong model and this engine will still return a confident number.' This is the engine's stated invalidity, not a manufacturability guess.",
+   "core diameter inside the engine's soft bound of 300 nm and shell thickness inside its soft bound of 100 nm, so no candidate is selected from a warned extrapolation"
+  ],
+  "ranking_of_the_on_target_candidates": {
+   "primary": "absorbed fraction of extinction at the peak, 1 - scattering_albedo_at_peak. Photothermal heating is the ABSORBED power; a scattering-dominated particle of the same extinction heats less.",
+   "published_beside_it": "absorption cross section per particle (Q_abs x pi b^2) and per unit metal volume, both from the engine's own secondaries",
+   "selected_set": "the non-dominated frontier on (absorbed fraction, absorption cross section per particle). A frontier rather than a single winner, because those two run in opposite directions with particle size."
+  },
+  "material_pairs_enumerated": [
+   "silica core / gold shell",
+   "silica core / silver shell",
+   "gold core / silica shell",
+   "silver core / silica shell",
+   "gold core / silver shell",
+   "silver core / gold shell"
+  ],
+  "tuning_range_box": "core diameter 10-300 nm x shell thickness 1-100 nm, sampled on a declared 17 x 11 grid (17 core diameters 10,20,...,100,120,...,200,240,300 nm; 11 thicknesses 1,2,3,5,8,12,20,30,50,75,100 nm), 187 runs per pair and 1122 in all. A pair's published tuning range is the min and max peak over the runs that came back `supported`."
+ },
+ "declared_not_established": {
+  "the_accuracy_of_the_target_hit": "This study selects on the engine's DISCRETIZATION interval, which is sub-picometre, and that interval is not the accuracy of the number. The engine's own exclusions say so in full sentences: the Rakic permittivity is bulk gold and silver, a shell thinner than the electron mean free path has surface-scattering damping that shifts and broadens a real nanoshell by TENS of nanometres, and no gate in the engine constrains the twelve shelved Drude-Lorentz coefficients -- a 1 % error in gold's plasma frequency was measured by the engine's author to move the published peak by 3.95 nm with every gate still passing. None of that is measured here and none of it is claimed. What is claimed is a geometry-to-peak map of the exact series.",
+  "no_interval_on_the_ranking_quantity": "the engine publishes no uncertainty on any secondary observable and no gate constrains one. The absorbed fraction and the cross sections that do the ranking therefore arrive bare. This study measures a spread for them itself, by re-running each selected candidate at double the wavelength grid (401 -> 801 points) and reporting the movement, and by reading the engine's own two-column `peak_evaluation` diagnostic. Neither is a model-error bar.",
+  "not_touched_at_all": [
+   "photothermal conversion efficiency, temperature rise, laser fluence and any dose statement",
+   "colloidal stability, aggregation and the near-field coupling of a cluster -- the engine is ONE sphere in an unbounded host",
+   "a synthesis route: nothing here says a 5 nm continuous gold shell on a given silica core is obtainable",
+   "biodistribution, clearance and toxicity",
+   "the bleached or oxidised state, and any time dependence"
+  ]
+ },
+ "what_the_reviewer_of_the_engine_found_and_this_study_must_not_inherit": [
+  "The registry fragment's own prose quotes stale measured numbers that its own run contradicts: collapse residual 3.0e-16 where the run measures 1.144e-16, the angular integral 1.9e-15 where it measures 3.763e-16, the optical theorem 1.1e-13 against 1.420e-13, and a dipole-limit gap of '0.000 nm' where the gate's own detail says 0.0231 nm. EVERY NUMBER IN THIS STUDY IS READ OUT OF A RECORD IN results/, never out of that prose.",
+  "The fragment's golden-case text quotes the grid-free Brent value 680.3590 nm as the observable and names the wrong failing gate for its inconclusive case. This study's own reproduction leg re-runs the engine's reference geometry on the REGISTRY DEFAULT window and reports what the record says.",
+  "The five `*_at_peak` secondaries were mislabelled in an earlier build of the engine. In the shipped build they are the series re-evaluated at the published peak, and the grid-maximum column is beside them in `diagnostics.peak_evaluation`. The ranking here reads the `*_at_peak` column, and the verify tool asserts, on every record, that `extinction_efficiency_at_peak` equals the `at_the_published_peak` column exactly and is not the `at_the_grid_maximum` one -- so a regression back to the old behaviour fails a named check rather than passing silently. The mutation suite exercises exactly that regression."
+ ],
+ "what_was_done_before_the_preregistration_and_is_declared_rather_than_hidden": [
+  "An exploratory 294-run geometry sweep and then the 1122-run tuning-range grid were run BEFORE this file was written, and they are what established that 808 nm is inside the reach of two of the six pairs and outside the reach of the other four. The target itself came from the laser, not from the sweep, but the choice to make 808 nm the target of a study rather than, say, 1064 nm, was made knowing that two pairs reach it. That is a declared ordering, not a blinded one.",
+  "The bisection ladder and the 5 nm shell floor were fixed before any candidate was ranked, and the ranking metric was fixed before the frontier was computed."
+ ]
+}

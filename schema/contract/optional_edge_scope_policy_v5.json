@@ -1,0 +1,7 @@
+{
+ "source": "CORR-A04",
+ "optional_out_of_scope": "omit edge; retain evidence and edge_scope_unresolved metadata; keep graph",
+ "required_out_of_scope": "quarantine graph because required topology cannot be legally realized",
+ "any_of_out_of_scope": "quarantine only if the blocked edge was the last legal realizer of the any-of group",
+ "no_silent_retyping": true
+}

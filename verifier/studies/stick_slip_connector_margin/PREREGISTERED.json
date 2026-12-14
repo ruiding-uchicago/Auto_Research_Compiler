@@ -1,0 +1,41 @@
+{
+ "study_id": "stick_slip_connector_margin",
+ "registered": "2026-09-26",
+ "engine_under_application": "stick_slip_1dof",
+ "question": "A clamp, a bolted connector or a preload screw that is closed by a drive moving at constant velocity against dry friction does not lose its grip smoothly: it sticks, releases, and each release drops the held force by a fraction of itself. That fraction is the judder. Which friction pair -- expressed as the ratio mu_k/mu_s, which is the only way the friction coefficients enter the answer -- and which damping target keep that fractional drop below a declared judder tolerance, and which combinations must be excluded?",
+ "the_choice_being_made": "Two design knobs, both of which a mechanical designer actually sets: (1) the friction pair, chosen by picking interface materials, a coating or a lubricant-free finish, which fixes mu_k/mu_s; (2) the damping ratio zeta of the clamp's own first mode, set by the mount, a viscoelastic shim or a dashpot. The deliverable is the admissible (mu_k/mu_s, zeta) region for a declared judder tolerance, the excluded combinations, and the shape of the trade between the two knobs.",
+ "fixed_before_the_first_job_ran": {
+  "judder_tolerance_tier_A": "fractional force drop per slip event <= 0.05. DECLARED, not derived: it is the design bar this study selects against and it is a choice, not a measurement. Nothing in the engine, and nothing in this study, establishes that 0.05 is the right bar for any particular connector.",
+  "judder_tolerance_tier_B": "fractional force drop per slip event <= 0.10, same status.",
+  "how_the_engine_interval_is_read": "low/high, NEVER value +/- half_width. The engine's published interval is ONE-SIDED by construction -- `low` is the integrated value and `high` is the quasi-static closed form -- so the conservative design number is `high`. Every admissibility test in this study is `high <= tolerance`, which is the strictest reading the record supports, and it is applied before any run happened.",
+  "rig_held_fixed": {
+   "mass_kg": 1.0,
+   "spring_stiffness_N_per_m": 100.0,
+   "normal_load_N": 1.0,
+   "drive_velocity_m_per_s": 1e-06,
+   "slip_events": 3,
+   "solver_rtol": 1e-06,
+   "quasistatic_number_max": 0.02,
+   "why_these": "mass, stiffness and normal load enter the force-drop ratio only through kappa = mu_k/(mu_s - mu_k) and the dimensionless drive rate q = v/(Delta omega), so they are a scale choice and not a physics choice; leg C tests that claim with the engine instead of asserting it. The drive velocity is set a decade below the engine's default 1e-5 m/s so that every cell of the grid stays inside the engine's own default quasi-static ceiling Q <= 0.02 without the ceiling being raised: the tightest cells in this grid have the smallest slip length scale Delta and therefore the largest Q at a given drive speed. Leg D measures what a faster drive costs.",
+   "every_tolerance_knob": "left at the engine's declared default. No gate bar in this study was loosened."
+  },
+  "grid": {
+   "mu_k_over_mu_s": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.92, 0.93, 0.94, 0.945, 0.95, 0.96, 0.98],
+   "damping_ratio": [0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5],
+   "mu_static": "held at 0.6 on the grid, so mu_kinetic = ratio x 0.6",
+   "cells": 105
+  },
+  "selection_rule": "Among cells whose record is `supported`, admissible = interval `high` <= tolerance. Ranked by `high` ascending -- least judder first. A cell whose record is not `supported` is NOT admissible and NOT excluded on physical grounds either; it is reported separately as a refusal, with the gate that refused it named.",
+  "what_the_uncertainty_must_be": "the engine's own published interval on each cell: the solve_ivp tolerance ladder (rtol 1e-6/1e-9/1e-12, two finest rungs published) widened onto the computed quasi-static closed form. No assumed bar, no literature band. If that interval is too wide to separate two candidates, the tie is published as a tie."
+ },
+ "declared_not_established": {
+  "the_friction_coefficients_themselves": "This study does not measure, look up or defend any value of mu_s or mu_k for any real material. mu_k/mu_s is the design AXIS, not an output. The selection therefore names a required friction ratio; it does not name a material. Choosing a material to hit that ratio is outside this study and outside this engine.",
+  "the_judder_tolerance": "declared above, and it is a choice. Moving it moves the boundary, and outputs/admissible_region.csv carries enough of the surface for a reader to move it.",
+  "everything_the_engine_excludes": "one degree of freedom, one contact, a two-coefficient Coulomb law with no rate-and-state or velocity-weakening branch, no contact compliance, no wear, no lubrication, no thermal softening, a linear spring and linear viscous damping, quasi-static drive only, and a single deterministic slip event rather than a distribution over a rough interface. A real connector is none of these things. See the engine's own exclusions, which travel inside every record."
+ },
+ "known_engine_defects_this_study_must_carry": [
+  "The published interval is ONE-SIDED: the reported value sits at one edge and the closed form at the other. Reported by the engine's reviewer as Problem 2 and confirmed on every record here. This study's selection rule was written around it (see how_the_engine_interval_is_read) rather than in spite of it.",
+  "`quasistatic_number_max` has a hard maximum of 1.0 against a recommended 0.05, and NO gate in the engine constrains the absolute distance to the closed form once it is raised: at Q = 0.283 the engine returns an answer 1.93e-02 from the closed form with all twelve of its own gates passing. This study never raises it above the default 0.02 and leg D measures the cost of drive speed inside that ceiling, but a reader re-running this grid at a raised ceiling would get numbers no gate here bounds.",
+  "The two closed-form gates now report `not_applicable` -- not `passed` -- when the drive-rate ladder's measured convergence order is unhealthy. That is the reviewer's one pre-merge fix, and it means a record whose ladder misbehaves comes back escalated rather than clean. Any such cell is reported, not dropped."
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "CriticalTemperature": 305.32,
+  "CriticalPressure": 4872000.0,
+  "AcentricFactor": 0.099,
+  "Type": "flexible",
+  "pseudoAtoms": [
+    [
+      "CH3",
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      "CH3",
+      [
+        0.0,
+        0.0,
+        1.54
+      ]
+    ]
+  ],
+  "Connectivity": [
+    [
+      0,
+      1
+    ]
+  ],
+  "Bonds": [
+    [
+      [
+        "CH3",
+        "CH3"
+      ],
+      "HARMONIC",
+      [
+        96500.0,
+        1.54
+      ]
+    ]
+  ]
+}

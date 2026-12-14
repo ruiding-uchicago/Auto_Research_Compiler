@@ -1,0 +1,40 @@
+{
+ "study_id": "alloy_phase_competition_margin",
+ "registered": "2026-09-26",
+ "question": "A substitutional disordered solid solution is only a manufacturable single phase if nothing it competes with is more stable than it. For a binary alloy nominated as a random fcc solid solution, how far above the convex hull of its own competing phases does it sit, at which composition is that margin smallest, and is the difference between compositions larger than the engine's own measured seed interval?",
+ "the_design_choice": {
+  "what_is_chosen": "one system and one atomic fraction: the composition to cast as a single-phase substitutional solid solution",
+  "why_it_is_a_choice_and_not_a_test": "the engine returns a SIGNED margin per composition, one composition per run. Nothing in the engine ranks compositions. The candidate set, the composition window, the tie rule and the rejection rule are this study's, and a different window gives a different answer from the same records.",
+  "candidate_set": "three declared fcc-parent systems x three or five realisable fractions: Cu-Ni at x_Ni = 0.25, 0.375, 0.5, 0.625, 0.75, and Ni-Al and Ti-Al at x_B = 0.25, 0.5, 0.75. Fe-Cr is excluded before any run: the engine refuses it as magnetically unstated at magnetic_elements_attested_code = 0 and this study does not attest what it cannot check.",
+  "hard_constraints": [
+   "both elements at 25 at.% or more -- a solid-solution alloy, not a dilute doping, which is a different metallurgical object and a different engine question",
+   "the fraction must be realisable EXACTLY in the 16-site cell within composition_tolerance = 0.01, i.e. a multiple of 1/16. 0.30 is not a candidate: the nearest realisable fraction is 5/16 = 0.3125 and a margin at the wrong composition is measured against the wrong competing phases",
+   "the run must return verdict `supported`; an out_of_scope or inconclusive candidate is not ranked against a supported one"
+  ],
+  "selection_rule_fixed_before_the_runs": "rank by the signed margin, lowest first. The leader is selected. Any candidate whose margin is within the SUM of its own and the leader's measured seed half-width is published as a TIE with the leader and not ranked against it. Everything separated by more than that is rejected, and the separation to the best rejected candidate is the published margin of the selection."
+ },
+ "fixed_before_the_first_job_ran": {
+  "engine": "alloy_formation_hull, at the ENTRY in _registry_fragments/alloy_formation_hull.py. Not yet in src/engines.py -- this study is the application evidence that lets it be registered -- so every run went through a scratch copy of src/engines.py with that ENTRY injected, pointing at the real workers/alloy_formation_hull.py. The real src/engines.py was not touched.",
+  "supercell_sites": "16, the default: the largest most-cubic repetition of the 4-site conventional fcc cell that fits. It is what makes 1/16 the composition quantum",
+  "monte_carlo_seed_count": "3, the default. THIS IS THE INTERVAL. At 1 the engine declares not_established rather than inventing a width, and a selection with no interval cannot state a tie",
+  "base_seed": "20260926 for the grid; 41000037 for the independent re-seed of the selected composition, which is the only run in this study that changes it",
+  "second_potential_code": "1, so SevenNet 7net-0 is evaluated as a single point on the UMA geometries. That supplies the sign-agreement gate and the model-discrepancy secondary",
+  "everything_else": "engine defaults, unmodified, so that every record's request.supplied holds exactly the two parameters this study varies (system_code, target_b_fraction) plus base_seed on the re-seed run"
+ },
+ "what_was_checked_before_any_candidate_was_ranked": {
+  "the_reviewer_s_nondeterminism_defect": "The independent review of this engine found that `the_two_potentials_agree_on_the_sign_of_the_margin` had no dead band and flipped the lane verdict between `supported` and `inconclusive` on byte-identical input at target_b_fraction = 0.0. Ranking compositions on a verdict that is a coin flip is not a design selection, so this was the first thing run and it was run before the grid. Two byte-identical requests at system_code = 0, target_b_fraction = 0.0 both returned `supported` with the value +5.9604645663569045e-05 meV/atom -- identical to every digit -- and the sign gate reported not_applicable inside a dead band of +/-1 meV/atom rather than grading the noise. Both records are kept in results/B_determinism_pair/ and the pair is re-checked by tools/verify_alloy_margin.py, so a regression in that gate fails this study's verification rather than silently reordering its candidates.",
+  "the_reference_number": "the engine's Ni-Al reference run reproduced at +243.34037303924524 meV/atom against the reviewer's independently recomputed +243.3404922485348, i.e. to 1.2e-04 meV/atom, which is the LBFGS stopping noise the reviewer also measured and not a discrepancy in the physics.",
+  "the_endpoint_value_is_not_a_constant": "the reviewer measured -9.93e-06 and +1.99e-05 meV/atom at the endpoint and this study measured +5.96e-05 twice. All three are float noise around an algebraic zero. The endpoint pair is kept as a DETERMINISM check -- same input, same answer, same verdict -- and not as a measurement of a number."
+ },
+ "declared_not_established": {
+  "what": "the model-form spread between the two potentials, as an interval on the selection",
+  "why": "the engine evaluates SevenNet 7net-0 as a single point on the geometries UMA relaxed, so its published discrepancy is a LOWER BOUND on the true method spread and the engine's own exclusions forbid adding it to the seed spread. It is reported here as a measured secondary beside the selection, and the consequence for the selection -- that the leader's lead over the runner-up is resolved by the seed interval and is NOT larger than that lower-bound method spread -- is stated in selection_margin rather than buried."
+ },
+ "what_this_study_does_not_and_cannot_decide": [
+  "no temperature. The margin is a 0 K enthalpy difference. The engine publishes an ideal-configurational-entropy crossover temperature as a secondary and that number is an UPPER BOUND on the effect of the term it describes, not a solvus and not a transition temperature",
+  "no experimental phase boundary is computed or compared, so a positive margin does not say the solid solution is absent from the real phase diagram at any temperature",
+  "the hull is a PROTOTYPE hull. A missing competing phase makes every margin measured against it too LOW, i.e. flatteringly stable, and the systems here are knowingly missing phases: real Ni-Al has D0_11 Al3Ni and D5_13 Al3Ni2, real Ti-Al has D0_19 Ti3Al and D0_22 TiAl3. That bias runs in the direction that would make a rejected candidate look better, not worse, so it cannot have manufactured the rejection of the aluminides -- but it does mean their margins are floors",
+  "no magnetism. Cr, Mn, Fe and Co are refused by the engine at the default attestation and Fe-Cr is therefore not in the candidate set at all. Nickel's own ferromagnetism is not refused and is not represented either, so every Ni-bearing margin here carries it as an unstated assumption -- which includes the selected composition",
+  "no synthesis, no processing route, no cooling rate, no grain structure, no defects, and no mechanical property. What is selected is a composition, on a thermodynamic criterion, for someone who knows the route"
+ ]
+}

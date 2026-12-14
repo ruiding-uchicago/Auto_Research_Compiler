@@ -1,0 +1,8 @@
+{
+ "canonical_key": "(graph_id, canonical_source_occurrence_id, edge_type, canonical_target_occurrence_id)",
+ "undirected_key_normalization": "sort the two occurrence IDs before key construction",
+ "multiple_supporting_rules": "emit one edge and attach the ordered unique list of supporting rule_uids, evidence-token sets and source spans",
+ "conflicting_direction_or_occurrence_binding": "quarantine; never select one silently",
+ "topology_mode_rule": "Only rules whose mode_selected atom matches the single selected compatible mode may support an edge.",
+ "purpose": "Prevents duplicate serialization when a source-native recovered required rule and a normalized template independently support the same physical edge."
+}

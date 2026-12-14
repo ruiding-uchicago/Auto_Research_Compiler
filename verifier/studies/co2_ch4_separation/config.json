@@ -1,0 +1,92 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "co2_ch4_separation",
+  "source": "studies/co2_ch4_separation/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "TEMPERATURE_K": 300.0,
+    "BULK_CO2": 0.15,
+    "PURE_PRESSURE_GRID_PA": {
+      "CO2": [
+        10000.0,
+        100000.0,
+        500000.0,
+        1000000.0,
+        2000000.0,
+        4000000.0,
+        7000000.0
+      ],
+      "methane": [
+        10000.0,
+        100000.0,
+        500000.0,
+        1000000.0,
+        1500000.0,
+        2500000.0
+      ]
+    },
+    "ADSORPTION_PRESSURES_PA": [
+      500000.0,
+      1000000.0
+    ],
+    "DESORPTION_PRESSURE_PA": 100000.0,
+    "COMPONENTS": [
+      "CO2",
+      "methane"
+    ],
+    "CONSTRAINTS": {
+      "minimum_equilibrium_CO2_working_capacity_mol_per_kg": 0.1,
+      "minimum_IAST_selectivity_CO2_over_methane": 2.0,
+      "minimum_CO2_t05_s": 10.0,
+      "minimum_methane_recovery": 0.4,
+      "minimum_methane_raffinate_purity": 0.9,
+      "maximum_bed_framework_mass_kg": 1.0,
+      "maximum_pressure_drop_fraction": 0.05,
+      "maximum_compression_energy_J_per_mol_CO2_captured": 100000.0
+    }
+  },
+  "meta": {
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "help": ""
+    },
+    "BULK_CO2": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "help": ""
+    },
+    "PURE_PRESSURE_GRID_PA": {
+      "type": "object",
+      "line": 40,
+      "container": "dict",
+      "help": ""
+    },
+    "ADSORPTION_PRESSURES_PA": {
+      "type": "array",
+      "line": 44,
+      "container": "list",
+      "help": ""
+    },
+    "DESORPTION_PRESSURE_PA": {
+      "type": "number",
+      "line": 45,
+      "container": "float",
+      "help": ""
+    },
+    "COMPONENTS": {
+      "type": "array",
+      "line": 46,
+      "container": "tuple",
+      "help": ""
+    },
+    "CONSTRAINTS": {
+      "type": "object",
+      "line": 48,
+      "container": "dict",
+      "help": ""
+    }
+  }
+}

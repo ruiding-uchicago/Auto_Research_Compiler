@@ -1,0 +1,4 @@
+reranker,graphs,comparable_query_pairs,forward_reversed_agreement,delta_always_accept,delta_agreement_gated,graphs_improved_always_accept,graphs_improved_gated
+deepseek-v4-flash,150,19710,65.1%,-0.01105,+0.02054,80,98
+gpt-5.6-terra,150,19725,66.6%,+0.00057,+0.02462,91,108
+gemini-3.5-flash,150,19710,70.1%,-0.00265,+0.02123,84,102

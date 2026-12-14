@@ -1,0 +1,720 @@
+{
+  "file_count": 178,
+  "files": {
+    "ACCEPTANCE.md": {
+      "bytes": 3545,
+      "sha256": "73504ae4457dc51fd199af5d3c8d65c26b529f32bf42d47a22676f126cd9bb4b"
+    },
+    "INTEGRATION.md": {
+      "bytes": 4589,
+      "sha256": "7c7ffcd826a791ef240dde34f4146cb9478d68ad47c93c50f500b083a12596db"
+    },
+    "README.md": {
+      "bytes": 7521,
+      "sha256": "f155f4eccb08d3a310cdf093d6b237174dee1d7006c17e28a982bf79faa5a3e1"
+    },
+    "SCIENTIFIC_BOUNDARY.md": {
+      "bytes": 5479,
+      "sha256": "21d45717f58d79aac91e9fcfac4a72e218ee6c9ca508ac7afe821c73f89dfc96"
+    },
+    "audit_legacy.py": {
+      "bytes": 1946,
+      "sha256": "87e085b583ced0b172ce304e3eeb17166f15c6e7f1b35009e6fb17b466588d4f"
+    },
+    "bep.py": {
+      "bytes": 4486,
+      "sha256": "9b9c3c737cc23e0d868597fd0961fe893c40d1199a01534e48c19f5d7c4521eb"
+    },
+    "candidate_lane_evidence.py": {
+      "bytes": 28281,
+      "sha256": "16730700c5c29ceb3bf11bb19f50675d8355719e7c2a90f6bd39cf95b81320ea"
+    },
+    "cluster_dft.py": {
+      "bytes": 13647,
+      "sha256": "9aa80fb863da1c68f140cd4e3063d5a02b0137bd6ef62462d5b040a50af83f65"
+    },
+    "config.py": {
+      "bytes": 6068,
+      "sha256": "0321ea478ba057b50cdbdac25054ea919967046b5bc867236b32fd84e8ae99fe"
+    },
+    "hash_manifest.py": {
+      "bytes": 2456,
+      "sha256": "42e2d149c4db217b7238cab6000411d84fa1aa9fcb06d208bd1eaaaa6af37605"
+    },
+    "io_utils.py": {
+      "bytes": 2201,
+      "sha256": "1bac5c259f22d65852ff4fe9e64aa081761652cc076678e2164cffac05edc53f"
+    },
+    "microkinetic.py": {
+      "bytes": 14543,
+      "sha256": "82bd1ee4bdd49b00d32fe771bce3eae20e4d4022b46872940e07f6cbff65c772"
+    },
+    "outputs/calibration.json": {
+      "bytes": 8350,
+      "sha256": "a379adf21eb0a4c9595616b32722c259222b0689ec3ddcb19dd31aee2b0a8316"
+    },
+    "outputs/candidate_lane_evidence/application_bindings.json": {
+      "bytes": 31727,
+      "sha256": "e31ae072f5407a9d0113caa0248a93609b5aa7414ba084820ac39c74a862ef18"
+    },
+    "outputs/candidate_lane_evidence/cantera_kinetics.json": {
+      "bytes": 19295,
+      "sha256": "6498976745b12cd7c9a34202bcec9d0456cb7fe7d6106439b6604686f67b0321"
+    },
+    "outputs/candidate_lane_evidence/openpnm_transport.json": {
+      "bytes": 23621,
+      "sha256": "f269e5a9f32977d3567f6460a652ceb9b102379a4f463de2f8680b00beaccdd0"
+    },
+    "outputs/candidate_lane_evidence/pmutt_thermo.json": {
+      "bytes": 28318,
+      "sha256": "22590a8b0d1698fab8f7d5911a7047f4c029d24019fababec7245affac1e75ec"
+    },
+    "outputs/candidate_lane_evidence/pyscf_dft.json": {
+      "bytes": 16934,
+      "sha256": "0d622f233e8ed03be6110324190271f482d2a1d7a1ea0e6a75c277dd88c0657e"
+    },
+    "outputs/candidate_lane_evidence/skfem_poisson.json": {
+      "bytes": 14437,
+      "sha256": "5ccffddd958cce639a65d1fd638efd440f7bfbc20c249edac4f65613f1f547c9"
+    },
+    "outputs/cantera_thermo.json": {
+      "bytes": 1501,
+      "sha256": "9db59e59f4d63bcbeb5505236da3219d04cb2f6850ab7f00561e97b63ec1a416"
+    },
+    "outputs/cluster_dft/Pd111_pyscf_cluster.json": {
+      "bytes": 20560,
+      "sha256": "d070cd7347b69ea72e1c035caac428655fc55bb81cf4aa8e12c94866c67dcdd7"
+    },
+    "outputs/cluster_dft/Pt111_pyscf_cluster.json": {
+      "bytes": 3339,
+      "sha256": "7bcd827e7a93e9561e18822ba5dc42a7a76702c83ed54022cf75e18b1e8f710b"
+    },
+    "outputs/cluster_dft_selection.json": {
+      "bytes": 5861,
+      "sha256": "e73a41c72aff5b320a870534fd03f1ac9459daf34713ad131a62b2bb5395ebac"
+    },
+    "outputs/decision.json": {
+      "bytes": 19970,
+      "sha256": "eaa04e0e9ee45f1c1fc90428b83fa766580e4e15eb6f4d65aebee91bf98b2341"
+    },
+    "outputs/legacy_audit.json": {
+      "bytes": 1355,
+      "sha256": "d13425ac942261fa9846f3821ffd8a4b5503ba83232a209f13be41b859cb0e12"
+    },
+    "outputs/microkinetic_records/Au111.json": {
+      "bytes": 5441,
+      "sha256": "1e74ac88c212ecd24344c5e489287af5f47c001502e9f6e68ea4c81929b5e650"
+    },
+    "outputs/microkinetic_records/Cu111.json": {
+      "bytes": 5367,
+      "sha256": "86f9fa1278f0583eed66bfbd69d7934e5ba3dbf2580a2fb3933993682c423df2"
+    },
+    "outputs/microkinetic_records/Ni111.json": {
+      "bytes": 5379,
+      "sha256": "9f35dd65b5ec198967feecf3590225c785a33efcd5da21543ab72cfa117ae10c"
+    },
+    "outputs/microkinetic_records/Pd111.json": {
+      "bytes": 5268,
+      "sha256": "b0034c67545664cbc6b5452e37c3ade9065b6ac7ef7f62933ba60b60ee96dc72"
+    },
+    "outputs/microkinetic_records/Pt111.json": {
+      "bytes": 5341,
+      "sha256": "754a6a5efc9b2989258fda222d60d52cfab56630c76b7e7c28b5d8341841d6ae"
+    },
+    "outputs/microkinetic_records/Rh111.json": {
+      "bytes": 5347,
+      "sha256": "2b6b46caa87f6118420d22fedf7a2d8624de3f2e73a1e3481c79c1da1c9a26aa"
+    },
+    "outputs/microkinetic_results.json": {
+      "bytes": 10574,
+      "sha256": "fdb3646ec7d7b70d15beb1188c613d1e86cf01236e6697c809adc44289897263"
+    },
+    "outputs/reactor_design.json": {
+      "bytes": 111709,
+      "sha256": "1fcd5624c341b6ef30919147963ce8eb1f5ad7430f7908931cf3bdb045c2933a"
+    },
+    "outputs/reactor_design_records/Au_dp1000um_u0300mms.json": {
+      "bytes": 3312,
+      "sha256": "ccc9e6eec6cae0c40376afdeee9a0fef6551055064513ca2a1cd806b83edfb62"
+    },
+    "outputs/reactor_design_records/Au_dp1000um_u0500mms.json": {
+      "bytes": 3314,
+      "sha256": "c47bfdf852c1b1496559d4ef289dbc60cdbcde4f3c10cb196bf05411158e3c1c"
+    },
+    "outputs/reactor_design_records/Au_dp1000um_u0800mms.json": {
+      "bytes": 3313,
+      "sha256": "1f86c58d3dc0a75e96d460542a1e70b90ddf1816236ffe1fa561b636f7db3c85"
+    },
+    "outputs/reactor_design_records/Au_dp1000um_u1200mms.json": {
+      "bytes": 3313,
+      "sha256": "a46d23ca083f781b785d6ad82a1ba1e4914aac2dd9cdc820cabcfe281b6b169a"
+    },
+    "outputs/reactor_design_records/Au_dp2000um_u0300mms.json": {
+      "bytes": 3313,
+      "sha256": "d15a9c7a915ee6c1abc3a1bd98fa47122deae8e5b66d70d7802dd45c6aae5c9b"
+    },
+    "outputs/reactor_design_records/Au_dp2000um_u0500mms.json": {
+      "bytes": 3312,
+      "sha256": "112cbb3dfe0c52ff9356e098d6d179aa7b56706b6889688c8509724d81712e00"
+    },
+    "outputs/reactor_design_records/Au_dp2000um_u0800mms.json": {
+      "bytes": 3310,
+      "sha256": "e7b9b213f57db1c02243d0c19a2265383f44ae073235f702fedd636a2fd5f249"
+    },
+    "outputs/reactor_design_records/Au_dp2000um_u1200mms.json": {
+      "bytes": 3308,
+      "sha256": "04413e3f3086e49c89d7d5c25d171f5799195ff5677720d0458d1bc4a1688d6e"
+    },
+    "outputs/reactor_design_records/Au_dp3000um_u0300mms.json": {
+      "bytes": 3289,
+      "sha256": "e6519e4acad80f8fe9a8874bd1b81a5b5daf706557b8e9f907dcb98bab60b565"
+    },
+    "outputs/reactor_design_records/Au_dp3000um_u0500mms.json": {
+      "bytes": 3313,
+      "sha256": "fda2dfbfb4ce6846fedda23924888300ac7ea1244cd0865abc3623cc3b94745a"
+    },
+    "outputs/reactor_design_records/Au_dp3000um_u0800mms.json": {
+      "bytes": 3308,
+      "sha256": "9785cc75e67028198ee0346fc537c32861414a63fc6513209491b576eaeef189"
+    },
+    "outputs/reactor_design_records/Au_dp3000um_u1200mms.json": {
+      "bytes": 3307,
+      "sha256": "26fd3c96b15de51b921c27effff0aa99db1a3cd91018301fa766e48af7abb16c"
+    },
+    "outputs/reactor_design_records/Au_dp4000um_u0300mms.json": {
+      "bytes": 3293,
+      "sha256": "90a88a4b8859e9aa48428d7349227d054eefd7c2f43f69bf74eeb698302aa3a4"
+    },
+    "outputs/reactor_design_records/Au_dp4000um_u0500mms.json": {
+      "bytes": 3291,
+      "sha256": "99b3d0e48c22d15cb5aa96d2b55cca9a7649dcac1429e5ea483ed615f4cdac28"
+    },
+    "outputs/reactor_design_records/Au_dp4000um_u0800mms.json": {
+      "bytes": 3309,
+      "sha256": "6f567e402d4ba592be9026e4cd32a3df91f6069fab17967081185d35a39ec05b"
+    },
+    "outputs/reactor_design_records/Au_dp4000um_u1200mms.json": {
+      "bytes": 3310,
+      "sha256": "1114991bd273bd4fa0f50ef9726c28b838036bd2d427e47c81b64f83865fbfaa"
+    },
+    "outputs/reactor_design_records/Cu_dp1000um_u0300mms.json": {
+      "bytes": 3246,
+      "sha256": "0ee61ebc0115b1aa743e88a06a52a13ad2fdf885d7c6a9552f6fc94861a56b6a"
+    },
+    "outputs/reactor_design_records/Cu_dp1000um_u0500mms.json": {
+      "bytes": 3227,
+      "sha256": "959bf16d9ee840b23565e1ab9fd587ee40b5699df6ac77d2f255f62280e471fe"
+    },
+    "outputs/reactor_design_records/Cu_dp1000um_u0800mms.json": {
+      "bytes": 3227,
+      "sha256": "75d4825571408990f2efbc63f751add44fbc22d56b6cdae000cf077ac1734677"
+    },
+    "outputs/reactor_design_records/Cu_dp1000um_u1200mms.json": {
+      "bytes": 3245,
+      "sha256": "1e058fb829e4aec2e6cfa3b15a3604c1a8a38fd50f34ddeac53c4acafa2f4ada"
+    },
+    "outputs/reactor_design_records/Cu_dp2000um_u0300mms.json": {
+      "bytes": 3245,
+      "sha256": "05a76c44f6e5afdc6f4d354cd83c924cda3d1be9840dd047f3369cb7f1979af1"
+    },
+    "outputs/reactor_design_records/Cu_dp2000um_u0500mms.json": {
+      "bytes": 3225,
+      "sha256": "ed38d008351dc50111bef1c1f9a4f8d48cf096a1daef74916340fd5329c445f4"
+    },
+    "outputs/reactor_design_records/Cu_dp2000um_u0800mms.json": {
+      "bytes": 3225,
+      "sha256": "fcaab8bc0e0ae62baa4fdacebadfc24d21daf79b88fb2a1d4a6532a9c445433c"
+    },
+    "outputs/reactor_design_records/Cu_dp2000um_u1200mms.json": {
+      "bytes": 3245,
+      "sha256": "f0aecb863f14f1476b41e6e6d2791d834faa7de6703f38866e533ae29db4687f"
+    },
+    "outputs/reactor_design_records/Cu_dp3000um_u0300mms.json": {
+      "bytes": 3226,
+      "sha256": "f757b40c1ea337e72173b6fb4210e360cd63810f6ed52e20bbd26ca1f6acd6ab"
+    },
+    "outputs/reactor_design_records/Cu_dp3000um_u0500mms.json": {
+      "bytes": 3227,
+      "sha256": "366475fe153e4567700c9f5a7084f9e751f5b8a50217534b6cd10f0767e6db9a"
+    },
+    "outputs/reactor_design_records/Cu_dp3000um_u0800mms.json": {
+      "bytes": 3222,
+      "sha256": "72f6bbd616a7fe3961b26fd6c5ae014a52ca6d30f1a46cdf5a3fe7bc065966cf"
+    },
+    "outputs/reactor_design_records/Cu_dp3000um_u1200mms.json": {
+      "bytes": 3244,
+      "sha256": "3b99ff2c0e9184c3461c18381cc5f754bcc6b7d85e488d3d425c0372a22781ab"
+    },
+    "outputs/reactor_design_records/Cu_dp4000um_u0300mms.json": {
+      "bytes": 3225,
+      "sha256": "92fa3a8a693439d60b6f8750667889ac576324132d5fcf876de444ec1f416d23"
+    },
+    "outputs/reactor_design_records/Cu_dp4000um_u0500mms.json": {
+      "bytes": 3208,
+      "sha256": "243b803e004034f2faa2536f5eb5d673059ed9515cb192fd3dfae0abb3b0a595"
+    },
+    "outputs/reactor_design_records/Cu_dp4000um_u0800mms.json": {
+      "bytes": 3224,
+      "sha256": "52d67c3be63eb48d97da65afb39295ce83ec9a02118a85cbad857d4760399df4"
+    },
+    "outputs/reactor_design_records/Cu_dp4000um_u1200mms.json": {
+      "bytes": 3245,
+      "sha256": "13a5e8d8b5e3b1d70788b239d42f46d12957dd575f5f6ee09f207e5dcf17ddc2"
+    },
+    "outputs/reactor_design_records/Ni_dp1000um_u0300mms.json": {
+      "bytes": 3313,
+      "sha256": "6600a99610af6b1b03ae4ecf1e85254bc2f284b5daa800dea1888685b478cc53"
+    },
+    "outputs/reactor_design_records/Ni_dp1000um_u0500mms.json": {
+      "bytes": 3312,
+      "sha256": "bb59b3dc513bb685052749f9bbe4449aa70e012fc97b8db612a7b605ed193d27"
+    },
+    "outputs/reactor_design_records/Ni_dp1000um_u0800mms.json": {
+      "bytes": 3310,
+      "sha256": "1f8e39eefab560cfe8a77cb910aa023625938873b5030c795b2283c5e0ac42d9"
+    },
+    "outputs/reactor_design_records/Ni_dp1000um_u1200mms.json": {
+      "bytes": 3313,
+      "sha256": "8cbaa4a30bfa303878eeeae98927e4ee18e38a7accae95b1c0dff9932288a86b"
+    },
+    "outputs/reactor_design_records/Ni_dp2000um_u0300mms.json": {
+      "bytes": 3309,
+      "sha256": "487e07992ffbbd41d0a074aded3b641a0efcd8eb8b88d338394ddd83fd70da2e"
+    },
+    "outputs/reactor_design_records/Ni_dp2000um_u0500mms.json": {
+      "bytes": 3308,
+      "sha256": "c8fe0763ebff35ca48b1b524c8bbd48be4501c7ffc0d1d116e9cdbd05ba3434b"
+    },
+    "outputs/reactor_design_records/Ni_dp2000um_u0800mms.json": {
+      "bytes": 3311,
+      "sha256": "f22f65d7a2d80fec617745a2fe57d4b2a7144f76e8a078da8046146bf4505115"
+    },
+    "outputs/reactor_design_records/Ni_dp2000um_u1200mms.json": {
+      "bytes": 3310,
+      "sha256": "717dc2fc7cebd1aecd2d8addab0223f86610591d8d4e4172d11277fc1f92d7d3"
+    },
+    "outputs/reactor_design_records/Ni_dp3000um_u0300mms.json": {
+      "bytes": 3291,
+      "sha256": "c4e02cfb3f7a08ca819244e71f8cd3f69ef76727623e2a7e3b7c22a75886b55a"
+    },
+    "outputs/reactor_design_records/Ni_dp3000um_u0500mms.json": {
+      "bytes": 3310,
+      "sha256": "45dc37a109603cd329e309fe1ba9fcffda724d1b73ddac117d60225013e3dff3"
+    },
+    "outputs/reactor_design_records/Ni_dp3000um_u0800mms.json": {
+      "bytes": 3307,
+      "sha256": "37c6542f03de6b8b75ffe28a1a034c745fdb0df0d4bc8c0d3410129370606cc0"
+    },
+    "outputs/reactor_design_records/Ni_dp3000um_u1200mms.json": {
+      "bytes": 3310,
+      "sha256": "96bc81cc37cbbcfe8e200da012ece19a85f77986bf5bfb05c7ef6d91f2e76449"
+    },
+    "outputs/reactor_design_records/Ni_dp4000um_u0300mms.json": {
+      "bytes": 3293,
+      "sha256": "cf96d6f089be8289d35d2cddcd52ecc92655ed143f7ccf80c7e81ad70cc91590"
+    },
+    "outputs/reactor_design_records/Ni_dp4000um_u0500mms.json": {
+      "bytes": 3291,
+      "sha256": "667c10ca0a748da23faa0963687b080643cf0ebc1d37d94a58422eb56e8b2937"
+    },
+    "outputs/reactor_design_records/Ni_dp4000um_u0800mms.json": {
+      "bytes": 3310,
+      "sha256": "a35662003d196b45e37ee0d7423aa5b9326329b09224bd4496605d67447db14a"
+    },
+    "outputs/reactor_design_records/Ni_dp4000um_u1200mms.json": {
+      "bytes": 3308,
+      "sha256": "6d4692f3c7818bf448910abf2f98ad3d1e24ca2e3d07d0640779177a6cecd3c3"
+    },
+    "outputs/reactor_design_records/Pd_dp1000um_u0300mms.json": {
+      "bytes": 3299,
+      "sha256": "794a47784984f32632db47eb87b4c95654d4b852c6c3ccabc0e9a65a60ee9192"
+    },
+    "outputs/reactor_design_records/Pd_dp1000um_u0500mms.json": {
+      "bytes": 3296,
+      "sha256": "d4acc3f91d80cab446d27c56d5905b2da7ce6698e5e0d2496b999ba329219599"
+    },
+    "outputs/reactor_design_records/Pd_dp1000um_u0800mms.json": {
+      "bytes": 3307,
+      "sha256": "446122019108418f6658edf41b7a49be436bde6af2dd2bd367ee968d26867799"
+    },
+    "outputs/reactor_design_records/Pd_dp1000um_u1200mms.json": {
+      "bytes": 3306,
+      "sha256": "7848b4e05b26ae277fad50a1f35d7443e63403badea4a7d9748ecc1f8a9a5f0a"
+    },
+    "outputs/reactor_design_records/Pd_dp1800um_u0270mms_robust.json": {
+      "bytes": 3480,
+      "sha256": "44d15cf10d83e419db5fbd21cf524bdc754a5c80a5b3e9aeee6b7d3652f561d4"
+    },
+    "outputs/reactor_design_records/Pd_dp1800um_u0330mms_robust.json": {
+      "bytes": 3477,
+      "sha256": "72e7501206f815ec4739e7f09461a47b7acfcfda910ff8788fa4a939e847f239"
+    },
+    "outputs/reactor_design_records/Pd_dp1800um_u0450mms_robust.json": {
+      "bytes": 3489,
+      "sha256": "3fff3f47728166c1a39071a8fd401390e6e744f341196b8da73142f6f1a92ce1"
+    },
+    "outputs/reactor_design_records/Pd_dp1800um_u0550mms_robust.json": {
+      "bytes": 3474,
+      "sha256": "46ed97a2c1bb22e0b10335b0c098cbd64b24ed750df195247dca9275b89be73c"
+    },
+    "outputs/reactor_design_records/Pd_dp2000um_u0300mms.json": {
+      "bytes": 3296,
+      "sha256": "905fa129cd7a9ef195a3a6c35070f72e5799ab895363aa89955cd82cc348ca0b"
+    },
+    "outputs/reactor_design_records/Pd_dp2000um_u0500mms.json": {
+      "bytes": 3297,
+      "sha256": "5d54077834662f4d471fffa49f079c5f131fc51bcf7fc816df366f360e011fea"
+    },
+    "outputs/reactor_design_records/Pd_dp2000um_u0800mms.json": {
+      "bytes": 3306,
+      "sha256": "192977ef852c6a0858ee3283f4f0656d9981abbedafb90a644f79aa2a88c3e79"
+    },
+    "outputs/reactor_design_records/Pd_dp2000um_u1200mms.json": {
+      "bytes": 3307,
+      "sha256": "7a1f9018cfd0bf8baf3349ddeeeb89ac3d7c60f3f4e6298a2c7517f93947ee37"
+    },
+    "outputs/reactor_design_records/Pd_dp2200um_u0270mms_robust.json": {
+      "bytes": 3459,
+      "sha256": "1561b0b84f97ec0eaf2fee9132dfc4a0f57c2cf6d8e1cf8923ea61ba68ef5b17"
+    },
+    "outputs/reactor_design_records/Pd_dp2200um_u0330mms_robust.json": {
+      "bytes": 3458,
+      "sha256": "470c2060d6c9e9f5f67e758d97a99c4d40fbbafa97d3e00037f49ffc73e3ec59"
+    },
+    "outputs/reactor_design_records/Pd_dp2200um_u0450mms_robust.json": {
+      "bytes": 3473,
+      "sha256": "7231b8367e5ec3d6435ac8d3995d4b97e093abfc5ec5a2b763bf4b840a363681"
+    },
+    "outputs/reactor_design_records/Pd_dp2200um_u0550mms_robust.json": {
+      "bytes": 3461,
+      "sha256": "a1d67ac0e91ee38d29bdea690f2b41fe6dfefa40aea692ae0910cd7b83bc2ad8"
+    },
+    "outputs/reactor_design_records/Pd_dp3000um_u0300mms.json": {
+      "bytes": 3296,
+      "sha256": "ac5d434b175d93d50f73990b35e6618c2941f062118ac74f454e448119b6b7f4"
+    },
+    "outputs/reactor_design_records/Pd_dp3000um_u0500mms.json": {
+      "bytes": 3296,
+      "sha256": "64836e0cc0ee3042261d100ce90deafdd3bf0ad393af79d958f0505fc6d23e11"
+    },
+    "outputs/reactor_design_records/Pd_dp3000um_u0800mms.json": {
+      "bytes": 3306,
+      "sha256": "0d48c53924eeb046d90c194545911bacac4d13a88e52f8fc724022be7c239008"
+    },
+    "outputs/reactor_design_records/Pd_dp3000um_u1200mms.json": {
+      "bytes": 3304,
+      "sha256": "8d74b8d5a7145888788d937b39423000b27f9ec92f3d47fdbe03ff9b4528d56a"
+    },
+    "outputs/reactor_design_records/Pd_dp4000um_u0300mms.json": {
+      "bytes": 3296,
+      "sha256": "a957ae103d8661231d154e43f7255e5317702abd1aee52469b127b89ed4894ce"
+    },
+    "outputs/reactor_design_records/Pd_dp4000um_u0500mms.json": {
+      "bytes": 3294,
+      "sha256": "d1586199a0f239cb7cdcdd6b758c1c01a1d86297c5fe01d1257bb7e05cf19c54"
+    },
+    "outputs/reactor_design_records/Pd_dp4000um_u0800mms.json": {
+      "bytes": 3306,
+      "sha256": "529aff5aec9af3405fda8a050c746abbfb198112a8727997a058cb7ed80284f8"
+    },
+    "outputs/reactor_design_records/Pd_dp4000um_u1200mms.json": {
+      "bytes": 3306,
+      "sha256": "e44d9d5b7d51d19a3d49bf765a8b23207dd4cc2ec5c35fb1876b1bd6a4d73d21"
+    },
+    "outputs/reactor_design_records/Pt_dp1000um_u0300mms.json": {
+      "bytes": 3309,
+      "sha256": "af88e49c0d2b56ae1ebaa6712a6e8174d84cad678c00cbfdd4a58740ca310058"
+    },
+    "outputs/reactor_design_records/Pt_dp1000um_u0500mms.json": {
+      "bytes": 3310,
+      "sha256": "f2d99e889095ab9c4b1160dd5e5ce53c76de6fa5ae9bdf159da82341177bda52"
+    },
+    "outputs/reactor_design_records/Pt_dp1000um_u0800mms.json": {
+      "bytes": 3308,
+      "sha256": "1414cb4a6a6464546df94f09ec26a3883215b675426307bee1ebe590880a62f3"
+    },
+    "outputs/reactor_design_records/Pt_dp1000um_u1200mms.json": {
+      "bytes": 3309,
+      "sha256": "0c9bf29132c17e65d3a9dd2e08c004cd6af3a3795eedb1d8e059214dffde15ae"
+    },
+    "outputs/reactor_design_records/Pt_dp2000um_u0300mms.json": {
+      "bytes": 3298,
+      "sha256": "0b02d057a50621052438c11b3c7e6bfca8886b735d7727e68d47fd0738a14ff7"
+    },
+    "outputs/reactor_design_records/Pt_dp2000um_u0500mms.json": {
+      "bytes": 3306,
+      "sha256": "c6f92f27ed9f12d48db3da32deee8694626bc8d7984762a564559d7e95fc90f9"
+    },
+    "outputs/reactor_design_records/Pt_dp2000um_u0800mms.json": {
+      "bytes": 3308,
+      "sha256": "221eca2c3271b39b9834e13ea1784c9b8296c1a972e01492735922c47abf26df"
+    },
+    "outputs/reactor_design_records/Pt_dp2000um_u1200mms.json": {
+      "bytes": 3308,
+      "sha256": "ffd456428d4da2c3ff63ec3ca226342fae18e9a1cf04545ced8b6f8b9fbf1043"
+    },
+    "outputs/reactor_design_records/Pt_dp3000um_u0300mms.json": {
+      "bytes": 3296,
+      "sha256": "2136569903e9e5d793f9917c45df8b70a425aa9c9e715b060a1b6ee1defd7d13"
+    },
+    "outputs/reactor_design_records/Pt_dp3000um_u0500mms.json": {
+      "bytes": 3305,
+      "sha256": "1961cf89bb39fd6ceef4d1a9a269f24b8282b93b87fdfafdd4d3c5623a3a3e5b"
+    },
+    "outputs/reactor_design_records/Pt_dp3000um_u0800mms.json": {
+      "bytes": 3308,
+      "sha256": "9eb00f82d506ee97f034fa1ea50f4bf4f7c9b2360c2ac61b9be04cc95764e80d"
+    },
+    "outputs/reactor_design_records/Pt_dp3000um_u1200mms.json": {
+      "bytes": 3305,
+      "sha256": "efa5676ebc82931aeeda808e49895cd51f28bb22346359474cdb2a81a599fbc8"
+    },
+    "outputs/reactor_design_records/Pt_dp4000um_u0300mms.json": {
+      "bytes": 3285,
+      "sha256": "e46124d1c630fc2317b2ec00cb9f3e07d606638e7a67b826febcc57ce7d27c8d"
+    },
+    "outputs/reactor_design_records/Pt_dp4000um_u0500mms.json": {
+      "bytes": 3290,
+      "sha256": "cd25d8b86d76cd2ad5cfd3c79d5c7b5d763e47bf6c5fe7edd20903ef688e0e40"
+    },
+    "outputs/reactor_design_records/Pt_dp4000um_u0800mms.json": {
+      "bytes": 3306,
+      "sha256": "00fd219dd89613837e8f37409cc5fb5a68113735429cb9352b684259cb4f0cd4"
+    },
+    "outputs/reactor_design_records/Pt_dp4000um_u1200mms.json": {
+      "bytes": 3309,
+      "sha256": "6259e1aea48e303d2cb95337f9d95cdc87433576f22c1f6506d955855bfc9ed1"
+    },
+    "outputs/reactor_design_records/Rh_dp1000um_u0300mms.json": {
+      "bytes": 3314,
+      "sha256": "cfc1dabe777331f30d8527641ef6e10350576ed9e9e75a47862c41a94f5d5b5f"
+    },
+    "outputs/reactor_design_records/Rh_dp1000um_u0500mms.json": {
+      "bytes": 3315,
+      "sha256": "b321dd5915cb5a25f7782b3c58067bee01812d5fce9f1f1f541fd66aeaf107d5"
+    },
+    "outputs/reactor_design_records/Rh_dp1000um_u0800mms.json": {
+      "bytes": 3310,
+      "sha256": "415949335b4896d3ebce19c21207255a3457dbf1f059f27dbbebc57ae6acdd16"
+    },
+    "outputs/reactor_design_records/Rh_dp1000um_u1200mms.json": {
+      "bytes": 3308,
+      "sha256": "c15931fe8db0a1328526fd08744575254e022892d3cf55cfc40134fb834788b6"
+    },
+    "outputs/reactor_design_records/Rh_dp2000um_u0300mms.json": {
+      "bytes": 3312,
+      "sha256": "e288cf774788ddd3755bff464dcdcc5d131c4208c410b3b7e55cf407087f3a0c"
+    },
+    "outputs/reactor_design_records/Rh_dp2000um_u0500mms.json": {
+      "bytes": 3307,
+      "sha256": "7458ccdf35f26947eac9e6eee1b890d002e7540df173b03e9088415e4998bfb1"
+    },
+    "outputs/reactor_design_records/Rh_dp2000um_u0800mms.json": {
+      "bytes": 3311,
+      "sha256": "a04b32f40deb2c1ef69333ac8632ff9f2bfc5cd611387141f95410af1a4aa54d"
+    },
+    "outputs/reactor_design_records/Rh_dp2000um_u1200mms.json": {
+      "bytes": 3307,
+      "sha256": "5e336d55c371a54246a4e425fe3e2c2f35205429fc35bfdfa62eceee67e06ff5"
+    },
+    "outputs/reactor_design_records/Rh_dp3000um_u0300mms.json": {
+      "bytes": 3291,
+      "sha256": "76038f43a1c9160c1ed506ac983831b5263b49174e2a4e342a23bdbd2a28f145"
+    },
+    "outputs/reactor_design_records/Rh_dp3000um_u0500mms.json": {
+      "bytes": 3310,
+      "sha256": "8d4f1d7191a043a3954552b1c02330a22e493c86d3b2ae691a4d3820adcbca75"
+    },
+    "outputs/reactor_design_records/Rh_dp3000um_u0800mms.json": {
+      "bytes": 3311,
+      "sha256": "990e6810b99969b135e925c4eed44a85ec281a8a5ef95910c10acf51d53e1ee8"
+    },
+    "outputs/reactor_design_records/Rh_dp3000um_u1200mms.json": {
+      "bytes": 3309,
+      "sha256": "956f06760914f07f63d6db0a2c2fed925d746bb6d7625c338abb8ef76c3e51ea"
+    },
+    "outputs/reactor_design_records/Rh_dp4000um_u0300mms.json": {
+      "bytes": 3291,
+      "sha256": "011e12d25124e9e88536f95f24827c87f014c1d1551517d48a5e96c545125b63"
+    },
+    "outputs/reactor_design_records/Rh_dp4000um_u0500mms.json": {
+      "bytes": 3288,
+      "sha256": "a4ea31611d0d11f0f85fb9da3cd978c2dd7a3591f159e532beeb5656bb231b0f"
+    },
+    "outputs/reactor_design_records/Rh_dp4000um_u0800mms.json": {
+      "bytes": 3310,
+      "sha256": "e9dd7c41525262937da4321814367b5685f37b00f0586ad0e7576898cfa93beb"
+    },
+    "outputs/reactor_design_records/Rh_dp4000um_u1200mms.json": {
+      "bytes": 3312,
+      "sha256": "0d103d91193190750d5025e01bb4b76b648c1733149ff406845d9b901078280c"
+    },
+    "outputs/reactor_records/Au111.json": {
+      "bytes": 3273,
+      "sha256": "1c29a4df8ce5bf7f50a5fd7eaa16664d74c9bf7e8d497bfcf3a0495270c33312"
+    },
+    "outputs/reactor_records/Cu111.json": {
+      "bytes": 3187,
+      "sha256": "bdaf59b2fb42c0e6b4d3df11383b7d47244592425ce5c6081a5b60143d675694"
+    },
+    "outputs/reactor_records/Ni111.json": {
+      "bytes": 3270,
+      "sha256": "a9b39e898e5eaf69702a41edfe7ed8834bdfb973269a9fde0c3b681ef1d444b2"
+    },
+    "outputs/reactor_records/Pd111.json": {
+      "bytes": 3267,
+      "sha256": "6dc2e6667a73b275d6f80920a9d9c9f97ea954f8b7d03c71df37d5b4221de63c"
+    },
+    "outputs/reactor_records/Pt111.json": {
+      "bytes": 3268,
+      "sha256": "3c3f3b34142c62c5c9802460348abb2c763455f728997832139df1b745885b5f"
+    },
+    "outputs/reactor_records/Rh111.json": {
+      "bytes": 3270,
+      "sha256": "267e0ff4ad90eab291f8fb9eab2a8fb373a713c770e16c19f2dfa5a646cc7321"
+    },
+    "outputs/reactor_results.json": {
+      "bytes": 13706,
+      "sha256": "dc03818649d4caebe071fee24624a39a71d7335bfa58470b04d50c071db5a38a"
+    },
+    "outputs/reproducibility.json": {
+      "bytes": 716,
+      "sha256": "56b504791f091840a8f694d8bf41d572791df406f56ccf66a582bd5dbd091bb4"
+    },
+    "outputs/run_summary.json": {
+      "bytes": 968,
+      "sha256": "137342e60dee61da258cf663338f700e228ad96b5db06a6907c18dd698ba9b8a"
+    },
+    "outputs/surface_records/Au111_CO.json": {
+      "bytes": 45130,
+      "sha256": "52a75887e8f6c10bcebd1703a6b7e47708f001998680cc522755d7c81e2068ca"
+    },
+    "outputs/surface_records/Au111_O.json": {
+      "bytes": 45435,
+      "sha256": "61cac85c03c80f998997b1cb15c0cf6168e25fc1f964c79423fd1cf275cc5b7d"
+    },
+    "outputs/surface_records/Cu111_CO.json": {
+      "bytes": 47266,
+      "sha256": "35aeb2102d34f9ccf1a49352b67c3e3640d42edddcedf8ad12ed15c1351158e4"
+    },
+    "outputs/surface_records/Cu111_O.json": {
+      "bytes": 45430,
+      "sha256": "81bc2762c38791e778f0fcba2c0cfc4bd8a75379607de480b310a02c996a4198"
+    },
+    "outputs/surface_records/Ni111_CO.json": {
+      "bytes": 45282,
+      "sha256": "fd8cb90d2b2e3614c72ed64f7c1cc811f33d83591124e7eec03066df8c8fe6e5"
+    },
+    "outputs/surface_records/Ni111_O.json": {
+      "bytes": 45431,
+      "sha256": "af592ea4b40212ea9ec8c431a161838a97f0a3dd6ac7389d83d82b26186117e0"
+    },
+    "outputs/surface_records/Pd111_CO.json": {
+      "bytes": 45290,
+      "sha256": "8bc850f3f40e8edfd5b61f2e09ad5ff8151053c70cb9435e0ccddea0f1224d00"
+    },
+    "outputs/surface_records/Pd111_O.json": {
+      "bytes": 45419,
+      "sha256": "bb12ff8378fa44e897cb0fd2d031367a745bafe75064c0c64f4c12ad7e4baa7c"
+    },
+    "outputs/surface_records/Pt111_CO.json": {
+      "bytes": 47830,
+      "sha256": "9d3d6edf8276e2ed12bf945df50d3b36ca0e1eb091c3efa928ffb9f0e7994dae"
+    },
+    "outputs/surface_records/Pt111_O.json": {
+      "bytes": 47130,
+      "sha256": "c3524d11b2b5e7872bdd318d8a6a9099dececb5eb9f40d2f05e40831d235d801"
+    },
+    "outputs/surface_records/Pt111_negative_o2_reference.json": {
+      "bytes": 47232,
+      "sha256": "5170e8da9441729ebff7dab27bd2e3604c54c3a4673162600be0a70987478ea4"
+    },
+    "outputs/surface_records/Rh111_CO.json": {
+      "bytes": 45108,
+      "sha256": "cf1c65652d508ca8c29e1d734239cb5af16176876700110dcf9b30e82f66b2d5"
+    },
+    "outputs/surface_records/Rh111_O.json": {
+      "bytes": 45421,
+      "sha256": "951ca1d9e52c5d04afbd69dc59dbd5758e4ef4fabc6e80c3ef3c0b347e567077"
+    },
+    "outputs/surface_screen.json": {
+      "bytes": 21821,
+      "sha256": "c20978ff99eb56bd2b8e2953ae2e1a6b8914758a02e7317d2a12cf32779ec6ff"
+    },
+    "outputs/uncertainty.json": {
+      "bytes": 8016,
+      "sha256": "01b612c79a1e6ccaae137b7b376a2807eff3bf7dbd4dca658c91b046e190041c"
+    },
+    "outputs/vibration_records/Pd111_CO_vibrations.json": {
+      "bytes": 24973,
+      "sha256": "6adc10c18c5447273845ec1a310878aa661e4dc2bccbb3ee2373d2eaff210493"
+    },
+    "outputs/vibration_records/Pt111_CO_vibrations.json": {
+      "bytes": 24866,
+      "sha256": "aa8e47717909e1c5b72c2483111250f67b2525d7236510f588a18c8b6b3390ba"
+    },
+    "pipeline.py": {
+      "bytes": 35715,
+      "sha256": "731f47b5c041d5216f88505fff78b372fc82b2c9d2c24b576eb79a323302d232"
+    },
+    "provenance/legacy_prototype/ACCEPTANCE.md": {
+      "bytes": 2241,
+      "sha256": "9eed9c1971ad5d5553f501ada6124cc468a125d7040135d6c3c67c20a2a24ab5"
+    },
+    "provenance/legacy_prototype/INTEGRATION.md": {
+      "bytes": 2263,
+      "sha256": "6cab8d24175456ef37a22c5455829c99e1c7f33cc1d235c8f1a8f57befd79244"
+    },
+    "provenance/legacy_prototype/bridge.py": {
+      "bytes": 4424,
+      "sha256": "1d02e5f9f4373a380ebd0f380096370197849e5e142030ed6f4e88f382db6ad7"
+    },
+    "provenance/legacy_prototype/run_catalysis.py": {
+      "bytes": 12582,
+      "sha256": "049d0134851ebcb3e305507fd9f437bbda42503bf0b1ba8f72a9981393e3d0ef"
+    },
+    "reactor.py": {
+      "bytes": 19332,
+      "sha256": "fa8bc8c8c2902e61a69bd6a1257465de5ef7534b053e3ca66e8a582214e4986a"
+    },
+    "reactor_design.py": {
+      "bytes": 6111,
+      "sha256": "78a11e7e3519791c4793e36dbe357cc32b503baf551f50334cafa9df9a449e21"
+    },
+    "reproducibility_check.py": {
+      "bytes": 2173,
+      "sha256": "7ff2f3aa12ea640a25eabbb6772ca8d445a9dfa27cc9cd86ae183258988241d5"
+    },
+    "surface_screen.py": {
+      "bytes": 7277,
+      "sha256": "8373d1dcc28bfac500ded2804246d19bb81826367126df047a6192d9dacb204b"
+    },
+    "tests/test_acceptance.py": {
+      "bytes": 10438,
+      "sha256": "52a4c4a80ba7fc7ba10052bddb841f9d7ddaed22a41238d454462a7841e5a6db"
+    },
+    "tests/test_application_evidence.py": {
+      "bytes": 9601,
+      "sha256": "cac137bda7c17e5630a8ada077e2b1e0210698a1f7bd2f6f1d0c6cbace433886"
+    },
+    "tests/test_core.py": {
+      "bytes": 7625,
+      "sha256": "a9dab8924b5992cfd20a6a1cae7a3e529f68c7321973ffbc5cc9d41335a5ef29"
+    },
+    "thermo.py": {
+      "bytes": 981,
+      "sha256": "9bffa270facaa0ec559d62873b130eedb2e3500eee5bedba0cfc6d47991881e7"
+    },
+    "thermo_worker.py": {
+      "bytes": 2336,
+      "sha256": "62e233ad59eb6cf217bb0ef6b65e7be75a3382160d7127614119e6ca7f6fad3c"
+    },
+    "uncertainty.py": {
+      "bytes": 5908,
+      "sha256": "0e36bf978e5dab870ed957e0efa778d2327df01bb361e67a3ed65bb542755cd1"
+    }
+  },
+  "root_policy": "all listed paths are relative to catalysis_v2",
+  "schema": "catalysis_v2.sha256_manifest.v1",
+  "self_hash_policy": "outputs/hash_manifest.json is intentionally excluded"
+}

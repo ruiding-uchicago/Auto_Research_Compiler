@@ -1,0 +1,43 @@
+{
+  "claim_boundary": "Manual transcription of text/table claims only where the public Figshare XLSX does not contain the quantity. These values are not refitted to local electronic energies.",
+  "nature_water": {
+    "article_doi": "10.1038/s44221-025-00505-9",
+    "article_title": "Reversible parts-per-trillion-level detection of perfluorooctane sulfonic acid in tap water using field-effect transistor sensors",
+    "device": {
+      "drain_voltage_V": 0.05,
+      "gate_scan_V": [0.0, 1.5],
+      "threshold_current_A": 1e-06,
+      "reported_cycle": 20,
+      "sample_volume_uL": 30.0,
+      "reporting_limit_ppt_added_PFOS": 0.25,
+      "response_time_upper_bound_min": 2.0,
+      "probe_density_QCM_per_nm2": 1.8,
+      "probe_density_context": "Approximate mono-NH2-beta-CD density on the comparable QCM surface, not an identified density on each FET remote gate."
+    },
+    "enhanced_sampling_table_1": {
+      "temperature_K": 300.0,
+      "standard_state_M": 1.0,
+      "method": "all-atom classical enhanced-sampling MD; authors' Table 1",
+      "beta_CD_binding_constants_M_inverse": {
+        "PFOS": {"value": 2150000.0, "reported_plus_minus": 50000.0},
+        "SDS": {"value": 64600.0, "reported_plus_minus": 400.0},
+        "TCAA": {"value": 7.04, "reported_plus_minus": 0.05}
+      },
+      "reported_selectivity_ratios": {
+        "PFOS_over_SDS": {"value": 33.2, "reported_plus_minus": 0.5},
+        "PFOS_over_TCAA": {"value": 305000.0, "reported_plus_minus": 4000.0}
+      },
+      "provenance": "ChemRxiv v1 DOI 10.26434/chemrxiv-2024-6q6q5, Table 1; the peer-reviewed article identifies the same PFOS/SDS/TCAA beta-CD enhanced-sampling comparison."
+    },
+    "selectivity_boundary": {
+      "SDS": "The article reports strong SDS response and almost no PFOS/SDS FET selectivity; similar QCM adsorption is machine-readable in Figshare Fig. 3d.",
+      "TCAA": "At equal 0.2 nM concentration, TCAA response is machine-readable in Figshare Fig. 3a."
+    }
+  },
+  "uma": {
+    "documentation": "https://fair-chem.github.io/uma/",
+    "model": "uma-s-1p1",
+    "task": "omol",
+    "scope": "OMol task for molecules and polymers with explicit total charge and spin; all solvation would need to be explicit. This branch therefore uses UMA only for gas-phase pre-relaxation."
+  }
+}

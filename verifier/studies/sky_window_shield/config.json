@@ -1,0 +1,148 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "sky_window_shield",
+  "source": "studies/sky_window_shield/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "sky_window_shield",
+    "PLANCK_TEMPERATURE_K": 300.0,
+    "REFRACTIVE_INDEX": 1.5,
+    "NOMINAL_THICKNESS_UM": 12.5,
+    "NOMINAL_PERIOD_UM": 2.0,
+    "NOMINAL_FILL": 0.5,
+    "PLAIN_FILL": 1.0,
+    "FOURIER_ORDERS": 101,
+    "EXTINCTION_COEFFICIENTS": [
+      0.0,
+      0.001,
+      0.01,
+      0.03
+    ],
+    "PERIODS_UM": [
+      1.0,
+      2.0,
+      4.0,
+      6.0,
+      10.0,
+      14.0
+    ],
+    "THICKNESSES_UM": [
+      6.0,
+      12.5,
+      20.0
+    ],
+    "INCIDENCE_ANGLES_DEG": [
+      0.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0
+    ],
+    "MEEP_WAVELENGTHS_UM": [
+      8.0,
+      10.0,
+      13.0
+    ],
+    "MEEP_RESOLUTION": 60,
+    "WORKER_TIMEOUT_S": 900.0,
+    "PLANCK_C2_UM_K": 14387.768775039336
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 101,
+      "container": "str",
+      "help": ""
+    },
+    "PLANCK_TEMPERATURE_K": {
+      "type": "number",
+      "line": 111,
+      "container": "float",
+      "help": ""
+    },
+    "REFRACTIVE_INDEX": {
+      "type": "number",
+      "line": 114,
+      "container": "float",
+      "help": "polyethylene through the window"
+    },
+    "NOMINAL_THICKNESS_UM": {
+      "type": "number",
+      "line": 115,
+      "container": "float",
+      "help": "a standard LDPE film"
+    },
+    "NOMINAL_PERIOD_UM": {
+      "type": "number",
+      "line": 116,
+      "container": "float",
+      "help": ""
+    },
+    "NOMINAL_FILL": {
+      "type": "number",
+      "line": 117,
+      "container": "float",
+      "help": ""
+    },
+    "PLAIN_FILL": {
+      "type": "number",
+      "line": 118,
+      "container": "float",
+      "help": "the engine's exact uniform-slab limit"
+    },
+    "FOURIER_ORDERS": {
+      "type": "number",
+      "line": 119,
+      "container": "int",
+      "help": ""
+    },
+    "EXTINCTION_COEFFICIENTS": {
+      "type": "array",
+      "line": 122,
+      "container": "list",
+      "help": "--- the four axes ---------------------------------------------------------------------"
+    },
+    "PERIODS_UM": {
+      "type": "array",
+      "line": 126,
+      "container": "list",
+      "help": "Past the air-side threshold on purpose: an order escapes into air only above the wavelength itself, so a sweep that stops at 6 um never reaches what it is testing."
+    },
+    "THICKNESSES_UM": {
+      "type": "array",
+      "line": 127,
+      "container": "list",
+      "help": ""
+    },
+    "INCIDENCE_ANGLES_DEG": {
+      "type": "array",
+      "line": 130,
+      "container": "list",
+      "help": "A shield sees the hemisphere, and the engine has always had this parameter. Not sweeping it left the study reporting a quantity that changes sign inside the range it is used over."
+    },
+    "MEEP_WAVELENGTHS_UM": {
+      "type": "array",
+      "line": 133,
+      "container": "list",
+      "help": "--- the independent numerical check ----------------------------------------------------"
+    },
+    "MEEP_RESOLUTION": {
+      "type": "number",
+      "line": 134,
+      "container": "int",
+      "help": "at the recommended floor of 20 the engine abstains"
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 136,
+      "container": "float",
+      "help": ""
+    },
+    "PLANCK_C2_UM_K": {
+      "type": "number",
+      "line": 137,
+      "container": "float",
+      "help": "hc/k in um K"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "mems_pressure_diaphragm",
+  "source": "studies/mems_pressure_diaphragm/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "mems_pressure_diaphragm",
+    "ENGINE": "skfem_elasticity",
+    "YOUNGS_MODULUS_PA": 169000000000.0,
+    "POISSON_RATIO": 0.22,
+    "FRACTURE_STRENGTH_PA": 1000000000.0,
+    "REQUIRED_SAFETY_FACTOR": 3.0,
+    "FULL_SCALE_PA": 100000.0,
+    "PROOF_FACTOR": 3.0,
+    "LINEARITY_PROBE_PA": 10000.0,
+    "THICKNESSES_M": [
+      1.2e-05,
+      1.5e-05,
+      2e-05,
+      2.5e-05,
+      3e-05,
+      4e-05
+    ],
+    "NOMINAL_SIDE_M": 0.001,
+    "SIDES_M": [
+      0.0008,
+      0.001,
+      0.0012
+    ],
+    "SIDE_AXIS_THICKNESS_M": 2e-05,
+    "NOMINAL_MESH_LEVEL": 2,
+    "CROSS_CHECK_MESH_LEVEL": 3,
+    "WORKER_TIMEOUT_S": 900.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 96,
+      "container": "str",
+      "help": ""
+    },
+    "ENGINE": {
+      "type": "string",
+      "line": 97,
+      "container": "str",
+      "help": ""
+    },
+    "YOUNGS_MODULUS_PA": {
+      "type": "number",
+      "line": 102,
+      "container": "float",
+      "help": "--- the material ----------------------------------------------------------------------- Isotropic stand-in for (100) silicon. The engine is isotropic and silicon is cubic, so this is a declared approximation and not a property of the wafer; see the risk flags."
+    },
+    "POISSON_RATIO": {
+      "type": "number",
+      "line": 103,
+      "container": "float",
+      "help": ""
+    },
+    "FRACTURE_STRENGTH_PA": {
+      "type": "number",
+      "line": 109,
+      "container": "float",
+      "help": "Surface-flaw-limited fracture strength of an etched single-crystal silicon diaphragm. Bulk theoretical strength is several GPa; etched MEMS structures are commonly quoted between 0.5 and 2 GPa depending on the etch and the edge radius. 1.0 GPa is the round number in the middle of that and it is the single least defensible input in this study, which is why every safety factor below is published bes"
+    },
+    "REQUIRED_SAFETY_FACTOR": {
+      "type": "number",
+      "line": 110,
+      "container": "float",
+      "help": ""
+    },
+    "FULL_SCALE_PA": {
+      "type": "number",
+      "line": 113,
+      "container": "float",
+      "help": "1 bar gauge"
+    },
+    "PROOF_FACTOR": {
+      "type": "number",
+      "line": 114,
+      "container": "float",
+      "help": ""
+    },
+    "LINEARITY_PROBE_PA": {
+      "type": "number",
+      "line": 116,
+      "container": "float",
+      "help": "a tenth of full scale, to test proportionality in load"
+    },
+    "THICKNESSES_M": {
+      "type": "array",
+      "line": 119,
+      "container": "list",
+      "help": "--- the two axes ------------------------------------------------------------------------"
+    },
+    "NOMINAL_SIDE_M": {
+      "type": "number",
+      "line": 120,
+      "container": "float",
+      "help": ""
+    },
+    "SIDES_M": {
+      "type": "array",
+      "line": 121,
+      "container": "list",
+      "help": ""
+    },
+    "SIDE_AXIS_THICKNESS_M": {
+      "type": "number",
+      "line": 122,
+      "container": "float",
+      "help": ""
+    },
+    "NOMINAL_MESH_LEVEL": {
+      "type": "number",
+      "line": 123,
+      "container": "int",
+      "help": ""
+    },
+    "CROSS_CHECK_MESH_LEVEL": {
+      "type": "number",
+      "line": 124,
+      "container": "int",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 130,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

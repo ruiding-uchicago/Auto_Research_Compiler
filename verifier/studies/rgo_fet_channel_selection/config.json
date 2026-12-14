@@ -1,0 +1,86 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "rgo_fet_channel_selection",
+  "source": "studies/rgo_fet_channel_selection/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "rgo_fet_channel_selection",
+    "CHANNELS": [
+      {
+        "id": "graphene",
+        "code": 0,
+        "why": "the pristine reference; the most quantum-limited of the three"
+      },
+      {
+        "id": "rGO",
+        "code": 1,
+        "why": "the actual channel in studies/pfos_bcd_rgfet_audit"
+      },
+      {
+        "id": "MoS2",
+        "code": 2,
+        "why": "a semiconducting alternative, and the test of whether a larger density of states buys anything"
+      }
+    ],
+    "GUESTS": [
+      {
+        "id": "benzene",
+        "code": 9,
+        "role": "the bare aromatic ring; the simplest natural-organic-matter proxy"
+      },
+      {
+        "id": "catechol",
+        "code": 18,
+        "role": "an ortho-dihydroxybenzene, the recurring motif in humic and fulvic acids -- this is the interferent that is actually present at mg/L"
+      }
+    ],
+    "FERMI_LEVEL_EV": 0.1,
+    "IONIC_STRENGTH_MOL_PER_L": 0.01,
+    "DECLARED_CAPACITANCE_F_PER_M2": 0.2,
+    "WORKER_TIMEOUT_S": 5400.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 62,
+      "container": "str",
+      "help": ""
+    },
+    "CHANNELS": {
+      "type": "array",
+      "line": 65,
+      "container": "list",
+      "help": "Channels, in the order a sensor engineer would consider them."
+    },
+    "GUESTS": {
+      "type": "array",
+      "line": 77,
+      "container": "list",
+      "help": "Planar aromatics only. A non-planar guest binds in an orientation this engine does not enumerate, and bisphenol A demonstrates it: its scan bottoms out at the edge of the physisorption window and the engine returns a bound rather than a value."
+    },
+    "FERMI_LEVEL_EV": {
+      "type": "number",
+      "line": 87,
+      "container": "float",
+      "help": "The bias point. An rGO FET is operated near the Dirac point on purpose; disorder-induced electron-hole puddles put a real device tens of meV away from the ideal zero rather than at it."
+    },
+    "IONIC_STRENGTH_MOL_PER_L": {
+      "type": "number",
+      "line": 88,
+      "container": "float",
+      "help": "the 10 mM NaCl both sensor studies use"
+    },
+    "DECLARED_CAPACITANCE_F_PER_M2": {
+      "type": "number",
+      "line": 89,
+      "container": "float",
+      "help": "what chemfet_transduction takes by default"
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 90,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

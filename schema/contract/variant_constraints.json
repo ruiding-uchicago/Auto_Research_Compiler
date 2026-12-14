@@ -1,0 +1,3733 @@
+{
+ "intrinsic_material_system|single_material": {
+  "required_edges": [],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "surface_binding",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 1,
+   "minimum_physical_edges": 0
+  },
+  "note": "One isolated material node is legal only in this auxiliary variant.",
+  "_authoritative": true
+ },
+ "intrinsic_material_system|composite": {
+  "required_edges": [
+   "constituent_of"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "surface_binding",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "intrinsic_material_system|heterostructure": {
+  "required_edges": [],
+  "optional_edges": [
+   "surface_binding",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "space_charge_junction",
+    "electronic_contact",
+    "constituent_of"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "Generic fluid phase_contact is forbidden as a solid-solid heterostructure surrogate.",
+  "_authoritative": true
+ },
+ "intrinsic_material_system|surface_adsorption_pair": {
+  "required_edges": [
+   "surface_binding"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "intrinsic_material_system|process_conditioned_material": {
+  "required_edges": [],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "surface_binding",
+   "constituent_of",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "process_treatment",
+    "operating_condition"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|standard": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "source"
+    ],
+    [
+     "drain"
+    ],
+    [
+     "channel"
+    ],
+    [
+     "gate",
+     "gate_top",
+     "gate_bottom"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|remote_electrolyte_gated": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "ionic_transport",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [
+    [
+     "channel"
+    ],
+    [
+     "gate",
+     "gate_top",
+     "gate_bottom"
+    ],
+    [
+     "gating_electrolyte"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|floating_gate": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "dielectric"
+   ],
+   "fine_any_of_groups": [
+    [
+     "channel"
+    ],
+    [
+     "floating_gate"
+    ],
+    [
+     "gate",
+     "gate_top",
+     "gate_bottom"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|dual_gate": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "channel"
+    ],
+    [
+     "gate_top"
+    ],
+    [
+     "gate_bottom"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|phototransistor": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "channel"
+    ],
+    [
+     "illumination"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "field_effect_device|biofet": {
+  "required_edges": [
+   "electronic_contact",
+   "capacitive_coupling"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "ionic_transport",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "phase_contact",
+    "interfacial_charge_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "channel"
+    ],
+    [
+     "detect_target",
+     "adsorbate"
+    ],
+    [
+     "probe",
+     "receptor",
+     "aptamer",
+     "antibody",
+     "enzyme",
+     "surface_functionalization"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|pn_diode": {
+  "required_edges": [
+   "electronic_contact",
+   "space_charge_junction"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|schottky": {
+  "required_edges": [
+   "electronic_contact",
+   "space_charge_junction"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|pin_stack": {
+  "required_edges": [
+   "electronic_contact",
+   "space_charge_junction"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "transport_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|solar_cell": {
+  "required_edges": [
+   "electronic_contact",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "space_charge_junction",
+    "interfacial_charge_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "absorber"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|light_emitter": {
+  "required_edges": [
+   "electronic_contact"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "emissive_layer"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "space_charge_junction, interfacial_charge_transfer and energy_transfer are optional; none is forced as a surrogate for carrier recombination/emission.",
+  "_authoritative": true
+ },
+ "junction_stack_device|photodetector": {
+  "required_edges": [
+   "electronic_contact",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "space_charge_junction",
+    "interfacial_charge_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "junction_stack_device|tandem": {
+  "required_edges": [
+   "electronic_contact",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "energy_transfer",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "space_charge_junction",
+    "interfacial_charge_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "transport_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 3,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|chemiresistive_gas_sensor": {
+  "required_edges": [
+   "electronic_contact"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "optical_excitation",
+   "field_transduction",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding",
+    "interfacial_charge_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "sensing_layer"
+    ],
+    [
+     "detect_target",
+     "adsorbate"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|piezoresistive_sensor": {
+  "required_edges": [
+   "electronic_contact",
+   "field_transduction"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "mechanical_stress",
+     "mechanical_strain",
+     "pressure"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|thermoresistive": {
+  "required_edges": [
+   "electronic_contact",
+   "field_transduction"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "temperature",
+     "thermal_gradient"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|magnetoresistive": {
+  "required_edges": [
+   "electronic_contact",
+   "field_transduction"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "magnetic_field"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|photoconductive": {
+  "required_edges": [
+   "electronic_contact",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "field_transduction",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|memristor": {
+  "required_edges": [
+   "electronic_contact"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "ionic_transport",
+    "field_transduction",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [
+    [
+     "switching_layer"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|phase_change_memory": {
+  "required_edges": [
+   "electronic_contact"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "thermal_transport",
+    "field_transduction"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "topology_profiles_v5": {
+   "selection": "exactly_one_primary_current_path_profile; off_path_thermal_heater may coexist",
+   "vertical_direct_contact": {
+    "required_edges": [
+     [
+      "lower_external_contact",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ],
+     [
+      "top_contact",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ]
+    ],
+    "guards": [
+     "no distinct current-path heater plug is explicitly resolved"
+    ]
+   },
+   "mushroom_or_lance_serial_current_path": {
+    "required_edges": [
+     [
+      "lower_external_contact",
+      "electronic_contact",
+      "current_path_heater_contact"
+     ],
+     [
+      "current_path_heater_contact",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ],
+     [
+      "top_contact",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ]
+    ],
+    "forbidden_edges": [
+     [
+      "lower_external_contact",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ]
+    ]
+   },
+   "lateral_bridge": {
+    "required_edges": [
+     [
+      "terminal_0",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ],
+     [
+      "terminal_1",
+      "electronic_contact",
+      "pcm_switching_layer"
+     ]
+    ]
+   },
+   "off_path_thermal_heater": {
+    "optional_coexistent": true,
+    "required_if_selected": [
+     [
+      "separate_heater",
+      "thermal_transport",
+      "pcm_switching_layer"
+     ]
+    ],
+    "electrical_contact_to_heater_requires": "explicit conductive heater terminal/circuit evidence"
+   }
+  },
+  "_authoritative": true
+ },
+ "resistive_switching_transducer|simple_two_terminal": {
+  "required_edges": [
+   "electronic_contact"
+  ],
+  "optional_edges": [
+   "capacitive_coupling",
+   "ionic_transport",
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "optical_excitation",
+   "field_transduction",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|battery_half_cell": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [
+    [
+     "working_electrode",
+     "anode",
+     "cathode"
+    ],
+    [
+     "liquid_electrolyte",
+     "solid_electrolyte",
+     "polymer_electrolyte",
+     "gel_electrolyte"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|battery_full_cell": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [
+    [
+     "anode"
+    ],
+    [
+     "cathode"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|supercapacitor": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|three_electrode": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [
+    [
+     "working_electrode"
+    ],
+    [
+     "counter_electrode"
+    ],
+    [
+     "reference_electrode"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|electrocatalysis": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "interfacial_charge_transfer"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "catalytic_activation",
+    "reaction_conversion"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|electrochemical_sensor": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "mass_transport",
+   "selective_permeation",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "interfacial_charge_transfer",
+    "surface_binding",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|flow_cell": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte",
+    "medium"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|membrane_electrode_assembly": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "selective_permeation",
+   "surface_binding",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "interfacial_charge_transfer",
+    "catalytic_activation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "medium"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1,
+   "required_coarse_family_any_of_groups": [
+    [
+     "barrier_membrane",
+     "electrolyte"
+    ]
+   ]
+  },
+  "constraint_notes": [
+   "CR-EC-02: central ion conductor is barrier_membrane OR electrolyte; dense ceramic electrolyte must not be relabeled as membrane."
+  ],
+  "_authoritative": true
+ },
+ "electrochemical_cell|photoelectrochemical": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "interfacial_charge_transfer",
+    "space_charge_junction"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "Circuit contact, ionic transport and optical excitation are defining physics for PEC.",
+  "topology_profiles_v5": {
+   "selection": "photoanode | photocathode | PEC_bath | polarity_unresolved",
+   "photoanode_local_stack": {
+    "order": [
+     "back_contact_or_substrate",
+     "electron_selective_or_conductive_underlayer",
+     "photoabsorber",
+     "surface_cocatalyst_optional",
+     "electrolyte"
+    ],
+    "adjacency_policy": "only explicit adjacent interfaces emit electronic/junction edges"
+   },
+   "photocathode_local_stack": {
+    "order": [
+     "back_contact_or_substrate",
+     "hole_selective_or_conductive_underlayer",
+     "photoabsorber",
+     "surface_cocatalyst_optional",
+     "electrolyte"
+    ],
+    "adjacency_policy": "only explicit adjacent interfaces emit electronic/junction edges"
+   },
+   "PEC_bath": {
+    "components": [
+     "electrolyte",
+     "counter_electrode_optional",
+     "reference_electrode_optional"
+    ],
+    "no_electronic_adjacency_from_order": true
+   },
+   "polarity_unresolved": {
+    "retain_component_set": true,
+    "emit_canonical_electronic_adjacency": false,
+    "metadata_flag": "PEC_polarity_unresolved"
+   }
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|corrosion_cell": {
+  "required_edges": [
+   "ionic_transport",
+   "interfacial_charge_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electrochemical_cell|coupled_recycling_electrolysis": {
+  "required_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "interfacial_charge_transfer"
+  ],
+  "optional_edges": [
+   "space_charge_junction",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "optical_excitation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "reaction_conversion",
+    "mass_transport"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "electrolyte",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|pressure_driven_membrane": {
+  "required_edges": [
+   "selective_permeation"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "barrier_membrane",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "feed_solution"
+    ],
+    [
+     "selective_layer",
+     "size_exclusion_layer"
+    ],
+    [
+     "permeate"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|membrane_distillation": {
+  "required_edges": [
+   "selective_permeation"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "reaction_conversion",
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "thermal_transport",
+    "operating_condition"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "barrier_membrane",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|ion_exchange": {
+  "required_edges": [],
+  "optional_edges": [
+   "mass_transport",
+   "surface_binding",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "ionic_transport",
+    "selective_permeation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "barrier_membrane",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|sorption_contactor": {
+  "required_edges": [
+   "surface_binding"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "selective_permeation",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "mass_transport",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|chromatographic_separation": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "selective_permeation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "stationary_phase"
+    ],
+    [
+     "mobile_phase"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|solid_phase_extraction": {
+  "required_edges": [
+   "surface_binding",
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "selective_permeation",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|liquid_liquid_extraction": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "selective_permeation",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [
+   "surface_binding"
+  ],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "Partition between fluid phases is not a solid surface-binding edge unless a supported interface is explicit.",
+  "_authoritative": true
+ },
+ "selective_transport_module|leaching_extraction": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "selective_permeation",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "reaction_conversion",
+    "surface_binding",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "medium",
+    "species",
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|crystallization_capture": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "selective_permeation",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "reaction_conversion",
+    "phase_contact",
+    "constituent_of"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "selective_transport_module|nonbio_release": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "surface_binding",
+   "reaction_conversion",
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "selective_permeation",
+    "constituent_of"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|thermocatalytic": {
+  "required_edges": [
+   "catalytic_activation"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [
+   "optical_excitation"
+  ],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "reaction_conversion"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|photocatalytic": {
+  "required_edges": [
+   "catalytic_activation",
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "reaction_conversion",
+    "space_charge_junction"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|homogeneous": {
+  "required_edges": [
+   "catalytic_activation"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "reaction_conversion",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [
+   "surface_binding"
+  ],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "Solution coordination is represented as mechanism metadata; no solid surface is fabricated.",
+  "_authoritative": true
+ },
+ "catalytic_reactor|heterogeneous": {
+  "required_edges": [
+   "catalytic_activation"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "reaction_conversion"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|advanced_oxidation": {
+  "required_edges": [],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "catalytic_activation",
+    "reaction_conversion"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|biocatalytic": {
+  "required_edges": [
+   "catalytic_activation"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "surface_binding",
+   "reaction_conversion",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "catalytic_reactor|antimicrobial_ros": {
+  "required_edges": [],
+  "optional_edges": [
+   "electronic_contact",
+   "space_charge_junction",
+   "interfacial_charge_transfer",
+   "mass_transport",
+   "surface_binding",
+   "optical_excitation",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "catalytic_activation",
+    "reaction_conversion"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "target_organism"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "optical_assay|sers_microfluidic": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "reaction_conversion",
+   "energy_transfer",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "optical_assay|raman": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "reaction_conversion",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "optical_assay|fluorescence": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "reaction_conversion",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect",
+   "catalytic_activation"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "energy_transfer",
+    "surface_binding",
+    "phase_contact",
+    "catalytic_activation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "constraint_notes": [
+   "CR-OA-01: catalytic_activation may satisfy the assay-interaction group only for explicit enzyme/nanozyme-driven conversion evidence."
+  ],
+  "_authoritative": true
+ },
+ "optical_assay|plasmonic_resonance": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "reaction_conversion",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "energy_transfer",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "optical_assay|colorimetric": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "energy_transfer",
+   "mechanical_support",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect",
+   "catalytic_activation"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "reaction_conversion",
+    "surface_binding",
+    "phase_contact",
+    "catalytic_activation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "constraint_notes": [
+   "CR-OA-01: catalytic_activation may satisfy the assay-interaction group only for explicit enzyme/nanozyme-driven conversion evidence."
+  ],
+  "_authoritative": true
+ },
+ "optical_assay|photoluminescence": {
+  "required_edges": [
+   "optical_excitation"
+  ],
+  "optional_edges": [
+   "interfacial_charge_transfer",
+   "surface_binding",
+   "reaction_conversion",
+   "energy_transfer",
+   "mechanical_support",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|protective_coating": {
+  "required_edges": [
+   "mechanical_support",
+   "protective_barrier"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_load_transfer",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1,
+   "required_coarse_family_any_of_groups": [
+    [
+     "barrier_membrane",
+     "recognition_interface",
+     "structural_phase"
+    ]
+   ]
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|passivation": {
+  "required_edges": [
+   "mechanical_support",
+   "protective_barrier"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_load_transfer",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1,
+   "required_coarse_family_any_of_groups": [
+    [
+     "barrier_membrane",
+     "recognition_interface",
+     "structural_phase"
+    ]
+   ]
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|antifouling": {
+  "required_edges": [
+   "mechanical_support"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "mechanical_load_transfer",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "protective_barrier",
+    "phase_contact",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support",
+    "recognition_interface",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|adsorptive_surface": {
+  "required_edges": [
+   "mechanical_support",
+   "surface_binding"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "mechanical_load_transfer",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support",
+    "recognition_interface",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|corrosion_barrier": {
+  "required_edges": [
+   "mechanical_support",
+   "protective_barrier"
+  ],
+  "optional_edges": [
+   "mass_transport",
+   "surface_binding",
+   "mechanical_load_transfer",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "ionic_transport"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1,
+   "required_coarse_family_any_of_groups": [
+    [
+     "barrier_membrane",
+     "recognition_interface",
+     "structural_phase"
+    ]
+   ]
+  },
+  "_authoritative": true
+ },
+ "interfacial_functional_surface|functionalized_surface": {
+  "required_edges": [
+   "mechanical_support"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "mechanical_load_transfer",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "surface_binding",
+    "protective_barrier",
+    "phase_contact"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support",
+    "recognition_interface"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|piezoelectric_sensor": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "monolithic_active_structural": {
+    "when": [
+     "one canonical physical component carries active and load-bearing/resonant roles",
+     "no distinct bonded structural component is explicit"
+    ],
+    "remove_required_edges": [
+     "mechanical_load_transfer"
+    ],
+    "remove_required_coarse_families": [
+     "structural_phase"
+    ],
+    "metadata": {
+     "monolithic_active_structural": true
+    },
+    "forbid": [
+     "role-projection duplicate nodes",
+     "self mechanical_load_transfer edge"
+    ]
+   }
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|piezoelectric_actuator": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "monolithic_active_structural": {
+    "when": [
+     "one canonical physical component carries active and load-bearing/resonant roles",
+     "no distinct bonded structural component is explicit"
+    ],
+    "remove_required_edges": [
+     "mechanical_load_transfer"
+    ],
+    "remove_required_coarse_families": [
+     "structural_phase"
+    ],
+    "metadata": {
+     "monolithic_active_structural": true
+    },
+    "forbid": [
+     "role-projection duplicate nodes",
+     "self mechanical_load_transfer edge"
+    ]
+   }
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|capacitive_pressure": {
+  "required_edges": [
+   "capacitive_coupling",
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "electrode",
+    "dielectric",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|qcm": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "mechanical_support",
+   "thermal_transport",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "monolithic_active_structural": {
+    "when": [
+     "one canonical physical component carries active and load-bearing/resonant roles",
+     "no distinct bonded structural component is explicit"
+    ],
+    "remove_required_edges": [
+     "mechanical_load_transfer"
+    ],
+    "remove_required_coarse_families": [
+     "structural_phase"
+    ],
+    "metadata": {
+     "monolithic_active_structural": true
+    },
+    "forbid": [
+     "role-projection duplicate nodes",
+     "self mechanical_load_transfer edge"
+    ]
+   },
+   "distinct_film_on_resonator": {
+    "when": [
+     "a deposited/attached sensing film and resonator body are separately named"
+    ],
+    "required_fine_slots": [
+     "qcm_sensing_film",
+     "qcm_resonator_body"
+    ],
+    "required_edges": [
+     [
+      "qcm_sensing_film",
+      "mechanical_load_transfer",
+      "qcm_resonator_body"
+     ]
+    ],
+    "forbid": [
+     "film/resonator occurrence collapse",
+     "surface_binding to a medium endpoint"
+    ]
+   }
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|saw": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "monolithic_active_structural": {
+    "when": [
+     "one canonical physical component carries active and load-bearing/resonant roles",
+     "no distinct bonded structural component is explicit"
+    ],
+    "remove_required_edges": [
+     "mechanical_load_transfer"
+    ],
+    "remove_required_coarse_families": [
+     "structural_phase"
+    ],
+    "metadata": {
+     "monolithic_active_structural": true
+    },
+    "forbid": [
+     "role-projection duplicate nodes",
+     "self mechanical_load_transfer edge"
+    ]
+   }
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|mems_actuator": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "electrostatic_capacitive": {
+    "required_edges": [
+     "capacitive_coupling",
+     "field_transduction",
+     "mechanical_load_transfer"
+    ],
+    "minimum_coarse_families": [
+     "electrode",
+     "dielectric",
+     "structural_phase"
+    ],
+    "active_layer_required": false,
+    "selection_cues": [
+     "electrostatic comb drive",
+     "parallel-plate actuator",
+     "capacitive MEMS/resonator"
+    ]
+   },
+   "monolithic_electrothermal": {
+    "required_edges": [
+     "field_transduction"
+    ],
+    "minimum_coarse_families": [
+     "structural_phase"
+    ],
+    "active_layer_required": false,
+    "selection_cues": [
+     "self-heated doped-silicon beam",
+     "V-beam/U-beam electrothermal actuator",
+     "monolithic electrothermal resonator"
+    ],
+    "thermal_transport_rule": "optional only between distinct heater and mover; never a same-body self edge",
+    "conditional_edges": {
+     "mechanical_load_transfer": "only between distinct explicit anchor/frame/suspension/driven-member occurrences",
+     "thermal_transport": "only between distinct heater and mover occurrences; never a same-body self edge"
+    },
+    "forbid": [
+     "same-body mechanical_load_transfer self edge",
+     "role-clone nodes created only to satisfy an edge minimum"
+    ],
+    "revision": "CORR-A03_v5"
+   }
+  },
+  "_authoritative": true
+ },
+ "electromechanical_transducer|soft_actuator": {
+  "required_edges": [],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect",
+   "optical_excitation"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "constraint_mode": "closed_mechanism_profile_one_of",
+  "mechanism_profiles": {
+   "ionic": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer",
+     "ionic_transport"
+    ]
+   },
+   "swelling_or_diffusive": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer",
+     "mass_transport"
+    ]
+   },
+   "dielectric_elastomer": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer",
+     "capacitive_coupling"
+    ]
+   },
+   "dry_thermal_or_shape_memory": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer"
+    ]
+   },
+   "magnetic": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer"
+    ]
+   },
+   "pneumatic_or_hydraulic": {
+    "required_edges": [
+     "field_transduction",
+     "mechanical_load_transfer"
+    ]
+   },
+   "optical": {
+    "required_edges": [
+     "optical_excitation",
+     "mechanical_load_transfer"
+    ]
+   }
+  },
+  "profile_selection_rule": "Select exactly one profile from explicit mechanism/architecture cues before edge instantiation; unresolved profile quarantines; no profile borrows another profile transport edge.",
+  "_authoritative": true
+ },
+ "electromechanical_transducer|resonator": {
+  "required_edges": [
+   "field_transduction",
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "capacitive_coupling",
+   "ionic_transport",
+   "mass_transport",
+   "surface_binding",
+   "mechanical_support",
+   "thermal_transport",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "conditional_constraint_profiles": {
+   "monolithic_active_structural": {
+    "when": [
+     "one canonical physical component carries active and load-bearing/resonant roles",
+     "no distinct bonded structural component is explicit"
+    ],
+    "remove_required_edges": [
+     "mechanical_load_transfer"
+    ],
+    "remove_required_coarse_families": [
+     "structural_phase"
+    ],
+    "metadata": {
+     "monolithic_active_structural": true
+    },
+    "forbid": [
+     "role-projection duplicate nodes",
+     "self mechanical_load_transfer edge"
+    ]
+   },
+   "electrostatic_capacitive": {
+    "required_edges": [
+     "capacitive_coupling",
+     "field_transduction",
+     "mechanical_load_transfer"
+    ],
+    "minimum_coarse_families": [
+     "electrode",
+     "dielectric",
+     "structural_phase"
+    ],
+    "active_layer_required": false,
+    "selection_cues": [
+     "electrostatic comb drive",
+     "parallel-plate actuator",
+     "capacitive MEMS/resonator"
+    ]
+   },
+   "monolithic_electrothermal": {
+    "required_edges": [
+     "field_transduction"
+    ],
+    "minimum_coarse_families": [
+     "structural_phase"
+    ],
+    "active_layer_required": false,
+    "selection_cues": [
+     "self-heated doped-silicon beam",
+     "V-beam/U-beam electrothermal actuator",
+     "monolithic electrothermal resonator"
+    ],
+    "thermal_transport_rule": "optional only between distinct heater and mover; never a same-body self edge",
+    "conditional_edges": {
+     "mechanical_load_transfer": "only between distinct explicit anchor/frame/suspension/driven-member occurrences",
+     "thermal_transport": "only between distinct heater and mover occurrences; never a same-body self edge"
+    },
+    "forbid": [
+     "same-body mechanical_load_transfer self edge",
+     "role-clone nodes created only to satisfy an edge minimum"
+    ],
+    "revision": "CORR-A03_v5"
+   }
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|fiber_reinforced": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|particle_filled": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|laminate": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|adhesive_joint": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|fracture_fatigue": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "structural_load_path|tribology": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "thermal_transport",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "mechanical_support",
+    "mechanical_load_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "constraint_notes": [
+   "CR-A: required mechanical_load_transfer may also satisfy the interaction any-of for dry direct-contact tribology; do not invent medium/support."
+  ],
+  "_authoritative": true
+ },
+ "structural_load_path|scaffold_mechanics": {
+  "required_edges": [
+   "mechanical_load_transfer"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "thermal_transport",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "structural_phase"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "thermal_management_system|thermal_interface": {
+  "required_edges": [
+   "thermal_transport"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "field_transduction",
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "thermal_path"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "thermal_management_system|heat_spreader_sink": {
+  "required_edges": [
+   "thermal_transport"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "field_transduction",
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "thermal_path"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "thermal_management_system|package_thermal": {
+  "required_edges": [
+   "thermal_transport"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "field_transduction",
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "thermal_path"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "thermal_management_system|phase_change_thermal": {
+  "required_edges": [
+   "thermal_transport"
+  ],
+  "optional_edges": [
+   "electronic_contact",
+   "field_transduction",
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "thermal_path"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "thermal_management_system|thermoelectric_module": {
+  "required_edges": [
+   "thermal_transport",
+   "electronic_contact",
+   "field_transduction"
+  ],
+  "optional_edges": [
+   "mechanical_support",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "thermal_path",
+    "electrode"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 2,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|drug_delivery": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "ionic_transport",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "protective_barrier",
+   "phase_contact",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "constituent_of",
+    "selective_permeation"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "note": "surface_binding is optional, not defining.",
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|gene_delivery": {
+  "required_edges": [
+   "mass_transport"
+  ],
+  "optional_edges": [
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "protective_barrier",
+   "phase_contact",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "constituent_of",
+    "ionic_transport",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "medium",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "constraint_notes": [
+   "CR-BDS-001: explicit cargo-carrier association may satisfy the formulation branch without false ionic transport."
+  ],
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|tissue_scaffold": {
+  "required_edges": [],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "selective_permeation",
+   "surface_binding",
+   "catalytic_activation",
+   "reaction_conversion",
+   "protective_barrier",
+   "phase_contact",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "mechanical_support",
+    "mechanical_load_transfer"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1,
+   "required_coarse_family_any_of_groups": [
+    [
+     "support",
+     "structural_phase"
+    ]
+   ]
+  },
+  "note": "No binding edge is fabricated without explicit cell/interface evidence.",
+  "constraint_notes": [
+   "CR-BDS-002: monolithic scaffold needs one of support/structural_phase, not two duplicated role nodes."
+  ],
+  "conditional_constraint_profiles": {
+   "monolithic_single_phase_scaffold": {
+    "when": [
+     "one explicit scaffold body carries both framework and load-bearing roles",
+     "no distinct reinforcement/support occurrence is explicit"
+    ],
+    "minimum_total_nodes": 1,
+    "minimum_material_nodes": 1,
+    "minimum_physical_edges": 0,
+    "forbid": [
+     "same-body role clone",
+     "self mechanical_support edge",
+     "self mechanical_load_transfer edge"
+    ],
+    "metadata": {
+     "monolithic_scaffold": true
+    }
+   }
+  },
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|implant_interface": {
+  "required_edges": [],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "selective_permeation",
+   "catalytic_activation",
+   "reaction_conversion",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|antimicrobial_surface": {
+  "required_edges": [],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "selective_permeation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [
+    [
+     "target_organism"
+    ]
+   ],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "biological_action_representation_v5": {
+   "performance_or_viability": "graph-level label/observation with evidence and assay context; never manufactured as a topology edge",
+   "physical_topology": [
+    "phase_contact",
+    "surface_binding",
+    "mass_transport",
+    "ionic_transport",
+    "selective_permeation"
+   ],
+   "mechanism_metadata_or_edge": "mechanism_effect may encode membrane disruption, oxidative stress, ion toxicity, quorum-sensing interference or other evidenced mechanisms without asserting chemical catalysis",
+   "catalytic_activation_gate": "only a catalyst/active site activating an explicit reactant; generic antibiotic, AMP, NO or released-ion killing is excluded",
+   "reaction_conversion_gate": "only explicit chemical species conversion with composition/bonding change; organism/cell/biofilm outcomes are excluded",
+   "protective_barrier_gate": "only explicit anti-adhesion, antifouling or barrier protection; not generic killing efficacy",
+   "missing_action_mechanism": "retain the valid contact/release/transport graph and set antimicrobial_mechanism_unresolved; do not quarantine merely because no action-edge ontology is supported"
+  },
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|antibiofilm": {
+  "required_edges": [],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "selective_permeation",
+   "mechanical_support",
+   "mechanical_load_transfer",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "active_layer",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "biological_action_representation_v5": {
+   "performance_or_viability": "graph-level label/observation with evidence and assay context; never manufactured as a topology edge",
+   "physical_topology": [
+    "phase_contact",
+    "surface_binding",
+    "mass_transport",
+    "ionic_transport",
+    "selective_permeation"
+   ],
+   "mechanism_metadata_or_edge": "mechanism_effect may encode membrane disruption, oxidative stress, ion toxicity, quorum-sensing interference or other evidenced mechanisms without asserting chemical catalysis",
+   "catalytic_activation_gate": "only a catalyst/active site activating an explicit reactant; generic antibiotic, AMP, NO or released-ion killing is excluded",
+   "reaction_conversion_gate": "only explicit chemical species conversion with composition/bonding change; organism/cell/biofilm outcomes are excluded",
+   "protective_barrier_gate": "only explicit anti-adhesion, antifouling or barrier protection; not generic killing efficacy",
+   "missing_action_mechanism": "retain the valid contact/release/transport graph and set antimicrobial_mechanism_unresolved; do not quarantine merely because no action-edge ontology is supported"
+  },
+  "_authoritative": true
+ },
+ "biointerface_delivery_scaffold|cell_interface": {
+  "required_edges": [],
+  "optional_edges": [
+   "ionic_transport",
+   "mass_transport",
+   "selective_permeation",
+   "catalytic_activation",
+   "reaction_conversion",
+   "mechanical_load_transfer",
+   "protective_barrier",
+   "constituent_of",
+   "process_treatment",
+   "operating_condition",
+   "mechanism_effect"
+  ],
+  "forbidden_edges": [],
+  "any_of_edge_groups": [
+   [
+    "phase_contact",
+    "surface_binding",
+    "mechanical_support"
+   ]
+  ],
+  "minimum_slots": {
+   "required_coarse_families": [
+    "support",
+    "species"
+   ],
+   "fine_any_of_groups": [],
+   "minimum_material_nodes": 1,
+   "minimum_total_nodes": 2,
+   "minimum_physical_edges": 1
+  },
+  "_authoritative": true
+ }
+}

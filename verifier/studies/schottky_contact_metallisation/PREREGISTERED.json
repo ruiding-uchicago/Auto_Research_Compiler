@@ -1,0 +1,54 @@
+{
+ "study_id": "schottky_contact_metallisation",
+ "registered": "2026-09-26",
+ "engine": "schottky_contact_transport",
+ "question": "A contact metallisation is a design choice: given a semiconductor, an activated donor density and a temperature, which zero-field barrier height still delivers an ohmic contact, and at which barrier height does the ohmic window close? Select the metallisations that clear a declared specific-contact-resistivity target, publish the ones that do not, and state how far the window edge moves under the one shelf constant the engine does not gate.",
+ "fixed_before_the_first_run": {
+  "the_target": "rho_c <= 1.0e-6 ohm cm^2. Declared before the grid ran. It is the ordinary source/drain ohmic bar for a device whose contacts must not dominate its on-resistance. A relaxed 1.0e-5 tier is carried in the grid CSV and is not what the selection is made on.",
+  "the_design_axes": "barrier_height_eV and donor_density_cm3, at fixed temperature_K = 300. These three are the only parameters supplied on the primary grid; every other engine parameter is left at its registered default, so request.supplied has exactly three keys on the A leg and that is what the evidence bindings record.",
+  "the_primary_grid": "n-Si, phi_b 0.25 to 0.75 eV in 0.05 eV steps, N_d in {1e19, 2e19, 5e19, 8e19, 1e20} cm^-3, 300 K. 55 cells.",
+  "image_force_code": "0 on every ranked row. The engine's Richardson and Padovani-Stratton reference gates are defined without Schottky lowering, so the ranked axis is the ZERO-FIELD barrier. The lowering branch is run separately and reported, never mixed in.",
+  "the_interval": "the engine's own three-rung sub-barrier energy-grid ladder at the default energy_grid_points = 1201, as published in observable.uncertainty on every record. No interval is assumed and no bar is declared.",
+  "what_counts_as_evidence": "a `supported` contract record with every applicable gate passed, result_sha256 verifying, and a finite observable. A `contradicted` or `out_of_scope` cell is published as a refusal in the grid CSV and never silently dropped or treated as a pass.",
+  "no_metal_is_named": "the engine has no Schottky-Mott relation and no pinning branch, so it cannot map a work function onto a barrier height. This study therefore quotes no literature barrier height for any silicide and names no metal. Attributing an unverifiable barrier height to a named metal would have put a fabricated benchmark behind a real number."
+ },
+ "added_after_the_first_pass_and_declared_rather_than_hidden": [
+  {
+   "what": "the +/-30 % tunnelling-mass band, run over the whole silicon grid and over the 4H-SiC line",
+   "why": "the engine's review verdict and its own exclusions state that NO GATE CONSTRAINS THE ABSOLUTE SCALE OF E_00, i.e. of the tunnelling mass, and that a 1.3x error there is worth a factor 8.37 in rho_c with every gate still passing. A selection made only at the shelf mass would have been a selection made on an unconstrained constant. The band is the engine's own `tunnelling_mass_override` parameter, which exists, in the fragment's words, 'precisely so the reader owns it'. Consequence: the pass/fail rule was tightened before anything was selected -- a metallisation is SELECTED only if it clears the target at the shelf mass AND at the shelf mass raised 30 %, and clearing at the shelf mass alone is published as a TIE.",
+   "cost": "five metallisations moved from the shortlist to the published ties, including phi_b = 0.60 eV on 5e19 cm^-3 n-Si, which is the pairing most likely to be asked about."
+  },
+  {
+   "what": "the doping ceiling of the primary grid was found by the engine, not chosen",
+   "why": "n-Si at 2e20 cm^-3 and 300 K is refused out_of_scope at eta = 4.2217 against the engine's default max_reduced_fermi_level = 4. The pre-registered grid had intended to reach 2e20 and 4e20; it stops at 1e20 because that is where the engine stops."
+  },
+  {
+   "what": "the III-V half of the question was WITHDRAWN",
+   "why": "n-GaAs is refused above 2e18 cm^-3 and n-In0.53Ga0.47As above 1e18 cm^-3 at 300 K, on the same degeneracy ceiling: a 0.041-0.067 m0 density-of-states mass makes the bulk degenerate two decades below silicon. Every III-V doping a real low-barrier contact uses is outside the envelope. n-4H-SiC was added in its place, because it is inside the envelope up to 1e20 cm^-3 and because a high-barrier wide-gap ohmic contact is the case where the window question actually bites."
+  },
+  {
+   "what": "the minus-30 % mass branch at the selected doping is reported as NOT CERTIFIABLE rather than filled in",
+   "why": "the engine returns `contradicted` on every cell of that line, on the physical gate `the_contact_rectifies`, because a contact that ohmic carries more reverse than forward current at the engine's clamped test bias. This was not anticipated and is written up as FINDINGS/S1. The honest report is an open lower edge, not an interpolated one."
+  }
+ ],
+ "what_the_interval_is_and_is_not": {
+  "is": "the measured spread of rho_c re-solved on three sub-barrier energy grids (n/4, n/2, n). MEASURED at the selected point: [3.2248086e-07, 3.2247834e-07, 3.2247770e-07] ohm cm^2, relative half-width 4.890e-06, monotone, non-degenerate. It responds to its own knob: relative half-width 4.0912e-05 at 401 energy points down to 3.1484e-07 at 4801, while rho_c moves only from 3.2247940e-07 to 3.2247750e-07.",
+  "is_not": "an accuracy claim about rho_c. The engine's exclusions say so in as many words. It is five orders of magnitude narrower than the factor-2.1 decision the selection turns on, and this study states that in selection_margin rather than letting the narrow number stand alone.",
+  "the_bar_that_decides": "the engine's own measured input-sensitivity spreads: the +/-30 % tunnelling-mass band (factor 2.096 at the selected point, factor 5.27 at the tie point) and the published secondary rho_c_sensitivity_to_barrier_height_factor (1.18638 at the selected point per +/-20 meV, up to 1.555 at 1e19 cm^-3). Both are measured by re-running the engine; neither is assumed."
+ },
+ "declared_not_established": {
+  "experimental_validation": "none. No measured rho_c enters this study at any point, and none exists in this lane. The engine's own reference gates confront the Richardson closed form, the Padovani-Stratton asymptote and analytic limits of its own quadratures. Its tunnelling-law gate was renamed after review from `yu_1970_...` to `padovani_stratton_...` exactly so that no reader records a measurement that was never made.",
+  "the_absolute_scale_of_E_00_and_of_the_tunnelling_mass": "ungated, by the engine's own statement, and worth a factor 8 in rho_c for a 1.3x error. This study measures its leverage on its own design surface instead of asserting a bar, and defines its selection to survive a +/-30 % band on it.",
+  "the_shelf_masses_and_permittivities": "m_richardson sets both the engine's prefactor and its Richardson gate's closed form, m_dos sets N_c on both sides of the Fermi-integral gate, and eps_r and the band gap are confronted by nothing. A wrong table entry is caught by no gate in this engine.",
+  "the_mapping_from_a_barrier_height_to_a_metal": "absent by design. It needs a metal work function and a pinning factor together, which is a two-parameter relation whose cross-parameter gate lives in a shared file this engine may not touch."
+ },
+ "legs": {
+  "A_si_barrier_doping_grid": "the pre-registered 55-cell n-Si surface at 300 K",
+  "B_si_window_edge_fine": "10 meV steps across each window edge, plus the 0.83-0.90 eV extension at 8e19 cm^-3 that located the selected doping's edge",
+  "C_temperature_band": "220-450 K at the selected point and at the tie point",
+  "D_tunnelling_mass_band": "the +/-30 % tunnelling-mass band over the whole silicon grid",
+  "E_other_semiconductors": "n-4H-SiC at three dopings with its own mass band, plus the III-V envelope probes that withdrew the III-V question",
+  "F_convention_and_grid": "image-force lowering on and off, and the energy-grid knob from 401 to 4801 points",
+  "N_refusals": "one deliberate run for each envelope and physical refusal that bounds the claim"
+ }
+}

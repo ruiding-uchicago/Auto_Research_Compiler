@@ -1,0 +1,80 @@
+{
+ "scope": "all 13 skeletons unless an explicit skeleton exclusion below applies",
+ "node_before_edge": "Instantiate an endpoint only from explicit/aligned evidence or definitionally implied required role; dictionaries and canonical order never create material identity.",
+ "occurrence_scope": "All attachments are canonical-root and local-evidence scoped. Same slot may have multiple occurrences only with distinct occurrence_id/role; same canonical occurrence never self-connects.",
+ "process_treatment": {
+  "direction": "process -> material/component",
+  "source_priority": [
+   "per-chunk ent_metric systems.fabrication",
+   "local fabrication/process claim",
+   "bounded process record"
+  ],
+  "guards": [
+   "actual modifying/fabricating process",
+   "unique or locally bound target",
+   "instrument/characterization methods excluded",
+   "no paper-wide fan-out"
+  ],
+  "unrepresented_process": "use process coarse fallback plus literal metadata; never substitute a scientifically different fine process slot"
+ },
+ "operating_condition": {
+  "direction": "condition -> target",
+  "allowed_measurement_roles": [
+   "applied_condition",
+   "protocol_parameter",
+   "process_parameter"
+  ],
+  "process_parameter_chain": "condition -> owning process -> material/component",
+  "deduplication": "suppress direct condition -> material when the same normalized value is already attached to an owning process, unless an independent local span proves a distinct operating/test role",
+  "prohibitions": [
+   "measured/derived response as condition",
+   "paper-wide broadcast",
+   "single unresolved bias sent to multiple electrodes/gates"
+  ]
+ },
+ "mechanism_effect": {
+  "direction": "closed mechanism -> locally bound target",
+  "vocabulary": "mechanism_vocabulary only; raw literal retained as metadata",
+  "view_policy": "full mechanistic KG only by default; excluded from performance_prediction_view",
+  "prohibitions": [
+   "dynamic mechanism type",
+   "mechanism edge satisfying a missing physical required edge",
+   "post-hoc mechanism as node input to default predictor"
+  ]
+ },
+ "target_attachment_precedence": [
+  "explicit net redox/electron transfer -> interfacial_charge_transfer",
+  "explicit binding/adsorption/affinity -> surface_binding",
+  "explicit selective crossing -> selective_permeation",
+  "explicit diffusion/advection/release -> mass_transport",
+  "explicit ion migration/conduction -> ionic_transport",
+  "explicit local contact/exposure with unknown mechanism -> phase_contact",
+  "detects/senses only -> target/task association metadata; no physical edge"
+ ],
+ "same_pair_precedence": {
+  "junction_vs_contact": "space_charge_junction suppresses ordinary electronic_contact on the same physical pair unless a separately evidenced ohmic path exists",
+  "specific_vs_phase_contact": "ionic_transport/selective_permeation/mass_transport/surface_binding/interfacial_charge_transfer suppress phase_contact on the same pair and event",
+  "charge_vs_energy_transfer": "net electron/hole transfer uses interfacial_charge_transfer; energy_transfer requires no net carrier injection",
+  "membership_vs_transport": "constituent_of never substitutes for a physical interface/transport edge and transport never substitutes for composition membership"
+ },
+ "skeleton_exclusions": {
+  "intrinsic_material_system": [
+   "processing/testing atmosphere is condition metadata; do not instantiate medium/atmosphere physical contact in this skeleton"
+  ],
+  "field_effect_device": [
+   "gate/channel bias must be occurrence-bound; covered-channel sensing path may not bypass dielectric"
+  ],
+  "electrochemical_cell": [
+   "electrolyte recipe components use one composite recipe occurrence; do not create parallel electrolyte phases from flat ingredient lists"
+  ],
+  "junction_stack_device": [
+   "treatment reagents in slash strings are processes, not retained layers without retention evidence"
+  ],
+  "structural_load_path": [
+   "mechanical_support cannot replace mutual load sharing"
+  ],
+  "thermal_management_system": [
+   "temperature alone does not create thermal_transport; explicit heat path required"
+  ]
+ }
+}

@@ -1,0 +1,4818 @@
+[
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 305.08247536126464,
+        "CO2_t05_s": 337.57052838313507,
+        "CO2_t50_s": 400.65951109556266,
+        "methane_t50_s": 100.73306813606322
+      },
+      "curve_csv": "outputs/curves/design_MFI_500000Pa_L0p25_u0p04.csv",
+      "curve_csv_sha256": "ad8fbdeacfe841e102c288c91e5565c4e6ce5f2be07c6495b27a5a08316a6be5",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999971465,
+        "maximum_methane_outlet_over_feed": 1.176470587376761,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_500000Pa_L0p25_u0p04",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 1055.1785714285713,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3224,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.8407548190212928e-05,
+          3.1298159245265553e-06
+        ],
+        "sizing_only_retardation_estimate": 93.79123494787011,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 35454,
+        "transit_time_s": 6.25,
+        "write_every": 11
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.3179910503765089,
+        "CO2_fed_mol": 0.31887481191999906,
+        "CO2_out_mol": 0.0008837615434901705,
+        "bed_framework_mass_kg": 0.3968126045795184,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.801363280063816,
+        "feed_mol_to_cutoff": 2.1258321007249816,
+        "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+        "methane_fed_mol": 1.8069572675466612,
+        "methane_product_mol": 1.3780103232906333,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9993590794585238,
+        "methane_recovery": 0.7626136755085432
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 337.57052838313507
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 5.895681890031005
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3968126045795184
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37274.44917222214
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.006510563735262,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.801363280063816
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.5690717984079838
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9993590794585238
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7626136755085432
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 2.9572031147891108e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 14.786015573945553,
+      "compression_energy_J_per_mol_CO2_captured": 37274.44917222214,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.9585814892716781,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.014878195284733175,
+      "pressure_drop_fraction": 2.9572031147891108e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.9437032939869449,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.5690717984079838,
+      "IAST_selectivity_CO2_over_methane": 5.895681890031005,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": -0.03213868649589143,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        5.301806120209036,
+        6.110598715966552
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 5.706202418087794,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_500000Pa_L0p25_u0p04",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 144.73329251695048,
+        "CO2_t05_s": 163.14252749674569,
+        "CO2_t50_s": 200.06062451712012,
+        "methane_t50_s": 49.4679466724233
+      },
+      "curve_csv": "outputs/curves/design_MFI_500000Pa_L0p25_u0p08.csv",
+      "curve_csv_sha256": "31438ca0f611a685e7c4aec5e2f047d5641310889509ed2488aa83387af4dabf",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999971533,
+        "maximum_methane_outlet_over_feed": 1.1764705859303284,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_500000Pa_L0p25_u0p08",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 527.5892857142857,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3224,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.8407548190212928e-05,
+          3.1298159245265553e-06
+        ],
+        "sizing_only_retardation_estimate": 93.79123494787011,
+        "time_step_s": 0.01488095238095238,
+        "time_steps": 35454,
+        "transit_time_s": 3.125,
+        "write_every": 11
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.3072143383335246,
+        "CO2_fed_mol": 0.308214363504116,
+        "CO2_out_mol": 0.001000025170591446,
+        "bed_framework_mass_kg": 0.3968126045795184,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.7742050902316059,
+        "feed_mol_to_cutoff": 2.0547624439083982,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 1.7465480598566574,
+        "methane_product_mol": 1.3113799272704483,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9992380063649011,
+        "methane_recovery": 0.7508410203026854
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 163.14252749674569
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 5.895681890031005
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3968126045795184
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37292.14024882962
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.006510563735262,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7742050902316059
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.5690717984079838
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9992380063649011
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7508410203026854
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 6.766312459156442e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 33.83156229578221,
+      "compression_energy_J_per_mol_CO2_captured": 37292.14024882962,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.9585814892716781,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.014878195284733175,
+      "pressure_drop_fraction": 6.766312459156442e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.9437032939869449,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.5690717984079838,
+      "IAST_selectivity_CO2_over_methane": 5.895681890031005,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": -0.03213868649589143,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        5.301806120209036,
+        6.110598715966552
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 5.706202418087794,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_500000Pa_L0p25_u0p08",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 651.4760725210684,
+        "CO2_t05_s": 680.2972980635293,
+        "CO2_t50_s": 801.4086362767978,
+        "methane_t50_s": 203.35414229754593
+      },
+      "curve_csv": "outputs/curves/design_MFI_500000Pa_L0p5_u0p04.csv",
+      "curve_csv_sha256": "bd952965565cd97a70a51678339ffe3d05754711698ab35cc70cf111d291078d",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999971781,
+        "maximum_methane_outlet_over_feed": 1.176470587430081,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_500000Pa_L0p5_u0p04",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 2110.3571428571427,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3224,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.8407548190212928e-05,
+          3.1298159245265553e-06
+        ],
+        "sizing_only_retardation_estimate": 93.79123494787011,
+        "time_step_s": 0.05952380952380952,
+        "time_steps": 35454,
+        "transit_time_s": 12.5,
+        "write_every": 11
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.6422160956969176,
+        "CO2_fed_mol": 0.6426202962939971,
+        "CO2_out_mol": 0.0004042005970794105,
+        "bed_framework_mass_kg": 0.7936252091590368,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.8092183669133198,
+        "feed_mol_to_cutoff": 4.284135351468001,
+        "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+        "methane_fed_mol": 3.6415150123326505,
+        "methane_product_mol": 2.8259296983793294,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9998569876697068,
+        "methane_recovery": 0.7760313190550654
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 680.2972980635293
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 5.895681890031005
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7936252091590368
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37194.53796234953
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.006510563735262,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.8092183669133198
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.5690717984079838
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9998569876697068
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7760313190550654
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 5.9144062295782216e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 29.572031147891106,
+      "compression_energy_J_per_mol_CO2_captured": 37194.53796234953,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.9585814892716781,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.014878195284733175,
+      "pressure_drop_fraction": 5.9144062295782216e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.9437032939869449,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.5690717984079838,
+      "IAST_selectivity_CO2_over_methane": 5.895681890031005,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": -0.03213868649589143,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        5.301806120209036,
+        6.110598715966552
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 5.706202418087794,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_500000Pa_L0p5_u0p04",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 307.7507464638036,
+        "CO2_t05_s": 339.6533953570265,
+        "CO2_t50_s": 401.11414367452704,
+        "methane_t50_s": 100.78385004175466
+      },
+      "curve_csv": "outputs/curves/design_MFI_500000Pa_L0p5_u0p08.csv",
+      "curve_csv_sha256": "ccf7912dbaf04973d6c71bbf16312fd332bd078d87806c4c1bca856f3bb13b8d",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999971482,
+        "maximum_methane_outlet_over_feed": 1.1764705873881443,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_500000Pa_L0p5_u0p08",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 1055.1785714285713,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3224,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.8407548190212928e-05,
+          3.1298159245265553e-06
+        ],
+        "sizing_only_retardation_estimate": 93.79123494787011,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 35454,
+        "transit_time_s": 6.25,
+        "write_every": 11
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.6399481847479412,
+        "CO2_fed_mol": 0.6416846463535759,
+        "CO2_out_mol": 0.0017364616056346597,
+        "bed_framework_mass_kg": 0.7936252091590368,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.8063607069967711,
+        "feed_mol_to_cutoff": 4.277897685136151,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 3.6362129960035974,
+        "methane_product_mol": 2.780550098306619,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9993758868584373,
+        "methane_recovery": 0.7646829548661204
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 339.6533953570265
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 5.895681890031005
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7936252091590368
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37272.00473747503
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.006510563735262,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.8063607069967711
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.5690717984079838
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9993758868584373
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7646829548661204
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.00013532624918312884
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 67.66312459156443,
+      "compression_energy_J_per_mol_CO2_captured": 37272.00473747503,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.9585814892716781,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.014878195284733175,
+      "pressure_drop_fraction": 0.00013532624918312884
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.9437032939869449,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.5690717984079838,
+      "IAST_selectivity_CO2_over_methane": 5.895681890031005,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": -0.03213868649589143,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        5.301806120209036,
+        6.110598715966552
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 5.706202418087794,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_500000Pa_L0p5_u0p08",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 192.10304740671228,
+        "CO2_t05_s": 212.77137792794048,
+        "CO2_t50_s": 252.20399739960143,
+        "methane_t50_s": 66.81890715247194
+      },
+      "curve_csv": "outputs/curves/design_MFI_1000000Pa_L0p25_u0p04.csv",
+      "curve_csv_sha256": "410de0d1503a4a6f3d6eeb03f860ca8fd278959066dda1001b3233989d9024e0",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999988028,
+        "maximum_methane_outlet_over_feed": 1.1764705872329144,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_1000000Pa_L0p25_u0p04",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 731.9940476190476,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3075,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.2708725150073312e-05,
+          2.1142119475989152e-06
+        ],
+        "sizing_only_retardation_estimate": 65.06384430466171,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 24595,
+        "transit_time_s": 6.25,
+        "write_every": 8
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.4008278732261782,
+        "CO2_fed_mol": 0.40197486103837665,
+        "CO2_out_mol": 0.0011469878121984688,
+        "bed_framework_mass_kg": 0.3968126045795184,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 1.010118803183973,
+        "feed_mol_to_cutoff": 2.679832433720836,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 2.2778575458841344,
+        "methane_product_mol": 1.7250456323768109,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9993355389202898,
+        "methane_recovery": 0.7573105857711776
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 212.77137792794048
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 6.113946438519383
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3968126045795184
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53332.05971497148
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.2661343725201084,
+        "operator": "<=",
+        "passed": true,
+        "value": 1.010118803183973
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.8014543733945327
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9993355389202898
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7573105857711776
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 1.6915781147891105e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 16.915781147891106,
+      "compression_energy_J_per_mol_CO2_captured": 53332.05971497148,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.2058422595429603,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.02975639056946635,
+      "pressure_drop_fraction": 1.6915781147891105e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.1760858689734939,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.8014543733945327,
+      "IAST_selectivity_CO2_over_methane": 6.113946438519383,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": 0.023465724625069993,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        4.462326032451603,
+        8.05250321158461
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 6.257414622018106,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_1000000Pa_L0p25_u0p04",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 88.98932742078665,
+        "CO2_t05_s": 101.25981185954505,
+        "CO2_t50_s": 125.81625702727999,
+        "methane_t50_s": 32.54698502559171
+      },
+      "curve_csv": "outputs/curves/design_MFI_1000000Pa_L0p25_u0p08.csv",
+      "curve_csv_sha256": "c1bc499093c6d0a1823122af30bfb8a68d77d98029846b8e2a2ebf6d71468183",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999988011,
+        "maximum_methane_outlet_over_feed": 1.1764705775920916,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_1000000Pa_L0p25_u0p08",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 365.9970238095238,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3075,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.2708725150073312e-05,
+          2.1142119475989152e-06
+        ],
+        "sizing_only_retardation_estimate": 65.06384430466171,
+        "time_step_s": 0.01488095238095238,
+        "time_steps": 24595,
+        "transit_time_s": 3.125,
+        "write_every": 8
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.381248736768287,
+        "CO2_fed_mol": 0.38260690133611885,
+        "CO2_out_mol": 0.0013581645678318478,
+        "bed_framework_mass_kg": 0.3968126045795184,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.9607777887304674,
+        "feed_mol_to_cutoff": 2.550712701081253,
+        "inlet_molar_flow_mol_per_s": 0.025189783135478098,
+        "methane_fed_mol": 2.1681057742380068,
+        "methane_product_mol": 1.6016793875425748,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9991527556132146,
+        "methane_recovery": 0.7387459627542822
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 101.25981185954505
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 6.113946438519383
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3968126045795184
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53369.33156106786
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.2661343725201084,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.9607777887304674
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.8014543733945327
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9991527556132146
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7387459627542822
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 4.2350624591564435e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 42.35062459156443,
+      "compression_energy_J_per_mol_CO2_captured": 53369.33156106786,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.2058422595429603,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.02975639056946635,
+      "pressure_drop_fraction": 4.2350624591564435e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.1760858689734939,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.8014543733945327,
+      "IAST_selectivity_CO2_over_methane": 6.113946438519383,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": 0.023465724625069993,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        4.462326032451603,
+        8.05250321158461
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 6.257414622018106,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_1000000Pa_L0p25_u0p08",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 403.38858729291024,
+        "CO2_t05_s": 439.2100755530108,
+        "CO2_t50_s": 505.3995219931095,
+        "methane_t50_s": 135.38784152188222
+      },
+      "curve_csv": "outputs/curves/design_MFI_1000000Pa_L0p5_u0p04.csv",
+      "curve_csv_sha256": "a7841f77e14f0c4655a9e9731cf204fb949e7a882dbb753c9172a12904e3f59b",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.999999999998805,
+        "maximum_methane_outlet_over_feed": 1.1764705876490085,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_1000000Pa_L0p5_u0p04",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 1463.9880952380952,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3075,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.2708725150073312e-05,
+          2.1142119475989152e-06
+        ],
+        "sizing_only_retardation_estimate": 65.06384430466171,
+        "time_step_s": 0.05952380952380952,
+        "time_steps": 24595,
+        "transit_time_s": 12.5,
+        "write_every": 8
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.8277783821425183,
+        "CO2_fed_mol": 0.8297704832595919,
+        "CO2_out_mol": 0.001992101117073607,
+        "bed_framework_mass_kg": 0.7936252091590368,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 1.0430343852354083,
+        "feed_mol_to_cutoff": 5.531803277048646,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 4.702032738471021,
+        "methane_product_mol": 3.614544235936771,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9994491687815594,
+        "methane_recovery": 0.768719495796647
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 439.2100755530108
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 6.113946438519383
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7936252091590368
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53307.86373588718
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.2661343725201084,
+        "operator": "<=",
+        "passed": true,
+        "value": 1.0430343852354083
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.8014543733945327
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9994491687815594
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.768719495796647
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 3.383156229578221e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 33.83156229578221,
+      "compression_energy_J_per_mol_CO2_captured": 53307.86373588718,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.2058422595429603,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.02975639056946635,
+      "pressure_drop_fraction": 3.383156229578221e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.1760858689734939,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.8014543733945327,
+      "IAST_selectivity_CO2_over_methane": 6.113946438519383,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": 0.023465724625069993,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        4.462326032451603,
+        8.05250321158461
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 6.257414622018106,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_1000000Pa_L0p5_u0p04",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 193.65138236004762,
+        "CO2_t05_s": 213.95604309258883,
+        "CO2_t50_s": 252.45752131399166,
+        "methane_t50_s": 66.84259836428251
+      },
+      "curve_csv": "outputs/curves/design_MFI_1000000Pa_L0p5_u0p08.csv",
+      "curve_csv_sha256": "920de0067a916c6b67883508f7a957bd30797cdf78d578c08351a2803d3cf5de",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999988018,
+        "maximum_methane_outlet_over_feed": 1.1764705873262742,
+        "maximum_outlet_fraction_sum_deviation": 2.220446049250313e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_1000000Pa_L0p5_u0p08",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 731.9940476190476,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3075,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.2708725150073312e-05,
+          2.1142119475989152e-06
+        ],
+        "sizing_only_retardation_estimate": 65.06384430466171,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 24595,
+        "transit_time_s": 6.25,
+        "write_every": 8
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.8061713284105305,
+        "CO2_fed_mol": 0.8084259408198383,
+        "CO2_out_mol": 0.0022546124093077683,
+        "bed_framework_mass_kg": 0.7936252091590368,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 1.015808619870818,
+        "feed_mol_to_cutoff": 5.389506326027319,
+        "inlet_molar_flow_mol_per_s": 0.025189783135478098,
+        "methane_fed_mol": 4.581080331312417,
+        "methane_product_mol": 3.4784663057594507,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9993522570575712,
+        "methane_recovery": 0.7593113532595308
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 213.95604309258883
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 6.113946438519383
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7936252091590368
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53328.61069911128
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.2661343725201084,
+        "operator": "<=",
+        "passed": true,
+        "value": 1.015808619870818
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.8014543733945327
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9993522570575712
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7593113532595308
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 8.470124918312887e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 84.70124918312887,
+      "compression_energy_J_per_mol_CO2_captured": 53328.61069911128,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.2058422595429603,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.02975639056946635,
+      "pressure_drop_fraction": 8.470124918312887e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.1760858689734939,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.8014543733945327,
+      "IAST_selectivity_CO2_over_methane": 6.113946438519383,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": 0.023465724625069993,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        4.462326032451603,
+        8.05250321158461
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 6.257414622018106,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_1000000Pa_L0p5_u0p08",
+    "material": "MFI"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 47.729103404905416,
+        "CO2_t05_s": 50.59136140911451,
+        "CO2_t50_s": 55.31829913402678,
+        "methane_t50_s": 53.94189967475797
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_500000Pa_L0p25_u0p04.csv",
+      "curve_csv_sha256": "a048a25187d83d338ecc8f4c4293594522f18fc27dc536e995164122c120693f",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9770602201614926,
+        "maximum_methane_outlet_over_feed": 1.0701023396473257,
+        "maximum_outlet_fraction_sum_deviation": 2.220446049250313e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_500000Pa_L0p25_u0p04",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 95.29761904761904,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3202,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          2.6678208683688604e-06,
+          4.490526167262709e-06
+        ],
+        "sizing_only_retardation_estimate": 8.469875932545694,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 3202,
+        "transit_time_s": 6.25,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.0477801344410869,
+        "CO2_fed_mol": 0.04778945286301259,
+        "CO2_out_mol": 9.318421925687637e-06,
+        "bed_framework_mass_kg": 0.13094550879243957,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.3648856297685071,
+        "feed_mol_to_cutoff": 0.31859635560604754,
+        "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+        "methane_fed_mol": 0.2708068995570714,
+        "methane_product_mol": 1.0477659633405355e-05,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.5292794739266277,
+        "methane_recovery": 3.8690519519785106e-05
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 50.59136140911451
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.1430262016892114
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.13094550879243957
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37178.39241698317
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 0.4782181462860764,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3648856297685071
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.36803041420045424
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.5292794739266277
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 3.8690519519785106e-05
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 2.9572031147891108e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 14.786015573945553,
+      "compression_energy_J_per_mol_CO2_captured": 37178.39241698317,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.45544585360578704,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.04508635291750115,
+      "pressure_drop_fraction": 2.9572031147891108e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.4103595006882859,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 0.36803041420045424,
+      "IAST_selectivity_CO2_over_methane": 1.1430262016892114,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.6923725991983027,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.8105367993768973,
+        2.058315648432171
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.9344262239045342,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_500000Pa_L0p25_u0p04",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 22.535096831307,
+        "CO2_t05_s": 24.151444825227937,
+        "CO2_t50_s": 26.686602720764625,
+        "methane_t50_s": 26.113257294282405
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_500000Pa_L0p25_u0p08.csv",
+      "curve_csv_sha256": "a7909750843f63b644abe986cef8a414a91a7e654929480ab5b3d04bb53e57ca",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9624705347906146,
+        "maximum_methane_outlet_over_feed": 1.060526960764855,
+        "maximum_outlet_fraction_sum_deviation": 2.220446049250313e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_500000Pa_L0p25_u0p08",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 47.64880952380952,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3202,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          2.6678208683688604e-06,
+          4.490526167262709e-06
+        ],
+        "sizing_only_retardation_estimate": 8.469875932545694,
+        "time_step_s": 0.01488095238095238,
+        "time_steps": 3202,
+        "transit_time_s": 3.125,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.04561720968434584,
+        "CO2_fed_mol": 0.04562772386041949,
+        "CO2_out_mol": 1.0514176073644507e-05,
+        "bed_framework_mass_kg": 0.13094550879243957,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.34836788298446514,
+        "feed_mol_to_cutoff": 0.30418482877797826,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 0.2585571018757104,
+        "methane_product_mol": 1.1543178148450457e-05,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.5233256007145044,
+        "methane_recovery": 4.4644599064230366e-05
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 24.151444825227937
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.1430262016892114
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.13094550879243957
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37179.71050316856
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 0.4782181462860764,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.34836788298446514
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.36803041420045424
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.5233256007145044
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 4.4644599064230366e-05
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 6.766312459156442e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 33.83156229578221,
+      "compression_energy_J_per_mol_CO2_captured": 37179.71050316856,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.45544585360578704,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.04508635291750115,
+      "pressure_drop_fraction": 6.766312459156442e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.4103595006882859,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 0.36803041420045424,
+      "IAST_selectivity_CO2_over_methane": 1.1430262016892114,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.6923725991983027,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.8105367993768973,
+        2.058315648432171
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.9344262239045342,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_500000Pa_L0p25_u0p08",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 100.55502602062093,
+        "CO2_t05_s": 104.87566162688805,
+        "CO2_t50_s": 113.37435373114664,
+        "methane_t50_s": 109.75769958744877
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_500000Pa_L0p5_u0p04.csv",
+      "curve_csv_sha256": "07d927f7cf8a350bbd203a2af1ce962f273e2a9553f372a75b0eb6213ec3b074",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9882156856367761,
+        "maximum_methane_outlet_over_feed": 1.0810531581110934,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_500000Pa_L0p5_u0p04",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 190.59523809523807,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3202,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          2.6678208683688604e-06,
+          4.490526167262709e-06
+        ],
+        "sizing_only_retardation_estimate": 8.469875932545694,
+        "time_step_s": 0.05952380952380952,
+        "time_steps": 3202,
+        "transit_time_s": 12.5,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.09905321994839252,
+        "CO2_fed_mol": 0.09906731798074274,
+        "CO2_out_mol": 1.4098032350229779e-05,
+        "bed_framework_mass_kg": 0.26189101758487915,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.37822305194674827,
+        "feed_mol_to_cutoff": 0.660448793142773,
+        "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+        "methane_fed_mol": 0.5613814685575422,
+        "methane_product_mol": 2.197644009289209e-05,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.6091964373849692,
+        "methane_recovery": 3.914707079547903e-05
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 104.87566162688805
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.1430262016892114
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.26189101758487915
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37176.43352514315
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 0.4782181462860764,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.37822305194674827
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.36803041420045424
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.6091964373849692
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 3.914707079547903e-05
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 5.9144062295782216e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 29.572031147891106,
+      "compression_energy_J_per_mol_CO2_captured": 37176.43352514315,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.45544585360578704,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.04508635291750115,
+      "pressure_drop_fraction": 5.9144062295782216e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.4103595006882859,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 0.36803041420045424,
+      "IAST_selectivity_CO2_over_methane": 1.1430262016892114,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.6923725991983027,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.8105367993768973,
+        2.058315648432171
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.9344262239045342,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_500000Pa_L0p5_u0p04",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 48.68737507883479,
+        "CO2_t05_s": 51.136939020637925,
+        "CO2_t50_s": 55.367696194433165,
+        "methane_t50_s": 54.025508481687574
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_500000Pa_L0p5_u0p08.csv",
+      "curve_csv_sha256": "8bf0fe8bb13eb96f63f9f683095d9a7039d98ec61dafb33a53aff54befa90b89",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9776922239754867,
+        "maximum_methane_outlet_over_feed": 1.0713591836921206,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_500000Pa_L0p5_u0p08",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 95.29761904761904,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3202,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          2.6678208683688604e-06,
+          4.490526167262709e-06
+        ],
+        "sizing_only_retardation_estimate": 8.469875932545694,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 3202,
+        "transit_time_s": 6.25,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.09659366371225071,
+        "CO2_fed_mol": 0.09660962934455647,
+        "CO2_out_mol": 1.5965632305757253e-05,
+        "bed_framework_mass_kg": 0.26189101758487915,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.3688315261936947,
+        "feed_mol_to_cutoff": 0.6440642020710186,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 0.54745456628582,
+        "methane_product_mol": 2.264935240908459e-05,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.5865430888123389,
+        "methane_recovery": 4.1372113420750266e-05
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 51.136939020637925
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.1430262016892114
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.26189101758487915
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37177.28692563843
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 0.4782181462860764,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.3688315261936947
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.36803041420045424
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.5865430888123389
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 4.1372113420750266e-05
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.00013532624918312884
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 67.66312459156443,
+      "compression_energy_J_per_mol_CO2_captured": 37177.28692563843,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.45544585360578704,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.04508635291750115,
+      "pressure_drop_fraction": 0.00013532624918312884
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.4103595006882859,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 0.36803041420045424,
+      "IAST_selectivity_CO2_over_methane": 1.1430262016892114,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.6923725991983027,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.8105367993768973,
+        2.058315648432171
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.9344262239045342,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_500000Pa_L0p5_u0p08",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 51.15171497559965,
+        "CO2_t05_s": 53.87339128659145,
+        "CO2_t50_s": 76.6509322084695,
+        "methane_t50_s": 53.647556959216786
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_1000000Pa_L0p25_u0p04.csv",
+      "curve_csv_sha256": "960efa0cc672bb629c837705f325e09c9117bc4b40603741813221d3f5b34c20",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.7671505003649436,
+        "maximum_methane_outlet_over_feed": 1.1530244209207,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_1000000Pa_L0p25_u0p04",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 92.79761904761904,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3118,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          4.076374041036672e-06,
+          4.356078485387416e-06
+        ],
+        "sizing_only_retardation_estimate": 8.246225637320045,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 3118,
+        "transit_time_s": 6.25,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.1017576118243213,
+        "CO2_fed_mol": 0.10177942722835526,
+        "CO2_out_mol": 2.1815404033953406e-05,
+        "bed_framework_mass_kg": 0.13094550879243957,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.7770989074975934,
+        "feed_mol_to_cutoff": 0.678529521640997,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 0.5767500876273465,
+        "methane_product_mol": 0.0010204443647125676,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9790691297044021,
+        "methane_recovery": 0.0017693007536600561
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 53.87339128659145
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.538826539873782
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.13094550879243957
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53191.283999159175
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.22642137370854,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7770989074975934
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0355185635900612
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9790691297044021
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0017693007536600561
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 1.6915781147891105e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 16.915781147891106,
+      "compression_energy_J_per_mol_CO2_captured": 53191.283999159175,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.1680203559128952,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.0901727058350023,
+      "pressure_drop_fraction": 1.6915781147891105e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.0778476500778928,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 1.0355185635900612,
+      "IAST_selectivity_CO2_over_methane": 1.538826539873782,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.2843736826476675,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.7017656344239618,
+        2.2510909855233523
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.976428309973657,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_1000000Pa_L0p25_u0p04",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 24.195225048301435,
+        "CO2_t05_s": 25.715141048301266,
+        "CO2_t50_s": 36.98684178740067,
+        "methane_t50_s": 25.962010700133792
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_1000000Pa_L0p25_u0p08.csv",
+      "curve_csv_sha256": "b684b14af15e8cc085f4c0ceaec725c55c111218a81af35f42bae0b0496389d7",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.7521706265039287,
+        "maximum_methane_outlet_over_feed": 1.1424148021960023,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_1000000Pa_L0p25_u0p08",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 46.39880952380952,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3118,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          4.076374041036672e-06,
+          4.356078485387416e-06
+        ],
+        "sizing_only_retardation_estimate": 8.246225637320045,
+        "time_step_s": 0.01488095238095238,
+        "time_steps": 3118,
+        "transit_time_s": 3.125,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.09714199737655464,
+        "CO2_fed_mol": 0.09716382297410271,
+        "CO2_out_mol": 2.1825597548073863e-05,
+        "bed_framework_mass_kg": 0.13094550879243957,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.7418505473947447,
+        "feed_mol_to_cutoff": 0.6477588263049399,
+        "inlet_molar_flow_mol_per_s": 0.025189783135478098,
+        "methane_fed_mol": 0.5505949968532488,
+        "methane_product_mol": 0.0005752827347846716,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9634478429352894,
+        "methane_recovery": 0.001044838289618536
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 25.715141048301266
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.538826539873782
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.13094550879243957
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53191.83128876567
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.22642137370854,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7418505473947447
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0355185635900612
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9634478429352894
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.001044838289618536
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 4.2350624591564435e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 42.35062459156443,
+      "compression_energy_J_per_mol_CO2_captured": 53191.83128876567,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.1680203559128952,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.0901727058350023,
+      "pressure_drop_fraction": 4.2350624591564435e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.0778476500778928,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 1.0355185635900612,
+      "IAST_selectivity_CO2_over_methane": 1.538826539873782,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.2843736826476675,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.7017656344239618,
+        2.2510909855233523
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.976428309973657,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.25,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_1000000Pa_L0p25_u0p08",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 106.55170861716486,
+        "CO2_t05_s": 111.44288987998611,
+        "CO2_t50_s": 155.98005549353817,
+        "methane_t50_s": 109.2029977031004
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_1000000Pa_L0p5_u0p04.csv",
+      "curve_csv_sha256": "501520a13a1bad65e8b1725ce6b08eb9d483734917339f586503e378208a6481",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.788287258203422,
+        "maximum_methane_outlet_over_feed": 1.1618688934462478,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_1000000Pa_L0p5_u0p04",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 185.59523809523807,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3118,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          4.076374041036672e-06,
+          4.356078485387416e-06
+        ],
+        "sizing_only_retardation_estimate": 8.246225637320045,
+        "time_step_s": 0.05952380952380952,
+        "time_steps": 3118,
+        "transit_time_s": 12.5,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.210484632980442,
+        "CO2_fed_mol": 0.21054166499966956,
+        "CO2_out_mol": 5.7032019227547484e-05,
+        "bed_framework_mass_kg": 0.26189101758487915,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.8037107760376841,
+        "feed_mol_to_cutoff": 1.4036111140339085,
+        "inlet_molar_flow_mol_per_s": 0.012594891567739049,
+        "methane_fed_mol": 1.1930694349981277,
+        "methane_product_mol": 0.005613058210553972,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.989941602881733,
+        "methane_recovery": 0.004704720484740924
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 111.44288987998611
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.538826539873782
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.26189101758487915
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53194.29237298946
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.22642137370854,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.8037107760376841
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0355185635900612
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.989941602881733
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.004704720484740924
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 3.383156229578221e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 33.83156229578221,
+      "compression_energy_J_per_mol_CO2_captured": 53194.29237298946,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.1680203559128952,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.0901727058350023,
+      "pressure_drop_fraction": 3.383156229578221e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.0778476500778928,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 1.0355185635900612,
+      "IAST_selectivity_CO2_over_methane": 1.538826539873782,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.2843736826476675,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.7017656344239618,
+        2.2510909855233523
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.976428309973657,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_1000000Pa_L0p5_u0p04",
+    "material": "IRMOF-1"
+  },
+  {
+    "adsorption_pressure_Pa": 1000000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 51.63020297718292,
+        "CO2_t05_s": 54.03392298070909,
+        "CO2_t50_s": 76.77663960854565,
+        "methane_t50_s": 53.739065032550215
+      },
+      "curve_csv": "outputs/curves/design_IRMOF_1_1000000Pa_L0p5_u0p08.csv",
+      "curve_csv_sha256": "4ca3c0ee3ace47738794343bb8eae89cb2b34cd1749b01a2d5d9570feea9375f",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.7676640692488012,
+        "maximum_methane_outlet_over_feed": 1.154130180590332,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "Ka_per_Pa": 8.771078015115296e-08,
+          "Ka_per_bar": 0.008771078015115296,
+          "Kb_per_Pa2": 7.34182961141051e-13,
+          "Kb_per_bar2": 0.00734182961141051,
+          "asymptotic_loading_mol_per_kg": 27.258515405294695,
+          "model": "Quadratic",
+          "n_m_mol_per_kg": 13.629257702647347,
+          "observed_mol_per_kg": [
+            0.08475960333333334,
+            0.849328,
+            4.618424,
+            11.383173333333332,
+            20.313779999999998,
+            24.854966666666666,
+            26.166143333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.013942349448446951,
+            0.31460151304485606,
+            4.563219524236238,
+            11.640728491391782,
+            20.048331801208604,
+            24.81227871852414,
+            26.31072212729152
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "Ka": 0.008771078015115296,
+            "Kb": 0.00734182961141051,
+            "n_m": 13.629257702647347
+          },
+          "residuals_mol_per_kg": [
+            0.07081725388488638,
+            0.5347264869551439,
+            0.05520447576376242,
+            -0.25755515805844986,
+            0.26544819879139325,
+            0.0426879481425253,
+            -0.14457879395818551
+          ],
+          "rmse_mol_per_kg": 0.25453535474514805,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 1.1954328259803095e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 7.493490185491583e-08,
+          "affinity_per_bar": 0.007493490185491583,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.04432830000000001,
+            0.44236286666666663,
+            2.203587,
+            4.19625,
+            6.396481333333334,
+            9.719155
+          ],
+          "predicted_mol_per_kg": [
+            0.04630067912475391,
+            0.45990743309600257,
+            2.2331001542165043,
+            4.310528424861591,
+            6.248014629416972,
+            9.756152751091946
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.007493490185491583,
+            "n_m": 61.8341698544235
+          },
+          "q_sat_mol_per_kg": 61.8341698544235,
+          "residuals_mol_per_kg": [
+            -0.001972379124753905,
+            -0.01754456642933594,
+            -0.029513154216504134,
+            -0.1142784248615909,
+            0.14846670391636163,
+            -0.036997751091945474
+          ],
+          "rmse_mol_per_kg": 0.0792185610709476,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 4.633537449321421e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "particle_density_kg_per_m3": 444.59999999999997,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/IRMOF-1_equilibrium.json",
+        "sha256": "410d70c40818eebf6c0c6e97ad2b5c9c6df2b82997370abaf618c18e929279b2"
+      },
+      "label": "design_IRMOF_1_1000000Pa_L0p5_u0p08",
+      "material": "IRMOF-1",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 92.79761904761904,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3118,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          4.076374041036672e-06,
+          4.356078485387416e-06
+        ],
+        "sizing_only_retardation_estimate": 8.246225637320045,
+        "time_step_s": 0.02976190476190476,
+        "time_steps": 3118,
+        "transit_time_s": 6.25,
+        "write_every": 1
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.20412619245369273,
+        "CO2_fed_mol": 0.204165418234824,
+        "CO2_out_mol": 3.922578113126093e-05,
+        "bed_framework_mass_kg": 0.26189101758487915,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.7794318199078181,
+        "feed_mol_to_cutoff": 1.3611028018431883,
+        "inlet_molar_flow_mol_per_s": 0.025189783135478098,
+        "methane_fed_mol": 1.1569373699973362,
+        "methane_product_mol": 0.002042340867164956,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.981155644877685,
+        "methane_recovery": 0.001765299419077161
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Quadratic, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 1000000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 54.03392298070909
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": false,
+        "value": 1.538826539873782
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.26189101758487915
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 53190.10225720794
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.22642137370854,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7794318199078181
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0355185635900612
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.981155644877685
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": false,
+        "value": 0.001765299419077161
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 8.470124918312887e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 84.70124918312887,
+      "compression_energy_J_per_mol_CO2_captured": 53190.10225720794,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 1.1680203559128952,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 7976.982367006624,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 5743.427304244769,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.0901727058350023,
+      "pressure_drop_fraction": 8.470124918312887e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 1.0778476500778928,
+      "CO2_loading_desorption_mol_per_kg": 0.04232908648783169,
+      "CO2_working_capacity_mol_per_kg": 1.0355185635900612,
+      "IAST_selectivity_CO2_over_methane": 1.538826539873782,
+      "IAST_within_direct_binary_GCMC_95_interval": false,
+      "direct_GCMC_minus_IAST_relative": 0.2843736826476675,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        1.7017656344239618,
+        2.2510909855233523
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 1.976428309973657,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": false,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.08,
+      "particle_density_kg_per_m3": 444.59999999999997,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_IRMOF_1_1000000Pa_L0p5_u0p08",
+    "material": "IRMOF-1"
+  }
+]

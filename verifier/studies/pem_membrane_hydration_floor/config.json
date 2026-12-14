@@ -1,0 +1,171 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "pem_membrane_hydration_floor",
+  "source": "studies/pem_membrane_hydration_floor/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "pem_membrane_hydration_floor",
+    "ENGINE": "nafion_water_diffusion",
+    "WORKER_TIMEOUT_S": 36000.0,
+    "DECLARED": {
+      "membrane_thickness_m": 0.00018,
+      "membrane_thickness_source": "the 180 um PFSA membrane SELECTED BY studies/pemwe_mea_membrane_ptl and taken here as a DECLARED input; it is NOT selected or re-certified by this study",
+      "operating_temperature_K": 353.15,
+      "operating_temperature_source": "80 C, the operating point BOTH studies/pemwe_mea_membrane_ptl and studies/pem_mea_cathode_gdl declare. DECLARED here, not selected. It is also where water moves about threefold faster than at 30 C, so a given lag costs about a third of the wall clock -- running hot is standard practice, not a shortcut",
+      "equivalent_weight_g_per_mol": 1132.0,
+      "equivalent_weight_source": "the acid-form equivalent weight of the oligomer the engine builds, against 1100 for Nafion 117. DECLARED by the engine's own topology",
+      "counterion": "Na+",
+      "counterion_source": "DECLARED by the engine: the acid form would need a hand-entered classical hydronium and the engine refuses to invent parameters",
+      "mobility_allowance_fraction": 0.5,
+      "mobility_allowance_source": "DECLARED design allowance: the water inside the membrane may not lose more than half the mobility it has at the wettest hydration level on this axis. It is a declared dry-out tolerance, in the same sense as the 25 mV cathode loss allowance in studies/pem_mea_cathode_gdl -- a number this study is given, not one it derives"
+    },
+    "HYDRATION_AXIS": [
+      6.0,
+      12.0
+    ],
+    "PRODUCTION_PS": 1200.0,
+    "EQUILIBRATION_PS": 800.0,
+    "COMPRESSION_PS": 400.0,
+    "CHAIN_COUNT": 32,
+    "SEED_COUNT": 3,
+    "MSD_FIT_START_PS": 250.0,
+    "MSD_LAG_PS": 500.0,
+    "REGIME_DIFFUSIVE_SLOPE": 0.9,
+    "ACCEPTED_ENVELOPE_WARNINGS": [],
+    "EQUILIBRATION_GATE": "the_box_reached_a_stationary_density_and_forgot_its_packing",
+    "REGIME_GATE": "the_transport_regime_at_this_lag",
+    "BENCHMARK_GATE": "the_confinement_ratio_matches_pfg_nmr_within_a_factor_of_two",
+    "MACHINERY_GATE": "the_msd_machinery_reproduces_published_bulk_tip3p_self_diffusion",
+    "SEED_GATE": "the_seed_spread_is_an_interval_and_not_a_single_point",
+    "FORCE_FIELD_GATE": "the_force_field_needed_no_substituted_parameters",
+    "LAG_GATE": "the_declared_lag_fits_inside_the_trajectory"
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 74,
+      "container": "str",
+      "help": ""
+    },
+    "ENGINE": {
+      "type": "string",
+      "line": 75,
+      "container": "str",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 76,
+      "container": "float",
+      "help": ""
+    },
+    "DECLARED": {
+      "type": "object",
+      "line": 79,
+      "container": "dict",
+      "help": "---------------------------------------------------------------- declared, not selected"
+    },
+    "HYDRATION_AXIS": {
+      "type": "array",
+      "line": 108,
+      "container": "tuple",
+      "help": "The hydration axis. Two levels, and that is a wall-clock decision stated as one: three replicas of 1.2 ns cost roughly one to two hours of GPU per level on this machine."
+    },
+    "PRODUCTION_PS": {
+      "type": "number",
+      "line": 110,
+      "container": "float",
+      "help": ""
+    },
+    "EQUILIBRATION_PS": {
+      "type": "number",
+      "line": 111,
+      "container": "float",
+      "help": ""
+    },
+    "COMPRESSION_PS": {
+      "type": "number",
+      "line": 112,
+      "container": "float",
+      "help": ""
+    },
+    "CHAIN_COUNT": {
+      "type": "number",
+      "line": 113,
+      "container": "int",
+      "help": ""
+    },
+    "SEED_COUNT": {
+      "type": "number",
+      "line": 114,
+      "container": "int",
+      "help": ""
+    },
+    "MSD_FIT_START_PS": {
+      "type": "number",
+      "line": 115,
+      "container": "float",
+      "help": ""
+    },
+    "MSD_LAG_PS": {
+      "type": "number",
+      "line": 116,
+      "container": "float",
+      "help": ""
+    },
+    "REGIME_DIFFUSIVE_SLOPE": {
+      "type": "number",
+      "line": 122,
+      "container": "float",
+      "help": "The engine publishes this as a diagnostic and does NOT gate on it. This study uses it to decide what its own numbers may be called: at or above it the water is diffusive at the declared lag and the apparent diffusivity is a self-diffusion coefficient; below it the apparent diffusivity is an upper bound and no diffusion coefficient is quoted. The direction is a theorem: with MSD = 6*D_inf*t + C and C/t -> 0, a log-log slope <= 1 forces C >= 0, so the apparent value sits above D_inf. A lower bound would need the ballistic regime, which the 0.9 test excludes. Note also that the reported number is the slope of a MSD = a + 6Dt fit, not MSD/6t; the intercept absorbs the cage plateau."
+    },
+    "ACCEPTED_ENVELOPE_WARNINGS": {
+      "type": "array",
+      "line": 124,
+      "container": "tuple",
+      "help": ""
+    },
+    "EQUILIBRATION_GATE": {
+      "type": "string",
+      "line": 126,
+      "container": "str",
+      "help": ""
+    },
+    "REGIME_GATE": {
+      "type": "string",
+      "line": 127,
+      "container": "str",
+      "help": ""
+    },
+    "BENCHMARK_GATE": {
+      "type": "string",
+      "line": 128,
+      "container": "str",
+      "help": ""
+    },
+    "MACHINERY_GATE": {
+      "type": "string",
+      "line": 129,
+      "container": "str",
+      "help": ""
+    },
+    "SEED_GATE": {
+      "type": "string",
+      "line": 130,
+      "container": "str",
+      "help": ""
+    },
+    "FORCE_FIELD_GATE": {
+      "type": "string",
+      "line": 131,
+      "container": "str",
+      "help": ""
+    },
+    "LAG_GATE": {
+      "type": "string",
+      "line": 132,
+      "container": "str",
+      "help": ""
+    }
+  }
+}

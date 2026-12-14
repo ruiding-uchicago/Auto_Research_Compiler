@@ -1,0 +1,12 @@
+{
+  "aggregate_after_sha256": "87499a39c735cf666c9ef083068a67b713b4c880ad1571f03f82ed62e15b2e2a",
+  "aggregate_before_sha256": "87499a39c735cf666c9ef083068a67b713b4c880ad1571f03f82ed62e15b2e2a",
+  "command": "python -B pipeline.py --reuse-surface --reuse-dft --reuse-reactor-design",
+  "file_count_after": 148,
+  "file_count_before": 148,
+  "mismatches": [],
+  "passed": true,
+  "run_summary_sha256": "08987475909576543c13edbd4d16f7279586f72ea443a16da317c85377952634",
+  "schema": "catalysis_v2.reproducibility.v1",
+  "scope": "Recomputes audit, Cantera, BEP, six microkinetic roots, baseline reactors, uncertainty, selection, and decision; reuses hashed UMA, 96-point design, and terminal PySCF attempt records."
+}

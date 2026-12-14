@@ -1,0 +1,72 @@
+{
+  "schema": "physroute.pfas_water_treatment_protocol.v1",
+  "target": {
+    "name": "PFOA",
+    "formula": "C8HF15O2",
+    "molecular_weight_g_per_mol": 414.07,
+    "feed_concentration_ng_per_L": 50.0,
+    "feed_concentration_mol_per_L": 1.2075e-10
+  },
+  "screen": {
+    "receptor_codes": [0, 1, 2],
+    "analyte_codes": [0, 1, 2],
+    "pose_codes": [0, 1, 2],
+    "receptor_library": "workers._complex_library.RECEPTORS",
+    "analyte_library": "workers._complex_library.ANALYTES"
+  },
+  "solution": {
+    "temperature_K": 298.15,
+    "salt_code": 0,
+    "salt": "NaCl",
+    "concentration_mol_per_L": 0.01,
+    "pH": 7.0,
+    "pH_basis": "design specification; solution_chemistry models NaCl screening, not acid-base speciation",
+    "matrix": "low-organic, low-hardness water after upstream clarification"
+  },
+  "surface_design": {
+    "adsorbent": "phenylguanidinium-functionalized hydrophobic porous polymer",
+    "active_site_loading_mol_per_kg": 0.45,
+    "competitor_site_loading_mol_per_kg": 0.30,
+    "surface_model": "one independent cationic ion-pair site with a fluorophilic pocket",
+    "reference_concentration_mol_per_L": 1.0e-9,
+    "equivalent_pressure_reference_concentration_mol_per_L": 1.0e-6,
+    "standard_pressure_bar": 1.0,
+    "maximum_operational_affinity_per_bar": 800000.0,
+    "common_non_electronic_correction_eV": 0.25,
+    "pfoa_pocket_correction_eV": -0.30,
+    "pfba_pocket_correction_eV": 0.05,
+    "correction_half_width_eV": 0.15,
+    "mapping_basis": "explicit assumed surface/association correction applied after electronic interaction screening; not a computed free energy"
+  },
+  "uncertainty_policy": {
+    "binding_model_form_half_width_eV": 0.20,
+    "single_rung_pyscf_basis_half_width_eV": 0.25,
+    "single_rung_basis_policy": "When PySCF publishes a zero basis-refinement span because only one basis rung completed, add this declared conservative half-width to the binding-delta model-discrepancy allowance; never interpret the zero span as zero basis uncertainty."
+  },
+  "independent_validation": {
+    "recognition_proxy_system_code": 3,
+    "recognition_proxy": "phenylguanidinium-acetate contact ion pair",
+    "uma_environment": "gas-phase UMA OMol electronic interaction",
+    "xtb_solvent_code": 1,
+    "xtb_environment": "GFN2-xTB implicit water",
+    "interpretation": "A sign-level check of the charge-assisted phenylguanidinium-carboxylate contact used by the PFOA adsorbent concept; not an affinity, selectivity, or binding-free-energy input."
+  },
+  "column": {
+    "cross_section_area_m2": 0.0001,
+    "porosity": 0.4,
+    "axial_dispersion_m2_per_s": 2.0e-7,
+    "feed_concentration_mol_per_m3": 1.0,
+    "injection_duration_s": 30.0,
+    "axial_cells": 60,
+    "candidate_lengths_m": [0.15, 0.25, 0.35],
+    "candidate_velocities_m_per_s": [0.001, 0.002, 0.003],
+    "minimum_mean_residence_time_s": 1800.0,
+    "particle_density_kg_per_m3": 1200.0,
+    "normalized_concentration_definition": "CADET pulse is a unit normalized design pulse; the static molecular concentration is retained in the equilibrium mapping"
+  },
+  "runtime": {
+    "molecular_workers": 2,
+    "solver_timeout_s": 1200.0,
+    "random_seed": 20260811
+  }
+}

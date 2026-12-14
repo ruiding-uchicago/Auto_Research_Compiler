@@ -1,0 +1,36 @@
+{
+  "canonical_result_sha256": "08987475909576543c13edbd4d16f7279586f72ea443a16da317c85377952634",
+  "cluster_dft_candidates": [
+    "Pd",
+    "Pt"
+  ],
+  "decision": "selected_conditional_catalyst_for_wet_lab_validation",
+  "decision_status": "design_selected",
+  "microkinetic_jobs": 6,
+  "nominal_model_front_runner": "Pd",
+  "outputs": [
+    "legacy_audit.json",
+    "cantera_thermo.json",
+    "surface_screen.json",
+    "calibration.json",
+    "microkinetic_results.json",
+    "reactor_results.json",
+    "reactor_design.json",
+    "uncertainty.json",
+    "cluster_dft_selection.json",
+    "candidate_lane_evidence/*.json",
+    "decision.json"
+  ],
+  "reactor_jobs": 111,
+  "schema": "catalysis_v2.run_summary.v1",
+  "selected_catalyst": "Pd",
+  "status": "completed",
+  "surface_jobs": 13,
+  "validation_status": "in_silico_candidate_for_wet_lab",
+  "versions": {
+    "cantera": "3.2.0",
+    "numpy": "2.5.2",
+    "python": "3.13.0",
+    "scipy": "1.17.1"
+  }
+}

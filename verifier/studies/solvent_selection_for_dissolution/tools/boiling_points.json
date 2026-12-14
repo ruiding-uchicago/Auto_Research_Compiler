@@ -1,0 +1,18 @@
+{
+ "_what": "Normal boiling point at 1 atm, in K, for each solvent code on the worker's own 16-solvent shelf. HANDBOOK DATA, DECLARED BY THIS STUDY. Nothing in polymer_solvent_miscibility computes or checks a boiling point; the engine returns a dissolution boundary and is silent about whether a vessel can be held there. The ambient-pressure admission rule is therefore this study's constraint imposed on the engine's number, and its accuracy is this table's, not the engine's. One decimal is more than the rule needs: it is decided by tens of kelvin.",
+ "_mixtures": "For a mixture this study uses the LOWER of the two components' boiling points, which is conservative: an ideal hydrocarbon mixture's bubble point lies between the two, and holding a refluxing mixture at its bubble point drives the composition away from the declared one. No bubble point is computed here.",
+ "_decalin": "decalin is the commercial cis/trans mixture; cis boils at 468.9 K and trans at 460.4 K, and 462.2 K is the mixture value. The 80 K of headroom this study reports for decalin does not turn on that distinction.",
+ "boiling_point_K": {
+  "0": 383.8, "1": 373.15, "2": 426.2, "3": 477.2, "4": 329.2, "5": 339.1,
+  "6": 411.5, "7": 334.3, "8": 462.2, "9": 351.5, "10": 341.9, "11": 374.5,
+  "12": 462.2, "13": 312.8, "14": 428.6, "15": 453.6
+ },
+ "names": {
+  "0": "toluene", "1": "water", "2": "N,N-dimethylformamide",
+  "3": "N-methyl-2-pyrrolidone", "4": "acetone", "5": "tetrahydrofuran",
+  "6": "p-xylene", "7": "chloroform", "8": "dimethyl sulfoxide", "9": "ethanol",
+  "10": "n-hexane", "11": "1,4-dioxane", "12": "decalin",
+  "13": "dichloromethane", "14": "cyclohexanone", "15": "1,2-dichlorobenzene"
+ },
+ "decomposition_note": "dimethyl sulfoxide decomposes appreciably below its nominal 462 K boiling point, and N-methyl-2-pyrrolidone is reprotoxic and REACH-restricted. Neither is admitted here for other reasons, so neither point is load-bearing."
+}

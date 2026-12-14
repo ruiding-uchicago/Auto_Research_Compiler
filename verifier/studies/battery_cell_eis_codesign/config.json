@@ -1,0 +1,359 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "battery_cell_eis_codesign",
+  "source": [
+    "studies/battery_cell_eis_codesign/run_study.py",
+    "studies/battery_cell_eis_codesign/coupling.py"
+  ],
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "MATERIAL_CASES": {
+      "LiF_interphase": {
+        "cation_atomic_number": 3,
+        "anion_atomic_number": 9,
+        "cation_count": 1,
+        "anion_count": 1,
+        "cation_oxidation_state": 1,
+        "anion_oxidation_state": -1
+      },
+      "Li2O_interphase_alternative": {
+        "cation_atomic_number": 3,
+        "anion_atomic_number": 8,
+        "cation_count": 2,
+        "anion_count": 1,
+        "cation_oxidation_state": 1,
+        "anion_oxidation_state": -2
+      },
+      "NaCl_non_lithium_control": {
+        "cation_atomic_number": 11,
+        "anion_atomic_number": 17,
+        "cation_count": 1,
+        "anion_count": 1,
+        "cation_oxidation_state": 1,
+        "anion_oxidation_state": -1
+      }
+    },
+    "NON_LITHIUM_CONTROL": "NaCl_non_lithium_control",
+    "COUPLED_CANDIDATES": [
+      "LiF_interphase",
+      "Li2O_interphase_alternative"
+    ],
+    "SELECTED_CHAIN": "LiF_interphase",
+    "SPM_CONTROL_PARAMS": {
+      "c_rate": 3.0,
+      "model_code": 0,
+      "ambient_temperature_K": 298.15,
+      "lower_voltage_cutoff_V": 2.5,
+      "max_time_s": 2400.0
+    },
+    "EIS_PHASE_PERMUTATION_CONTROL": 1,
+    "ACCEPT_C_RATE_MIN": 0.95,
+    "ACCEPT_CAPACITY_UTILISATION_MIN": 0.95,
+    "ACCEPT_DELIVERED_ENERGY_WH_MIN": 16.0,
+    "ACCEPT_EIS_VERDICT": "supported",
+    "DEFAULT_TIMEOUT_S": 1800.0,
+    "LIF_RADIUS_ANCHOR": 0.5714285714285714,
+    "LIF_DELTA_CHI_ANCHOR": 3.0,
+    "PACKING_WEIGHT": 0.5,
+    "IONICITY_WEIGHT": 0.5,
+    "C_RATE_MIN": 0.5,
+    "C_RATE_MAX": 1.2,
+    "MAX_TIME_CAPACITY_MULTIPLIER": 1.3,
+    "RATE_INTERVAL_RELATIVE": 0.2,
+    "PYBAMM_MODEL_CODE": 2,
+    "PYBAMM_AMBIENT_TEMPERATURE_K": 298.15,
+    "PYBAMM_LOWER_VOLTAGE_CUTOFF_V": 2.5,
+    "POLARIZATION_R_MIN_OHM": 0.005,
+    "POLARIZATION_R_MAX_OHM": 2.0,
+    "RS_FRACTION": 0.2,
+    "CDL_CAPACITY_SCALE_F": 0.002,
+    "CPE_EXPONENT_BASE": 0.9,
+    "CPE_EXPONENT_UTILISATION_SLOPE": 0.05,
+    "CPE_EXPONENT_MIN": 0.8,
+    "CPE_EXPONENT_MAX": 0.98,
+    "WARBURG_BASE_OHM_S_HALF": 0.02,
+    "WARBURG_UTILISATION_SLOPE": 0.15,
+    "FREQUENCY_DECADES_BELOW_CHARACTERISTIC": 10000.0,
+    "FREQUENCY_DECADES_ABOVE_CHARACTERISTIC": 1000.0,
+    "FREQUENCY_MIN_FLOOR_HZ": 0.001,
+    "FREQUENCY_MAX_FLOOR_HZ": 100.0,
+    "FREQUENCY_MAX_CEILING_HZ": 100000000.0,
+    "POINTS_PER_DECADE": 10,
+    "PHASE_PERMUTATION": 0
+  },
+  "meta": {
+    "MATERIAL_CASES": {
+      "type": "object",
+      "line": 37,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The three compositions handed to `materials_gate`. The first two are lithium binaries on the decision path; NaCl is the non-lithium specificity control that MUST be rejected by the coupling adapter before PyBaMM is ever invoked."
+    },
+    "NON_LITHIUM_CONTROL": {
+      "type": "string",
+      "line": 65,
+      "container": "str",
+      "file": "run_study.py",
+      "help": "Which entry of MATERIAL_CASES is the non-lithium control, and so scored as `independent_validation` rather than `decision_path`."
+    },
+    "COUPLED_CANDIDATES": {
+      "type": "array",
+      "line": 67,
+      "container": "tuple",
+      "file": "run_study.py",
+      "help": "The material labels carried all the way through DFN and EIS."
+    },
+    "SELECTED_CHAIN": {
+      "type": "string",
+      "line": 69,
+      "container": "str",
+      "file": "run_study.py",
+      "help": "The chain the decision names as the selected design."
+    },
+    "SPM_CONTROL_PARAMS": {
+      "type": "object",
+      "line": 72,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The reduced-order negative control: a 3 C SPM discharge that MUST refuse its own regime."
+    },
+    "EIS_PHASE_PERMUTATION_CONTROL": {
+      "type": "number",
+      "line": 81,
+      "container": "int",
+      "file": "run_study.py",
+      "help": "Causality-breaking control on the selected EIS protocol; 1 permutes the phase and the record MUST come back `contradicted`."
+    },
+    "ACCEPT_C_RATE_MIN": {
+      "type": "number",
+      "line": 84,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "adapter-recommended C rate, 1C throughput target"
+    },
+    "ACCEPT_CAPACITY_UTILISATION_MIN": {
+      "type": "number",
+      "line": 85,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "fraction of nameplate capacity delivered"
+    },
+    "ACCEPT_DELIVERED_ENERGY_WH_MIN": {
+      "type": "number",
+      "line": 86,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "Wh delivered over the discharge"
+    },
+    "ACCEPT_EIS_VERDICT": {
+      "type": "string",
+      "line": 87,
+      "container": "str",
+      "file": "run_study.py",
+      "help": "the coupled EIS protocol's required verdict"
+    },
+    "DEFAULT_TIMEOUT_S": {
+      "type": "number",
+      "line": 89,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "per-solver wall clock ceiling, seconds"
+    },
+    "LIF_RADIUS_ANCHOR": {
+      "type": "number",
+      "line": 33,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "4/7, the LiF radius ratio taken as the unit anchor"
+    },
+    "LIF_DELTA_CHI_ANCHOR": {
+      "type": "number",
+      "line": 34,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "LiF electronegativity difference, the unit anchor"
+    },
+    "PACKING_WEIGHT": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "weight on radius_ratio/anchor in the rate factor"
+    },
+    "IONICITY_WEIGHT": {
+      "type": "number",
+      "line": 36,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "weight on delta_chi/anchor in the rate factor"
+    },
+    "C_RATE_MIN": {
+      "type": "number",
+      "line": 37,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "clip floor on the derated C rate"
+    },
+    "C_RATE_MAX": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "clip ceiling on the derated C rate"
+    },
+    "MAX_TIME_CAPACITY_MULTIPLIER": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "1.30 * 3600 / c_rate seconds of allowed discharge"
+    },
+    "RATE_INTERVAL_RELATIVE": {
+      "type": "number",
+      "line": 40,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "+/-20% retained model-form interval on the rate"
+    },
+    "PYBAMM_MODEL_CODE": {
+      "type": "number",
+      "line": 41,
+      "container": "int",
+      "file": "coupling.py",
+      "help": "2 = full DFN; the adapter requires the full model"
+    },
+    "PYBAMM_AMBIENT_TEMPERATURE_K": {
+      "type": "number",
+      "line": 42,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "isothermal cell temperature"
+    },
+    "PYBAMM_LOWER_VOLTAGE_CUTOFF_V": {
+      "type": "number",
+      "line": 43,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "discharge cutoff"
+    },
+    "POLARIZATION_R_MIN_OHM": {
+      "type": "number",
+      "line": 46,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "implausibility floor on the derived polarization R"
+    },
+    "POLARIZATION_R_MAX_OHM": {
+      "type": "number",
+      "line": 47,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "implausibility ceiling on the derived polarization R"
+    },
+    "RS_FRACTION": {
+      "type": "number",
+      "line": 48,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "20/80 Rs/Rct split; deliberately non-identifiable"
+    },
+    "CDL_CAPACITY_SCALE_F": {
+      "type": "number",
+      "line": 49,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "C_dl = 0.002 * capacity/nameplate, farads"
+    },
+    "CPE_EXPONENT_BASE": {
+      "type": "number",
+      "line": 50,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "alpha = 0.90 + slope*utilisation, then clipped"
+    },
+    "CPE_EXPONENT_UTILISATION_SLOPE": {
+      "type": "number",
+      "line": 51,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "slope of alpha against capacity utilisation"
+    },
+    "CPE_EXPONENT_MIN": {
+      "type": "number",
+      "line": 52,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "clip floor on the CPE exponent"
+    },
+    "CPE_EXPONENT_MAX": {
+      "type": "number",
+      "line": 53,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "clip ceiling on the CPE exponent"
+    },
+    "WARBURG_BASE_OHM_S_HALF": {
+      "type": "number",
+      "line": 54,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "sigma_W = base + slope*(1 - utilisation)"
+    },
+    "WARBURG_UTILISATION_SLOPE": {
+      "type": "number",
+      "line": 55,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "slope of the Warburg coefficient against (1 - utilisation)"
+    },
+    "FREQUENCY_DECADES_BELOW_CHARACTERISTIC": {
+      "type": "number",
+      "line": 56,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "f_min = f_char / this"
+    },
+    "FREQUENCY_DECADES_ABOVE_CHARACTERISTIC": {
+      "type": "number",
+      "line": 57,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "f_max = f_char * this"
+    },
+    "FREQUENCY_MIN_FLOOR_HZ": {
+      "type": "number",
+      "line": 58,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "hard floor on the low end of the sweep"
+    },
+    "FREQUENCY_MAX_FLOOR_HZ": {
+      "type": "number",
+      "line": 59,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "the sweep always reaches at least this high"
+    },
+    "FREQUENCY_MAX_CEILING_HZ": {
+      "type": "number",
+      "line": 60,
+      "container": "float",
+      "file": "coupling.py",
+      "help": "hard ceiling on the high end of the sweep"
+    },
+    "POINTS_PER_DECADE": {
+      "type": "number",
+      "line": 61,
+      "container": "int",
+      "file": "coupling.py",
+      "help": "spectrum sampling density"
+    },
+    "PHASE_PERMUTATION": {
+      "type": "number",
+      "line": 62,
+      "container": "int",
+      "file": "coupling.py",
+      "help": "0 = causal spectrum; the control uses 1"
+    }
+  }
+}

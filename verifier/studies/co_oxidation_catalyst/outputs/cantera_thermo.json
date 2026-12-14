@@ -1,0 +1,49 @@
+{
+  "canonical_result_sha256": "92fdaaf5c5f3b8043a1b0b5e8a20135be610ee22b61ba62ea0100d5b10f9a526",
+  "cantera_version": "3.2.0",
+  "mechanism": "gri30.yaml",
+  "mix_diffusivity_m2_per_s": {
+    "CO": 5.007792401255373e-05,
+    "CO2": 3.957643278210916e-05,
+    "N2": 5.293508403888287e-05,
+    "O2": 5.0634918676181016e-05
+  },
+  "mixture_density_kg_per_m3": 0.6833722635540895,
+  "mixture_viscosity_Pa_s": 2.6142751287394192e-05,
+  "mole_fractions": {
+    "CO": 0.01,
+    "CO2": 1e-12,
+    "N2": 0.983999999999,
+    "O2": 0.006000000000000001
+  },
+  "molecular_weight_kg_per_kmol": {
+    "CO": 28.009999999999998,
+    "CO2": 44.009,
+    "N2": 28.014,
+    "O2": 31.998
+  },
+  "overall_reaction_delta_g_J_per_mol": -239499.33047190364,
+  "pressure_Pa": 101325.0,
+  "reference_pressure_Pa": 101325.0,
+  "schema": "catalysis_v2.cantera_thermo.v1",
+  "scope": "Gas standard-state thermochemistry and dilute mixture transport from Cantera GRI-Mech 3.0; no adsorbate thermochemistry is supplied.",
+  "standard_enthalpy_J_per_mol": {
+    "CO": -104593.66903526898,
+    "CO2": -385207.36302504805,
+    "N2": 5921.583011507461,
+    "O2": 6086.1880245703815
+  },
+  "standard_entropy_J_per_mol_K": {
+    "CO": 212.84518950699612,
+    "CO2": 234.87982767097773,
+    "N2": 206.66375511395864,
+    "O2": 220.69910644860582
+  },
+  "standard_gibbs_J_per_mol": {
+    "CO": -211016.26378876704,
+    "CO2": -502647.27686053695,
+    "N2": -97410.29454547186,
+    "O2": -104263.36519973254
+  },
+  "temperature_K": 500.0
+}

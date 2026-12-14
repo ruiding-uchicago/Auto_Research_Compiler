@@ -1,0 +1,671 @@
+{
+  "custom_application_evidence": [
+    {
+      "description": "application-bound RASPA3 pure/binary GCMC evidence envelope",
+      "engine": "raspa3_gcmc",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "bc5e5efc8280818bdc14470a8502adbcf6413c904faedec1e623c6fbb2e83ca2",
+      "record_path": "outputs/application_evidence/raspa3_gcmc.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "application-bound pyGAPS fitting and IAST evidence envelope",
+      "engine": "pygaps_isotherm",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "902aa5ccdacbcae03bd929268569bc262b76babff318c8197f1d860ffc2b63d1",
+      "record_path": "outputs/application_evidence/pygaps_isotherm.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "independent analytic IAST cross-check used as a hard feasibility gate",
+      "engine": "independent_equal_spreading_pressure_iast",
+      "evidence_kind": "study_custom_independent_analytic",
+      "file_hash": "98340ba492c96e5bee957152035f983931e89c0b3c02d8a8d778ae5cf224f0dc",
+      "record_path": "outputs/equilibrium_models.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "application-bound RUPTURA breakthrough evidence envelope",
+      "engine": "ruptura_column",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "80c81213489fb3cc07693cf5919758ff5c1e8db4baa7053c7fb53ea99e3d54dd",
+      "record_path": "outputs/application_evidence/ruptura_column.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    }
+  ],
+  "decision": {
+    "near_frontier_designs": [
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "gap_from_nominal_minimum_J_per_mol": 0.0,
+        "label": "design_MFI_500000Pa_L0p5_u0p04",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37194.53796234953
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "gap_from_nominal_minimum_J_per_mol": 77.4667751254965,
+        "label": "design_MFI_500000Pa_L0p5_u0p08",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37272.00473747503
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "gap_from_nominal_minimum_J_per_mol": 79.91120987261093,
+        "label": "design_MFI_500000Pa_L0p25_u0p04",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37274.44917222214
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "gap_from_nominal_minimum_J_per_mol": 97.6022864800907,
+        "label": "design_MFI_500000Pa_L0p25_u0p08",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37292.14024882962
+      }
+    ],
+    "near_frontier_rule": "retain every feasible candidate whose nominal objective is within twice the observed objective shift from the selected design's 36/48/60-grid RUPTURA refinement ladder",
+    "nominal_reference_design": "design_MFI_500000Pa_L0p5_u0p04",
+    "physical_optimum_uniqueness_established": false,
+    "reason": "The four MFI/5-bar length-velocity designs lie within the numerical near-frontier tolerance. The first design is selected for the next validation stage by the declared deterministic tie-break; the other three remain credible alternates rather than being silently discarded.",
+    "selected_from_near_frontier": true,
+    "selection_is_unique_under_tie_break": true,
+    "status": "design_selected",
+    "validation_follow_up": [
+      "longer GCMC initialization and production with autocorrelation/effective-sample-size gates",
+      "block-uncertainty propagation through every near-frontier design",
+      "RUPTURA refinement and reranking for every uncertainty draw"
+    ]
+  },
+  "decision_status": "design_selected",
+  "engine_evidence": [
+    {
+      "description": "application-bound RASPA3 pure/binary GCMC evidence envelope",
+      "engine": "raspa3_gcmc",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "bc5e5efc8280818bdc14470a8502adbcf6413c904faedec1e623c6fbb2e83ca2",
+      "record_path": "outputs/application_evidence/raspa3_gcmc.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "application-bound pyGAPS fitting and IAST evidence envelope",
+      "engine": "pygaps_isotherm",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "902aa5ccdacbcae03bd929268569bc262b76babff318c8197f1d860ffc2b63d1",
+      "record_path": "outputs/application_evidence/pygaps_isotherm.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "independent analytic IAST cross-check used as a hard feasibility gate",
+      "engine": "independent_equal_spreading_pressure_iast",
+      "evidence_kind": "study_custom_independent_analytic",
+      "file_hash": "98340ba492c96e5bee957152035f983931e89c0b3c02d8a8d778ae5cf224f0dc",
+      "record_path": "outputs/equilibrium_models.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "description": "application-bound RUPTURA breakthrough evidence envelope",
+      "engine": "ruptura_column",
+      "evidence_kind": "study_custom_direct_solver",
+      "file_hash": "80c81213489fb3cc07693cf5919758ff5c1e8db4baa7053c7fb53ea99e3d54dd",
+      "record_path": "outputs/application_evidence/ruptura_column.json",
+      "registered_engine_execution": false,
+      "role": "decision_path"
+    },
+    {
+      "application_input_bindings": {
+        "independent_seeds": 3,
+        "initialisation_cycles": 50,
+        "pressure_Pa": 425000.0,
+        "production_cycles": 100,
+        "temperature_K": 300.0,
+        "unit_cells_per_side": 2
+      },
+      "application_relevance": "The registered RASPA3 wrapper is hard-coded to pure methane in MFI. The selected MFI temperature is retained and the wrapper pressure is the selected binary-feed methane partial pressure, 0.85 * 500000 Pa.",
+      "description": "Actual registered raspa3_gcmc wrapper execution on the selected MFI methane partial-pressure adapter.",
+      "direct_final_design_metric": false,
+      "engine": "raspa3_gcmc",
+      "evidence_kind": "registered_wrapper_execution",
+      "file_hash": "04ed6799a57c2a09efe939c45884d45639bed63a47bc4997ed0002d1968cfd01",
+      "record_path": "outputs/registered_wrapper_validation/raspa3_gcmc__portfolio_compatible.json",
+      "registered_engine_execution": true,
+      "role": "independent_validation"
+    },
+    {
+      "application_input_bindings": {
+        "affinity_A_per_bar": 1.0839567624493303,
+        "affinity_B_per_bar": 0.21751675793292835,
+        "bulk_fraction_A": 0.15,
+        "saturation_A_mol_per_kg": 3.07874713755434,
+        "saturation_B_mol_per_kg": 2.76905671882866,
+        "temperature_K": 300.0,
+        "total_pressure_bar": 5.0
+      },
+      "application_relevance": "The registered pyGAPS wrapper accepts generic Langmuir A/B inputs. Retained MFI CO2 and methane fit parameters are mapped to A and B, with the selected 5 bar state converted to bar.",
+      "description": "Actual registered pygaps_isotherm wrapper execution on retained selected-MFI Langmuir fit inputs.",
+      "direct_final_design_metric": false,
+      "engine": "pygaps_isotherm",
+      "evidence_kind": "registered_wrapper_execution",
+      "file_hash": "a7ac890cc94647140ed66c95ff7dbfe4c3374ba51d77b6eb61f16f374ef5d6f6",
+      "record_path": "outputs/registered_wrapper_validation/pygaps_isotherm__portfolio_compatible.json",
+      "registered_engine_execution": true,
+      "role": "independent_validation"
+    },
+    {
+      "application_input_bindings": {
+        "axial_dispersion_m2_per_s": 1e-05,
+        "column_length_m": 0.5,
+        "grid_points": 20,
+        "henry_coefficient_mol_per_kg_Pa": 6.023162400120025e-06,
+        "interstitial_velocity_m_per_s": 0.04,
+        "mass_transfer_coefficient_per_s": 2.0,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "target_mole_fraction": 0.85,
+        "temperature_K": 300.0,
+        "total_pressure_Pa": 500000.0,
+        "void_fraction": 0.4
+      },
+      "application_relevance": "The registered RUPTURA wrapper accepts one Henry adsorbate and an inert carrier. The retained MFI methane zero-pressure derivative and selected bed geometry are bound to that reduced model at the selected 5 bar adsorption state.",
+      "description": "Actual registered ruptura_column wrapper execution on the selected geometry and methane Henry reduced-order adapter.",
+      "direct_final_design_metric": false,
+      "engine": "ruptura_column",
+      "evidence_kind": "registered_wrapper_execution",
+      "file_hash": "fc47c5faef91559d9e160a30aef1d72fe332f4ba8e033ce55caa2ed4901a6721",
+      "record_path": "outputs/registered_wrapper_validation/ruptura_column__methane_henry_superficial_velocity_portfolio_compatible.json",
+      "registered_engine_execution": true,
+      "role": "independent_validation"
+    }
+  ],
+  "evidence_boundary": {
+    "custom_application_evidence": "duplicate inventory of the four non-registered decision-path records",
+    "engine_evidence": {
+      "decision_path": "study_custom_direct_solver_or_independent_analytic",
+      "independent_validation": "registered_wrapper_execution"
+    }
+  },
+  "limitations": {
+    "near_frontier_alternates": [
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "gap_from_nominal_minimum_J_per_mol": 0.0,
+        "label": "design_MFI_500000Pa_L0p5_u0p04",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37194.53796234953
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.08,
+        "gap_from_nominal_minimum_J_per_mol": 77.4667751254965,
+        "label": "design_MFI_500000Pa_L0p5_u0p08",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37272.00473747503
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.04,
+        "gap_from_nominal_minimum_J_per_mol": 79.91120987261093,
+        "label": "design_MFI_500000Pa_L0p25_u0p04",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37274.44917222214
+      },
+      {
+        "adsorption_pressure_Pa": 500000.0,
+        "column_length_m": 0.25,
+        "entrance_velocity_m_per_s": 0.08,
+        "gap_from_nominal_minimum_J_per_mol": 97.6022864800907,
+        "label": "design_MFI_500000Pa_L0p25_u0p08",
+        "material": "MFI",
+        "nominal_objective_J_per_mol_CO2_captured": 37292.14024882962
+      }
+    ],
+    "not_claimed": [
+      "unique physical optimum for column length or velocity",
+      "cyclic PSA/VSA performance or measured pellet kinetics",
+      "experimental wet-lab validation"
+    ],
+    "uncertainty_summary": {
+      "CO2_t05_GCMC_seed_bootstrap_scenario_interval_s": [
+        659.8992213011172,
+        690.7640882732293
+      ],
+      "CO2_t05_numerical_grid_time_interval_s": [
+        680.2972980635293,
+        726.5537995674704
+      ],
+      "bed_framework_mass_pellet_crystal_fraction_0p65_to_0p85_kg": [
+        0.6878085146044984,
+        0.8994419037135749
+      ],
+      "compression_energy_efficiency_interval_J_per_mol_CO2_captured": [
+        33475.084166114575,
+        41200.1035890641
+      ],
+      "compressor_efficiency_interval": [
+        0.65,
+        0.8
+      ],
+      "dynamic_CO2_capacity_GCMC_seed_bootstrap_scenario_interval_mol_per_kg": [
+        0.7836844734843974,
+        0.8217007170582589
+      ],
+      "maximum_observed_numerical_objective_shift_J_per_mol": 50.45936660020379,
+      "model_form_indicator": -0.03213868649589143,
+      "model_form_note": "direct binary GCMC minus pure-isotherm IAST is reported as a discrepancy; it is not folded into a statistical interval or used as an untraceable correction",
+      "near_frontier_tolerance_J_per_mol": 100.91873320040759,
+      "refined_objective_values_J_per_mol_CO2_captured": [
+        {
+          "tag": "screen",
+          "value_J_per_mol": 37194.53796234953
+        },
+        {
+          "tag": "refined",
+          "value_J_per_mol": 37244.997328949736
+        },
+        {
+          "tag": "fine",
+          "value_J_per_mol": 37233.864955675715
+        }
+      ]
+    }
+  },
+  "registered_wrapper_validation": {
+    "claim_boundary": "These are actual registered candidate-lane wrapper executions used for independent validation. They do not produce the final binary breakthrough, methane recovery, methane purity, or selection objective.",
+    "index_path": "outputs/registered_wrapper_validation/INDEX.json",
+    "index_sha256": "2ec556ddda7e41a028b89d598557278dafc7180008d31ac1b69be6c1e5ae0e15",
+    "schema": "physroute.registered_wrapper_validation_index.v1"
+  },
+  "risk_flags": [
+    {
+      "category": "robustness",
+      "code": "near_frontier_physical_nonuniqueness",
+      "evidence": "decision.near_frontier_designs",
+      "selection_blocking": false,
+      "statement": "Multiple feasible length/velocity designs remain inside the numerical near-frontier tolerance, so physical geometry-optimum uniqueness is not established."
+    },
+    {
+      "category": "robustness",
+      "code": "screening_uncertainty_not_full_robust_reranking",
+      "evidence": "limitations.uncertainty_summary",
+      "selection_blocking": false,
+      "statement": "The retained GCMC seed-bootstrap scenarios and RUPTURA grid ladder are screening uncertainty indicators; autocorrelation/effective-sample-size gates and reranking across every uncertainty draw remain follow-up work."
+    },
+    {
+      "category": "model_scope",
+      "code": "single_adsorption_step_model_scope",
+      "evidence": "selected_design.breakthrough.initial_condition",
+      "selection_blocking": false,
+      "statement": "The process model is one isothermal adsorption step with an inert startup, not a cyclic PSA/VSA calculation with heat effects or measured pellet kinetics."
+    },
+    {
+      "category": "validation",
+      "code": "no_wet_lab_validation",
+      "evidence": "limitations.not_claimed",
+      "selection_blocking": false,
+      "statement": "The selected design has no experimental wet-lab validation."
+    }
+  ],
+  "schema": "separation-co-design-v2.primary-decision.v1",
+  "selected_design": {
+    "adsorption_pressure_Pa": 500000.0,
+    "breakthrough": {
+      "crossings": {
+        "CO2_t01_s": 651.4760725210684,
+        "CO2_t05_s": 680.2972980635293,
+        "CO2_t50_s": 801.4086362767978,
+        "methane_t50_s": 203.35414229754593
+      },
+      "curve_csv": "outputs/curves/design_MFI_500000Pa_L0p5_u0p04.csv",
+      "curve_csv_sha256": "bd952965565cd97a70a51678339ffe3d05754711698ab35cc70cf111d291078d",
+      "diagnostics": {
+        "maximum_CO2_outlet_over_feed": 0.9999999999971781,
+        "maximum_methane_outlet_over_feed": 1.176470587430081,
+        "maximum_outlet_fraction_sum_deviation": 3.3306690738754696e-16,
+        "minimum_outlet_component_fraction": 0.0
+      },
+      "engine": "RUPTURA",
+      "engine_version": "1.0.4 (official iRASPA PyPI source build)",
+      "feed": {
+        "requested_binary_fraction": {
+          "CO2": 0.15,
+          "methane": 0.85
+        },
+        "solver_fraction": {
+          "CO2": 0.14999999849999998,
+          "methane": 0.8499999914999999,
+          "trace_inert_numerical_carrier": 1e-08
+        },
+        "trace_carrier_reason": "RUPTURA Breakthrough requires exactly one carrier component; 1e-8 inert regularises that API while changing each binary fraction by less than 1e-8"
+      },
+      "fits": {
+        "CO2": {
+          "affinity_per_Pa": 1.0839567624493302e-05,
+          "affinity_per_bar": 1.0839567624493303,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.3233738,
+            1.6526116666666668,
+            2.5191243333333335,
+            2.744249,
+            2.9287336666666666,
+            3.0701656666666666,
+            3.1006133333333334
+          ],
+          "predicted_mol_per_kg": [
+            0.30108641265450814,
+            1.601390604525408,
+            2.5991753595014413,
+            2.8187083223542704,
+            2.942994733251715,
+            3.009340753964722,
+            3.038699422321347
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            2000000.0,
+            4000000.0,
+            7000000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 1.0839567624493303,
+            "n_m": 3.07874713755434
+          },
+          "q_sat_mol_per_kg": 3.07874713755434,
+          "residuals_mol_per_kg": [
+            0.02228738734549185,
+            0.051221062141258766,
+            -0.08005102616810778,
+            -0.07445932235427044,
+            -0.014261066585048443,
+            0.060824912701944456,
+            0.0619139110119864
+          ],
+          "rmse_mol_per_kg": 0.057082725332542515,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 3.337228779623545e-05,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        },
+        "methane": {
+          "affinity_per_Pa": 2.1751675793292834e-06,
+          "affinity_per_bar": 0.21751675793292835,
+          "model": "Langmuir",
+          "observed_mol_per_kg": [
+            0.05965287666666667,
+            0.4819906333333333,
+            1.4644713333333332,
+            1.8869033333333334,
+            2.1015756666666667,
+            2.3524963333333333
+          ],
+          "predicted_mol_per_kg": [
+            0.058949376280137876,
+            0.4947087882671948,
+            1.442615723962776,
+            1.8969589004786784,
+            2.119462952002377,
+            2.3389399775251873
+          ],
+          "pressure_Pa": [
+            10000.0,
+            100000.0,
+            500000.0,
+            1000000.0,
+            1500000.0,
+            2500000.0
+          ],
+          "pygaps_raw_parameters": {
+            "K": 0.21751675793292835,
+            "n_m": 2.76905671882866
+          },
+          "q_sat_mol_per_kg": 2.76905671882866,
+          "residuals_mol_per_kg": [
+            0.0007035003865287909,
+            -0.01271815493386147,
+            0.021855609370557305,
+            -0.010055567145345057,
+            -0.017887285335710157,
+            0.013556355808145959
+          ],
+          "rmse_mol_per_kg": 0.014403461555974722,
+          "source": "actual RASPA3 seed means supplied on stdin",
+          "zero_pressure_henry_slope_mol_per_kg_Pa": 6.023162400120025e-06,
+          "zero_pressure_slope_is_analytic_derivative_not_operating_secant": true
+        }
+      },
+      "geometry": {
+        "bed_void_fraction": 0.4,
+        "column_diameter_m": 0.05,
+        "column_length_m": 0.5,
+        "entrance_velocity_m_per_s": 0.04,
+        "particle_density_kg_per_m3": 1347.3000000000002,
+        "particle_diameter_m": 0.002,
+        "pellet_crystal_fraction": 0.75
+      },
+      "initial_condition": {
+        "adsorbed_phase": "zero loading for every component",
+        "boundary_switch": "the inlet is fixed to solver_fraction from time zero",
+        "gas_phase": "RUPTURA initializes every interior grid point with pure trace_inert_numerical_carrier at the declared total pressure",
+        "interpretation": "single adsorption-step breakthrough after an inert startup purge; not a cyclic steady-state bed",
+        "source": "RUPTURA Breakthrough::initialize"
+      },
+      "isotherm_source": {
+        "fit_engine": "pyGAPS selected analytic fit to actual RASPA points",
+        "path": "outputs/models/MFI_equilibrium.json",
+        "sha256": "ea8dbb8ed428ccd7642d111a35e71473eae91c44c15e803d80d2e99886855d0e"
+      },
+      "label": "design_MFI_500000Pa_L0p5_u0p04",
+      "material": "MFI",
+      "numerics": {
+        "grid_points": 36,
+        "horizon_s": 2110.3571428571427,
+        "operating_secants_are_not_henry_constants": true,
+        "saved_frames": 3224,
+        "sizing_only_operating_secants_mol_per_kg_Pa": [
+          1.8407548190212928e-05,
+          3.1298159245265553e-06
+        ],
+        "sizing_only_retardation_estimate": 93.79123494787011,
+        "time_step_s": 0.05952380952380952,
+        "time_steps": 35454,
+        "transit_time_s": 12.5,
+        "write_every": 11
+      },
+      "ok": true,
+      "process_metrics": {
+        "CO2_captured_mol": 0.6422160956969176,
+        "CO2_fed_mol": 0.6426202962939971,
+        "CO2_out_mol": 0.0004042005970794105,
+        "bed_framework_mass_kg": 0.7936252091590368,
+        "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+        "dynamic_CO2_capacity_mol_per_kg_bed": 0.8092183669133198,
+        "feed_mol_to_cutoff": 4.284135351468001,
+        "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+        "methane_fed_mol": 3.6415150123326505,
+        "methane_product_mol": 2.8259296983793294,
+        "methane_raffinate_purity_CO2_CH4_basis": 0.9998569876697068,
+        "methane_recovery": 0.7760313190550654
+      },
+      "solver": "ruptura.Breakthrough.compute with two nonlinear adsorbates (Langmuir, Langmuir) and IAST",
+      "temperature_K": 300.0,
+      "total_pressure_Pa": 500000.0
+    },
+    "constraints": {
+      "CO2_t05": {
+        "limit": 10.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 680.2972980635293
+      },
+      "IAST_direct_binary_GCMC_consistency": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "IAST_selectivity": {
+        "limit": 2.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 5.895681890031005
+      },
+      "bed_framework_mass": {
+        "limit": 1.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.7936252091590368
+      },
+      "compression_energy_per_CO2_captured": {
+        "limit": 100000.0,
+        "operator": "<=",
+        "passed": true,
+        "value": 37194.53796234953
+      },
+      "dynamic_capacity_mass_balance_upper": {
+        "limit": 1.006510563735262,
+        "operator": "<=",
+        "passed": true,
+        "value": 0.8092183669133198
+      },
+      "equilibrium_CO2_working_capacity": {
+        "limit": 0.1,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.5690717984079838
+      },
+      "equilibrium_fit_quality": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      },
+      "methane_raffinate_purity": {
+        "limit": 0.9,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.9998569876697068
+      },
+      "methane_recovery": {
+        "limit": 0.4,
+        "operator": ">=",
+        "passed": true,
+        "value": 0.7760313190550654
+      },
+      "pressure_drop_fraction": {
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true,
+        "value": 5.9144062295782216e-05
+      },
+      "pure_isotherm_coverage": {
+        "limit": 1.0,
+        "operator": ">=",
+        "passed": true,
+        "value": 1.0
+      }
+    },
+    "desorption_pressure_Pa": 100000.0,
+    "engineering": {
+      "Ergun_pressure_drop_Pa": 29.572031147891106,
+      "compression_energy_J_per_mol_CO2_captured": 37194.53796234953,
+      "compressor_isothermal_efficiency": 0.72,
+      "dynamic_capacity_mass_balance_upper_mol_per_kg": 0.9585814892716781,
+      "efficiency_adjusted_compression_work_J_per_mol_feed": 5575.671399654964,
+      "gas_viscosity_assumption_Pa_s": 1.5e-05,
+      "ideal_isothermal_compression_work_J_per_mol_feed": 4014.4834077515743,
+      "pore_gas_CO2_inventory_mol_per_kg_bed": 0.014878195284733175,
+      "pressure_drop_fraction": 5.9144062295782216e-05
+    },
+    "equilibrium": {
+      "CO2_loading_adsorption_mol_per_kg": 0.9437032939869449,
+      "CO2_loading_desorption_mol_per_kg": 0.3746314955789611,
+      "CO2_working_capacity_mol_per_kg": 0.5690717984079838,
+      "IAST_selectivity_CO2_over_methane": 5.895681890031005,
+      "IAST_within_direct_binary_GCMC_95_interval": true,
+      "direct_GCMC_minus_IAST_relative": -0.03213868649589143,
+      "direct_binary_GCMC_selectivity_95_interval": [
+        5.301806120209036,
+        6.110598715966552
+      ],
+      "direct_binary_GCMC_selectivity_CO2_over_methane": 5.706202418087794,
+      "model_form_discrepancy_is_not_used_as_a_manual_correction": true
+    },
+    "feasible": true,
+    "geometry": {
+      "bed_void_fraction": 0.4,
+      "column_diameter_m": 0.05,
+      "column_length_m": 0.5,
+      "entrance_velocity_m_per_s": 0.04,
+      "particle_density_kg_per_m3": 1347.3000000000002,
+      "particle_diameter_m": 0.002,
+      "pellet_crystal_fraction": 0.75
+    },
+    "label": "design_MFI_500000Pa_L0p5_u0p04",
+    "material": "MFI",
+    "process_metrics": {
+      "CO2_captured_mol": 0.6422160956969176,
+      "CO2_fed_mol": 0.6426202962939971,
+      "CO2_out_mol": 0.0004042005970794105,
+      "bed_framework_mass_kg": 0.7936252091590368,
+      "cutoff_definition": "stop when outlet CO2 reaches 5 percent of its feed mole fraction",
+      "dynamic_CO2_capacity_mol_per_kg_bed": 0.8092183669133198,
+      "feed_mol_to_cutoff": 4.284135351468001,
+      "inlet_molar_flow_mol_per_s": 0.0062974457838695245,
+      "methane_fed_mol": 3.6415150123326505,
+      "methane_product_mol": 2.8259296983793294,
+      "methane_raffinate_purity_CO2_CH4_basis": 0.9998569876697068,
+      "methane_recovery": 0.7760313190550654
+    },
+    "record_path": "outputs/designs/design_MFI_500000Pa_L0p5_u0p04.json",
+    "record_sha256": "50dcd1ce3afca3765553867ae40788dabbda77d18035630fe4082015b79e5193",
+    "temperature_K": 300.0
+  },
+  "selection_objective": {
+    "decision_path_inputs": [
+      "outputs/design_screen.json",
+      "outputs/raspa_binary_validation.json",
+      "outputs/models/MFI_equilibrium.json",
+      "outputs/designs/design_MFI_500000Pa_L0p5_u0p04.json"
+    ],
+    "direction": "minimize",
+    "excluded_from_score": [
+      "outputs/equilibrium_models.json independent IAST cross-check is a hard eligibility gate on the decision path, not a numeric objective term"
+    ],
+    "near_frontier_rule": "retain every feasible candidate whose nominal objective is within twice the observed objective shift from the selected design's 36/48/60-grid RUPTURA refinement ladder",
+    "rule": "among feasible candidates, minimize efficiency-adjusted compression energy per mole CO2 captured; then minimize framework mass; then maximize equilibrium CO2 working capacity; then use lexical material name, adsorption pressure, column length, and entrance velocity as deterministic final tie-breaks",
+    "score": 37194.53796234953,
+    "score_name": "efficiency_adjusted_compression_energy_per_mol_CO2_captured",
+    "score_units": "J_per_mol_CO2_captured"
+  },
+  "selection_objective_excludes": [
+    "outputs/equilibrium_models.json independent IAST cross-check is a hard eligibility gate on the decision path, not a numeric objective term"
+  ],
+  "selection_objective_inputs": [
+    "outputs/design_screen.json",
+    "outputs/raspa_binary_validation.json",
+    "outputs/models/MFI_equilibrium.json",
+    "outputs/designs/design_MFI_500000Pa_L0p5_u0p04.json"
+  ],
+  "selection_rule": "among feasible candidates, minimize efficiency-adjusted compression energy per mole CO2 captured; then minimize framework mass; then maximize equilibrium CO2 working capacity; then use lexical material name, adsorption pressure, column length, and entrance velocity as deterministic final tie-breaks",
+  "validation_status": "in_silico_candidate_for_wet_lab"
+}

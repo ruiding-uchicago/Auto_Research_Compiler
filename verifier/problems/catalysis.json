@@ -1,0 +1,208 @@
+{
+  "problems": [
+    {
+      "id": "cat_01_butane_skeletal_isomerisation",
+      "title": "Mildly exothermic skeletal isomerisation at industrial temperature",
+      "scenario": "A refiner is screening a chlorided-alumina catalyst for n-butane to isobutane upgrading and wants the equilibrium ceiling at the reactor's design point of 650 K and 12 bar. Skeletal isomerisation is only mildly exothermic (about -8 kJ/mol) with a near-zero entropy change, so the equilibrium is a genuine two-way balance rather than a one-sided reaction. With Ea = 95 kJ/mol and a 1e8 1/s prefactor the 2 s residence time gives a Damkohler number near 6, so the reactor should approach but not quite reach the thermodynamic limit. The question is how much of the equilibrium conversion the existing contact time actually buys.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 650.0,
+        "pressure_Pa": 1200000.0,
+        "inlet_mole_fraction_A": 0.95,
+        "residence_time_s": 2.0,
+        "delta_h_J_per_mol": -8000.0,
+        "delta_s_J_per_mol_K": -3.0,
+        "activation_energy_J_per_mol": 95000.0,
+        "pre_exponential_A": 100000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_02_propane_dehydrogenation_equilibrium_ceiling",
+      "title": "Strongly endothermic dehydrogenation where equilibrium, not the catalyst, sets the limit",
+      "scenario": "A propane dehydrogenation programme has a very active Pt-Sn candidate and the team wants to know whether pushing activity further is worth anything. The step is lumped as a pseudo-first-order A to B surrogate carrying the real reaction thermodynamics (+124 kJ/mol, +127 J/mol/K), which only becomes favourable once T*delta_s overtakes delta_h; at 700 K the equilibrium constant is about 0.003, and only near 900 K does it climb to roughly 0.3. The chosen prefactor of 1e11 1/s and a 10 s residence time give a Damkohler number above 2000, so the reactor sits on the equilibrium line by construction. This case should show conversion pinned at the thermodynamic ceiling and insensitive to any further catalyst improvement.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 900.0,
+        "pressure_Pa": 120000.0,
+        "inlet_mole_fraction_A": 0.99,
+        "residence_time_s": 10.0,
+        "delta_h_J_per_mol": 124000.0,
+        "delta_s_J_per_mol_K": 127.0,
+        "activation_energy_J_per_mol": 160000.0,
+        "pre_exponential_A": 100000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_03_low_temperature_kinetically_frozen",
+      "title": "Thermodynamically complete but kinetically frozen at low temperature",
+      "scenario": "A group is evaluating whether a strongly exothermic isomerisation (-55 kJ/mol, -25 J/mol/K) can be run cold to protect a temperature-sensitive support. At 420 K the equilibrium constant is about 3.5e5, so thermodynamics promise essentially complete conversion. But with Ea = 110 kJ/mol the forward rate constant collapses to roughly 1e-3 1/s, and a 1 s residence time leaves a Damkohler number near 1e-3. This is the classic trap the screen must expose: the equilibrium observable says 100 percent while the reactor delivers about 0.1 percent, so the candidate is thermodynamically fine and kinetically useless at this temperature.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 420.0,
+        "pressure_Pa": 150000.0,
+        "inlet_mole_fraction_A": 0.98,
+        "residence_time_s": 1.0,
+        "delta_h_J_per_mol": -55000.0,
+        "delta_s_J_per_mol_K": -25.0,
+        "activation_energy_J_per_mol": 110000.0,
+        "pre_exponential_A": 50000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_04_shift_equilibrium_flips_direction_hot",
+      "title": "Exothermic shift chemistry that reverses direction at high temperature",
+      "scenario": "A syngas team feeds a product-rich stream (only 30 percent A, 70 percent B) into a hot guard bed and needs to know which way the reaction will actually run. The chemistry is exothermic (-60 kJ/mol, -50 J/mol/K), so its equilibrium constant falls from about 430 at 600 K to roughly 1.16 at 1200 K, while the feed already sits at a B/A ratio of 2.33. Because the feed ratio now exceeds the equilibrium constant, the net reaction must run backwards and convert B into A. The expected result is a negative conversion of A, which is the correct physical answer rather than an error, and the engine's gate explicitly allows either direction.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 1200.0,
+        "pressure_Pa": 2500000.0,
+        "inlet_mole_fraction_A": 0.3,
+        "residence_time_s": 0.5,
+        "delta_h_J_per_mol": -60000.0,
+        "delta_s_J_per_mol_K": -50.0,
+        "activation_energy_J_per_mol": 75000.0,
+        "pre_exponential_A": 100000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_05_residence_time_sweep_short_contact",
+      "title": "Residence-time sweep, short contact: kinetically limited reactor",
+      "scenario": "This is the first of a two-point residence-time sweep on one fixed chemistry (-35 kJ/mol, -20 J/mol/K, Ea = 105 kJ/mol, 1e9 1/s prefactor at 700 K), asking where the reactor sits between kinetic and thermodynamic control. At 5 ms contact time the Damkohler number is about 0.075, far below unity, so only a few percent of A can react no matter how favourable the equilibrium constant of roughly 39 is. Paired with cat_06, which uses the identical chemistry at 50 s, this isolates residence time as the single varied quantity. The expected signature is a large gap between the equilibrium conversion and the CSTR conversion.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 700.0,
+        "pressure_Pa": 300000.0,
+        "inlet_mole_fraction_A": 0.9,
+        "residence_time_s": 0.005,
+        "delta_h_J_per_mol": -35000.0,
+        "delta_s_J_per_mol_K": -20.0,
+        "activation_energy_J_per_mol": 105000.0,
+        "pre_exponential_A": 1000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_06_residence_time_sweep_long_contact",
+      "title": "Residence-time sweep, long contact: equilibrium-limited reactor",
+      "scenario": "This is the second point of the sweep begun in cat_05, with every thermodynamic and kinetic parameter held identical and only the residence time raised from 5 ms to 50 s. The Damkohler number rises to roughly 750, so the CSTR should now sit essentially on the equilibrium composition set by the equilibrium constant of about 39. Comparing the two runs tells the engineer how much reactor volume is needed to stop paying a kinetic penalty. The equilibrium observable must be numerically identical across the pair, since residence time cannot move thermodynamics.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 700.0,
+        "pressure_Pa": 300000.0,
+        "inlet_mole_fraction_A": 0.9,
+        "residence_time_s": 50.0,
+        "delta_h_J_per_mol": -35000.0,
+        "delta_s_J_per_mol_K": -20.0,
+        "activation_energy_J_per_mol": 105000.0,
+        "pre_exponential_A": 1000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_07_high_pressure_recycle_loop_invariance",
+      "title": "High-pressure recycle loop: confirming a mole-preserving step is pressure-invariant",
+      "scenario": "Before embedding this lumped isomerisation into a 50 bar recycle-loop flowsheet, the process engineer wants confirmation that the model behaves correctly at loop pressure. The step conserves moles and is first order, so neither the equilibrium constant nor the rate constants should depend on pressure at all, and the equilibrium conversion at 620 K should stay at the value set by delta_h = -12 kJ/mol and delta_s = -6 J/mol/K. Running at 5 MPa, the top of the recommended pressure range, tests that the engine does not spuriously introduce a pressure dependence. A confirmed invariance is what licenses using this cheap lump inside the loop simulation.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 620.0,
+        "pressure_Pa": 5000000.0,
+        "inlet_mole_fraction_A": 0.85,
+        "residence_time_s": 3.0,
+        "delta_h_J_per_mol": -12000.0,
+        "delta_s_J_per_mol_K": -6.0,
+        "activation_energy_J_per_mol": 88000.0,
+        "pre_exponential_A": 50000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_08_candidate_catalyst_unpromoted_high_barrier",
+      "title": "Candidate ranking, catalyst A: unpromoted oxide with a 145 kJ/mol barrier",
+      "scenario": "Two catalysts are being ranked for the same exothermic reaction (-45 kJ/mol, -35 J/mol/K) in the same 750 K, 4 bar reactor at 0.5 s residence time, so the thermodynamics are held exactly fixed and only the Arrhenius parameters differ. This unpromoted oxide has a high barrier of 145 kJ/mol with a 1e9 1/s prefactor, giving a forward rate constant near 0.08 1/s and a Damkohler number of about 0.04. The equilibrium conversion must come out identical to its promoted counterpart in cat_09, because activation energy cannot shift an equilibrium; the ranking has to fall out of the CSTR conversion instead. This case establishes the low-activity baseline.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 750.0,
+        "pressure_Pa": 400000.0,
+        "inlet_mole_fraction_A": 0.92,
+        "residence_time_s": 0.5,
+        "delta_h_J_per_mol": -45000.0,
+        "delta_s_J_per_mol_K": -35.0,
+        "activation_energy_J_per_mol": 145000.0,
+        "pre_exponential_A": 1000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_09_candidate_catalyst_promoted_low_barrier",
+      "title": "Candidate ranking, catalyst B: promoted surface with a 92 kJ/mol barrier",
+      "scenario": "This is the direct comparator to cat_08, with identical thermodynamics, temperature, pressure, feed and residence time, and only the Arrhenius pair changed. Promotion drops the barrier from 145 to 92 kJ/mol while the prefactor falls from 1e9 to 5e8 1/s, the mild compensation effect typically seen when a promoter creates fewer but more active sites. The net effect should be a forward rate constant near 200 1/s and a Damkohler number above 100, moving the reactor from kinetic control onto the equilibrium line. The decisive comparison is that the equilibrium observable is unchanged between the two candidates while the CSTR conversion separates them by more than an order of magnitude.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 750.0,
+        "pressure_Pa": 400000.0,
+        "inlet_mole_fraction_A": 0.92,
+        "residence_time_s": 0.5,
+        "delta_h_J_per_mol": -45000.0,
+        "delta_s_J_per_mol_K": -35.0,
+        "activation_energy_J_per_mol": 92000.0,
+        "pre_exponential_A": 500000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_10_entropy_driven_ring_opening",
+      "title": "Entropy-driven ring opening: an uphill enthalpy that runs anyway",
+      "scenario": "A ring-opening step is strongly endothermic at +95 kJ/mol yet carries a large positive entropy change of +120 J/mol/K, and the team wants to find the temperature at which entropy takes over. At 500 K the equilibrium constant is only about 2e-4 and nothing happens, while at 950 K the T*delta_s term reaches roughly 116 kJ/mol, overwhelms the enthalpy penalty and drives the equilibrium constant to about 12. The short 20 ms contact time typical of a hot riser gives a Damkohler number near 15, so the reactor should land close to but just short of equilibrium. This case checks that the engine reproduces entropy-dominated spontaneity rather than assuming exothermic reactions are the favourable ones.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 950.0,
+        "pressure_Pa": 100000.0,
+        "inlet_mole_fraction_A": 0.95,
+        "residence_time_s": 0.02,
+        "delta_h_J_per_mol": 95000.0,
+        "delta_s_J_per_mol_K": 120.0,
+        "activation_energy_J_per_mol": 185000.0,
+        "pre_exponential_A": 10000000000000.0,
+        "temperature_exponent": 0.0
+      }
+    },
+    {
+      "id": "cat_11_millisecond_reactor_upper_temperature_edge",
+      "title": "Millisecond-contact reactor at 1450 K, the top of the recommended range",
+      "scenario": "A short-contact-time reformer concept is being evaluated at 1450 K, deliberately close to the top of the engine's recommended 250 to 1500 K window, to see whether the model stays well behaved where the correlations are weakest. The strongly endothermic, entropy-gaining chemistry (+150 kJ/mol, +105 J/mol/K) has an equilibrium constant of only about 0.005 at 1000 K but reaches roughly 1.4 at 1450 K, which is the entire reason for running this hot. A 1 ms residence time with a 210 kJ/mol barrier and a temperature exponent of 0.5 gives a Damkohler number near 18, so the reactor approaches equilibrium without reaching it. The run should stay inside the recommended envelope and raise no warning gates.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 1450.0,
+        "pressure_Pa": 150000.0,
+        "inlet_mole_fraction_A": 0.99,
+        "residence_time_s": 0.001,
+        "delta_h_J_per_mol": 150000.0,
+        "delta_s_J_per_mol_K": 105.0,
+        "activation_energy_J_per_mol": 210000.0,
+        "pre_exponential_A": 10000000000.0,
+        "temperature_exponent": 0.5
+      }
+    },
+    {
+      "id": "cat_12_null_control_feed_at_equilibrium",
+      "title": "Null control: a near-thermoneutral feed already sitting at equilibrium",
+      "scenario": "This is the deliberately uninteresting control run an engineer makes before trusting any screening campaign. A near-thermoneutral cis-trans isomerisation (delta_h = +0.6 kJ/mol, delta_s = 0) has an equilibrium constant of about 0.96 at 700 K, and the reactor is fed an equimolar mixture that is therefore already within two percent of its own equilibrium composition. With a fast catalyst and a Damkohler number above 20 the reactor equilibrates immediately, yet there is nothing to convert, so both the batch and CSTR conversions should be small negative numbers near -0.02. Nothing physically interesting happens, but the case must still execute cleanly, satisfy every conservation and equilibrium-consistency gate, and return a finite observable.",
+      "engine": "cantera_kinetics",
+      "params": {
+        "temperature_K": 700.0,
+        "pressure_Pa": 200000.0,
+        "inlet_mole_fraction_A": 0.5,
+        "residence_time_s": 1.0,
+        "delta_h_J_per_mol": 600.0,
+        "delta_s_J_per_mol_K": 0.0,
+        "activation_energy_J_per_mol": 80000.0,
+        "pre_exponential_A": 10000000.0,
+        "temperature_exponent": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "pfas_gc5a_receptor_screen",
+  "source": [
+    "studies/pfas_gc5a_receptor_screen/pfas_model.py",
+    "studies/pfas_gc5a_receptor_screen/prepare_dft.py",
+    "studies/pfas_gc5a_receptor_screen/workers/uma_stage.py",
+    "studies/pfas_gc5a_receptor_screen/workers/xtb_stage.py",
+    "studies/pfas_gc5a_receptor_screen/workers/local_xtb.py",
+    "studies/pfas_gc5a_receptor_screen/workers/local_pyscf.py"
+  ],
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "RECEPTOR_NAME": "5,11,17,23,29-pentaguanidinium-31,32,33,34,35-penta(4-methylpentyloxy)calix[5]arene (GC5A-6C)",
+    "ANALYTES": {
+      "pfoa": {
+        "name": "perfluorooctanoate (PFOA)",
+        "smiles": "[O-]C(=O)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F",
+        "charge": -1
+      },
+      "pfba": {
+        "name": "perfluorobutanoate (PFBA)",
+        "smiles": "[O-]C(=O)C(F)(F)C(F)(F)C(F)(F)F",
+        "charge": -1
+      },
+      "acetate": {
+        "name": "acetate",
+        "smiles": "CC(=O)[O-]",
+        "charge": -1
+      }
+    },
+    "POSES": {
+      "thread_center": {
+        "guanidinium_site": 0,
+        "tail_inward_tilt_deg": 18.0,
+        "target_H_to_O_distance_A": 1.8
+      },
+      "thread_rotated": {
+        "guanidinium_site": 2,
+        "tail_inward_tilt_deg": 18.0,
+        "target_H_to_O_distance_A": 1.8
+      },
+      "rim_shallow": {
+        "guanidinium_site": 4,
+        "tail_inward_tilt_deg": 30.0,
+        "target_H_to_O_distance_A": 1.8
+      }
+    },
+    "CAP_N_H_BOND_A": 1.02,
+    "EXPECTED_GUANIDINIUM_NITROGENS": 3,
+    "EXPECTED_GUANIDINIUM_HYDROGENS": 5,
+    "UMA_STAGE_FMAX_EV_PER_A": 0.1,
+    "UMA_STAGE_MAX_STEPS": 180,
+    "UMA_STAGE_MAX_STEP_A": 0.1,
+    "UMA_STAGE_FMAX_TOLERANCE_FACTOR": 1.05,
+    "UMA_STAGE_MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": 0.75,
+    "UMA_STAGE_ABSOLUTE_INTERACTION_BOUND_EV": 100.0,
+    "XTB_STAGE_ACCURACY": 0.5,
+    "XTB_STAGE_MAX_SCF_ITERATIONS": 1000,
+    "XTB_STAGE_ELECTRONIC_TEMPERATURE_K": 1000.0,
+    "XTB_STAGE_SEPARATED_TRANSLATION_A": 30.0,
+    "XTB_STAGE_SEPARATED_RESIDUAL_MAX_EV": 0.1,
+    "XTB_STAGE_AQUEOUS_INTERACTION_MIN_EV": -20.0,
+    "XTB_STAGE_AQUEOUS_INTERACTION_MAX_EV": 5.0,
+    "XTB_STAGE_ABSOLUTE_GAS_INTERACTION_BOUND_EV": 100.0,
+    "XTB_STAGE_MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": 0.75,
+    "XTB_STAGE_MAXIMUM_RETAINED_CONTACT_DISTANCE_A": 3.2,
+    "XTB_STAGE_PROTON_DONOR_N_H_MAX_A": 1.3,
+    "XTB_STAGE_PROTON_H_TO_O_MIN_A": 1.2,
+    "LOCAL_XTB_ACCURACY": 0.5,
+    "LOCAL_XTB_MAX_SCF_ITERATIONS": 1000,
+    "LOCAL_XTB_ELECTRONIC_TEMPERATURE_K": 1000.0,
+    "LOCAL_XTB_SOLVENT": "None",
+    "LOCAL_XTB_ABSOLUTE_INTERACTION_BOUND_EV": 30.0,
+    "LOCAL_PYSCF_HARTREE_TO_EV": 27.211386245988,
+    "LOCAL_PYSCF_BASES": [
+      "def2-svp",
+      "def2-svpd"
+    ],
+    "LOCAL_PYSCF_FUNCTIONAL": "pbe",
+    "LOCAL_PYSCF_GRID_LEVEL": 1,
+    "LOCAL_PYSCF_MAX_MEMORY_MB": 12000,
+    "LOCAL_PYSCF_SCF_CONV_TOL": 1e-07,
+    "LOCAL_PYSCF_SCF_MAX_CYCLE": 150,
+    "LOCAL_PYSCF_NEWTON_MAX_CYCLE": 80,
+    "LOCAL_PYSCF_INTERACTION_MIN_EV": -20.0,
+    "LOCAL_PYSCF_INTERACTION_MAX_EV": 5.0,
+    "LOCAL_PYSCF_BASIS_SHIFT_ABSOLUTE_EV": 0.25,
+    "LOCAL_PYSCF_BASIS_SHIFT_RELATIVE": 0.2
+  },
+  "meta": {
+    "RECEPTOR_NAME": {
+      "type": "string",
+      "line": 21,
+      "container": "str",
+      "file": "pfas_model.py",
+      "name_in_source": "RECEPTOR_NAME",
+      "help": "The receptor, named as in Fig. 1 of Zheng et al., Nat Commun 10, 5762 (2019)."
+    },
+    "ANALYTES": {
+      "type": "object",
+      "line": 27,
+      "container": "dict",
+      "file": "pfas_model.py",
+      "name_in_source": "ANALYTES",
+      "help": "The three analytes: PFOA, PFBA and an acetate control, each at charge -1."
+    },
+    "POSES": {
+      "type": "object",
+      "line": 48,
+      "container": "dict",
+      "file": "pfas_model.py",
+      "name_in_source": "POSES",
+      "help": "Declared before any quantum result is inspected. Each pose targets a different chemically equivalent guanidinium unit of the distorted cone. The same N-H...O contact and tail-direction rule is applied to every analyte."
+    },
+    "CAP_N_H_BOND_A": {
+      "type": "number",
+      "line": 27,
+      "container": "float",
+      "file": "prepare_dft.py",
+      "name_in_source": "CAP_N_H_BOND_A",
+      "help": "local-motif capping, lifted 2026-08-18 for config.json The severed upper-rim aryl-N bond is replaced by an N-H cap of this length, along the original bond direction."
+    },
+    "EXPECTED_GUANIDINIUM_NITROGENS": {
+      "type": "number",
+      "line": 29,
+      "container": "int",
+      "file": "prepare_dft.py",
+      "name_in_source": "EXPECTED_GUANIDINIUM_NITROGENS",
+      "help": "A substituted guanidinium motif must come out as C1N3H5."
+    },
+    "EXPECTED_GUANIDINIUM_HYDROGENS": {
+      "type": "number",
+      "line": 30,
+      "container": "int",
+      "file": "prepare_dft.py",
+      "name_in_source": "EXPECTED_GUANIDINIUM_HYDROGENS",
+      "help": "hydrogens a substituted guanidinium motif must have"
+    },
+    "UMA_STAGE_FMAX_EV_PER_A": {
+      "type": "number",
+      "line": 24,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "FMAX_EV_PER_A",
+      "help": "BFGS force convergence tolerance, eV/A"
+    },
+    "UMA_STAGE_MAX_STEPS": {
+      "type": "number",
+      "line": 25,
+      "container": "int",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "MAX_STEPS",
+      "help": "BFGS step ceiling"
+    },
+    "UMA_STAGE_MAX_STEP_A": {
+      "type": "number",
+      "line": 26,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "MAX_STEP_A",
+      "help": "maximum single BFGS displacement, A"
+    },
+    "UMA_STAGE_FMAX_TOLERANCE_FACTOR": {
+      "type": "number",
+      "line": 27,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "FMAX_TOLERANCE_FACTOR",
+      "help": "gate: achieved force may exceed fmax by this factor"
+    },
+    "UMA_STAGE_MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": {
+      "type": "number",
+      "line": 28,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "MIN_INTERFRAGMENT_HEAVY_DISTANCE_A",
+      "help": "gate: no heavy-atom collapse"
+    },
+    "UMA_STAGE_ABSOLUTE_INTERACTION_BOUND_EV": {
+      "type": "number",
+      "line": 29,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "ABSOLUTE_INTERACTION_BOUND_EV",
+      "help": "gate: |interaction| must stay under this"
+    },
+    "XTB_STAGE_ACCURACY": {
+      "type": "number",
+      "line": 29,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "ACCURACY",
+      "help": "xtb accuracy setting"
+    },
+    "XTB_STAGE_MAX_SCF_ITERATIONS": {
+      "type": "number",
+      "line": 30,
+      "container": "int",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "MAX_SCF_ITERATIONS",
+      "help": "xTB SCF iteration ceiling"
+    },
+    "XTB_STAGE_ELECTRONIC_TEMPERATURE_K": {
+      "type": "number",
+      "line": 31,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "ELECTRONIC_TEMPERATURE_K",
+      "help": "note: the pfos study uses 300.0 for the same knob"
+    },
+    "XTB_STAGE_SEPARATED_TRANSLATION_A": {
+      "type": "number",
+      "line": 32,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "SEPARATED_TRANSLATION_A",
+      "help": "separated-reference translation along x, A"
+    },
+    "XTB_STAGE_SEPARATED_RESIDUAL_MAX_EV": {
+      "type": "number",
+      "line": 33,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "SEPARATED_RESIDUAL_MAX_EV",
+      "help": "gate: the separated reference must be near zero"
+    },
+    "XTB_STAGE_AQUEOUS_INTERACTION_MIN_EV": {
+      "type": "number",
+      "line": 34,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "AQUEOUS_INTERACTION_MIN_EV",
+      "help": "gate: bounded aqueous interaction"
+    },
+    "XTB_STAGE_AQUEOUS_INTERACTION_MAX_EV": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "AQUEOUS_INTERACTION_MAX_EV",
+      "help": "upper bound of the aqueous interaction gate, eV"
+    },
+    "XTB_STAGE_ABSOLUTE_GAS_INTERACTION_BOUND_EV": {
+      "type": "number",
+      "line": 36,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "ABSOLUTE_GAS_INTERACTION_BOUND_EV",
+      "help": "gate: |gas-phase interaction| must stay under this, eV"
+    },
+    "XTB_STAGE_MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": {
+      "type": "number",
+      "line": 37,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "MIN_INTERFRAGMENT_HEAVY_DISTANCE_A",
+      "help": "gate: no interfragment heavy-atom collapse, A"
+    },
+    "XTB_STAGE_MAXIMUM_RETAINED_CONTACT_DISTANCE_A": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "MAXIMUM_RETAINED_CONTACT_DISTANCE_A",
+      "help": "declared headgroup contact retained"
+    },
+    "XTB_STAGE_PROTON_DONOR_N_H_MAX_A": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "PROTON_DONOR_N_H_MAX_A",
+      "help": "amendment 3: proton integrity"
+    },
+    "XTB_STAGE_PROTON_H_TO_O_MIN_A": {
+      "type": "number",
+      "line": 40,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "PROTON_H_TO_O_MIN_A",
+      "help": "amendment 3: the transferred proton must stay at least this far from O, A"
+    },
+    "LOCAL_XTB_ACCURACY": {
+      "type": "number",
+      "line": 22,
+      "container": "float",
+      "file": "workers/local_xtb.py",
+      "name_in_source": "ACCURACY",
+      "help": "gas-phase GFN2-xTB settings for the capped local motif, lifted 2026-08-18"
+    },
+    "LOCAL_XTB_MAX_SCF_ITERATIONS": {
+      "type": "number",
+      "line": 23,
+      "container": "int",
+      "file": "workers/local_xtb.py",
+      "name_in_source": "MAX_SCF_ITERATIONS",
+      "help": "xTB SCF iteration ceiling"
+    },
+    "LOCAL_XTB_ELECTRONIC_TEMPERATURE_K": {
+      "type": "number",
+      "line": 24,
+      "container": "float",
+      "file": "workers/local_xtb.py",
+      "name_in_source": "ELECTRONIC_TEMPERATURE_K",
+      "help": "xTB electronic temperature, K"
+    },
+    "LOCAL_XTB_SOLVENT": {
+      "type": "string",
+      "line": 25,
+      "container": "str",
+      "file": "workers/local_xtb.py",
+      "name_in_source": "SOLVENT",
+      "help": "gas phase; the aqueous leg is workers/xtb_stage.py"
+    },
+    "LOCAL_XTB_ABSOLUTE_INTERACTION_BOUND_EV": {
+      "type": "number",
+      "line": 26,
+      "container": "float",
+      "file": "workers/local_xtb.py",
+      "name_in_source": "ABSOLUTE_INTERACTION_BOUND_EV",
+      "help": "gate: |interaction| must stay under this"
+    },
+    "LOCAL_PYSCF_HARTREE_TO_EV": {
+      "type": "number",
+      "line": 22,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "HARTREE_TO_EV",
+      "help": "unit conversion, CODATA"
+    },
+    "LOCAL_PYSCF_BASES": {
+      "type": "array",
+      "line": 23,
+      "container": "tuple",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "BASES",
+      "help": "the two-rung counterpoise basis ladder; their difference IS the basis half-width"
+    },
+    "LOCAL_PYSCF_FUNCTIONAL": {
+      "type": "string",
+      "line": 27,
+      "container": "str",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "FUNCTIONAL",
+      "help": "PySCF counterpoise ladder settings and gates, lifted 2026-08-18"
+    },
+    "LOCAL_PYSCF_GRID_LEVEL": {
+      "type": "number",
+      "line": 28,
+      "container": "int",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "GRID_LEVEL",
+      "help": "default --grid-level"
+    },
+    "LOCAL_PYSCF_MAX_MEMORY_MB": {
+      "type": "number",
+      "line": 30,
+      "container": "int",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "MAX_MEMORY_MB",
+      "help": "PySCF max_memory per SCF, MiB."
+    },
+    "LOCAL_PYSCF_SCF_CONV_TOL": {
+      "type": "number",
+      "line": 32,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "SCF_CONV_TOL",
+      "help": "SCF energy convergence tolerance, Hartree."
+    },
+    "LOCAL_PYSCF_SCF_MAX_CYCLE": {
+      "type": "number",
+      "line": 34,
+      "container": "int",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "SCF_MAX_CYCLE",
+      "help": "SCF iteration ceiling before the Newton fallback."
+    },
+    "LOCAL_PYSCF_NEWTON_MAX_CYCLE": {
+      "type": "number",
+      "line": 35,
+      "container": "int",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "NEWTON_MAX_CYCLE",
+      "help": "second-order fallback when the first SCF stalls"
+    },
+    "LOCAL_PYSCF_INTERACTION_MIN_EV": {
+      "type": "number",
+      "line": 36,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "INTERACTION_MIN_EV",
+      "help": "gate: bounded interaction"
+    },
+    "LOCAL_PYSCF_INTERACTION_MAX_EV": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "INTERACTION_MAX_EV",
+      "help": "Upper bound of the bounded-interaction gate, eV."
+    },
+    "LOCAL_PYSCF_BASIS_SHIFT_ABSOLUTE_EV": {
+      "type": "number",
+      "line": 41,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "BASIS_SHIFT_ABSOLUTE_EV",
+      "help": "Gate: the def2-svp -> def2-svpd shift must stay inside max(BASIS_SHIFT_ABSOLUTE_EV, BASIS_SHIFT_RELATIVE * |final|)."
+    },
+    "LOCAL_PYSCF_BASIS_SHIFT_RELATIVE": {
+      "type": "number",
+      "line": 43,
+      "container": "float",
+      "file": "workers/local_pyscf.py",
+      "name_in_source": "BASIS_SHIFT_RELATIVE",
+      "help": "Relative arm of the basis-stability gate."
+    }
+  }
+}

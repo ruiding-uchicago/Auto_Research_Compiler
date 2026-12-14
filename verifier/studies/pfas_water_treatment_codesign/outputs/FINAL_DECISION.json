@@ -1,0 +1,3293 @@
+{
+  "adsorption_equilibrium": {
+    "column_partition_mapping": "K_column = (q_PFOA/n_sat)/(C_PFOA/C_reference). This is a local normalized linearization for the CADET design pulse, not an absolute aqueous capacity law.",
+    "competitor_concentration_mol_per_L": 4.672e-10,
+    "engine_record": {
+      "path": "outputs/records/equilibrium/pygaps__pfoa_pfba_operating_state.json",
+      "result_sha256": "2afc87fe008727bdb9bddd8dca8d93d921503e9c4dba8d86ee852e315d34b6b2"
+    },
+    "equivalent_pressure_reference_concentration_mol_per_L": 1e-06,
+    "iast_loading_PFBA_mol_per_kg": 0.0007296805980989292,
+    "iast_loading_PFOA_mol_per_kg": 0.4443123797601482,
+    "iast_selectivity_PFOA_over_PFBA": 2355.9784302524054,
+    "normalized_column_partition_constant": 8.17690139885251,
+    "params": {
+      "affinity_A_per_bar": 800000.0,
+      "affinity_B_per_bar": 3388.5360229973376,
+      "bulk_fraction_A": 0.20537460668424184,
+      "saturation_A_mol_per_kg": 0.45,
+      "saturation_B_mol_per_kg": 0.3,
+      "temperature_K": 298.15,
+      "total_pressure_bar": 0.0005879500000000001
+    },
+    "reference_concentration_mol_per_L": 1e-09,
+    "schema": "physroute.pfas_water_treatment_equilibrium_state.v1",
+    "target_concentration_mol_per_L": 1.2075e-10
+  },
+  "assumptions": [
+    "The phenylguanidinium active site remains protonated near pH 7.",
+    "A fluorophilic pocket correction captures immobilized-surface interactions absent from the isolated receptor complex.",
+    "The two-component pyGAPS IAST calculation is an aqueous-equivalent Langmuir surrogate and requires measured isotherm calibration.",
+    "CADET uses a normalized unit pulse and a local linear partition coefficient around the selected equilibrium state.",
+    "The phenylguanidinium-acetate rigid ion pair is a local PFOA-carboxylate recognition proxy and is deliberately excluded from design scoring."
+  ],
+  "claim_boundary": "This record selects a concrete, positive computational candidate for wet-lab validation. It does not claim a measured binding free energy, a regulatory removal guarantee, or an experimentally validated breakthrough curve.",
+  "column_design_sweep": {
+    "candidates": [
+      {
+        "bed_volume_m3": 1.5e-05,
+        "length_m": 0.15,
+        "mean_residence_time_s": 2004.573077253741,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.15,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.001,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p150_u0p0010.json",
+          "result_sha256": "c414be819268f262e13e130a539d3db26b03d17179c04a69874763d92c4043b0"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.001,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 1.5e-05,
+        "length_m": 0.15,
+        "mean_residence_time_s": 1009.9781396113386,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.15,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.002,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p150_u0p0020.json",
+          "result_sha256": "ff8ff89f8f8d991d1a83e4e14265475b0597fcd463f78e8b781ad42cf5b0855f"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.002,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 1.5e-05,
+        "length_m": 0.15,
+        "mean_residence_time_s": 678.2681573999482,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.15,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.003,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p150_u0p0030.json",
+          "result_sha256": "81014fad7f301855db654cdc90fe0fa369a6012a98e84bd275a6933d22acb0a6"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.003,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 2.5e-05,
+        "length_m": 0.25,
+        "mean_residence_time_s": null,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.25,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.001,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p250_u0p0010.json",
+          "result_sha256": "f1f1638cc33ba38a8ff52cc99c7fc59f7e38809d2cfefe954142076d609f4925"
+        },
+        "retardation_factor": null,
+        "velocity_m_per_s": 0.001,
+        "verdict": "inconclusive"
+      },
+      {
+        "bed_volume_m3": 2.5e-05,
+        "length_m": 0.25,
+        "mean_residence_time_s": 1673.710274196988,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.25,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.002,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p250_u0p0020.json",
+          "result_sha256": "d47e51611a5251611491f042ec6b3b1083f4e0d0acc54fabcaebfcb8b219ba1c"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.002,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 2.5e-05,
+        "length_m": 0.25,
+        "mean_residence_time_s": 1120.9524232971062,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.25,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.003,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p250_u0p0030.json",
+          "result_sha256": "55450aaeb5075fddf956fa9b12f5ad587a057219d8b6582a1b13a4fdd6082c93"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.003,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 3.5e-05,
+        "length_m": 0.35,
+        "mean_residence_time_s": 4656.67189934485,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.35,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.001,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p350_u0p0010.json",
+          "result_sha256": "9056970fa28abf94de18de2187c2b5d35428ea028975fb60dd02daa814ddb36f"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.001,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 3.5e-05,
+        "length_m": 0.35,
+        "mean_residence_time_s": 2337.5735170514563,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.35,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.002,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p350_u0p0020.json",
+          "result_sha256": "1b340df3ac3a8c9a6798f8d2b61e3845838b040bf4f1b9351a08cefa39ea63f2"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.002,
+        "verdict": "supported"
+      },
+      {
+        "bed_volume_m3": 3.5e-05,
+        "length_m": 0.35,
+        "mean_residence_time_s": 1563.9708739710698,
+        "params": {
+          "axial_cells": 60,
+          "axial_dispersion_m2_per_s": 2e-07,
+          "column_length_m": 0.35,
+          "cross_section_area_m2": 0.0001,
+          "feed_concentration_mol_per_m3": 1.0,
+          "injection_duration_s": 30.0,
+          "interstitial_velocity_m_per_s": 0.003,
+          "linear_equilibrium_constant": 8.17690139885251,
+          "porosity": 0.4
+        },
+        "record": {
+          "path": "outputs/records/column/cadet__L0p350_u0p0030.json",
+          "result_sha256": "33a4181671abcea1b3143f3a9ec1660a2760aba3d23f036429868e993df6deef"
+        },
+        "retardation_factor": 13.265352098278761,
+        "velocity_m_per_s": 0.003,
+        "verdict": "supported"
+      }
+    ],
+    "minimum_mean_residence_time_s": 1800.0,
+    "regeneration": {
+      "condition": "0.1 M NaCl, pH 10.5, two bed volumes, followed by neutral-water rinse",
+      "not_modeled_by_cadet": true,
+      "status": "operating_assumption_for_wet_lab_validation"
+    },
+    "schema": "physroute.pfas_water_treatment_column_sweep.v1",
+    "selected": {
+      "bed_volume_m3": 1.5e-05,
+      "length_m": 0.15,
+      "mean_residence_time_s": 2004.573077253741,
+      "params": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.15,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.001,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "record": {
+        "path": "outputs/records/column/cadet__L0p150_u0p0010.json",
+        "result_sha256": "c414be819268f262e13e130a539d3db26b03d17179c04a69874763d92c4043b0"
+      },
+      "retardation_factor": 13.265352098278761,
+      "velocity_m_per_s": 0.001,
+      "verdict": "supported"
+    },
+    "selection_rule": "Among supported candidates with mean residence time at least the declared 1800 s target, choose minimum bed volume, then higher velocity."
+  },
+  "decision_status": "design_selected",
+  "engine_evidence": [
+    {
+      "application_input_bindings": {
+        "declared_model_discrepancy_eV": 0.45,
+        "dft_basis_half_width_eV": 0.0,
+        "dft_gas_interaction_eV": -4.978066894319049,
+        "xtb_aqueous_interaction_eV": -0.5305487545620053,
+        "xtb_aqueous_pose_half_width_eV": 0.004078197862327215,
+        "xtb_gas_interaction_eV": -3.765908158899947
+      },
+      "application_relevance": "explicit electronic delta correction",
+      "engine": "binding_delta",
+      "purpose": "explicit electronic delta correction",
+      "record_file_sha256": "69ed350d0f745f38ad27309df08b2328dd4fd002d89cf3f353b2ea5cd594352c",
+      "record_path": "outputs/records/molecular/binding_delta__r2_a0_p1.json",
+      "result_sha256": "849e15b6b5b955a9b0dec618363489f997e338719b5dd35f7a7f3fdbd061db14",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.15,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.001,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "3210bbf4bed7aa40c6b605820ee00e5e63fa2cefa02eba7ecca2813500a908a2",
+      "record_path": "outputs/records/column/cadet__L0p150_u0p0010.json",
+      "result_sha256": "c414be819268f262e13e130a539d3db26b03d17179c04a69874763d92c4043b0",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.15,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.002,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "34dc225accc1a6d549282f97f216421a0ecfb13636d9e060bd9d0f68c58610cb",
+      "record_path": "outputs/records/column/cadet__L0p150_u0p0020.json",
+      "result_sha256": "ff8ff89f8f8d991d1a83e4e14265475b0597fcd463f78e8b781ad42cf5b0855f",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.15,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.003,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "97fd9a97d3b58cac10afcd84e62dc2d8563e9ae00fe014566fec46ac63c5c13e",
+      "record_path": "outputs/records/column/cadet__L0p150_u0p0030.json",
+      "result_sha256": "81014fad7f301855db654cdc90fe0fa369a6012a98e84bd275a6933d22acb0a6",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.25,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.001,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "f1d3184c674b017cea73a55ce75755879ac025e1c6aa8465eaac32ee0b1f8b30",
+      "record_path": "outputs/records/column/cadet__L0p250_u0p0010.json",
+      "result_sha256": "f1f1638cc33ba38a8ff52cc99c7fc59f7e38809d2cfefe954142076d609f4925",
+      "role": "decision_path",
+      "verdict": "inconclusive"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.25,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.002,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "abb5dd7995f6cf8b62fcef27fd9fb02b1894b0a0aa6c27ab0421bb2734d5627c",
+      "record_path": "outputs/records/column/cadet__L0p250_u0p0020.json",
+      "result_sha256": "d47e51611a5251611491f042ec6b3b1083f4e0d0acc54fabcaebfcb8b219ba1c",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.25,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.003,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "67b3c516e335c72b7be83681a3a782f1bcedc0a31b2eccca7d874346d45b48ef",
+      "record_path": "outputs/records/column/cadet__L0p250_u0p0030.json",
+      "result_sha256": "55450aaeb5075fddf956fa9b12f5ad587a057219d8b6582a1b13a4fdd6082c93",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.35,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.001,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "f960216b8ff0cbb989720ffd81164c368926e7962ab2c66cf3067bb70264f300",
+      "record_path": "outputs/records/column/cadet__L0p350_u0p0010.json",
+      "result_sha256": "9056970fa28abf94de18de2187c2b5d35428ea028975fb60dd02daa814ddb36f",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.35,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.002,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "15102f1d9c6d6f6226049db8e4ad7786e252bc6f52f69e54c87089b8a717833b",
+      "record_path": "outputs/records/column/cadet__L0p350_u0p0020.json",
+      "result_sha256": "1b340df3ac3a8c9a6798f8d2b61e3845838b040bf4f1b9351a08cefa39ea63f2",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "axial_cells": 60,
+        "axial_dispersion_m2_per_s": 2e-07,
+        "column_length_m": 0.35,
+        "cross_section_area_m2": 0.0001,
+        "feed_concentration_mol_per_m3": 1.0,
+        "injection_duration_s": 30.0,
+        "interstitial_velocity_m_per_s": 0.003,
+        "linear_equilibrium_constant": 8.17690139885251,
+        "porosity": 0.4
+      },
+      "application_relevance": "aqueous fixed-bed operating-point sweep",
+      "engine": "cadet_column",
+      "purpose": "aqueous fixed-bed operating-point sweep",
+      "record_file_sha256": "d8477b260f013a3a517de4ec1fd542bebb1c5e5c62ec3a087ef64dd89d206844",
+      "record_path": "outputs/records/column/cadet__L0p350_u0p0030.json",
+      "result_sha256": "33a4181671abcea1b3143f3a9ec1660a2760aba3d23f036429868e993df6deef",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "area_m2": 1e-06,
+        "diffusivity_m2_per_s": 2e-05,
+        "inlet_concentration_mol_per_m3": 1.0,
+        "length_m": 0.002,
+        "n_pores": 41,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 0.25
+      },
+      "application_relevance": "independent porous-transport control",
+      "engine": "openpnm_transport",
+      "purpose": "independent porous-transport control",
+      "record_file_sha256": "b68d6f95b9c032ea7d66f80b5c995387e4fd3bfdbdfbcc326fd211ec1c6c91f9",
+      "record_path": "outputs/records/validation/openpnm__porous_diffusion_control.json",
+      "result_sha256": "c4bb792d46fb2670e662772157013b64edf3c2c5973144db90d534a17ff97238",
+      "role": "independent_validation",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "affinity_A_per_bar": 800000.0,
+        "affinity_B_per_bar": 3388.5360229973376,
+        "bulk_fraction_A": 0.20537460668424184,
+        "saturation_A_mol_per_kg": 0.45,
+        "saturation_B_mol_per_kg": 0.3,
+        "temperature_K": 298.15,
+        "total_pressure_bar": 0.0005879500000000001
+      },
+      "application_relevance": "PFOA/PFBA adsorption equilibrium surrogate",
+      "engine": "pygaps_isotherm",
+      "purpose": "PFOA/PFBA adsorption equilibrium surrogate",
+      "record_file_sha256": "53aa14a56e95fe68c338e0c576a89e5f973900319f73b9dd0459da5336b19e8d",
+      "record_path": "outputs/records/equilibrium/pygaps__pfoa_pfba_operating_state.json",
+      "result_sha256": "2afc87fe008727bdb9bddd8dca8d93d921503e9c4dba8d86ee852e315d34b6b2",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "basis_code": 1,
+        "functional_code": 1,
+        "grid_level": 1
+      },
+      "application_relevance": "same-geometry lightweight DFT refinement",
+      "engine": "pyscf_complex",
+      "purpose": "same-geometry lightweight DFT refinement",
+      "record_file_sha256": "8719de706e11ab904743b63d2b2bb0647073c1179a6e1983b96dd4e2384f188e",
+      "record_path": "outputs/records/molecular/pyscf__r2_a0_p1.json",
+      "result_sha256": "a6cc5cf489c83345a37817127289f3766a780c766e12abb410d6647b5a5722c2",
+      "role": "decision_path",
+      "verdict": "inconclusive"
+    },
+    {
+      "application_input_bindings": {
+        "basis_code": 0,
+        "functional_code": 1,
+        "grid_level": 1
+      },
+      "application_relevance": "same-geometry lightweight DFT refinement",
+      "engine": "pyscf_complex",
+      "purpose": "same-geometry lightweight DFT refinement",
+      "record_file_sha256": "e48b6f3296185ac14fb069abd59060a83f5d5dcd7ba99151faf28125c5966076",
+      "record_path": "outputs/records/molecular/pyscf_light__r2_a0_p1.json",
+      "result_sha256": "9f9b193b7ac49083610d9abd7b6fb3e4f2e4dac3d9bf17bb4053f4c480fcaa3f",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "concentration_mol_per_L": 0.01,
+        "salt_code": 0,
+        "temperature_K": 298.15
+      },
+      "application_relevance": "ionic screening context",
+      "engine": "solution_chemistry",
+      "purpose": "ionic screening context",
+      "record_file_sha256": "02c8a1395a9827e1e3b624ca195a495eecbb830f38591f9f4257e1673d0e0b28",
+      "record_path": "outputs/records/solution/solution__10mM_nacl.json",
+      "result_sha256": "8c74a8f27d4568f2791c9ee77675cad12d6d36b6e134741bd13bf152d8395477",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "8de929ac0dcade3a87875a7fb3f8284be96b172891338c1ff59cf2564bc81183",
+      "record_path": "outputs/records/molecular/uma__r0_a0_p0.json",
+      "result_sha256": "96be0e70a218c6b58868f65f6729d1d760b7c239cee4125a698f559a1f834463",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "0fe18dcab66a877919a61bba0abdc97a8fc4a135bb7e931294558d7015f70b50",
+      "record_path": "outputs/records/molecular/uma__r0_a0_p1.json",
+      "result_sha256": "16e2a9488421fb9093ff05fea88401087af1f42e92dbbdc7d07364f0868a4d55",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "f746f06dc22f52dcc285923fd6c4b1a81da8031e94603c405259bc7871b3eb08",
+      "record_path": "outputs/records/molecular/uma__r0_a0_p2.json",
+      "result_sha256": "2d75e1fe99552f4dd84d9ef34dfac51bf06d83f2a179cb6fee4b505d53a83ed5",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "e04bf76d500c5804917a3656446773972736b80eae56ec5dd23ffafc933e98d0",
+      "record_path": "outputs/records/molecular/uma__r0_a1_p0.json",
+      "result_sha256": "cc9bef76916344c5b567bd7206b1dfb46e0b86474326337622d76d9d4089a37c",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "1228673940e096dec02dbb38cf4315537bdfe85dd0abd43fa3e0e8259f211047",
+      "record_path": "outputs/records/molecular/uma__r0_a1_p1.json",
+      "result_sha256": "da89b88c2c26088beb0d68fbe81f4877ca467c02536c741005285c7ae43aef05",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "0718c3e3da913acbf5db1d94aabbb710f93ac3bd377f733a9f59118921290197",
+      "record_path": "outputs/records/molecular/uma__r0_a1_p2.json",
+      "result_sha256": "a8f6a3ccab4865ca7d7b861a373633df3e447a9057d4570980dc63a41ba6ad82",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "0bcc6712c475b2c5e6432816a0d3fba3101cf21a49f77530aea88f7606ae31dc",
+      "record_path": "outputs/records/molecular/uma__r0_a2_p0.json",
+      "result_sha256": "2e8f6650eb63576732ddb02d1d1587058ca8750c993a015778be59632346baef",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "8c08c48023cafa6c98ebab5785cfb0c357d6e1c5a226945231574817aa7df5ba",
+      "record_path": "outputs/records/molecular/uma__r0_a2_p1.json",
+      "result_sha256": "e63356c9ca71bdfc1400408d14d23776a3ebf8055882a0561855dfb746ef9ec2",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 0
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "230779fb9962fc99680ec5b3ec5d82a9056f80d21512c7bc8e2753cc282d62c1",
+      "record_path": "outputs/records/molecular/uma__r0_a2_p2.json",
+      "result_sha256": "9e65dfd929b5e695ec8865635b92af09861b5807eeaacf98cc5fcfbe0c6effbf",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "1c8136f49ce9157d7f439147d45e5b6d7f9db31809163f440ac02167a3e91f68",
+      "record_path": "outputs/records/molecular/uma__r1_a0_p0.json",
+      "result_sha256": "ecea6b033985fccec320e4ff4d758e3a99acf1682b70a19f87470b9d49e73c59",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "63fb1ceec8b533a9b00670894c9cae0c8184b334aba5cec12f7bf50c3e6e0c1b",
+      "record_path": "outputs/records/molecular/uma__r1_a0_p1.json",
+      "result_sha256": "25300136e843e08fd2fc9a2cee59dce1e6d7922ac8d4bbade9c3fdafe0f34f56",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "8ddb65e281d1c320285b3fb5e3fdc904a5b10d797561748ec451e9e9b445c1f4",
+      "record_path": "outputs/records/molecular/uma__r1_a0_p2.json",
+      "result_sha256": "841b6d8a2859ed9199f4fc7765276e973431ec073ab18beca0e9c84f4341863a",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "9ba811954caadb956d949b1f947781319de41ab0fbbc2775306c40e578b498f7",
+      "record_path": "outputs/records/molecular/uma__r1_a1_p0.json",
+      "result_sha256": "d58cbc5df610af5790e876949846598284385956dc2efd4f705c03b0d4f9aca0",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "3ffc5ac49b87d2a279e0cce3a21396d1aa6c7cd0055122fb6d168dcc624e1f92",
+      "record_path": "outputs/records/molecular/uma__r1_a1_p1.json",
+      "result_sha256": "41f0c390b595ad28040cb9ab0ae54db3a1c1aafbbb5d7b8fd6affa5d76a91232",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "896f1e4c0e1be28ac3f356e8df75243d6323866f2b489e6489e90ef0dc133e20",
+      "record_path": "outputs/records/molecular/uma__r1_a1_p2.json",
+      "result_sha256": "4c8ace5b1e176a049adeb2e21c94a5f0c21786647d4e35388e2f3ea941a0dca3",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "a50da1b7781f0cbc79eb6ddd1512e4197b9ae95b18b9aff14f3c89e4de311945",
+      "record_path": "outputs/records/molecular/uma__r1_a2_p0.json",
+      "result_sha256": "c85a8c6a8e023c1b418e0f08beeaaa1296921b752565f306cfc7346f8488e555",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "548e163612338e9685c0123bde234f1801e710246c23aa0bfe74edb2eac9ec63",
+      "record_path": "outputs/records/molecular/uma__r1_a2_p1.json",
+      "result_sha256": "401d147c2f4d9698450c76cd48a1087052eed6c8ca2b3762c2fea08864664a7e",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 1
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "2a16313a9dda4a5d3fdab91872c17aa5bd2de144ea25e4ea08782dcc74b8c77b",
+      "record_path": "outputs/records/molecular/uma__r1_a2_p2.json",
+      "result_sha256": "471880afae25f5941e2bb1e4080e4943e65524a68aaca5043df3aebad6d9bbff",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "beeb03b2f48f29b86e1e29ce97c756c062b1586d39beda5267b7ba6e1c5d82bd",
+      "record_path": "outputs/records/molecular/uma__r2_a0_p0.json",
+      "result_sha256": "e4a5d2ba75d518be717f41ba79b2dae48ef6e6ebec98c0c50fa6524549ccab0b",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "d6d387cb3a2869627a72a2702b7ec2df828a2ae151dbf7263d3b10056ea7fd1a",
+      "record_path": "outputs/records/molecular/uma__r2_a0_p1.json",
+      "result_sha256": "3b43f1def02858ba0175268e7d80383851257c3046c21f0c90d665c0dd075a0d",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 0,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "d034fe10a30cdf058c3b9684acd5694ce8d1b6164d5c36847b0a2ca05601133e",
+      "record_path": "outputs/records/molecular/uma__r2_a0_p2.json",
+      "result_sha256": "e405ff1d92f4d4bff78b714314cba9aa9ebcf047f89bb548955e64dc078ec5f0",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "5c89486fc75806eb1b720bbe82be56e9d1700ada22c61c468df70e99e02ca669",
+      "record_path": "outputs/records/molecular/uma__r2_a1_p0.json",
+      "result_sha256": "f154b6eb159183a6ce5cc13b12a4c0a429e1bebd5c2c68d2e91111358d7434fa",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "81d665ddd4ac81dbdd7ca200b2a9736f8e8b67853a9b7e2698c9f80de0974203",
+      "record_path": "outputs/records/molecular/uma__r2_a1_p1.json",
+      "result_sha256": "e86940b734e0c7951410fd953b3a420b696c0aa00180566345a7d84fc66576b2",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 1,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "4cce97bdd245f7cc98af1f1f3ed8fce7b5aa979aa61418e09192ac8d01911038",
+      "record_path": "outputs/records/molecular/uma__r2_a1_p2.json",
+      "result_sha256": "d06c48f73d98d48ee86c4270aa593fdf84b8141db52f80811bafdf4086cc139f",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 0,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "3baee3ee02bc3ad813bdf4bfefecad1061fbb78a87d4c661db86cdf6370e881d",
+      "record_path": "outputs/records/molecular/uma__r2_a2_p0.json",
+      "result_sha256": "9ef7c9c39f50d6f15677a74d8dc4801a46b59f91cc0aa032fb58c438c8df3a23",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 1,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "cc4366d92289159c1529f2bb591575efe6ccb9e0c093d7ad2218ea1ef46bb520",
+      "record_path": "outputs/records/molecular/uma__r2_a2_p1.json",
+      "result_sha256": "b2bcc78e737285f3d5ac2340ccfc8f9d76791db45b106a7277e1fb347fa1b4e8",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "analyte_code": 2,
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 160,
+        "pose_code": 2,
+        "receptor_code": 2
+      },
+      "application_relevance": "PFAS active-site molecular screening",
+      "engine": "uma_complex",
+      "purpose": "PFAS active-site molecular screening",
+      "record_file_sha256": "d2ebf0e1bf83d3288141ee18c6c6533a7c222981db7e0425e2abdec22a8d1072",
+      "record_path": "outputs/records/molecular/uma__r2_a2_p2.json",
+      "result_sha256": "704fc7d35bdd9a354528f8d5619ba3f6bcc8d54c88642a5f9fba57c313666126",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "separation_angstrom": 0.0,
+        "system_code": 3
+      },
+      "application_relevance": "PFAS carboxylate/phenylguanidinium recognition proxy on UMA",
+      "engine": "uma_interaction",
+      "purpose": "PFAS carboxylate/phenylguanidinium recognition proxy on UMA",
+      "record_file_sha256": "d0ad11ae02fa9980edbd65aca2007d707e8baf49f9c0012bd657c4f113372926",
+      "record_path": "outputs/records/validation/uma_interaction__pfoa_headgroup_recognition_proxy.json",
+      "result_sha256": "4e0cf074a7149eaf798e0c7221c36da5744707871324f9d4137600b8287430f4",
+      "role": "independent_validation",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "720bb2aeac6783ab59adbfc9008d4f8c210121e99254b648fdabfd7394bfc395",
+      "record_path": "outputs/records/molecular/xtb__r0_a0_p0.json",
+      "result_sha256": "ec129e61722b446a3eae2e42045dfd0960161ccb4636f352ac5104b42b4ba723",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "509a58e81940d02f3555ea37230ec61e5e8f15768878e8888d1315080cb645d5",
+      "record_path": "outputs/records/molecular/xtb__r0_a0_p1.json",
+      "result_sha256": "498afcfb660a402a9f1809327b995313bbde2453da5b501b9fdfb987e30a3d1a",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "16b6d5185d29f7306c62689b277fc9bc61361ec1923e0a4796c7a7347473747c",
+      "record_path": "outputs/records/molecular/xtb__r0_a0_p2.json",
+      "result_sha256": "9cef316738fcc2f8f53a01cf5f8df0cdd141bd93fc24860187e08fee13f21152",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "e6b09b87d8c375cb69b0cd9e74bebeada499e387a89ea596c91cc613ed7a8e96",
+      "record_path": "outputs/records/molecular/xtb__r0_a1_p0.json",
+      "result_sha256": "fcb762cbd017f80ba612f4e0b0d88365882040fe6ae287b88e1f3924bf4fb115",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "9586b6613559f813a498d4e0cde1b9eb3caba4a3758f8bd28bad9f07db337f52",
+      "record_path": "outputs/records/molecular/xtb__r0_a1_p1.json",
+      "result_sha256": "7f01db23364fd2f971f6379dd98c294ec054e34ac80521ee0bbb957b045753f7",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "3020c3a9a4fdf8654d5cfdc245f90873624331c758a10e994ccf0df13ccd6258",
+      "record_path": "outputs/records/molecular/xtb__r0_a1_p2.json",
+      "result_sha256": "eea09569b40ff876d57145fb43144f0087f438546d5ee9c562fce33f4910a7fc",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "e9bc35537ad8700b8accfa5064424f482841a93d8207418862ede8da20f4e642",
+      "record_path": "outputs/records/molecular/xtb__r0_a2_p0.json",
+      "result_sha256": "3ab5a91b0fc1fd56eb887459a6d15d6b1ec10ececd9a19c5a7db1538c2583100",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "43cb5aa8136bf16144b3345486be6067425f2717b3ee408a08a9195f85368040",
+      "record_path": "outputs/records/molecular/xtb__r0_a2_p1.json",
+      "result_sha256": "2ec5314614a7af501fbf3fbf262c4b149ca2df791913fe12909993102294c0c8",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "4439b9222e18e0096a2be32893876424d0f30faf5729bc0b313ecf9cabff98c4",
+      "record_path": "outputs/records/molecular/xtb__r0_a2_p2.json",
+      "result_sha256": "d9c0437c8b73c2498d5978cc9b52c25dcaf9e0701498760c432cf37597716711",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "37a2c2506e8eafd9101d1030b4d3b4971f204acca9f53800fc28062f6b33655c",
+      "record_path": "outputs/records/molecular/xtb__r1_a0_p0.json",
+      "result_sha256": "ba8cd7642d112283ed6397b207d95803a8c99bfccb1ce5ceb9a1b913d9e101ab",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "e259f5cf8707a2c8eaeffbfc686b73b02c4db823dcbdc6014ae68d4f26045c43",
+      "record_path": "outputs/records/molecular/xtb__r1_a0_p1.json",
+      "result_sha256": "1693f3a7c695ea4402d6a14438148505603fca63e796bdcce78dffbf261eea26",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "3ee95f6ad00d0d6cb77cef8ec6aa6ad24f279c6624271d9c1f4a7a0d78b9c1ec",
+      "record_path": "outputs/records/molecular/xtb__r1_a0_p2.json",
+      "result_sha256": "f82e0518c4871a064e56c254370347df7df3f7d8603f48b765dcf2e61d1ea228",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "ff87e85ab614d1f92ea26a4048d60d1a7b724333e3068e9cc0b3d3834b3e84e8",
+      "record_path": "outputs/records/molecular/xtb__r1_a1_p0.json",
+      "result_sha256": "2e9dd8def2916a849ac9e19215d53fa5f59d30185b267fda2587a373189a21db",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "b7e9447f07ef3bada17694ba9ea97212d0f416ddbe64ca7e2add94754a65c229",
+      "record_path": "outputs/records/molecular/xtb__r1_a1_p1.json",
+      "result_sha256": "81ef3ffa95d34aa70c0872dfc56f41218aff9403bc2a8be9899cbac962c68e32",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "0e5b4128674eb834f49747dea31712ccc5e4610e6dc5d435a4cd6a85356ed6e1",
+      "record_path": "outputs/records/molecular/xtb__r1_a1_p2.json",
+      "result_sha256": "2be6ef9faca95ae298f6e3100111042fb186d1f54317a133e3ba85459a0e7cc4",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "d777364687b2da6ae83aaa3591b7e039f3ff645123670956fee131b40194a6db",
+      "record_path": "outputs/records/molecular/xtb__r1_a2_p0.json",
+      "result_sha256": "1b10a644b431a624f607eddc25e8f6f84c09bdd1e72c020ab66668fc36bea61d",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "0e417830530c33b9ee2cba9e163c6278762fd1f7fbc48c578e85ab6378fda198",
+      "record_path": "outputs/records/molecular/xtb__r1_a2_p1.json",
+      "result_sha256": "2830ea722face0d5bcf6ba7d11406b96a307bfb7a2cba8a42e5f9f80cd7ec409",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "5166926b8abe068c5ffc23adeb15baff9e44cc22f46ae5b350b3a6541a6b4fcf",
+      "record_path": "outputs/records/molecular/xtb__r1_a2_p2.json",
+      "result_sha256": "55ba2ba6beddfda9b7c349b5bc26b1a3fd0bede3f20e61c85557612f05f5dc9f",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "a2ef9956628594c7449a02cd22a77698baf1a010b5f5920a4bf02fefa8540892",
+      "record_path": "outputs/records/molecular/xtb__r2_a0_p0.json",
+      "result_sha256": "a849dff46feb66a56a33c6f6367d51835fdc73a4890e4bf2ab20ddc615004d90",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "2fde5e3f34b3cfb7bbf79ff5053aeee4ee19223d4ec748f3d26370303d5f0c31",
+      "record_path": "outputs/records/molecular/xtb__r2_a0_p1.json",
+      "result_sha256": "6e5e71cdbc3d18dae3c7cd232b07242316b750a3a4ab0bb4d9103444606079ad",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "844bcc2aa6dc80602a0cccc07d0d885e4302c04f63340ce16f337c20738e63ce",
+      "record_path": "outputs/records/molecular/xtb__r2_a0_p2.json",
+      "result_sha256": "15aeb9b5a5d2e181899b5ae75a350a8b428e3c925c8337efab0bf19325fb184b",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "79b0dd7218f03c49c0b47827c2fa4a69228b0a8b94cc78717cd62c8791c43390",
+      "record_path": "outputs/records/molecular/xtb__r2_a1_p0.json",
+      "result_sha256": "781ca0f3c8acc19457c33936ac37eb8a6bda4c132857be8bfc9fb68cfa67c449",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "67066ba5a252201a597029ba9b951903b80eccc79bef1f9e62805f82294fb913",
+      "record_path": "outputs/records/molecular/xtb__r2_a1_p1.json",
+      "result_sha256": "6ba8a9104d364e3c28f42a049fb24f77f8222363d8d4bd346f0ca2908f7a3120",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "e19628736f6f17c640d179fc02f73b85cb7caee1529e5f5411193b37f30b32b6",
+      "record_path": "outputs/records/molecular/xtb__r2_a1_p2.json",
+      "result_sha256": "5516e5609e7240063d74d2e3c3718c14278b3dd5a34598cf1ced37453bb31bfc",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "353c1daddc1a6d244e4f61a871b8b1daaf9681fed01dc451e7abe3d2f42056fc",
+      "record_path": "outputs/records/molecular/xtb__r2_a2_p0.json",
+      "result_sha256": "5fd6d25cb7edf90bb1a137fae56dbf23c31fae5509fe71c76c01562561a4c752",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "8caf4320f38b7654edf83fce77394505e5164e1e53959a73e109d9697aa31b94",
+      "record_path": "outputs/records/molecular/xtb__r2_a2_p1.json",
+      "result_sha256": "72f11890b42e021260420d858ce2018607e599625f921b950b955f632006886e",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 240
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "f2845ae14d8f43859d95ba2607059210dae0a9f9d941d52b8c702f2e3350991e",
+      "record_path": "outputs/records/molecular/xtb__r2_a2_p2.json",
+      "result_sha256": "3dcc38a994a749b4a7e3e77c6fcc6117c74f47f38c09df1aad1a8f1dbaedd5fc",
+      "role": "decision_path",
+      "verdict": "inconclusive"
+    },
+    {
+      "application_input_bindings": {
+        "fmax_eV_per_A": 0.08,
+        "max_steps": 800
+      },
+      "application_relevance": "implicit-water molecular refinement",
+      "engine": "xtb_complex",
+      "purpose": "implicit-water molecular refinement",
+      "record_file_sha256": "5710a820250349b6d93834416cbdae31326420e9b814326435aa588024a2d51b",
+      "record_path": "outputs/records/molecular/xtb_retry__r2_a2_p2.json",
+      "result_sha256": "0c38518adacd7b4e8a53406b0631eb9e776c50a4ebd6cfe3747808f34ef0fbab",
+      "role": "decision_path",
+      "verdict": "supported"
+    },
+    {
+      "application_input_bindings": {
+        "method_code": 2,
+        "separation_angstrom": 0.0,
+        "solvent_code": 1,
+        "system_code": 3
+      },
+      "application_relevance": "PFAS carboxylate/phenylguanidinium recognition proxy in implicit-water xTB",
+      "engine": "xtb_molecular",
+      "purpose": "PFAS carboxylate/phenylguanidinium recognition proxy in implicit-water xTB",
+      "record_file_sha256": "81084afe82c4a300262ce51a0f057e9b9ceefeb145bd937636b75cb0506bf284",
+      "record_path": "outputs/records/validation/xtb_molecular__pfoa_headgroup_recognition_proxy.json",
+      "result_sha256": "bf66bee91d465534da06265bc897257a06165d5dc2406646e592e680e9813082",
+      "role": "independent_validation",
+      "verdict": "supported"
+    },
+    {
+      "description": "explicit-solvent hydration free energy of PFOA with a BAR sampling error bar; the difference between the two is the desolvation contrast that decides whether this sorbent can prefer PFOA over the carboxylate background",
+      "engine": "openmm_solvation",
+      "file_hash": "c4ee6f3fa6a4d0d308a42ba4c467dac75520bf92f9c6c0ab915e9fa54a6ed511",
+      "provenance_note": "appended outside run_pipeline.py, which does not walk outputs/solvation_records; no published quantity in this decision uses its value",
+      "record_file_sha256": "c4ee6f3fa6a4d0d308a42ba4c467dac75520bf92f9c6c0ab915e9fa54a6ed511",
+      "record_path": "outputs/solvation_records/analyte_0.json",
+      "result_sha256": "e7e2b10bdb6f7459ace700395f02ff751019711885893cacc28578df278bd483",
+      "role": "decision_path"
+    },
+    {
+      "description": "explicit-solvent hydration free energy of acetate with a BAR sampling error bar; the difference between the two is the desolvation contrast that decides whether this sorbent can prefer PFOA over the carboxylate background",
+      "engine": "openmm_solvation",
+      "file_hash": "9daa4f87abc02b74f55460135d37e2261f1b05641879c8f2515fc7f8cfc06ead",
+      "provenance_note": "appended outside run_pipeline.py, which does not walk outputs/solvation_records; no published quantity in this decision uses its value",
+      "record_file_sha256": "9daa4f87abc02b74f55460135d37e2261f1b05641879c8f2515fc7f8cfc06ead",
+      "record_path": "outputs/solvation_records/analyte_2.json",
+      "result_sha256": "f470172e48b3bc8da7e03b6c1a8ba33549b69b0a0ebe0075a45b20a4413b01ec",
+      "role": "decision_path"
+    }
+  ],
+  "headgroup_recognition_validation": {
+    "directional_concordance": "both_models_predict_attractive_contact",
+    "interpretation": "A sign-level check of the charge-assisted phenylguanidinium-carboxylate contact used by the PFOA adsorbent concept; not an affinity, selectivity, or binding-free-energy input.",
+    "limitations": [
+      "Acetate is a carboxylate-headgroup proxy, not PFOA and not a selectivity model.",
+      "The rigid pair omits explicit water, counterions, polymer immobilisation, pore confinement, conformational entropy and fluorophilic tail contacts.",
+      "The interaction energy is an electronic model observable, not a standard aqueous binding free energy or a Langmuir affinity."
+    ],
+    "magnitude_comparison_is_valid": false,
+    "motif": "phenylguanidinium-acetate contact ion pair",
+    "schema": "physroute.pfas_headgroup_recognition_validation.v1",
+    "selection_effect": "none_independent_validation_only",
+    "system_code": 3,
+    "uma_environment": "gas-phase UMA OMol electronic interaction",
+    "uma_interaction_kcal_per_mol": -86.63431683673295,
+    "xtb_environment": "GFN2-xTB implicit water",
+    "xtb_interaction_kcal_per_mol": -4.5924048110034805
+  },
+  "independent_validation": [
+    {
+      "application_relevance": "Checks whether the frozen phenylguanidinium-carboxylate contact is attractive on the UMA OMol surface.",
+      "engine": "uma_interaction",
+      "observable": {
+        "name": "interaction_energy_kcal_per_mol",
+        "semantic": {
+          "basis": "dimer_minus_isolated_fragments",
+          "context_requirements": [
+            "same geometry",
+            "same fragments",
+            "same charge and spin"
+          ],
+          "definition": "Supermolecular electronic interaction energy of the declared rigid fragments.",
+          "normalization": "per_mole_complex",
+          "provenance": {
+            "engine_id": "uma_interaction",
+            "source": "worker_output"
+          },
+          "quantity_id": "molecular.interaction_electronic_energy",
+          "state_variables": [],
+          "thermodynamic_level": "electronic_energy_0K",
+          "unit": "kcal/mol"
+        },
+        "uncertainty": {
+          "basis": "interaction energy recomputed at the requested separation and +-0.05 Angstrom. This is the sensitivity of the answer to the geometry, not a discretization error: a UMA single point at a fixed geometry is reproducible to float32 precision.",
+          "degenerate": false,
+          "half_width": 0.06984945472373738,
+          "high": -86.49461792728547,
+          "kind": "sensitivity_interval",
+          "ladder": [
+            {
+              "level": "separation 4.524 A",
+              "value": -86.49461792728547
+            },
+            {
+              "level": "separation 4.574 A",
+              "value": -86.63431683673295
+            },
+            {
+              "level": "separation 4.624 A",
+              "value": -86.57516317640943
+            }
+          ],
+          "low": -86.63431683673295,
+          "monotone": false,
+          "non_finite_levels": [],
+          "relative_half_width": 0.0008068070813959542,
+          "value_hint": -86.63431683673295
+        },
+        "unit": "kcal/mol",
+        "value": -86.63431683673295
+      },
+      "proxy_disclosure": {
+        "limitations": [
+          "Acetate is a carboxylate-headgroup proxy, not PFOA and not a selectivity model.",
+          "The rigid pair omits explicit water, counterions, polymer immobilisation, pore confinement, conformational entropy and fluorophilic tail contacts.",
+          "The interaction energy is an electronic model observable, not a standard aqueous binding free energy or a Langmuir affinity."
+        ],
+        "scope": "Local phenylguanidinium--carboxylate contact geometry for the PFOA porous-polymer design. Acetate replaces the perfluoroalkyl tail so the calculation isolates charge-assisted headgroup recognition."
+      },
+      "record_path": "outputs/records/validation/uma_interaction__pfoa_headgroup_recognition_proxy.json",
+      "request_parameters": {
+        "separation_angstrom": 0.0,
+        "system_code": 3
+      },
+      "result_sha256": "4e0cf074a7149eaf798e0c7221c36da5744707871324f9d4137600b8287430f4",
+      "role": "independent_validation",
+      "role_detail": "PFAS headgroup/receptor recognition proxy with UMA",
+      "verdict": "supported"
+    },
+    {
+      "application_relevance": "Checks whether the same frozen phenylguanidinium-carboxylate contact remains attractive under an independent semiempirical implicit-water model.",
+      "engine": "xtb_molecular",
+      "observable": {
+        "name": "interaction_energy_kcal_per_mol",
+        "semantic": {
+          "basis": "dimer_minus_isolated_fragments",
+          "context_requirements": [
+            "same geometry",
+            "same fragments",
+            "same charge and spin"
+          ],
+          "definition": "GFN-xTB supermolecular interaction energy of the declared rigid fragments.",
+          "normalization": "per_mole_complex",
+          "provenance": {
+            "engine_id": "xtb_molecular",
+            "source": "worker_output"
+          },
+          "quantity_id": "molecular.interaction_electronic_energy",
+          "state_variables": [],
+          "thermodynamic_level": "electronic_energy_0K",
+          "unit": "kcal/mol"
+        },
+        "uncertainty": {
+          "basis": "interaction energy recomputed at the requested separation and +-0.05 Angstrom. This is the sensitivity of the answer to the geometry, not a discretization error: a GFN2 single point at a fixed geometry is reproducible to about 1e-9 Hartree.",
+          "degenerate": false,
+          "half_width": 0.8595102260193472,
+          "high": -3.6382798190799277,
+          "kind": "sensitivity_interval",
+          "ladder": [
+            {
+              "level": "separation 4.524 A",
+              "value": -3.6382798190799277
+            },
+            {
+              "level": "separation 4.574 A",
+              "value": -4.5924048110034805
+            },
+            {
+              "level": "separation 4.624 A",
+              "value": -5.357300271118622
+            }
+          ],
+          "low": -5.357300271118622,
+          "monotone": true,
+          "non_finite_levels": [],
+          "relative_half_width": 0.16043719457970174,
+          "value_hint": -4.5924048110034805
+        },
+        "unit": "kcal/mol",
+        "value": -4.5924048110034805
+      },
+      "proxy_disclosure": {
+        "limitations": [
+          "Acetate is a carboxylate-headgroup proxy, not PFOA and not a selectivity model.",
+          "The rigid pair omits explicit water, counterions, polymer immobilisation, pore confinement, conformational entropy and fluorophilic tail contacts.",
+          "The interaction energy is an electronic model observable, not a standard aqueous binding free energy or a Langmuir affinity."
+        ],
+        "scope": "Local phenylguanidinium--carboxylate contact geometry for the PFOA porous-polymer design. Acetate replaces the perfluoroalkyl tail so the calculation isolates charge-assisted headgroup recognition."
+      },
+      "record_path": "outputs/records/validation/xtb_molecular__pfoa_headgroup_recognition_proxy.json",
+      "request_parameters": {
+        "method_code": 2,
+        "separation_angstrom": 0.0,
+        "solvent_code": 1,
+        "system_code": 3
+      },
+      "result_sha256": "bf66bee91d465534da06265bc897257a06165d5dc2406646e592e680e9813082",
+      "role": "independent_validation",
+      "role_detail": "PFAS headgroup/receptor recognition proxy with GFN2-xTB/implicit water",
+      "verdict": "supported"
+    },
+    {
+      "application_relevance": "Checks a representative diffusion/reaction regime for the porous support concept.",
+      "engine": "openpnm_transport",
+      "observable": {
+        "name": "apparent_flux_equivalent_diffusivity_m2_per_s",
+        "semantic": {
+          "basis": "engine_native",
+          "context_requirements": [],
+          "definition": "Engine-native observable 'apparent_flux_equivalent_diffusivity_m2_per_s'; no cross-engine equivalence has been curated.",
+          "normalization": "declared_by_unit",
+          "provenance": {
+            "engine_id": "openpnm_transport",
+            "source": "worker_output"
+          },
+          "quantity_id": "physroute.engine.openpnm_transport.apparent_flux_equivalent_diffusivity_m2_per_s",
+          "state_variables": [
+            "area_m2",
+            "diffusivity_m2_per_s",
+            "inlet_concentration_mol_per_m3",
+            "length_m",
+            "n_pores",
+            "outlet_concentration_mol_per_m3",
+            "rate_constant_per_s"
+          ],
+          "thermodynamic_level": "not_applicable",
+          "unit": "m^2/s"
+        },
+        "uncertainty": {
+          "basis": "apparent_flux_equivalent_diffusivity_m2_per_s recomputed on 3 refinement levels; the interval is the observed spread, not a statistical confidence interval This interval was then widened beyond the ladder to cover an independent closed-form estimate, so its width is the total uncertainty and not the ladder's own spread; the ladder interval is retained under ladder_low/ladder_high.",
+          "degenerate": false,
+          "half_width": 6.210864956817375e-09,
+          "high": 2.0332254251417396e-05,
+          "kind": "discretization_interval",
+          "ladder": [
+            {
+              "level": "n_pores=41",
+              "value": 2.031983252150376e-05
+            },
+            {
+              "level": "n_pores=81",
+              "value": 2.0326003745576316e-05
+            },
+            {
+              "level": "n_pores=161",
+              "value": 2.032910905155063e-05
+            }
+          ],
+          "ladder_half_width": 4.638265023434993e-09,
+          "ladder_high": 2.032910905155063e-05,
+          "ladder_low": 2.031983252150376e-05,
+          "low": 2.031983252150376e-05,
+          "monotone": true,
+          "non_finite_levels": [],
+          "relative_half_width": 0.0003055158463200645,
+          "value_hint": 2.032910905155063e-05,
+          "widened_beyond_the_ladder": true
+        },
+        "unit": "m^2/s",
+        "value": 2.032910905155063e-05
+      },
+      "proxy_disclosure": null,
+      "record_path": "outputs/records/validation/openpnm__porous_diffusion_control.json",
+      "request_parameters": {
+        "area_m2": 1e-06,
+        "diffusivity_m2_per_s": 2e-05,
+        "inlet_concentration_mol_per_m3": 1.0,
+        "length_m": 0.002,
+        "n_pores": 41,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 0.25
+      },
+      "result_sha256": "c4bb792d46fb2670e662772157013b64edf3c2c5973144db90d534a17ff97238",
+      "role": "independent_validation",
+      "role_detail": "porous-domain transport independent validation",
+      "verdict": "supported"
+    }
+  ],
+  "molecular_screen": {
+    "claim_boundary": [
+      "The molecular numbers are electronic interaction energies in an implicit-water model, not binding free energies.",
+      "The inventory is finite and does not establish conformer populations, protonation equilibria or surface thermodynamics.",
+      "The receptor is treated as a proxy for an immobilized active site; the porous support is introduced only in the explicit surface mapping stage."
+    ],
+    "inventory": {
+      "analyte_codes": [
+        0,
+        1,
+        2
+      ],
+      "candidate_count": 27,
+      "pose_codes": [
+        0,
+        1,
+        2
+      ],
+      "receptor_codes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "pair_summaries": [
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.32835826044220084,
+          -0.37954864585844916,
+          -0.36894621941473815
+        ],
+        "best_pose_interaction_eV": -0.37954864585844916,
+        "median_pose_interaction_eV": -0.36894621941473815,
+        "pose_span_eV": 0.05119038541624832,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.32835826044220084
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.38272684344656227,
+          -0.3642173490306959,
+          -0.37920227254107886
+        ],
+        "best_pose_interaction_eV": -0.38272684344656227,
+        "median_pose_interaction_eV": -0.37920227254107886,
+        "pose_span_eV": 0.018509494415866357,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.3642173490306959
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.554637161625692,
+          -0.5105529520826622,
+          -0.48922868071826997
+        ],
+        "best_pose_interaction_eV": -0.554637161625692,
+        "median_pose_interaction_eV": -0.5105529520826622,
+        "pose_span_eV": 0.06540848090742202,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.48922868071826997
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.42097399866406704,
+          -0.45061074964587533,
+          -0.38853689663574187
+        ],
+        "best_pose_interaction_eV": -0.45061074964587533,
+        "median_pose_interaction_eV": -0.42097399866406704,
+        "pose_span_eV": 0.06207385301013346,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.38853689663574187
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.46051967490234347,
+          -0.4806474871120372,
+          -0.4512015887398775
+        ],
+        "best_pose_interaction_eV": -0.4806474871120372,
+        "median_pose_interaction_eV": -0.46051967490234347,
+        "pose_span_eV": 0.029445898372159718,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.4512015887398775
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.6276636702289125,
+          -0.5791404752901599,
+          -0.49039518789777503
+        ],
+        "best_pose_interaction_eV": -0.6276636702289125,
+        "median_pose_interaction_eV": -0.5791404752901599,
+        "pose_span_eV": 0.13726848233113742,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.49039518789777503
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.4812055622542175,
+          -0.5305487545620053,
+          -0.4896872569806874
+        ],
+        "best_pose_interaction_eV": -0.5305487545620053,
+        "median_pose_interaction_eV": -0.4896872569806874,
+        "pose_span_eV": 0.04934319230778783,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.4812055622542175
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.5606083378115727,
+          -0.5088332206246378,
+          -0.43797300957430707
+        ],
+        "best_pose_interaction_eV": -0.5606083378115727,
+        "median_pose_interaction_eV": -0.5088332206246378,
+        "pose_span_eV": 0.12263532823726564,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.43797300957430707
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -2.2862530668467116,
+          -0.6644108610712465,
+          -0.7578509973122891
+        ],
+        "best_pose_interaction_eV": -2.2862530668467116,
+        "median_pose_interaction_eV": -0.7578509973122891,
+        "pose_span_eV": 1.6218422057754651,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.6644108610712465
+      }
+    ],
+    "rows": [
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r0_a0_p0",
+        "pose_code": 0,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a0_p0.json",
+          "result_sha256": "96be0e70a218c6b58868f65f6729d1d760b7c239cee4125a698f559a1f834463",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.32835826044220084,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a0_p0.json",
+              "result_sha256": "ec129e61722b446a3eae2e42045dfd0960161ccb4636f352ac5104b42b4ba723",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a0_p0.json",
+          "result_sha256": "ec129e61722b446a3eae2e42045dfd0960161ccb4636f352ac5104b42b4ba723",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r0_a0_p1",
+        "pose_code": 1,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a0_p1.json",
+          "result_sha256": "16e2a9488421fb9093ff05fea88401087af1f42e92dbbdc7d07364f0868a4d55",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.37954864585844916,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a0_p1.json",
+              "result_sha256": "498afcfb660a402a9f1809327b995313bbde2453da5b501b9fdfb987e30a3d1a",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a0_p1.json",
+          "result_sha256": "498afcfb660a402a9f1809327b995313bbde2453da5b501b9fdfb987e30a3d1a",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r0_a0_p2",
+        "pose_code": 2,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a0_p2.json",
+          "result_sha256": "2d75e1fe99552f4dd84d9ef34dfac51bf06d83f2a179cb6fee4b505d53a83ed5",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.36894621941473815,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a0_p2.json",
+              "result_sha256": "9cef316738fcc2f8f53a01cf5f8df0cdd141bd93fc24860187e08fee13f21152",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a0_p2.json",
+          "result_sha256": "9cef316738fcc2f8f53a01cf5f8df0cdd141bd93fc24860187e08fee13f21152",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r0_a1_p0",
+        "pose_code": 0,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a1_p0.json",
+          "result_sha256": "cc9bef76916344c5b567bd7206b1dfb46e0b86474326337622d76d9d4089a37c",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.38272684344656227,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a1_p0.json",
+              "result_sha256": "fcb762cbd017f80ba612f4e0b0d88365882040fe6ae287b88e1f3924bf4fb115",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a1_p0.json",
+          "result_sha256": "fcb762cbd017f80ba612f4e0b0d88365882040fe6ae287b88e1f3924bf4fb115",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r0_a1_p1",
+        "pose_code": 1,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a1_p1.json",
+          "result_sha256": "da89b88c2c26088beb0d68fbe81f4877ca467c02536c741005285c7ae43aef05",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.3642173490306959,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a1_p1.json",
+              "result_sha256": "7f01db23364fd2f971f6379dd98c294ec054e34ac80521ee0bbb957b045753f7",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a1_p1.json",
+          "result_sha256": "7f01db23364fd2f971f6379dd98c294ec054e34ac80521ee0bbb957b045753f7",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r0_a1_p2",
+        "pose_code": 2,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a1_p2.json",
+          "result_sha256": "a8f6a3ccab4865ca7d7b861a373633df3e447a9057d4570980dc63a41ba6ad82",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.37920227254107886,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a1_p2.json",
+              "result_sha256": "eea09569b40ff876d57145fb43144f0087f438546d5ee9c562fce33f4910a7fc",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a1_p2.json",
+          "result_sha256": "eea09569b40ff876d57145fb43144f0087f438546d5ee9c562fce33f4910a7fc",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r0_a2_p0",
+        "pose_code": 0,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a2_p0.json",
+          "result_sha256": "2e8f6650eb63576732ddb02d1d1587058ca8750c993a015778be59632346baef",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.554637161625692,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a2_p0.json",
+              "result_sha256": "3ab5a91b0fc1fd56eb887459a6d15d6b1ec10ececd9a19c5a7db1538c2583100",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a2_p0.json",
+          "result_sha256": "3ab5a91b0fc1fd56eb887459a6d15d6b1ec10ececd9a19c5a7db1538c2583100",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r0_a2_p1",
+        "pose_code": 1,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a2_p1.json",
+          "result_sha256": "e63356c9ca71bdfc1400408d14d23776a3ebf8055882a0561855dfb746ef9ec2",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.5105529520826622,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a2_p1.json",
+              "result_sha256": "2ec5314614a7af501fbf3fbf262c4b149ca2df791913fe12909993102294c0c8",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a2_p1.json",
+          "result_sha256": "2ec5314614a7af501fbf3fbf262c4b149ca2df791913fe12909993102294c0c8",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r0_a2_p2",
+        "pose_code": 2,
+        "receptor": "guanidinium",
+        "receptor_code": 0,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r0_a2_p2.json",
+          "result_sha256": "9e65dfd929b5e695ec8865635b92af09861b5807eeaacf98cc5fcfbe0c6effbf",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.48922868071826997,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r0_a2_p2.json",
+              "result_sha256": "d9c0437c8b73c2498d5978cc9b52c25dcaf9e0701498760c432cf37597716711",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r0_a2_p2.json",
+          "result_sha256": "d9c0437c8b73c2498d5978cc9b52c25dcaf9e0701498760c432cf37597716711",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r1_a0_p0",
+        "pose_code": 0,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a0_p0.json",
+          "result_sha256": "ecea6b033985fccec320e4ff4d758e3a99acf1682b70a19f87470b9d49e73c59",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.42097399866406704,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a0_p0.json",
+              "result_sha256": "ba8cd7642d112283ed6397b207d95803a8c99bfccb1ce5ceb9a1b913d9e101ab",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a0_p0.json",
+          "result_sha256": "ba8cd7642d112283ed6397b207d95803a8c99bfccb1ce5ceb9a1b913d9e101ab",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r1_a0_p1",
+        "pose_code": 1,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a0_p1.json",
+          "result_sha256": "25300136e843e08fd2fc9a2cee59dce1e6d7922ac8d4bbade9c3fdafe0f34f56",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.45061074964587533,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a0_p1.json",
+              "result_sha256": "1693f3a7c695ea4402d6a14438148505603fca63e796bdcce78dffbf261eea26",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a0_p1.json",
+          "result_sha256": "1693f3a7c695ea4402d6a14438148505603fca63e796bdcce78dffbf261eea26",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r1_a0_p2",
+        "pose_code": 2,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a0_p2.json",
+          "result_sha256": "841b6d8a2859ed9199f4fc7765276e973431ec073ab18beca0e9c84f4341863a",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.38853689663574187,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a0_p2.json",
+              "result_sha256": "f82e0518c4871a064e56c254370347df7df3f7d8603f48b765dcf2e61d1ea228",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a0_p2.json",
+          "result_sha256": "f82e0518c4871a064e56c254370347df7df3f7d8603f48b765dcf2e61d1ea228",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r1_a1_p0",
+        "pose_code": 0,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a1_p0.json",
+          "result_sha256": "d58cbc5df610af5790e876949846598284385956dc2efd4f705c03b0d4f9aca0",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.46051967490234347,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a1_p0.json",
+              "result_sha256": "2e9dd8def2916a849ac9e19215d53fa5f59d30185b267fda2587a373189a21db",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a1_p0.json",
+          "result_sha256": "2e9dd8def2916a849ac9e19215d53fa5f59d30185b267fda2587a373189a21db",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r1_a1_p1",
+        "pose_code": 1,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a1_p1.json",
+          "result_sha256": "41f0c390b595ad28040cb9ab0ae54db3a1c1aafbbb5d7b8fd6affa5d76a91232",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.4806474871120372,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a1_p1.json",
+              "result_sha256": "81ef3ffa95d34aa70c0872dfc56f41218aff9403bc2a8be9899cbac962c68e32",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a1_p1.json",
+          "result_sha256": "81ef3ffa95d34aa70c0872dfc56f41218aff9403bc2a8be9899cbac962c68e32",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r1_a1_p2",
+        "pose_code": 2,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a1_p2.json",
+          "result_sha256": "4c8ace5b1e176a049adeb2e21c94a5f0c21786647d4e35388e2f3ea941a0dca3",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.4512015887398775,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a1_p2.json",
+              "result_sha256": "2be6ef9faca95ae298f6e3100111042fb186d1f54317a133e3ba85459a0e7cc4",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a1_p2.json",
+          "result_sha256": "2be6ef9faca95ae298f6e3100111042fb186d1f54317a133e3ba85459a0e7cc4",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r1_a2_p0",
+        "pose_code": 0,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a2_p0.json",
+          "result_sha256": "c85a8c6a8e023c1b418e0f08beeaaa1296921b752565f306cfc7346f8488e555",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.6276636702289125,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a2_p0.json",
+              "result_sha256": "1b10a644b431a624f607eddc25e8f6f84c09bdd1e72c020ab66668fc36bea61d",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a2_p0.json",
+          "result_sha256": "1b10a644b431a624f607eddc25e8f6f84c09bdd1e72c020ab66668fc36bea61d",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r1_a2_p1",
+        "pose_code": 1,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a2_p1.json",
+          "result_sha256": "401d147c2f4d9698450c76cd48a1087052eed6c8ca2b3762c2fea08864664a7e",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.5791404752901599,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a2_p1.json",
+              "result_sha256": "2830ea722face0d5bcf6ba7d11406b96a307bfb7a2cba8a42e5f9f80cd7ec409",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a2_p1.json",
+          "result_sha256": "2830ea722face0d5bcf6ba7d11406b96a307bfb7a2cba8a42e5f9f80cd7ec409",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r1_a2_p2",
+        "pose_code": 2,
+        "receptor": "methylguanidinium",
+        "receptor_code": 1,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r1_a2_p2.json",
+          "result_sha256": "471880afae25f5941e2bb1e4080e4943e65524a68aaca5043df3aebad6d9bbff",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.49039518789777503,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r1_a2_p2.json",
+              "result_sha256": "55ba2ba6beddfda9b7c349b5bc26b1a3fd0bede3f20e61c85557612f05f5dc9f",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r1_a2_p2.json",
+          "result_sha256": "55ba2ba6beddfda9b7c349b5bc26b1a3fd0bede3f20e61c85557612f05f5dc9f",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r2_a0_p0",
+        "pose_code": 0,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a0_p0.json",
+          "result_sha256": "e4a5d2ba75d518be717f41ba79b2dae48ef6e6ebec98c0c50fa6524549ccab0b",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.4812055622542175,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a0_p0.json",
+              "result_sha256": "a849dff46feb66a56a33c6f6367d51835fdc73a4890e4bf2ab20ddc615004d90",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a0_p0.json",
+          "result_sha256": "a849dff46feb66a56a33c6f6367d51835fdc73a4890e4bf2ab20ddc615004d90",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r2_a0_p1",
+        "pose_code": 1,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a0_p1.json",
+          "result_sha256": "3b43f1def02858ba0175268e7d80383851257c3046c21f0c90d665c0dd075a0d",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.5305487545620053,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a0_p1.json",
+              "result_sha256": "6e5e71cdbc3d18dae3c7cd232b07242316b750a3a4ab0bb4d9103444606079ad",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a0_p1.json",
+          "result_sha256": "6e5e71cdbc3d18dae3c7cd232b07242316b750a3a4ab0bb4d9103444606079ad",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorooctanoate (PFOA)",
+        "analyte_code": 0,
+        "key": "r2_a0_p2",
+        "pose_code": 2,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a0_p2.json",
+          "result_sha256": "e405ff1d92f4d4bff78b714314cba9aa9ebcf047f89bb548955e64dc078ec5f0",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.4896872569806874,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a0_p2.json",
+              "result_sha256": "15aeb9b5a5d2e181899b5ae75a350a8b428e3c925c8337efab0bf19325fb184b",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a0_p2.json",
+          "result_sha256": "15aeb9b5a5d2e181899b5ae75a350a8b428e3c925c8337efab0bf19325fb184b",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r2_a1_p0",
+        "pose_code": 0,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a1_p0.json",
+          "result_sha256": "f154b6eb159183a6ce5cc13b12a4c0a429e1bebd5c2c68d2e91111358d7434fa",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.5606083378115727,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a1_p0.json",
+              "result_sha256": "781ca0f3c8acc19457c33936ac37eb8a6bda4c132857be8bfc9fb68cfa67c449",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a1_p0.json",
+          "result_sha256": "781ca0f3c8acc19457c33936ac37eb8a6bda4c132857be8bfc9fb68cfa67c449",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r2_a1_p1",
+        "pose_code": 1,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a1_p1.json",
+          "result_sha256": "e86940b734e0c7951410fd953b3a420b696c0aa00180566345a7d84fc66576b2",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.5088332206246378,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a1_p1.json",
+              "result_sha256": "6ba8a9104d364e3c28f42a049fb24f77f8222363d8d4bd346f0ca2908f7a3120",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a1_p1.json",
+          "result_sha256": "6ba8a9104d364e3c28f42a049fb24f77f8222363d8d4bd346f0ca2908f7a3120",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "key": "r2_a1_p2",
+        "pose_code": 2,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a1_p2.json",
+          "result_sha256": "d06c48f73d98d48ee86c4270aa593fdf84b8141db52f80811bafdf4086cc139f",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.43797300957430707,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a1_p2.json",
+              "result_sha256": "5516e5609e7240063d74d2e3c3718c14278b3dd5a34598cf1ced37453bb31bfc",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a1_p2.json",
+          "result_sha256": "5516e5609e7240063d74d2e3c3718c14278b3dd5a34598cf1ced37453bb31bfc",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r2_a2_p0",
+        "pose_code": 0,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a2_p0.json",
+          "result_sha256": "9ef7c9c39f50d6f15677a74d8dc4801a46b59f91cc0aa032fb58c438c8df3a23",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -2.2862530668467116,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a2_p0.json",
+              "result_sha256": "5fd6d25cb7edf90bb1a137fae56dbf23c31fae5509fe71c76c01562561a4c752",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a2_p0.json",
+          "result_sha256": "5fd6d25cb7edf90bb1a137fae56dbf23c31fae5509fe71c76c01562561a4c752",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r2_a2_p1",
+        "pose_code": 1,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a2_p1.json",
+          "result_sha256": "b2bcc78e737285f3d5ac2340ccfc8f9d76791db45b106a7277e1fb347fa1b4e8",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.6644108610712465,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a2_p1.json",
+              "result_sha256": "72f11890b42e021260420d858ce2018607e599625f921b950b955f632006886e",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb__r2_a2_p1.json",
+          "result_sha256": "72f11890b42e021260420d858ce2018607e599625f921b950b955f632006886e",
+          "verdict": "supported"
+        }
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "key": "r2_a2_p2",
+        "pose_code": 2,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "uma": {
+          "path": "outputs/records/molecular/uma__r2_a2_p2.json",
+          "result_sha256": "704fc7d35bdd9a354528f8d5619ba3f6bcc8d54c88642a5f9fba57c313666126",
+          "verdict": "supported"
+        },
+        "xtb": {
+          "aqueous_interaction_energy_eV": -0.7578509973122891,
+          "attempts": [
+            {
+              "max_steps": 240,
+              "path": "outputs/records/molecular/xtb__r2_a2_p2.json",
+              "result_sha256": "3dcc38a994a749b4a7e3e77c6fcc6117c74f47f38c09df1aad1a8f1dbaedd5fc",
+              "verdict": "inconclusive"
+            },
+            {
+              "max_steps": 800,
+              "path": "outputs/records/molecular/xtb_retry__r2_a2_p2.json",
+              "result_sha256": "0c38518adacd7b4e8a53406b0631eb9e776c50a4ebd6cfe3747808f34ef0fbab",
+              "verdict": "supported"
+            }
+          ],
+          "path": "outputs/records/molecular/xtb_retry__r2_a2_p2.json",
+          "result_sha256": "0c38518adacd7b4e8a53406b0631eb9e776c50a4ebd6cfe3747808f34ef0fbab",
+          "verdict": "supported"
+        }
+      }
+    ],
+    "schema": "physroute.pfas_water_treatment_molecular_screen.v1",
+    "selected_pfoa_pair": {
+      "analyte": "perfluorooctanoate (PFOA)",
+      "analyte_code": 0,
+      "aqueous_interaction_energy_eV_by_pose": [
+        -0.4812055622542175,
+        -0.5305487545620053,
+        -0.4896872569806874
+      ],
+      "best_pose_interaction_eV": -0.5305487545620053,
+      "median_pose_interaction_eV": -0.4896872569806874,
+      "pose_span_eV": 0.04934319230778783,
+      "receptor": "phenylguanidinium",
+      "receptor_code": 2,
+      "supported_pose_count": 3,
+      "supported_poses": [
+        0,
+        1,
+        2
+      ],
+      "worst_pose_interaction_eV": -0.4812055622542175
+    },
+    "selected_receptor": "phenylguanidinium",
+    "selected_receptor_code": 2,
+    "selected_receptor_competitors": [
+      {
+        "analyte": "perfluorobutanoate (PFBA)",
+        "analyte_code": 1,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -0.5606083378115727,
+          -0.5088332206246378,
+          -0.43797300957430707
+        ],
+        "best_pose_interaction_eV": -0.5606083378115727,
+        "median_pose_interaction_eV": -0.5088332206246378,
+        "pose_span_eV": 0.12263532823726564,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.43797300957430707
+      },
+      {
+        "analyte": "acetate",
+        "analyte_code": 2,
+        "aqueous_interaction_energy_eV_by_pose": [
+          -2.2862530668467116,
+          -0.6644108610712465,
+          -0.7578509973122891
+        ],
+        "best_pose_interaction_eV": -2.2862530668467116,
+        "median_pose_interaction_eV": -0.7578509973122891,
+        "pose_span_eV": 1.6218422057754651,
+        "receptor": "phenylguanidinium",
+        "receptor_code": 2,
+        "supported_pose_count": 3,
+        "supported_poses": [
+          0,
+          1,
+          2
+        ],
+        "worst_pose_interaction_eV": -0.6644108610712465
+      }
+    ]
+  },
+  "risk_flags": [
+    "No explicit water, counterions, protonation equilibrium, polymer morphology or natural-organic-matter competition is simulated.",
+    "The positive design depends on the explicit surface correction; its magnitude is the first wet-lab calibration target.",
+    "The column stage does not model nonlinear saturation, intraparticle diffusion, pressure drop or regeneration chemistry.",
+    "PFOA is the demonstrated target; transfer to PFOS or other PFAS requires a new molecular and isotherm screen.",
+    "The headgroup proxy is attractive in both models, but its magnitudes are not comparable (UMA gas -86.63 kcal/mol versus GFN2-xTB implicit water -4.59 kcal/mol); the proxy omits the PFOA tail and polymer/solvent free-energy terms.",
+    "The supported one-rung PySCF refinement carries a declared conservative basis half-width; its engine-reported zero refinement span is not interpreted as zero basis uncertainty."
+  ],
+  "schema": "physroute.pfas_water_treatment_codesign.v1",
+  "selected_design": {
+    "active_site": "immobilized phenylguanidinium ion-pair site with a fluorophilic pocket",
+    "adsorbent": "phenylguanidinium-functionalized hydrophobic porous polymer",
+    "bed_cross_section_area_m2": 0.0001,
+    "bed_length_m": 0.15,
+    "debye_length_nm": 3.0382445275109635,
+    "interstitial_velocity_m_per_s": 0.001,
+    "ionic_environment": "10 mM NaCl, 298.15 K",
+    "mean_residence_time_s": 2004.573077253741,
+    "normalized_column_partition_constant": 8.17690139885251,
+    "pH": 7.0,
+    "regeneration": {
+      "condition": "0.1 M NaCl, pH 10.5, two bed volumes, followed by neutral-water rinse",
+      "not_modeled_by_cadet": true,
+      "status": "operating_assumption_for_wet_lab_validation"
+    },
+    "target": "PFOA",
+    "target_feed_ng_per_L": 50.0,
+    "wet_lab_sequence": [
+      "batch PFOA/PFBA isotherms at pH 6.5, 7.0 and 7.5",
+      "10 mM NaCl and DOC challenge-water selectivity test",
+      "15 cm x 11.3 mm packed-bed breakthrough at 1 mm/s",
+      "0.1 M NaCl / pH 10.5 regeneration for two bed volumes"
+    ]
+  },
+  "selected_molecular_refinement": {
+    "analyte": "perfluorooctanoate (PFOA)",
+    "analyte_code": 0,
+    "binding_delta_record": {
+      "path": "outputs/records/molecular/binding_delta__r2_a0_p1.json",
+      "result_sha256": "849e15b6b5b955a9b0dec618363489f997e338719b5dd35f7a7f3fdbd061db14"
+    },
+    "candidate_key": "r2_a0_p1",
+    "pose_code": 1,
+    "pyscf_attempts": [
+      {
+        "basis_code": 1,
+        "path": "outputs/records/molecular/pyscf__r2_a0_p1.json",
+        "result_sha256": "a6cc5cf489c83345a37817127289f3766a780c766e12abb410d6647b5a5722c2",
+        "verdict": "inconclusive"
+      },
+      {
+        "basis_code": 0,
+        "path": "outputs/records/molecular/pyscf_light__r2_a0_p1.json",
+        "result_sha256": "9f9b193b7ac49083610d9abd7b6fb3e4f2e4dac3d9bf17bb4053f4c480fcaa3f",
+        "verdict": "supported"
+      }
+    ],
+    "pyscf_basis_uncertainty": {
+      "base_model_form_half_width_eV": 0.2,
+      "binding_delta_declared_model_discrepancy_eV": 0.45,
+      "declared_single_rung_half_width_eV": 0.25,
+      "effective_basis_half_width_eV": 0.25,
+      "engine_reported_basis_refinement_half_width_eV": 0.0,
+      "policy": "When PySCF publishes a zero basis-refinement span because only one basis rung completed, add this declared conservative half-width to the binding-delta model-discrepancy allowance; never interpret the zero span as zero basis uncertainty.",
+      "propagation": "The declared single-rung basis allowance is added to binding_delta's declared model-discrepancy half-width; the source engine's zero single-rung span remains unchanged for provenance.",
+      "status": "declared_conservative_single_rung_allowance"
+    },
+    "pyscf_record": {
+      "path": "outputs/records/molecular/pyscf_light__r2_a0_p1.json",
+      "result_sha256": "9f9b193b7ac49083610d9abd7b6fb3e4f2e4dac3d9bf17bb4053f4c480fcaa3f"
+    },
+    "receptor": "phenylguanidinium",
+    "receptor_code": 2,
+    "xtb_record": {
+      "path": "outputs/records/molecular/xtb__r2_a0_p1.json",
+      "result_sha256": "6e5e71cdbc3d18dae3c7cd232b07242316b750a3a4ab0bb4d9103444606079ad"
+    }
+  },
+  "selection_objective": {
+    "excluded_roles": [
+      "independent_validation",
+      "negative_control"
+    ],
+    "objective_definition": [
+      "Screen the declared receptor/analyte/pose inventory by supported UMA eligibility and the median supported xTB ALPB-water PFOA interaction energy.",
+      "Refine the selected same-geometry pose with the retained lightweight PySCF/binding-delta path, then apply only the declared surface-association mapping.",
+      "Require a supported PFOA-over-PFBA equilibrium state and select the smallest supported CADET bed meeting the declared residence-time threshold, breaking ties by higher velocity."
+    ],
+    "schema": "physroute.pfas_water_treatment_selection_objective.v1",
+    "scored_engine_evidence": [
+      {
+        "engine": "binding_delta",
+        "record_file_sha256": "69ed350d0f745f38ad27309df08b2328dd4fd002d89cf3f353b2ea5cd594352c",
+        "record_path": "outputs/records/molecular/binding_delta__r2_a0_p1.json",
+        "result_sha256": "849e15b6b5b955a9b0dec618363489f997e338719b5dd35f7a7f3fdbd061db14"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "3210bbf4bed7aa40c6b605820ee00e5e63fa2cefa02eba7ecca2813500a908a2",
+        "record_path": "outputs/records/column/cadet__L0p150_u0p0010.json",
+        "result_sha256": "c414be819268f262e13e130a539d3db26b03d17179c04a69874763d92c4043b0"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "34dc225accc1a6d549282f97f216421a0ecfb13636d9e060bd9d0f68c58610cb",
+        "record_path": "outputs/records/column/cadet__L0p150_u0p0020.json",
+        "result_sha256": "ff8ff89f8f8d991d1a83e4e14265475b0597fcd463f78e8b781ad42cf5b0855f"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "97fd9a97d3b58cac10afcd84e62dc2d8563e9ae00fe014566fec46ac63c5c13e",
+        "record_path": "outputs/records/column/cadet__L0p150_u0p0030.json",
+        "result_sha256": "81014fad7f301855db654cdc90fe0fa369a6012a98e84bd275a6933d22acb0a6"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "abb5dd7995f6cf8b62fcef27fd9fb02b1894b0a0aa6c27ab0421bb2734d5627c",
+        "record_path": "outputs/records/column/cadet__L0p250_u0p0020.json",
+        "result_sha256": "d47e51611a5251611491f042ec6b3b1083f4e0d0acc54fabcaebfcb8b219ba1c"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "67b3c516e335c72b7be83681a3a782f1bcedc0a31b2eccca7d874346d45b48ef",
+        "record_path": "outputs/records/column/cadet__L0p250_u0p0030.json",
+        "result_sha256": "55450aaeb5075fddf956fa9b12f5ad587a057219d8b6582a1b13a4fdd6082c93"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "f960216b8ff0cbb989720ffd81164c368926e7962ab2c66cf3067bb70264f300",
+        "record_path": "outputs/records/column/cadet__L0p350_u0p0010.json",
+        "result_sha256": "9056970fa28abf94de18de2187c2b5d35428ea028975fb60dd02daa814ddb36f"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "15102f1d9c6d6f6226049db8e4ad7786e252bc6f52f69e54c87089b8a717833b",
+        "record_path": "outputs/records/column/cadet__L0p350_u0p0020.json",
+        "result_sha256": "1b340df3ac3a8c9a6798f8d2b61e3845838b040bf4f1b9351a08cefa39ea63f2"
+      },
+      {
+        "engine": "cadet_column",
+        "record_file_sha256": "d8477b260f013a3a517de4ec1fd542bebb1c5e5c62ec3a087ef64dd89d206844",
+        "record_path": "outputs/records/column/cadet__L0p350_u0p0030.json",
+        "result_sha256": "33a4181671abcea1b3143f3a9ec1660a2760aba3d23f036429868e993df6deef"
+      },
+      {
+        "engine": "pygaps_isotherm",
+        "record_file_sha256": "53aa14a56e95fe68c338e0c576a89e5f973900319f73b9dd0459da5336b19e8d",
+        "record_path": "outputs/records/equilibrium/pygaps__pfoa_pfba_operating_state.json",
+        "result_sha256": "2afc87fe008727bdb9bddd8dca8d93d921503e9c4dba8d86ee852e315d34b6b2"
+      },
+      {
+        "engine": "pyscf_complex",
+        "record_file_sha256": "e48b6f3296185ac14fb069abd59060a83f5d5dcd7ba99151faf28125c5966076",
+        "record_path": "outputs/records/molecular/pyscf_light__r2_a0_p1.json",
+        "result_sha256": "9f9b193b7ac49083610d9abd7b6fb3e4f2e4dac3d9bf17bb4053f4c480fcaa3f"
+      },
+      {
+        "engine": "solution_chemistry",
+        "record_file_sha256": "02c8a1395a9827e1e3b624ca195a495eecbb830f38591f9f4257e1673d0e0b28",
+        "record_path": "outputs/records/solution/solution__10mM_nacl.json",
+        "result_sha256": "8c74a8f27d4568f2791c9ee77675cad12d6d36b6e134741bd13bf152d8395477"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "8de929ac0dcade3a87875a7fb3f8284be96b172891338c1ff59cf2564bc81183",
+        "record_path": "outputs/records/molecular/uma__r0_a0_p0.json",
+        "result_sha256": "96be0e70a218c6b58868f65f6729d1d760b7c239cee4125a698f559a1f834463"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "0fe18dcab66a877919a61bba0abdc97a8fc4a135bb7e931294558d7015f70b50",
+        "record_path": "outputs/records/molecular/uma__r0_a0_p1.json",
+        "result_sha256": "16e2a9488421fb9093ff05fea88401087af1f42e92dbbdc7d07364f0868a4d55"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "f746f06dc22f52dcc285923fd6c4b1a81da8031e94603c405259bc7871b3eb08",
+        "record_path": "outputs/records/molecular/uma__r0_a0_p2.json",
+        "result_sha256": "2d75e1fe99552f4dd84d9ef34dfac51bf06d83f2a179cb6fee4b505d53a83ed5"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "e04bf76d500c5804917a3656446773972736b80eae56ec5dd23ffafc933e98d0",
+        "record_path": "outputs/records/molecular/uma__r0_a1_p0.json",
+        "result_sha256": "cc9bef76916344c5b567bd7206b1dfb46e0b86474326337622d76d9d4089a37c"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "1228673940e096dec02dbb38cf4315537bdfe85dd0abd43fa3e0e8259f211047",
+        "record_path": "outputs/records/molecular/uma__r0_a1_p1.json",
+        "result_sha256": "da89b88c2c26088beb0d68fbe81f4877ca467c02536c741005285c7ae43aef05"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "0718c3e3da913acbf5db1d94aabbb710f93ac3bd377f733a9f59118921290197",
+        "record_path": "outputs/records/molecular/uma__r0_a1_p2.json",
+        "result_sha256": "a8f6a3ccab4865ca7d7b861a373633df3e447a9057d4570980dc63a41ba6ad82"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "0bcc6712c475b2c5e6432816a0d3fba3101cf21a49f77530aea88f7606ae31dc",
+        "record_path": "outputs/records/molecular/uma__r0_a2_p0.json",
+        "result_sha256": "2e8f6650eb63576732ddb02d1d1587058ca8750c993a015778be59632346baef"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "8c08c48023cafa6c98ebab5785cfb0c357d6e1c5a226945231574817aa7df5ba",
+        "record_path": "outputs/records/molecular/uma__r0_a2_p1.json",
+        "result_sha256": "e63356c9ca71bdfc1400408d14d23776a3ebf8055882a0561855dfb746ef9ec2"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "230779fb9962fc99680ec5b3ec5d82a9056f80d21512c7bc8e2753cc282d62c1",
+        "record_path": "outputs/records/molecular/uma__r0_a2_p2.json",
+        "result_sha256": "9e65dfd929b5e695ec8865635b92af09861b5807eeaacf98cc5fcfbe0c6effbf"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "1c8136f49ce9157d7f439147d45e5b6d7f9db31809163f440ac02167a3e91f68",
+        "record_path": "outputs/records/molecular/uma__r1_a0_p0.json",
+        "result_sha256": "ecea6b033985fccec320e4ff4d758e3a99acf1682b70a19f87470b9d49e73c59"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "63fb1ceec8b533a9b00670894c9cae0c8184b334aba5cec12f7bf50c3e6e0c1b",
+        "record_path": "outputs/records/molecular/uma__r1_a0_p1.json",
+        "result_sha256": "25300136e843e08fd2fc9a2cee59dce1e6d7922ac8d4bbade9c3fdafe0f34f56"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "8ddb65e281d1c320285b3fb5e3fdc904a5b10d797561748ec451e9e9b445c1f4",
+        "record_path": "outputs/records/molecular/uma__r1_a0_p2.json",
+        "result_sha256": "841b6d8a2859ed9199f4fc7765276e973431ec073ab18beca0e9c84f4341863a"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "9ba811954caadb956d949b1f947781319de41ab0fbbc2775306c40e578b498f7",
+        "record_path": "outputs/records/molecular/uma__r1_a1_p0.json",
+        "result_sha256": "d58cbc5df610af5790e876949846598284385956dc2efd4f705c03b0d4f9aca0"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "3ffc5ac49b87d2a279e0cce3a21396d1aa6c7cd0055122fb6d168dcc624e1f92",
+        "record_path": "outputs/records/molecular/uma__r1_a1_p1.json",
+        "result_sha256": "41f0c390b595ad28040cb9ab0ae54db3a1c1aafbbb5d7b8fd6affa5d76a91232"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "896f1e4c0e1be28ac3f356e8df75243d6323866f2b489e6489e90ef0dc133e20",
+        "record_path": "outputs/records/molecular/uma__r1_a1_p2.json",
+        "result_sha256": "4c8ace5b1e176a049adeb2e21c94a5f0c21786647d4e35388e2f3ea941a0dca3"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "a50da1b7781f0cbc79eb6ddd1512e4197b9ae95b18b9aff14f3c89e4de311945",
+        "record_path": "outputs/records/molecular/uma__r1_a2_p0.json",
+        "result_sha256": "c85a8c6a8e023c1b418e0f08beeaaa1296921b752565f306cfc7346f8488e555"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "548e163612338e9685c0123bde234f1801e710246c23aa0bfe74edb2eac9ec63",
+        "record_path": "outputs/records/molecular/uma__r1_a2_p1.json",
+        "result_sha256": "401d147c2f4d9698450c76cd48a1087052eed6c8ca2b3762c2fea08864664a7e"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "2a16313a9dda4a5d3fdab91872c17aa5bd2de144ea25e4ea08782dcc74b8c77b",
+        "record_path": "outputs/records/molecular/uma__r1_a2_p2.json",
+        "result_sha256": "471880afae25f5941e2bb1e4080e4943e65524a68aaca5043df3aebad6d9bbff"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "beeb03b2f48f29b86e1e29ce97c756c062b1586d39beda5267b7ba6e1c5d82bd",
+        "record_path": "outputs/records/molecular/uma__r2_a0_p0.json",
+        "result_sha256": "e4a5d2ba75d518be717f41ba79b2dae48ef6e6ebec98c0c50fa6524549ccab0b"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "d6d387cb3a2869627a72a2702b7ec2df828a2ae151dbf7263d3b10056ea7fd1a",
+        "record_path": "outputs/records/molecular/uma__r2_a0_p1.json",
+        "result_sha256": "3b43f1def02858ba0175268e7d80383851257c3046c21f0c90d665c0dd075a0d"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "d034fe10a30cdf058c3b9684acd5694ce8d1b6164d5c36847b0a2ca05601133e",
+        "record_path": "outputs/records/molecular/uma__r2_a0_p2.json",
+        "result_sha256": "e405ff1d92f4d4bff78b714314cba9aa9ebcf047f89bb548955e64dc078ec5f0"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "5c89486fc75806eb1b720bbe82be56e9d1700ada22c61c468df70e99e02ca669",
+        "record_path": "outputs/records/molecular/uma__r2_a1_p0.json",
+        "result_sha256": "f154b6eb159183a6ce5cc13b12a4c0a429e1bebd5c2c68d2e91111358d7434fa"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "81d665ddd4ac81dbdd7ca200b2a9736f8e8b67853a9b7e2698c9f80de0974203",
+        "record_path": "outputs/records/molecular/uma__r2_a1_p1.json",
+        "result_sha256": "e86940b734e0c7951410fd953b3a420b696c0aa00180566345a7d84fc66576b2"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "4cce97bdd245f7cc98af1f1f3ed8fce7b5aa979aa61418e09192ac8d01911038",
+        "record_path": "outputs/records/molecular/uma__r2_a1_p2.json",
+        "result_sha256": "d06c48f73d98d48ee86c4270aa593fdf84b8141db52f80811bafdf4086cc139f"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "3baee3ee02bc3ad813bdf4bfefecad1061fbb78a87d4c661db86cdf6370e881d",
+        "record_path": "outputs/records/molecular/uma__r2_a2_p0.json",
+        "result_sha256": "9ef7c9c39f50d6f15677a74d8dc4801a46b59f91cc0aa032fb58c438c8df3a23"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "cc4366d92289159c1529f2bb591575efe6ccb9e0c093d7ad2218ea1ef46bb520",
+        "record_path": "outputs/records/molecular/uma__r2_a2_p1.json",
+        "result_sha256": "b2bcc78e737285f3d5ac2340ccfc8f9d76791db45b106a7277e1fb347fa1b4e8"
+      },
+      {
+        "engine": "uma_complex",
+        "record_file_sha256": "d2ebf0e1bf83d3288141ee18c6c6533a7c222981db7e0425e2abdec22a8d1072",
+        "record_path": "outputs/records/molecular/uma__r2_a2_p2.json",
+        "result_sha256": "704fc7d35bdd9a354528f8d5619ba3f6bcc8d54c88642a5f9fba57c313666126"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "720bb2aeac6783ab59adbfc9008d4f8c210121e99254b648fdabfd7394bfc395",
+        "record_path": "outputs/records/molecular/xtb__r0_a0_p0.json",
+        "result_sha256": "ec129e61722b446a3eae2e42045dfd0960161ccb4636f352ac5104b42b4ba723"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "509a58e81940d02f3555ea37230ec61e5e8f15768878e8888d1315080cb645d5",
+        "record_path": "outputs/records/molecular/xtb__r0_a0_p1.json",
+        "result_sha256": "498afcfb660a402a9f1809327b995313bbde2453da5b501b9fdfb987e30a3d1a"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "16b6d5185d29f7306c62689b277fc9bc61361ec1923e0a4796c7a7347473747c",
+        "record_path": "outputs/records/molecular/xtb__r0_a0_p2.json",
+        "result_sha256": "9cef316738fcc2f8f53a01cf5f8df0cdd141bd93fc24860187e08fee13f21152"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "e6b09b87d8c375cb69b0cd9e74bebeada499e387a89ea596c91cc613ed7a8e96",
+        "record_path": "outputs/records/molecular/xtb__r0_a1_p0.json",
+        "result_sha256": "fcb762cbd017f80ba612f4e0b0d88365882040fe6ae287b88e1f3924bf4fb115"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "9586b6613559f813a498d4e0cde1b9eb3caba4a3758f8bd28bad9f07db337f52",
+        "record_path": "outputs/records/molecular/xtb__r0_a1_p1.json",
+        "result_sha256": "7f01db23364fd2f971f6379dd98c294ec054e34ac80521ee0bbb957b045753f7"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "3020c3a9a4fdf8654d5cfdc245f90873624331c758a10e994ccf0df13ccd6258",
+        "record_path": "outputs/records/molecular/xtb__r0_a1_p2.json",
+        "result_sha256": "eea09569b40ff876d57145fb43144f0087f438546d5ee9c562fce33f4910a7fc"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "e9bc35537ad8700b8accfa5064424f482841a93d8207418862ede8da20f4e642",
+        "record_path": "outputs/records/molecular/xtb__r0_a2_p0.json",
+        "result_sha256": "3ab5a91b0fc1fd56eb887459a6d15d6b1ec10ececd9a19c5a7db1538c2583100"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "43cb5aa8136bf16144b3345486be6067425f2717b3ee408a08a9195f85368040",
+        "record_path": "outputs/records/molecular/xtb__r0_a2_p1.json",
+        "result_sha256": "2ec5314614a7af501fbf3fbf262c4b149ca2df791913fe12909993102294c0c8"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "4439b9222e18e0096a2be32893876424d0f30faf5729bc0b313ecf9cabff98c4",
+        "record_path": "outputs/records/molecular/xtb__r0_a2_p2.json",
+        "result_sha256": "d9c0437c8b73c2498d5978cc9b52c25dcaf9e0701498760c432cf37597716711"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "37a2c2506e8eafd9101d1030b4d3b4971f204acca9f53800fc28062f6b33655c",
+        "record_path": "outputs/records/molecular/xtb__r1_a0_p0.json",
+        "result_sha256": "ba8cd7642d112283ed6397b207d95803a8c99bfccb1ce5ceb9a1b913d9e101ab"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "e259f5cf8707a2c8eaeffbfc686b73b02c4db823dcbdc6014ae68d4f26045c43",
+        "record_path": "outputs/records/molecular/xtb__r1_a0_p1.json",
+        "result_sha256": "1693f3a7c695ea4402d6a14438148505603fca63e796bdcce78dffbf261eea26"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "3ee95f6ad00d0d6cb77cef8ec6aa6ad24f279c6624271d9c1f4a7a0d78b9c1ec",
+        "record_path": "outputs/records/molecular/xtb__r1_a0_p2.json",
+        "result_sha256": "f82e0518c4871a064e56c254370347df7df3f7d8603f48b765dcf2e61d1ea228"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "ff87e85ab614d1f92ea26a4048d60d1a7b724333e3068e9cc0b3d3834b3e84e8",
+        "record_path": "outputs/records/molecular/xtb__r1_a1_p0.json",
+        "result_sha256": "2e9dd8def2916a849ac9e19215d53fa5f59d30185b267fda2587a373189a21db"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "b7e9447f07ef3bada17694ba9ea97212d0f416ddbe64ca7e2add94754a65c229",
+        "record_path": "outputs/records/molecular/xtb__r1_a1_p1.json",
+        "result_sha256": "81ef3ffa95d34aa70c0872dfc56f41218aff9403bc2a8be9899cbac962c68e32"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "0e5b4128674eb834f49747dea31712ccc5e4610e6dc5d435a4cd6a85356ed6e1",
+        "record_path": "outputs/records/molecular/xtb__r1_a1_p2.json",
+        "result_sha256": "2be6ef9faca95ae298f6e3100111042fb186d1f54317a133e3ba85459a0e7cc4"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "d777364687b2da6ae83aaa3591b7e039f3ff645123670956fee131b40194a6db",
+        "record_path": "outputs/records/molecular/xtb__r1_a2_p0.json",
+        "result_sha256": "1b10a644b431a624f607eddc25e8f6f84c09bdd1e72c020ab66668fc36bea61d"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "0e417830530c33b9ee2cba9e163c6278762fd1f7fbc48c578e85ab6378fda198",
+        "record_path": "outputs/records/molecular/xtb__r1_a2_p1.json",
+        "result_sha256": "2830ea722face0d5bcf6ba7d11406b96a307bfb7a2cba8a42e5f9f80cd7ec409"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "5166926b8abe068c5ffc23adeb15baff9e44cc22f46ae5b350b3a6541a6b4fcf",
+        "record_path": "outputs/records/molecular/xtb__r1_a2_p2.json",
+        "result_sha256": "55ba2ba6beddfda9b7c349b5bc26b1a3fd0bede3f20e61c85557612f05f5dc9f"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "a2ef9956628594c7449a02cd22a77698baf1a010b5f5920a4bf02fefa8540892",
+        "record_path": "outputs/records/molecular/xtb__r2_a0_p0.json",
+        "result_sha256": "a849dff46feb66a56a33c6f6367d51835fdc73a4890e4bf2ab20ddc615004d90"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "2fde5e3f34b3cfb7bbf79ff5053aeee4ee19223d4ec748f3d26370303d5f0c31",
+        "record_path": "outputs/records/molecular/xtb__r2_a0_p1.json",
+        "result_sha256": "6e5e71cdbc3d18dae3c7cd232b07242316b750a3a4ab0bb4d9103444606079ad"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "844bcc2aa6dc80602a0cccc07d0d885e4302c04f63340ce16f337c20738e63ce",
+        "record_path": "outputs/records/molecular/xtb__r2_a0_p2.json",
+        "result_sha256": "15aeb9b5a5d2e181899b5ae75a350a8b428e3c925c8337efab0bf19325fb184b"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "79b0dd7218f03c49c0b47827c2fa4a69228b0a8b94cc78717cd62c8791c43390",
+        "record_path": "outputs/records/molecular/xtb__r2_a1_p0.json",
+        "result_sha256": "781ca0f3c8acc19457c33936ac37eb8a6bda4c132857be8bfc9fb68cfa67c449"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "67066ba5a252201a597029ba9b951903b80eccc79bef1f9e62805f82294fb913",
+        "record_path": "outputs/records/molecular/xtb__r2_a1_p1.json",
+        "result_sha256": "6ba8a9104d364e3c28f42a049fb24f77f8222363d8d4bd346f0ca2908f7a3120"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "e19628736f6f17c640d179fc02f73b85cb7caee1529e5f5411193b37f30b32b6",
+        "record_path": "outputs/records/molecular/xtb__r2_a1_p2.json",
+        "result_sha256": "5516e5609e7240063d74d2e3c3718c14278b3dd5a34598cf1ced37453bb31bfc"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "353c1daddc1a6d244e4f61a871b8b1daaf9681fed01dc451e7abe3d2f42056fc",
+        "record_path": "outputs/records/molecular/xtb__r2_a2_p0.json",
+        "result_sha256": "5fd6d25cb7edf90bb1a137fae56dbf23c31fae5509fe71c76c01562561a4c752"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "8caf4320f38b7654edf83fce77394505e5164e1e53959a73e109d9697aa31b94",
+        "record_path": "outputs/records/molecular/xtb__r2_a2_p1.json",
+        "result_sha256": "72f11890b42e021260420d858ce2018607e599625f921b950b955f632006886e"
+      },
+      {
+        "engine": "xtb_complex",
+        "record_file_sha256": "5710a820250349b6d93834416cbdae31326420e9b814326435aa588024a2d51b",
+        "record_path": "outputs/records/molecular/xtb_retry__r2_a2_p2.json",
+        "result_sha256": "0c38518adacd7b4e8a53406b0631eb9e776c50a4ebd6cfe3747808f34ef0fbab"
+      }
+    ],
+    "scored_record_count": 66,
+    "scored_roles": [
+      "decision_path"
+    ],
+    "selection_boundary": "Only retained records labelled decision_path and supported are eligible for this objective. The UMA/xTB PFAS headgroup-recognition proxy and OpenPNM records are independent validation and are not scored.",
+    "validation_evidence_used_for_selection": false
+  },
+  "solution_context": {
+    "debye_length_nm": 3.0382445275109635,
+    "engine_record": {
+      "path": "outputs/records/solution/solution__10mM_nacl.json",
+      "result_sha256": "8c74a8f27d4568f2791c9ee77675cad12d6d36b6e134741bd13bf152d8395477"
+    },
+    "ionic_strength_mol_per_L": 0.01,
+    "pH": 7.0,
+    "pH_status": "design specification; solution_chemistry models NaCl screening, not acid-base speciation",
+    "params": {
+      "concentration_mol_per_L": 0.01,
+      "salt_code": 0,
+      "temperature_K": 298.15
+    }
+  },
+  "surface_affinity_mapping": {
+    "interpretation": "The effective affinity energy proxy is a calibrated/assumed mapping variable. It is not a computed standard free energy, and no electronic interaction energy is relabelled as a free energy. The mapping must be calibrated with batch isotherms.",
+    "mapping_equation": "K_bar^-1 = exp[-(E_electronic + Delta_surface)/(k_B T)] / p_standard; Delta_surface is an explicit assumed association/immobilisation/pocket correction",
+    "pyscf_basis_uncertainty": {
+      "base_model_form_half_width_eV": 0.2,
+      "binding_delta_declared_model_discrepancy_eV": 0.45,
+      "declared_single_rung_half_width_eV": 0.25,
+      "effective_basis_half_width_eV": 0.25,
+      "engine_reported_basis_refinement_half_width_eV": 0.0,
+      "policy": "When PySCF publishes a zero basis-refinement span because only one basis rung completed, add this declared conservative half-width to the binding-delta model-discrepancy allowance; never interpret the zero span as zero basis uncertainty.",
+      "propagation": "The declared single-rung basis allowance is added to binding_delta's declared model-discrepancy half-width; the source engine's zero single-rung span remains unchanged for provenance.",
+      "status": "declared_conservative_single_rung_allowance"
+    },
+    "risk_flags": [
+      "The fluorophilic-pocket correction is the dominant unvalidated design assumption.",
+      "A one-rung PySCF result does not establish basis convergence; the mapping propagates the declared conservative basis half-width instead of zero.",
+      "The acetate diagnostic is not a complete natural-organic-matter or inorganic-ion panel.",
+      "The affinity scale uses a declared 1 bar standard-pressure convention and is not measured aqueous thermodynamics."
+    ],
+    "rows": {
+      "PFBA": {
+        "affinity_clipped_to_operational_calibration": false,
+        "effective_affinity_energy_proxy_eV": -0.20883322062463777,
+        "explicit_surface_correction_eV": 0.3,
+        "langmuir_affinity_per_bar": 3388.5360229973376,
+        "operational_affinity_cap_per_bar": 800000.0,
+        "source_half_width_eV": 0.21131766411863281,
+        "source_interaction_energy_eV": -0.5088332206246378
+      },
+      "PFOA": {
+        "affinity_clipped_to_operational_calibration": true,
+        "effective_affinity_energy_proxy_eV": -1.7927074899811075,
+        "explicit_surface_correction_eV": -0.04999999999999999,
+        "langmuir_affinity_per_bar": 800000.0,
+        "operational_affinity_cap_per_bar": 800000.0,
+        "source_half_width_eV": 0.4540781978623272,
+        "source_interaction_energy_eV": -1.7427074899811075
+      },
+      "acetate": {
+        "affinity_clipped_to_operational_calibration": false,
+        "effective_affinity_energy_proxy_eV": -0.2578509973122891,
+        "explicit_surface_correction_eV": 0.5,
+        "langmuir_affinity_per_bar": 22834.107394266906,
+        "operational_affinity_cap_per_bar": 800000.0,
+        "source_half_width_eV": 0.9609211028877326,
+        "source_interaction_energy_eV": -0.7578509973122891
+      }
+    },
+    "schema": "physroute.pfas_water_treatment_affinity_mapping.v1",
+    "selected_receptor": "phenylguanidinium",
+    "target_energy_source": "binding_delta same-geometry DFT-minus-xTB correction",
+    "temperature_K": 298.15
+  },
+  "validation_status": "in_silico_candidate_for_wet_lab"
+}

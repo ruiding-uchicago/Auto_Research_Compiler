@@ -1,0 +1,184 @@
+{
+  "problems": [
+    {
+      "id": "por_01_washcoat_diffusion_limited",
+      "title": "Automotive washcoat at light-off: is the layer diffusion-limited?",
+      "scenario": "A 50 um Pt/alumina washcoat has been shown in powder tests to be intrinsically very active, with a first-order oxidation rate constant near 1e5 1/s at light-off temperature. The question is whether that intrinsic activity survives once the catalyst is coated as a real layer, where the reactant (about 2 vol% CO in exhaust at 500 K, 0.5 mol/m^3) must diffuse in against an effective pore diffusivity of 1e-5 m^2/s that is already reduced from free-gas by porosity and tortuosity. These numbers give a Thiele modulus near 5, so the expectation is that only the outer fifth of the coating is doing work and the measured rate reflects transport, not chemistry. The mesh is deliberately fine because a reaction-diffusion boundary layer of L/5 must be resolved before the reported flux can be trusted.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 5e-5,
+        "area_m2": 1e-6,
+        "diffusivity_m2_per_s": 1e-5,
+        "inlet_concentration_mol_per_m3": 0.5,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 1e5,
+        "n_pores": 701
+      }
+    },
+    {
+      "id": "por_02_washcoat_thinned_10x",
+      "title": "The classic design fix: the same washcoat coated 10x thinner",
+      "scenario": "This is the identical catalyst chemistry and identical pore structure as por_01, with only the coating thickness changed from 50 um to 5 um, which is the standard remedy when a layer is found to be diffusion-limited. Because the Thiele modulus scales linearly with thickness, it should drop from about 5 to about 0.5 and the layer should return to reaction control, with the reactant reaching the far side largely unconsumed. The purpose is to confirm that the effective diffusivity reported by the engine collapses back toward the molecular value once the reaction can no longer outrun diffusion, and to quantify how much intrinsic activity per unit volume is recovered.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 5e-6,
+        "area_m2": 1e-6,
+        "diffusivity_m2_per_s": 1e-5,
+        "inlet_concentration_mol_per_m3": 0.5,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 1e5,
+        "n_pores": 101
+      }
+    },
+    {
+      "id": "por_03_gde_fast_gas_diffusion",
+      "title": "Gas-diffusion electrode: does a 200 um GDL starve the catalyst layer?",
+      "scenario": "A fuel-cell gas-diffusion electrode presents 1 cm^2 of active area behind a 200 um porous carbon backing, and the reactant is oxygen from humidified air at 353 K, roughly 7.2 mol/m^3, moving in the gas phase at close to the free-gas diffusivity of 2e-5 m^2/s. The catalyst layer draws oxygen at a rate equivalent to a first-order volumetric sink of 500 1/s, so the Thiele modulus is about 1 and the layer sits right at the boundary between kinetic and transport control. The engineering question is whether gas-phase transport through the backing is fast enough that current density is set by the catalyst rather than by the diffusion medium.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 2e-4,
+        "area_m2": 1e-4,
+        "diffusivity_m2_per_s": 2e-5,
+        "inlet_concentration_mol_per_m3": 7.2,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 500.0,
+        "n_pores": 161
+      }
+    },
+    {
+      "id": "por_04_liquid_membrane_low_diffusivity",
+      "title": "Liquid-filled separation membrane five orders below gas diffusion",
+      "scenario": "A 100 um hydrated polymer membrane coupon of 1 cm^2 separates a 0.1 M feed from a swept permeate held at 5 mol/m^3, and the solute moves through liquid-filled pores at 1e-10 m^2/s, about five orders of magnitude slower than the gas-phase cases. A slow hydrolysis of the permeant inside the membrane is represented as a first-order sink of 0.02 1/s, which sounds negligible until it is compared with the very long diffusion residence time in such a slow medium. The question is whether that seemingly harmless degradation rate is enough to consume a significant fraction of the permeating flux before it reaches the downstream face, and the non-zero outlet concentration is retained because a real sweep stream is never at zero.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-4,
+        "area_m2": 1e-4,
+        "diffusivity_m2_per_s": 1e-10,
+        "inlet_concentration_mol_per_m3": 100.0,
+        "outlet_concentration_mol_per_m3": 5.0,
+        "rate_constant_per_s": 0.02,
+        "n_pores": 201
+      }
+    },
+    {
+      "id": "por_05_pure_diffusion_baseline",
+      "title": "Transport-only baseline: inert tracer through a 1 mm packed layer",
+      "scenario": "Before any reactive case can be interpreted, the network has to reproduce plain Fickian transport, so this case runs an inert tracer at 40 mol/m^3 through a 1 mm packed catalyst-support layer of 1 cm^2 face area with the rate constant set exactly to zero. With no sink the steady profile must be linear and the reported effective diffusivity must come back equal to the supplied 1.2e-5 m^2/s, not above it. This is the reference point every other case in the set is measured against, and it is also the only configuration in which the effective-diffusivity-not-above-molecular check is meaningful.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-3,
+        "area_m2": 1e-4,
+        "diffusivity_m2_per_s": 1.2e-5,
+        "inlet_concentration_mol_per_m3": 40.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 0.0,
+        "n_pores": 41
+      }
+    },
+    {
+      "id": "por_06_slow_reaction_eta_near_one",
+      "title": "Low-temperature pellet: a reaction slow enough that the whole layer is used",
+      "scenario": "The same support is tested well below light-off, where the first-order rate constant has fallen to 2 1/s while the effective gas diffusivity in the 200 um layer is still 8e-6 m^2/s. The Thiele modulus is then about 0.1, so the reactant profile should be almost flat and the effectiveness factor should sit within a percent of unity, meaning every catalyst site in the layer sees essentially the bulk concentration. This is the sanity case for the reactive branch of the engine: if it cannot return an effectiveness factor near 1 in the kinetic limit, none of the diffusion-limited answers are believable.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 2e-4,
+        "area_m2": 1e-6,
+        "diffusivity_m2_per_s": 8e-6,
+        "inlet_concentration_mol_per_m3": 20.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 2.0,
+        "n_pores": 41
+      }
+    },
+    {
+      "id": "por_07_thick_electrode_partial_utilisation",
+      "title": "Thick 500 um flow-battery electrode: how much of it is actually working?",
+      "scenario": "A redox-flow electrode is built 500 um thick to maximise the amount of active surface per unit of footprint area, but the 1 M active species has to reach that surface through electrolyte in a carbon felt at only 5e-10 m^2/s. With a first-order consumption of 0.06 1/s the Thiele modulus is about 5.5, so the reaction-diffusion penetration depth is near 90 um and roughly the first fifth of the electrode carries almost all the current while the rest is dead weight and dead pressure drop. This case is run at the top of the recommended pore count because a 90 um boundary layer inside a 500 um domain is exactly the situation in which a coarse network quietly reports the wrong flux.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 5e-4,
+        "area_m2": 1e-4,
+        "diffusivity_m2_per_s": 5e-10,
+        "inlet_concentration_mol_per_m3": 1000.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 0.06,
+        "n_pores": 801
+      }
+    },
+    {
+      "id": "por_08_sensor_membrane_dilute_analyte",
+      "title": "Amperometric sensor overlayer with a 1 micromolar analyte",
+      "scenario": "A 20 um crosslinked hydrogel overlayer protects a 2 mm diameter microelectrode, and the analyte is present at only 1e-3 mol/m^3, roughly 1 micromolar, diffusing at 1e-11 m^2/s in the dense gel. Interfering species scavenge the analyte inside the membrane at an effective 0.025 1/s, which is a Thiele modulus near 1, so a meaningful part of the analyte may never reach the electrode. The question is what fraction of the true sample concentration the sensor actually reads, and whether the resulting current, of order a fraction of a nanoampere, is set by the membrane rather than by the analyte; the very small absolute concentration also tests that the solver does not lose the signal in round-off.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 2e-5,
+        "area_m2": 3e-6,
+        "diffusivity_m2_per_s": 1e-11,
+        "inlet_concentration_mol_per_m3": 1e-3,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 0.025,
+        "n_pores": 161
+      }
+    },
+    {
+      "id": "por_09_large_area_reactor_panel",
+      "title": "Scale-up: a 100 cm2 coated reactor panel",
+      "scenario": "The same 100 um reactive coating is applied over a full 100 cm^2 reactor panel, with a gas-phase reactant at 30 mol/m^3, an effective diffusivity of 6e-6 m^2/s and a first-order sink of 1000 1/s, giving a Thiele modulus near 1.3. The total throughput of order tens of millimoles per second is what a process engineer cares about, but the paired question is whether the intensive answer, the effective diffusivity, is genuinely independent of how much face area is presented. This case is the large-area half of a pair with por_10, which uses identical transport physics across ten orders of magnitude of cross-section.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-4,
+        "area_m2": 1e-2,
+        "diffusivity_m2_per_s": 6e-6,
+        "inlet_concentration_mol_per_m3": 30.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 1000.0,
+        "n_pores": 201
+      }
+    },
+    {
+      "id": "por_10_microchannel_single_pore",
+      "title": "The same physics inside one 1 micron channel of a track-etched membrane",
+      "scenario": "This repeats por_09 exactly, same 100 um length, same 6e-6 m^2/s diffusivity, same 1000 1/s sink and same 30 mol/m^3 feed, but the cross-section is a single 1 um by 1 um channel of 1e-12 m^2 at the lower edge of the recommended area range, as in one pore of a track-etched or anodic-alumina membrane. The absolute flux should fall by ten orders of magnitude to the picomole-per-second scale while the effective diffusivity, being intensive, should be numerically identical to the panel case. Any disagreement between this pair would mean the engine is leaking an area dependence into a quantity that must not have one, and it also probes whether the solver stays well conditioned at picomole-scale fluxes.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-4,
+        "area_m2": 1e-12,
+        "diffusivity_m2_per_s": 6e-6,
+        "inlet_concentration_mol_per_m3": 30.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 1000.0,
+        "n_pores": 201
+      }
+    },
+    {
+      "id": "por_11_mesh_sensitivity_coarse_network",
+      "title": "Mesh sensitivity, coarse: 11 pores across a reactive 100 um membrane",
+      "scenario": "A catalytic membrane 100 um thick and 0.1 cm^2 in area carries a reactant at 15 mol/m^3 with an effective diffusivity of 2e-6 m^2/s and a first-order sink of 450 1/s, a Thiele modulus of 1.5, and it is discretised with only 11 pores at the lower edge of the recommended pore count. Eleven pores is what a modeller reaches for when they want a fast screening sweep, so the practical question is whether such a network can be trusted for a reacting layer at all, given that it must represent a 67 um reaction-diffusion length with roughly 10 um spacing. This is the coarse half of a pair with por_12, which is the identical physical problem at 201 pores.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-4,
+        "area_m2": 1e-5,
+        "diffusivity_m2_per_s": 2e-6,
+        "inlet_concentration_mol_per_m3": 15.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 450.0,
+        "n_pores": 11
+      }
+    },
+    {
+      "id": "por_12_mesh_sensitivity_fine_network",
+      "title": "Mesh sensitivity, fine: the identical membrane resolved with 201 pores",
+      "scenario": "Every physical parameter is identical to por_11, the same 100 um membrane, the same 2e-6 m^2/s, the same 450 1/s sink and the same 15 mol/m^3 feed, with only the network refined from 11 to 201 pores. The comparison isolates pure discretisation error from physics, so the difference between the two reported effective diffusivities is the numerical error a coarse screening network would have introduced into the design decision. It also establishes the converged reference value for this geometry, against which the coarse answer can be scored.",
+      "engine": "openpnm_transport",
+      "params": {
+        "length_m": 1e-4,
+        "area_m2": 1e-5,
+        "diffusivity_m2_per_s": 2e-6,
+        "inlet_concentration_mol_per_m3": 15.0,
+        "outlet_concentration_mol_per_m3": 0.0,
+        "rate_constant_per_s": 450.0,
+        "n_pores": 201
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "voltammetric_readout_protocol",
+  "source": "studies/voltammetric_readout_protocol/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "voltammetric_readout_protocol",
+    "ENGINE": "voltammetry_diffusion",
+    "CAPACITANCE_ENGINE": "sheet_gate_capacitance",
+    "WORKER_TIMEOUT_S": 600.0,
+    "FARADAY": 96485.33212,
+    "GAS_CONSTANT": 8.31446261815324,
+    "NOMINAL": {
+      "diffusion_coefficient_m2_per_s": 7e-10,
+      "bulk_concentration_mol_per_m3": 1.0,
+      "electrode_area_m2": 1e-05,
+      "electrons_transferred": 1,
+      "temperature_K": 298.15,
+      "initial_potential_V": 0.3,
+      "final_potential_V": -0.3,
+      "formal_potential_V": 0.0,
+      "step_potential_V": -0.3,
+      "transfer_coefficient": 0.5,
+      "domain_span_in_diffusion_lengths": 8.0,
+      "space_nodes": 600
+    },
+    "NOMINAL_K0_M_PER_S": 2e-05,
+    "SCAN_RATES_V_PER_S": [
+      0.005,
+      0.02,
+      0.05,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "SAMPLING_TIMES_S": [
+      0.001,
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1.0
+    ],
+    "CONSTANTS": {
+      "residual_charging_fraction": 0.05,
+      "uncompensated_resistance_ohm": 200.0,
+      "kinetic_drift_factor": 2.0,
+      "required_blocked_fraction_resolution": 0.01,
+      "duty_cycle_s": 10.0,
+      "recovery_multiple": 5.0,
+      "instrument_settling_time_s": 0.001,
+      "settling_guard_multiple": 10.0,
+      "domain_radius_multiple": 3.0,
+      "interfacial_capacitance_F_per_m2": null,
+      "saturating_blocked_fraction": 0.9,
+      "target_analyte_concentration_mol_per_m3": 8e-09
+    },
+    "CAPACITANCE_CASES": {
+      "graphene_10mM": {
+        "channel_code": 0,
+        "ionic_strength_mol_per_L": 0.01
+      },
+      "graphene_1mM": {
+        "channel_code": 0,
+        "ionic_strength_mol_per_L": 0.001
+      },
+      "graphene_100mM": {
+        "channel_code": 0,
+        "ionic_strength_mol_per_L": 0.1
+      },
+      "mos2_10mM": {
+        "channel_code": 2,
+        "ionic_strength_mol_per_L": 0.01
+      },
+      "metal_10mM": {
+        "channel_code": 4,
+        "ionic_strength_mol_per_L": 0.01
+      }
+    },
+    "NOMINAL_CAPACITANCE_CASE": "graphene_10mM",
+    "MATSUDA_AYABE_REVERSIBLE_LAMBDA": 15.0,
+    "FAILURES": [],
+    "EVIDENCE": []
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 118,
+      "container": "str",
+      "help": ""
+    },
+    "ENGINE": {
+      "type": "string",
+      "line": 119,
+      "container": "str",
+      "help": ""
+    },
+    "CAPACITANCE_ENGINE": {
+      "type": "string",
+      "line": 120,
+      "container": "str",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 121,
+      "container": "float",
+      "help": ""
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 123,
+      "container": "float",
+      "help": ""
+    },
+    "GAS_CONSTANT": {
+      "type": "number",
+      "line": 124,
+      "container": "float",
+      "help": ""
+    },
+    "NOMINAL": {
+      "type": "object",
+      "line": 130,
+      "container": "dict",
+      "help": "------------------------------------------------------------------ the declared cell  A small printed carbon electrode reading a ferricyanide-class mediator. Every one of these is swept below; the nominal values are here so the reader can see what \"nominal\" means."
+    },
+    "NOMINAL_K0_M_PER_S": {
+      "type": "number",
+      "line": 149,
+      "container": "float",
+      "help": "k0 for a ferricyanide-class couple on carbon. Literature values for that couple on glassy carbon span roughly 1e-3 to 1e-2 cm/s, i.e. 1e-5 to 1e-4 m/s; 2e-5 m/s sits inside that and is deliberately NOT a fast couple, because the point of the study is what a realistic mediator does. UNVERIFIED against a primary source -- no web access -- so it is swept over four decades and the answer's dependence "
+    },
+    "SCAN_RATES_V_PER_S": {
+      "type": "array",
+      "line": 151,
+      "container": "tuple",
+      "help": ""
+    },
+    "SAMPLING_TIMES_S": {
+      "type": "array",
+      "line": 152,
+      "container": "tuple",
+      "help": ""
+    },
+    "CONSTANTS": {
+      "type": "object",
+      "line": 155,
+      "container": "dict",
+      "help": "------------------------------------------------------- the declared readout constants"
+    },
+    "CAPACITANCE_CASES": {
+      "type": "object",
+      "line": 185,
+      "container": "dict",
+      "help": ""
+    },
+    "NOMINAL_CAPACITANCE_CASE": {
+      "type": "string",
+      "line": 194,
+      "container": "str",
+      "help": ""
+    },
+    "MATSUDA_AYABE_REVERSIBLE_LAMBDA": {
+      "type": "number",
+      "line": 197,
+      "container": "float",
+      "help": "Matsuda-Ayabe. External to this repository; the study measures its own frontier against it."
+    },
+    "FAILURES": {
+      "type": "array",
+      "line": 199,
+      "container": "list",
+      "help": ""
+    },
+    "EVIDENCE": {
+      "type": "array",
+      "line": 212,
+      "container": "list",
+      "help": ""
+    }
+  }
+}

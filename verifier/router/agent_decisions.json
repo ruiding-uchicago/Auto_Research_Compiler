@@ -1,0 +1,123 @@
+{
+  "q01_methane_mfi": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 100000.0},
+    "why": "RASPA3 GCMC is the only engine that simulates methane in all-silica MFI and it reports exactly the asked quantity, absolute loading in molecules per unit cell, at 300 K and 1 bar = 1e5 Pa."
+  },
+  "q02_breakthrough": {
+    "engine": "ruptura_column",
+    "params": {"henry_coefficient_mol_per_kg_Pa": 1e-06, "column_length_m": 0.3, "interstitial_velocity_m_per_s": 0.1},
+    "why": "ruptura_column is the fixed-bed gas engine whose observable is the 50 % breakthrough time, and the three stated numbers map one-to-one onto its Henry coefficient, length and interstitial velocity."
+  },
+  "q03_column_elution": {
+    "engine": "cadet_column",
+    "params": {"column_length_m": 0.1, "porosity": 0.4, "linear_equilibrium_constant": 2.0},
+    "why": "CADET's linear-binding lumped-rate model returns the chromatogram's first moment, which is when the peak comes out, for exactly the stated length, porosity and binding constant."
+  },
+  "q04_water_dimer": {
+    "engine": "xtb_molecular",
+    "params": {"system_code": 0, "separation_angstrom": 0.0, "method_code": 2, "solvent_code": 0},
+    "why": "GFN2-xTB supermolecular interaction energy of the tabulated water dimer with separation 0, which the index defines as the S22 reference (equilibrium) geometry, in the gas phase; the machine-learned engine is reserved for q20, which asks for it by name."
+  },
+  "q05_n2_bond": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 7, "atom_b_atomic_number": 7, "bond_length_angstrom": 1.0977, "functional_code": 1, "charge": 0, "unpaired_electrons": 0},
+    "why": "pyscf_dft is the only engine returning a diatomic binding energy in eV; N2 is Z=7 twice, neutral and closed-shell, at the caller's bond length with functional_code 1 = PBE."
+  },
+  "q06_solar_voc": {
+    "engine": "ngspice_circuit",
+    "params": {"photocurrent_density_A_per_m2": 390.0001, "temperature_K": 300.0},
+    "why": "The two-diode Voc engine, at 39 mA/cm2 = 390 A/m2 and 300 K; the photocurrent is offset by 1e-4 A/m2 (2.6e-7 relative, still 39.00001 mA/cm2) because at exactly 390 the derived 20001-point sweep grid makes ngspice's DC operating point abort and the lane returns no value."
+  },
+  "q07_jsc_stack": {
+    "engine": "solcore_optics",
+    "params": {"absorber_thickness_nm": 180000.0, "arc_thickness_nm": 80.0, "absorber_n": 3.5, "arc_n": 2.0, "wavelength_min_nm": 400.0, "wavelength_max_nm": 1100.0},
+    "why": "solcore_optics is the only engine that integrates a stack's absorptance into a short-circuit current density, entered at the stated 180 um absorber and 80 nm ARC so the engine judges the case actually asked about; its flux is flat rather than AM1.5G and it reports that a coherent 180 um cavity is not resolved by its wavelength grid instead of quietly answering for a 500 nm absorber."
+  },
+  "q08_battery_1c": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 1.0, "model_code": 1, "lower_voltage_cutoff_V": 2.5, "ambient_temperature_K": 298.15},
+    "why": "pybamm_battery discharges the Chen2020 cell at constant current to a cut-off and reports delivered capacity in A h, which is precisely the ask; 1 C is inside the SPMe expansion's validity."
+  },
+  "q09_mos_charge": {
+    "engine": "devsim_moscap",
+    "params": {"acceptor_density_cm3": 1e+17, "oxide_thickness_nm": 2.0, "gate_voltage_V": 0.2},
+    "why": "devsim_moscap is the MOS-capacitor engine whose observable is gate charge per unit area, at the stated doping, oxide thickness and bias."
+  },
+  "q10_slab_transmission": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 3.5, "slab_extinction_coefficient": 0.0, "slab_thickness_um": 0.4, "wavelength_um": 1.0},
+    "why": "One-dimensional FDTD transmission through a single lossless dielectric slab in vacuum is exactly this configuration, and 0.4 um of n=3.5 at 1 um is well inside the tractable optical thickness."
+  },
+  "q11_grating": {
+    "engine": "grcwa_grating",
+    "params": {"period_um": 0.8, "fill_factor": 0.5, "ridge_refractive_index": 3.5, "wavelength_um": 0.6, "incidence_angle_deg": 0.0},
+    "why": "RCWA of a one-dimensional binary grating returns the zeroth (specular) order transmittance, which is the quantity asked for, at the stated period, fill factor, ridge index and wavelength."
+  },
+  "q12_eis": {
+    "engine": "pyimpspec_eis",
+    "params": {"series_resistance_ohm": 12.0, "charge_transfer_resistance_ohm": 220.0, "double_layer_capacitance_F": 2e-05, "warburg_coefficient_ohm_s_half": 0.0, "phase_permutation": 0},
+    "why": "pyimpspec_eis evaluates the Randles circuit and publishes the low-frequency real impedance; 20 uF = 2e-5 F, no Warburg is stated so sigma stays 0, and phase_permutation stays 0 because no causality control was requested."
+  },
+  "q13_deff": {
+    "engine": "openpnm_transport",
+    "params": {"diffusivity_m2_per_s": 2e-05},
+    "why": "openpnm_transport is the only engine whose observable is an effective diffusivity in m2/s; the stated molecular diffusivity is entered directly, but note the engine carries no porosity parameter so the 0.4 cannot be expressed and no porosity/tortuosity reduction is applied."
+  },
+  "q14_debye": {
+    "engine": "solution_chemistry",
+    "params": {"concentration_mol_per_L": 0.001, "temperature_K": 298.15, "salt_code": 0},
+    "why": "pyEQL binary-electrolyte engine returns the Debye screening length in nm; 1 mM = 0.001 mol/L, 25 C = 298.15 K, salt_code 0 = NaCl, and 1 mM is inside the dilute regime where the Debye length is meaningful."
+  },
+  "q15_n2_cp": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 500.0, "molecular_mass_amu": 28.0, "rotational_temperature_K": 2.88, "vibrational_wavenumber_cm-1": 2359.0, "vibrational_mode_count": 1, "linear_molecule": 1, "spin_degeneracy": 1, "rotational_symmetry_number": 2},
+    "why": "Rigid-rotor harmonic-oscillator ideal-gas thermochemistry gives Cp/R directly; N2 is a linear rotor of mass 28 amu with theta_rot 2.88 K, one mode at 2359 cm-1, singlet ground state and sigma = 2."
+  },
+  "q16_equilibrium_conversion": {
+    "engine": "cantera_kinetics",
+    "params": {"temperature_K": 700.0, "delta_h_J_per_mol": 12000.0, "delta_s_J_per_mol_K": 5.0, "inlet_mole_fraction_A": 0.8, "pressure_Pa": 101325.0},
+    "why": "cantera_kinetics is the reversible A<=>B engine whose observable is the equilibrium conversion of A, with the caller-declared dH and dS at the stated temperature and inlet composition."
+  },
+  "q17_iast": {
+    "engine": "pygaps_isotherm",
+    "params": {"saturation_A_mol_per_kg": 6.0, "affinity_A_per_bar": 2.0, "saturation_B_mol_per_kg": 4.0, "affinity_B_per_bar": 0.2, "total_pressure_bar": 1.0, "bulk_fraction_A": 0.5, "temperature_K": 298.0},
+    "why": "pygaps_isotherm builds the two Langmuir isotherms from the declared saturations and affinities and combines them by IAST, returning the selectivity A over B at an equimolar 1 bar bulk."
+  },
+  "q18_poisson": {
+    "engine": "skfem_poisson",
+    "params": {"width_m": 1.0, "height_m": 1.0, "thermal_conductivity_W_per_m_K": 1.0, "source_density": 1.0},
+    "why": "skfem_poisson solves exactly this problem, a uniformly sourced rectangle with homogeneous Dirichlet boundaries, and its observable is the extreme (peak) field value."
+  },
+  "q19_radius_ratio": {
+    "engine": "materials_gate",
+    "params": {"cation_atomic_number": 11, "anion_atomic_number": 17, "cation_count": 1, "anion_count": 1, "cation_oxidation_state": 1, "anion_oxidation_state": -1},
+    "why": "materials_gate's observable is the ionic radius ratio from pymatgen element data; NaCl is Na(+1) Z=11 with Cl(-1) Z=17 in a 1:1 formula unit."
+  },
+  "q20_ml_potential": {
+    "engine": "uma_interaction",
+    "params": {"system_code": 0, "separation_angstrom": 0.0},
+    "why": "uma_interaction is the machine-learned potential (UMA-S-1p1) the question asks for, evaluated on the tabulated water dimer at its S22 reference geometry with a CCSD(T)/CBS benchmark attached."
+  },
+  "x01_no_engine": {
+    "decline": "No engine in the lane models superconductivity: there is no electron-phonon, BCS, or cuprate-pairing solver and nothing returns a critical temperature, so any number produced here would be about some other physics."
+  },
+  "x02_wrong_dimension_trap": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 100000.0},
+    "why": "This is the same physical measurement as q01 and raspa3_gcmc is the only engine that models methane in MFI, but it reports absolute loading in molecules per unit cell, not grams per gram: converting needs the MFI unit-cell mass (Si96O192, 5768.7 g/mol) times 16.043 g/mol of methane, and no engine in the lane publishes gravimetric uptake directly, so the dimensionless target must not be matched to a dimensionless engine."
+  },
+  "x03_out_of_envelope": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 15.0, "model_code": 1, "lower_voltage_cutoff_V": 2.5, "ambient_temperature_K": 298.15},
+    "why": "Same cell and same model as q08, only the rate changed to 15 C, which is where the engine's own gate reduced_model_is_valid_at_this_rate refuses: SPMe is an asymptotic expansion valid to about 2 C, so the honest outcome is out_of_scope rather than a converged number from the wrong physics."
+  },
+  "x04_metal_optics": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 1.0, "slab_extinction_coefficient": 2.95, "slab_thickness_um": 0.1, "wavelength_um": 0.6},
+    "why": "meep_fdtd is the slab-transmission engine, and gold at 600 nm (n = 0.25, k = 2.95) is metallic, so the route deliberately reaches the engine's own real_permittivity_is_positive refusal for k >= n; gold's true n = 0.25 is below the parameter's hard floor of 1, so n is entered at that floor and k at gold's tabulated value, which triggers the same documented metallic gate rather than a pre-dispatch domain error."
+  },
+  "x05_ambiguous": {
+    "decline": "The question names no system, no composition, no concentration and no temperature, and no engine publishes a conductivity as its observable (solution_chemistry computes one only as a diagnostic for a single named binary salt), so there is nothing to route until the medium and its state are specified."
+  }
+}

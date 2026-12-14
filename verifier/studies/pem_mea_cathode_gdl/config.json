@@ -1,0 +1,283 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "pem_mea_cathode_gdl",
+  "source": "studies/pem_mea_cathode_gdl/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "pem_mea_cathode_gdl",
+    "TRANSPORT_ENGINE": "openpnm_transport",
+    "FIELD_ENGINE": "skfem_poisson",
+    "GAS_CONSTANT": 8.314462618,
+    "FARADAY": 96485.33212,
+    "ELECTRONS_PER_O2": 4,
+    "TEMPERATURE_K": 353.15,
+    "PRESSURE_PA": 101325.0,
+    "WATER_SATURATION_PRESSURE_PA": 47390.0,
+    "DRY_AIR_O2_MOLE_FRACTION": 0.21,
+    "BULK_O2_DIFFUSIVITY_M2_PER_S": 2.2e-05,
+    "CHANNEL_PITCH_M": 0.002,
+    "OPEN_FRACTION": 0.5,
+    "CHANNEL_ASPECT_RATIO": 10.0,
+    "REFERENCE_CELL_AREA_M2": 0.0001,
+    "GDL_POROSITY": 0.7,
+    "GDL_IN_PLANE_CONDUCTIVITY_S_PER_M": 1250.0,
+    "THICKNESSES_M": [
+      7.5e-05,
+      0.0001,
+      0.000125,
+      0.00015,
+      0.000175,
+      0.0002,
+      0.00025
+    ],
+    "RATED_CURRENT_DENSITIES_A_PER_M2": [
+      5000.0,
+      7500.0,
+      10000.0,
+      12500.0
+    ],
+    "POROSITIES": [
+      0.4,
+      0.55,
+      0.7,
+      0.8,
+      0.88
+    ],
+    "LIQUID_SATURATIONS": [
+      0.25,
+      0.5,
+      0.7,
+      0.8,
+      0.84
+    ],
+    "ASPECT_RATIOS": [
+      1.0,
+      2.0,
+      4.0,
+      10.0
+    ],
+    "REQUIRED_TRANSPORT_MARGIN": 1.25,
+    "CATHODE_LOSS_BUDGET_V": 0.025,
+    "CLOSURES": [
+      "bruggeman",
+      "tomadakis_sotirchos"
+    ],
+    "CONSERVATIVE_CLOSURE": "tomadakis_sotirchos",
+    "PERCOLATION_THRESHOLD": 0.11,
+    "NOMINAL_N_PORES": 41,
+    "CROSS_CHECK_N_PORES": 81,
+    "NOMINAL_REFINEMENT_LEVEL": 5,
+    "CROSS_CHECK_REFINEMENT_LEVEL": 6,
+    "LINEARITY_SCALE": 100.0,
+    "WORKER_TIMEOUT_S": 900.0,
+    "ACCEPTED_ENVELOPE_WARNINGS": [
+      "source_density_within_recommended_range"
+    ]
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 108,
+      "container": "str",
+      "help": ""
+    },
+    "TRANSPORT_ENGINE": {
+      "type": "string",
+      "line": 109,
+      "container": "str",
+      "help": ""
+    },
+    "FIELD_ENGINE": {
+      "type": "string",
+      "line": 110,
+      "container": "str",
+      "help": ""
+    },
+    "GAS_CONSTANT": {
+      "type": "number",
+      "line": 113,
+      "container": "float",
+      "help": "J/(mol K)"
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 114,
+      "container": "float",
+      "help": "C/mol"
+    },
+    "ELECTRONS_PER_O2": {
+      "type": "number",
+      "line": 115,
+      "container": "int",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 118,
+      "container": "float",
+      "help": "80 C"
+    },
+    "PRESSURE_PA": {
+      "type": "number",
+      "line": 119,
+      "container": "float",
+      "help": "ambient-pressure cathode"
+    },
+    "WATER_SATURATION_PRESSURE_PA": {
+      "type": "number",
+      "line": 120,
+      "container": "float",
+      "help": "saturation pressure of water at 80 C"
+    },
+    "DRY_AIR_O2_MOLE_FRACTION": {
+      "type": "number",
+      "line": 121,
+      "container": "float",
+      "help": ""
+    },
+    "BULK_O2_DIFFUSIVITY_M2_PER_S": {
+      "type": "number",
+      "line": 123,
+      "container": "float",
+      "help": "Binary O2/N2 diffusivity at 353 K and 1 atm. A declared transport property, not a fit."
+    },
+    "CHANNEL_PITCH_M": {
+      "type": "number",
+      "line": 126,
+      "container": "float",
+      "help": "--- the flow field: DECLARED, not selected ------------------------------------------------"
+    },
+    "OPEN_FRACTION": {
+      "type": "number",
+      "line": 127,
+      "container": "float",
+      "help": ""
+    },
+    "CHANNEL_ASPECT_RATIO": {
+      "type": "number",
+      "line": 133,
+      "container": "float",
+      "help": "Parallel channels are long compared with their width. At an aspect ratio of 10 the all-Dirichlet rectangle is the 1-D channel span to e^{-10 pi}, which is why this is the idealisation and not an approximation."
+    },
+    "REFERENCE_CELL_AREA_M2": {
+      "type": "number",
+      "line": 134,
+      "container": "float",
+      "help": "1 cm^2 of active area"
+    },
+    "GDL_POROSITY": {
+      "type": "number",
+      "line": 137,
+      "container": "float",
+      "help": "--- the GDL: one commercial-class carbon paper -------------------------------------------"
+    },
+    "GDL_IN_PLANE_CONDUCTIVITY_S_PER_M": {
+      "type": "number",
+      "line": 141,
+      "container": "float",
+      "help": "In-plane electronic conductivity of an uncompressed Toray-class carbon paper. A single declared number that divides every in-plane ohmic loss below, so every loss is published beside it and can be rescaled. It is deliberately NOT varied with porosity; see the risks."
+    },
+    "THICKNESSES_M": {
+      "type": "array",
+      "line": 144,
+      "container": "list",
+      "help": "--- the axes -------------------------------------------------------------------------------"
+    },
+    "RATED_CURRENT_DENSITIES_A_PER_M2": {
+      "type": "array",
+      "line": 145,
+      "container": "list",
+      "help": ""
+    },
+    "POROSITIES": {
+      "type": "array",
+      "line": 146,
+      "container": "list",
+      "help": ""
+    },
+    "LIQUID_SATURATIONS": {
+      "type": "array",
+      "line": 147,
+      "container": "list",
+      "help": ""
+    },
+    "ASPECT_RATIOS": {
+      "type": "array",
+      "line": 148,
+      "container": "list",
+      "help": ""
+    },
+    "REQUIRED_TRANSPORT_MARGIN": {
+      "type": "number",
+      "line": 154,
+      "container": "float",
+      "help": "--- the design rules ----------------------------------------------------------------------- Never rate a gas electrode above 80 % of its own transport limit: the concentration overpotential is logarithmic in the remaining headroom, so past that point the number is governed by the closure rather than by the design. Below the margin NOTHING is published."
+    },
+    "CATHODE_LOSS_BUDGET_V": {
+      "type": "number",
+      "line": 156,
+      "container": "float",
+      "help": "The cathode-side transport-plus-in-plane-ohmic allowance in a 1 A/cm^2 loss breakdown."
+    },
+    "CLOSURES": {
+      "type": "array",
+      "line": 157,
+      "container": "tuple",
+      "help": ""
+    },
+    "CONSERVATIVE_CLOSURE": {
+      "type": "string",
+      "line": 158,
+      "container": "str",
+      "help": ""
+    },
+    "PERCOLATION_THRESHOLD": {
+      "type": "number",
+      "line": 159,
+      "container": "float",
+      "help": ""
+    },
+    "NOMINAL_N_PORES": {
+      "type": "number",
+      "line": 162,
+      "container": "int",
+      "help": "--- solver settings ------------------------------------------------------------------------"
+    },
+    "CROSS_CHECK_N_PORES": {
+      "type": "number",
+      "line": 163,
+      "container": "int",
+      "help": ""
+    },
+    "NOMINAL_REFINEMENT_LEVEL": {
+      "type": "number",
+      "line": 164,
+      "container": "int",
+      "help": ""
+    },
+    "CROSS_CHECK_REFINEMENT_LEVEL": {
+      "type": "number",
+      "line": 165,
+      "container": "int",
+      "help": ""
+    },
+    "LINEARITY_SCALE": {
+      "type": "number",
+      "line": 166,
+      "container": "float",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 167,
+      "container": "float",
+      "help": ""
+    },
+    "ACCEPTED_ENVELOPE_WARNINGS": {
+      "type": "array",
+      "line": 175,
+      "container": "tuple",
+      "help": "The one envelope warning this study accepts, and the reason it is inert. Poisson is strictly linear in its source, so a source above the engine's recommended range is a statement about scale and not about validity; it is identical on every field arm, it cancels from every comparison, and a source-linearity control run measures that it does. Every OTHER envelope warning or failure disqualifies a ca"
+    }
+  }
+}

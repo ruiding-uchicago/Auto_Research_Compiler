@@ -1,0 +1,1146 @@
+{
+ "schema": "physroute.application_decision.v1",
+ "study_id": "core_shell_plasmon_tuning",
+ "decision_status": "design_selected",
+ "validation_status": "in_silico_candidate_for_wet_lab",
+ "selection_objective": {
+  "direction": "Put the extinction maximum of a core-shell nanosphere on the 808 nm CW diode line in water, and among the geometries that do, pick the ones that turn the most of what they remove from the beam into heat. Ranked on the absorbed fraction of extinction at the peak, 1 - scattering_albedo_at_peak, with the absorption cross section per particle published beside it; the selected set is the non-dominated frontier on those two.",
+  "hard_constraints": [
+   "the run comes back `supported` with no failed gate -- in particular the engine's own `the_published_maximum_is_the_only_one_in_the_window`, so that 'the resonance' is one number rather than the taller of two peaks",
+   "|peak - 808.0 nm| <= that run's own published uncertainty half_width, the engine's joint wavelength-grid and multipole-order truncation ladder widened onto its grid-free Brent maximum. The shell thickness is solved by bisection against that criterion; no band of our own invention is used anywhere",
+   "shell_thickness_nm >= 5.0, taken verbatim from the engine's own exclusion that below roughly 5 nm of metal a local bulk permittivity is the wrong model and the engine will still return a confident number",
+   "core diameter and shell thickness inside the engine's soft bounds (300 nm and 100 nm), so no selected candidate comes from a warned extrapolation",
+   "one instrument setting for every candidate: host index 1.333, window [400, 1400] nm on 401 uniform points, every tolerance at its registry default"
+  ],
+  "explicitly_not_the_objective": "a measured spectrum, a photothermal conversion efficiency, a temperature rise, a synthesis route, colloidal stability or anything about an ensemble. And not the engine: 'the gates passed' is not the selection. What is selected is a geometry a person would order."
+ },
+ "selected_design": {
+  "what_is_selected": "THREE core-shell geometries, each solved onto the 808.0 nm line to within its own truncation interval, forming the non-dominated frontier of absorbed fraction against absorption cross section among the on-target candidates with a shell at or above 5 nm. Gold at both ends of the trade, silver where the cross section peaks.",
+  "target_wavelength_nm": 808.0,
+  "selected_geometries": [
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 70.0,
+    "shell_thickness_nm": 5.99041748046875,
+    "outer_diameter_nm": 81.9808349609375,
+    "peak_wavelength_nm": 807.9999032845136,
+    "half_width_nm": 0.0012948639210890178,
+    "ladder_half_width_nm": 0.0011362023961396517,
+    "offset_from_the_target_nm": -9.67154863928954e-05,
+    "absorbed_fraction": 0.6470515195286859,
+    "absorption_cross_section_nm2": 39899.48299065065,
+    "absorption_cross_section_per_nm3_of_metal": 0.36639028873185053,
+    "extinction_cross_section_nm2": 61663.53340722166,
+    "extinction_linewidth_nm": 84.04666996295259,
+    "why_it_is_on_the_frontier": "the highest ABSORBED fraction of extinction on the whole on-target locus that clears the 5 nm shell floor: 64.7 % of what this particle removes from the beam is turned into heat rather than scattered"
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 80.0,
+    "shell_thickness_nm": 7.16741943359375,
+    "outer_diameter_nm": 94.3348388671875,
+    "peak_wavelength_nm": 807.99999668361,
+    "half_width_nm": 0.0008370738462417648,
+    "ladder_half_width_nm": 0.0007376639350127334,
+    "offset_from_the_target_nm": -3.3163900070576346e-06,
+    "absorbed_fraction": 0.5408489957732292,
+    "absorption_cross_section_nm2": 43359.00523666489,
+    "absorption_cross_section_per_nm3_of_metal": 0.25286025481361035,
+    "extinction_cross_section_nm2": 80168.41221028123,
+    "extinction_linewidth_nm": 98.3742206335985,
+    "why_it_is_on_the_frontier": "the largest absorption cross section per particle among the gold-shell candidates, at 43359 nm^2, for 14 % less absorbed fraction than the 70 nm core -- the middle of the trade"
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 80.0,
+    "shell_thickness_nm": 5.5601654052734375,
+    "outer_diameter_nm": 91.12033081054688,
+    "peak_wavelength_nm": 807.999946430598,
+    "half_width_nm": 0.000683557875902352,
+    "ladder_half_width_nm": 0.0006101464782659605,
+    "offset_from_the_target_nm": -5.3569401984532306e-05,
+    "absorbed_fraction": 0.47947033564603103,
+    "absorption_cross_section_nm2": 43726.33010809381,
+    "absorption_cross_section_per_nm3_of_metal": 0.3414690030404408,
+    "extinction_cross_section_nm2": 91197.15414547519,
+    "extinction_linewidth_nm": 91.03913475317722,
+    "why_it_is_on_the_frontier": "the largest absorption cross section per particle anywhere on the on-target locus, 43726 nm^2, and it reaches it with a thinner shell (5.56 nm) than any gold candidate: silver, not gold"
+   }
+  ],
+  "how_many_on_target_candidates_were_computed": 14,
+  "how_many_cleared_the_shell_floor": 7,
+  "excluded_by_the_shell_floor": [
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core40nm_shell3.1060nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 40.0,
+    "shell_thickness_nm": 3.10601806640625,
+    "outer_diameter_nm": 46.2120361328125,
+    "peak_wavelength_nm": 807.9991724154899,
+    "half_width_nm": 0.0024936316214621,
+    "ladder_half_width_nm": 0.0021775443144633755,
+    "offset_from_the_target_nm": -0.0008275845101479717,
+    "absorbed_fraction": 0.9147286971698779,
+    "absorption_cross_section_nm2": 13634.67499532481,
+    "absorption_cross_section_per_nm3_of_metal": 0.7506961039835571,
+    "extinction_cross_section_nm2": 14905.703775895268,
+    "extinction_linewidth_nm": 62.770376420322236,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core50nm_shell3.9851nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 50.0,
+    "shell_thickness_nm": 3.985107421875,
+    "outer_diameter_nm": 57.97021484375,
+    "peak_wavelength_nm": 807.9993504273287,
+    "half_width_nm": 0.0021726372332295796,
+    "ladder_half_width_nm": 0.0018972028811390373,
+    "offset_from_the_target_nm": -0.0006495726712500982,
+    "absorbed_fraction": 0.842890994851032,
+    "absorption_cross_section_nm2": 23147.580781909706,
+    "absorption_cross_section_per_nm3_of_metal": 0.6332564580297366,
+    "extinction_cross_section_nm2": 27462.12846419209,
+    "extinction_linewidth_nm": 67.06484106609719,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core60nm_shell4.9391nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 60.0,
+    "shell_thickness_nm": 4.9390869140625,
+    "outer_diameter_nm": 69.878173828125,
+    "peak_wavelength_nm": 808.0004081044839,
+    "half_width_nm": 0.001754881742726866,
+    "ladder_half_width_nm": 0.0015385284759759088,
+    "offset_from_the_target_nm": 0.0004081044838812886,
+    "absorbed_fraction": 0.7509649730106337,
+    "absorption_cross_section_nm2": 32684.772621456974,
+    "absorption_cross_section_per_nm3_of_metal": 0.4985399387488699,
+    "extinction_cross_section_nm2": 43523.69790354277,
+    "extinction_linewidth_nm": 73.90840121057226,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core40nm_shell2.4531nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 40.0,
+    "shell_thickness_nm": 2.453094482421875,
+    "outer_diameter_nm": 44.90618896484375,
+    "peak_wavelength_nm": 807.9987730927186,
+    "half_width_nm": 0.0016896815173481627,
+    "ladder_half_width_nm": 0.001511504149675602,
+    "offset_from_the_target_nm": -0.0012269072814206083,
+    "absorbed_fraction": 0.8908127105771289,
+    "absorption_cross_section_nm2": 17055.197079978454,
+    "absorption_cross_section_per_nm3_of_metal": 1.2265656433910526,
+    "extinction_cross_section_nm2": 19145.65977502605,
+    "extinction_linewidth_nm": 53.58054872780713,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core50nm_shell3.1386nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 50.0,
+    "shell_thickness_nm": 3.138580322265625,
+    "outer_diameter_nm": 56.27716064453125,
+    "peak_wavelength_nm": 808.0009939982893,
+    "half_width_nm": 0.0014575459465504537,
+    "ladder_half_width_nm": 0.0013052063881104914,
+    "offset_from_the_target_nm": 0.0009939982893456545,
+    "absorbed_fraction": 0.8038669734813896,
+    "absorption_cross_section_nm2": 27645.22120385743,
+    "absorption_cross_section_per_nm3_of_metal": 0.9917731039625929,
+    "extinction_cross_section_nm2": 34390.29356328874,
+    "extinction_linewidth_nm": 58.314315047888385,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core60nm_shell3.8754nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 60.0,
+    "shell_thickness_nm": 3.8753662109375,
+    "outer_diameter_nm": 67.750732421875,
+    "peak_wavelength_nm": 807.9993622359713,
+    "half_width_nm": 0.0011807996099264528,
+    "ladder_half_width_nm": 0.00105480367403743,
+    "offset_from_the_target_nm": -0.0006377640287382746,
+    "absorbed_fraction": 0.6985493918917363,
+    "absorption_cross_section_nm2": 36918.98305966356,
+    "absorption_cross_section_per_nm3_of_metal": 0.7423141834000154,
+    "extinction_cross_section_nm2": 52850.92720456536,
+    "extinction_linewidth_nm": 65.69128386481862,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core70nm_shell4.6771nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 70.0,
+    "shell_thickness_nm": 4.677093505859375,
+    "outer_diameter_nm": 79.35418701171875,
+    "peak_wavelength_nm": 808.0006566785796,
+    "half_width_nm": 0.0009148768284035214,
+    "ladder_half_width_nm": 0.0008171004857331354,
+    "offset_from_the_target_nm": 0.0006566785796167096,
+    "absorbed_fraction": 0.5867121856598945,
+    "absorption_cross_section_nm2": 42502.377544201554,
+    "absorption_cross_section_per_nm3_of_metal": 0.5180181763693503,
+    "extinction_cross_section_nm2": 72441.61376399187,
+    "extinction_linewidth_nm": 76.35360281557541,
+    "why_it_is_on_the_frontier": ""
+   }
+  ],
+  "dominated_but_on_target": [
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core90nm_shell8.5084nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 90.0,
+    "shell_thickness_nm": 8.50836181640625,
+    "outer_diameter_nm": 107.0167236328125,
+    "peak_wavelength_nm": 808.000400242304,
+    "half_width_nm": 0.0004261012913957529,
+    "ladder_half_width_nm": 0.0003767388660094184,
+    "offset_from_the_target_nm": 0.00040024230395374616,
+    "absorbed_fraction": 0.4405999851727104,
+    "absorption_cross_section_nm2": 42988.24842707673,
+    "absorption_cross_section_per_nm3_of_metal": 0.16532141412625492,
+    "extinction_cross_section_nm2": 97567.52127494014,
+    "extinction_linewidth_nm": 118.03146282853118,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core100nm_shell10.0697nm.json",
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "core_diameter_nm": 100.0,
+    "shell_thickness_nm": 10.069679260253906,
+    "outer_diameter_nm": 120.13935852050781,
+    "peak_wavelength_nm": 807.9999605983696,
+    "half_width_nm": 7.639438194928516e-05,
+    "ladder_half_width_nm": 7.42856138344905e-05,
+    "offset_from_the_target_nm": -3.94016303744138e-05,
+    "absorbed_fraction": 0.3513957831448492,
+    "absorption_cross_section_nm2": 39679.40815183763,
+    "absorption_cross_section_per_nm3_of_metal": 0.1032415132044974,
+    "extinction_cross_section_nm2": 112919.42036618393,
+    "extinction_linewidth_nm": 144.61458855244496,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core90nm_shell6.5450nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 90.0,
+    "shell_thickness_nm": 6.545013427734375,
+    "outer_diameter_nm": 103.09002685546875,
+    "peak_wavelength_nm": 807.9996363049736,
+    "half_width_nm": 0.00050939927342597,
+    "ladder_half_width_nm": 0.00044924927453848795,
+    "offset_from_the_target_nm": -0.00036369502640809515,
+    "absorbed_fraction": 0.38412070327802905,
+    "absorption_cross_section_nm2": 41412.69485076907,
+    "absorption_cross_section_per_nm3_of_metal": 0.21574889577366793,
+    "extinction_cross_section_nm2": 107811.6709080226,
+    "extinction_linewidth_nm": 110.57449719159558,
+    "why_it_is_on_the_frontier": ""
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core100nm_shell7.6591nm.json",
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "core_diameter_nm": 100.0,
+    "shell_thickness_nm": 7.659088134765625,
+    "outer_diameter_nm": 115.31817626953125,
+    "peak_wavelength_nm": 807.9998872492835,
+    "half_width_nm": 0.00037955514642362687,
+    "ladder_half_width_nm": 0.00033344530248768933,
+    "offset_from_the_target_nm": -0.00011275071653926716,
+    "absorbed_fraction": 0.30367116424483653,
+    "absorption_cross_section_nm2": 36960.766507156724,
+    "absorption_cross_section_per_nm3_of_metal": 0.13230631396698192,
+    "extinction_cross_section_nm2": 121713.12544301014,
+    "extinction_linewidth_nm": 135.99341457832088,
+    "why_it_is_on_the_frontier": ""
+   }
+  ],
+  "the_full_locus": "outputs/target_locus.csv, one row per record in results/A_target_locus/",
+  "material_pair_tuning_ranges": {
+   "gold_core_silica_shell": {
+    "material_pair": "gold core / silica shell (n = 1.45)",
+    "blue_edge_nm": 522.5922168297657,
+    "red_edge_nm": 697.3337663400359,
+    "span_nm": 174.74154951027026,
+    "blue_edge_record": "results/B_tuning_range/gold_core_silica_shell__blue_edge__core20nm_shell1nm.json",
+    "red_edge_record": "results/B_tuning_range/gold_core_silica_shell__red_edge__core140nm_shell100nm.json",
+    "blue_edge_geometry": "core 20 nm / shell 1 nm",
+    "red_edge_geometry": "core 140 nm / shell 100 nm",
+    "reaches_the_target": false,
+    "shortfall_to_target_nm": 110.66623365996406,
+    "shortfall_in_units_of_the_red_edge_half_width": 80006.21176015941
+   },
+   "gold_core_silver_shell": {
+    "material_pair": "gold core / silver shell",
+    "blue_edge_nm": 407.99808752153746,
+    "red_edge_nm": 583.1750360232646,
+    "span_nm": 175.17694850172717,
+    "blue_edge_record": "results/B_tuning_range/gold_core_silver_shell__blue_edge__core20nm_shell5nm.json",
+    "red_edge_record": "results/B_tuning_range/gold_core_silver_shell__red_edge__core100nm_shell12nm.json",
+    "blue_edge_geometry": "core 20 nm / shell 5 nm",
+    "red_edge_geometry": "core 100 nm / shell 12 nm",
+    "reaches_the_target": false,
+    "shortfall_to_target_nm": 224.82496397673538,
+    "shortfall_in_units_of_the_red_edge_half_width": 431673.8723565424
+   },
+   "silica_core_gold_shell": {
+    "material_pair": "silica core (n = 1.45) / gold shell",
+    "blue_edge_nm": 529.393246459354,
+    "red_edge_nm": 1295.351941845442,
+    "span_nm": 765.958695386088,
+    "blue_edge_record": "results/B_tuning_range/silica_core_gold_shell__blue_edge__core10nm_shell12nm.json",
+    "red_edge_record": "results/B_tuning_range/silica_core_gold_shell__red_edge__core120nm_shell3nm.json",
+    "blue_edge_geometry": "core 10 nm / shell 12 nm",
+    "red_edge_geometry": "core 120 nm / shell 3 nm",
+    "reaches_the_target": true
+   },
+   "silica_core_silver_shell": {
+    "material_pair": "silica core (n = 1.45) / silver shell",
+    "blue_edge_nm": 425.1919387195891,
+    "red_edge_nm": 1314.8572826983639,
+    "span_nm": 889.6653439787748,
+    "blue_edge_record": "results/B_tuning_range/silica_core_silver_shell__blue_edge__core10nm_shell12nm.json",
+    "red_edge_record": "results/B_tuning_range/silica_core_silver_shell__red_edge__core50nm_shell1nm.json",
+    "blue_edge_geometry": "core 10 nm / shell 12 nm",
+    "red_edge_geometry": "core 50 nm / shell 1 nm",
+    "reaches_the_target": true
+   },
+   "silver_core_gold_shell": {
+    "material_pair": "silver core / gold shell",
+    "blue_edge_nm": 411.38855393576137,
+    "red_edge_nm": 632.1654451817493,
+    "span_nm": 220.77689124598794,
+    "blue_edge_record": "results/B_tuning_range/silver_core_gold_shell__blue_edge__core10nm_shell1nm.json",
+    "red_edge_record": "results/B_tuning_range/silver_core_gold_shell__red_edge__core100nm_shell20nm.json",
+    "blue_edge_geometry": "core 10 nm / shell 1 nm",
+    "red_edge_geometry": "core 100 nm / shell 20 nm",
+    "reaches_the_target": false,
+    "shortfall_to_target_nm": 175.8345548182507,
+    "shortfall_in_units_of_the_red_edge_half_width": 110107.98610244581
+   },
+   "silver_core_silica_shell": {
+    "material_pair": "silver core / silica shell (n = 1.45)",
+    "blue_edge_nm": 412.89818646309027,
+    "red_edge_nm": 489.2046147074658,
+    "span_nm": 76.30642824437552,
+    "blue_edge_record": "results/B_tuning_range/silver_core_silica_shell__blue_edge__core10nm_shell1nm.json",
+    "red_edge_record": "results/B_tuning_range/silver_core_silica_shell__red_edge__core70nm_shell75nm.json",
+    "blue_edge_geometry": "core 10 nm / shell 1 nm",
+    "red_edge_geometry": "core 70 nm / shell 75 nm",
+    "reaches_the_target": false,
+    "shortfall_to_target_nm": 318.7953852925342,
+    "shortfall_in_units_of_the_red_edge_half_width": 56213.934893389836
+   }
+  },
+  "the_boundary_of_the_locus": {
+   "what_happens_above_a_100_nm_core": "the target can still be hit -- the bisection converges at core 120 nm and beyond -- but the engine refuses the answer, because two local maxima of Q_ext now reach a quarter of the global maximum inside the window and a single resonance position is no longer a summary of the spectrum. Those runs are kept in results/F_boundary/ with verdict out_of_scope rather than deleted, because they are the reason the locus stops where it does.",
+   "records": [
+    {
+     "record_path": "results/F_boundary/gold_core_silica_shell_core140nm_shell200nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "gold core / silica shell (n = 1.45), core 140 nm / shell 200 nm",
+     "peak_wavelength_nm": 709.6261117479248,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/gold_core_silica_shell_core200nm_shell400nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "gold core / silica shell (n = 1.45), core 200 nm / shell 400 nm",
+     "peak_wavelength_nm": null,
+     "refused_by": [
+      "resonance_is_interior_to_the_scan_window"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_gold_shell__core120nm_shell14.3274nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / gold shell, core 120 nm / shell 14.3274 nm",
+     "peak_wavelength_nm": 808.0000303931231,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_silver_shell__core120nm_shell10.4639nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / silver shell, core 120 nm / shell 10.4639 nm",
+     "peak_wavelength_nm": 808.0000342184511,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_silver_shell__core140nm_shell14.9953nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / silver shell, core 140 nm / shell 14.9953 nm",
+     "peak_wavelength_nm": 808.0001746032004,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_silver_shell__core160nm_shell16.4392nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / silver shell, core 160 nm / shell 16.4392 nm",
+     "peak_wavelength_nm": 855.9420408661678,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window",
+      "the_grid_and_order_ladder_converged"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_silver_shell__core180nm_shell14.8469nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / silver shell, core 180 nm / shell 14.8469 nm",
+     "peak_wavelength_nm": 928.6067915342389,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window",
+      "the_grid_and_order_ladder_converged"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/on_target_but_refused__silica_core_silver_shell__core200nm_shell13.5293nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / silver shell, core 200 nm / shell 13.5293 nm",
+     "peak_wavelength_nm": 693.2237805589873,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window",
+      "the_grid_and_order_ladder_converged"
+     ]
+    },
+    {
+     "record_path": "results/F_boundary/refused_multipeak__silica_core_gold_shell_core160nm_shell10nm.json",
+     "verdict": "out_of_scope",
+     "geometry": "silica core (n = 1.45) / gold shell, core 160 nm / shell 10 nm",
+     "peak_wavelength_nm": 995.4273546644991,
+     "refused_by": [
+      "the_published_maximum_is_the_only_one_in_the_window"
+     ]
+    }
+   ]
+  },
+  "the_single_actionable_row": "If only one particle can be made: silica core 80 nm with a 5.56 nm silver shell. It has the largest absorption cross section per particle on the whole on-target locus (43726 nm^2), it gets there with the thinnest shell of any selected candidate, and silver's own tuning range over the same geometry grid is the widest measured here (425.19 to 1314.86 nm). The cost is that only 47.9 % of its extinction is absorption against 64.7 % for the 70 nm gold-shell candidate, and silver is the less chemically robust of the two metals -- which is a fact about silver and not something this engine knows."
+ },
+ "selection_margin": {
+  "what_the_selection_formally_rests_on": "each selected run's own published half_width: 1.295e-03 nm at core 70 nm, 8.371e-04 nm at core 80 nm, 6.836e-04 nm at core 80 nm. These are the engine's joint grid-and-order truncation ladders widened onto its grid-free Brent maxima, and every on-target candidate sits inside its own interval of the target.",
+  "widest_locus_half_width_nm": 0.0024936316214621,
+  "narrowest_locus_half_width_nm": 7.639438194928516e-05,
+  "the_ladder_before_widening": [
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "ladder_half_width_nm": 0.0011362023961396517,
+    "published_half_width_nm": 0.0012948639210890178
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "ladder_half_width_nm": 0.0007376639350127334,
+    "published_half_width_nm": 0.0008370738462417648
+   },
+   {
+    "record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "ladder_half_width_nm": 0.0006101464782659605,
+    "published_half_width_nm": 0.000683557875902352
+   }
+  ],
+  "grid_refinement_of_the_declared_setting": [
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_gold_shell__core70nm__grid801.json",
+    "wavelength_grid_points": [
+     401,
+     801
+    ],
+    "peak_moved_nm": 0.0002769332909338118,
+    "base_half_width_nm": 0.0012948639210890178,
+    "covered_by_the_base_interval": true
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_gold_shell__core80nm__grid801.json",
+    "wavelength_grid_points": [
+     401,
+     801
+    ],
+    "peak_moved_nm": 0.00018385504984053114,
+    "base_half_width_nm": 0.0008370738462417648,
+    "covered_by_the_base_interval": true
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_silver_shell__core80nm__grid801.json",
+    "wavelength_grid_points": [
+     401,
+     801
+    ],
+    "peak_moved_nm": 0.00016449140468921541,
+    "base_half_width_nm": 0.000683557875902352,
+    "covered_by_the_base_interval": true
+   }
+  ],
+  "measured_geometry_sensitivity": [
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__core_plus_2nm.json",
+    "what_was_perturbed": "core diameter",
+    "delta_shell_thickness_nm": 0.0,
+    "delta_core_diameter_nm": 2.0,
+    "delta_peak_wavelength_nm": 8.502003419895686,
+    "base_half_width_nm": 0.0012948639210890178,
+    "in_units_of_the_base_half_width": 6565.943557022777
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__shell_minus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": -1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": 45.16801033072875,
+    "base_half_width_nm": 0.0012948639210890178,
+    "in_units_of_the_base_half_width": 34882.437911113586
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__shell_plus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": 1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": -33.390918431654086,
+    "base_half_width_nm": 0.0012948639210890178,
+    "in_units_of_the_base_half_width": 25787.20272287096
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__core_plus_2nm.json",
+    "what_was_perturbed": "core diameter",
+    "delta_shell_thickness_nm": 0.0,
+    "delta_core_diameter_nm": 2.0,
+    "delta_peak_wavelength_nm": 7.603948419904896,
+    "base_half_width_nm": 0.0008370738462417648,
+    "in_units_of_the_base_half_width": 9083.963683783179
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__shell_minus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": -1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": 34.87290139568279,
+    "base_half_width_nm": 0.0008370738462417648,
+    "in_units_of_the_base_half_width": 41660.48378198971
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__shell_plus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": 1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": -26.945301956227354,
+    "base_half_width_nm": 0.0008370738462417648,
+    "in_units_of_the_base_half_width": 32189.874378711593
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__core_plus_2nm.json",
+    "what_was_perturbed": "core diameter",
+    "delta_shell_thickness_nm": 0.0,
+    "delta_core_diameter_nm": 2.0,
+    "delta_peak_wavelength_nm": 9.155886889023236,
+    "base_half_width_nm": 0.000683557875902352,
+    "in_units_of_the_base_half_width": 13394.45745824627
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__shell_minus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": -1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": 58.448211633822666,
+    "base_half_width_nm": 0.000683557875902352,
+    "in_units_of_the_base_half_width": 85505.87111101058
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "perturbed_record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__shell_plus_1nm.json",
+    "what_was_perturbed": "shell thickness",
+    "delta_shell_thickness_nm": 1.0,
+    "delta_core_diameter_nm": 0.0,
+    "delta_peak_wavelength_nm": -42.716059138420974,
+    "base_half_width_nm": 0.000683557875902352,
+    "in_units_of_the_base_half_width": 62490.77165855533
+   }
+  ],
+  "grid_refinement_of_the_ranking_quantity": [
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_gold_shell__core70nm__grid801.json",
+    "absorbed_fraction_at_401_points": 0.6470515195286859,
+    "absorbed_fraction_at_801_points": 0.6470514081956151,
+    "relative_movement_of_the_absorbed_fraction": 1.7206214250697305e-07,
+    "relative_movement_of_the_extinction_efficiency": 5.75982295025717e-11
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_gold_shell__core80nm__grid801.json",
+    "absorbed_fraction_at_401_points": 0.5408489957732292,
+    "absorbed_fraction_at_801_points": 0.540848913206875,
+    "relative_movement_of_the_absorbed_fraction": 1.526606406656626e-07,
+    "relative_movement_of_the_extinction_efficiency": 1.699240109833658e-11
+   },
+   {
+    "base_record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+    "refined_record_path": "results/D_grid_refinement/silica_core_silver_shell__core80nm__grid801.json",
+    "absorbed_fraction_at_401_points": 0.47947033564603103,
+    "absorbed_fraction_at_801_points": 0.4794703523267585,
+    "relative_movement_of_the_absorbed_fraction": 3.478990508034691e-08,
+    "relative_movement_of_the_extinction_efficiency": 1.1011548742657042e-11
+   }
+  ],
+  "read_it_as": "THE NUMERICAL INTERVAL IS NOT WHAT LIMITS THIS DESIGN, AND IT IS NOT AN ACCURACY. Every selected geometry sits on 808.0 nm to better than a picometre, and that is a statement about the series evaluation only. The measured geometry sensitivity above is four to five orders of magnitude larger: a 1 nm error in shell thickness moves the maximum by 27 to 58 nm, which is 26000 to 86000 times the numerical half-width, and a 2 nm error in core diameter moves it by 7.6 to 9.2 nm. No wet-lab synthesis controls a shell thickness to the 0.00005 nm that would be needed to make the numerical interval the binding constraint. THE PRODUCT IS THEREFORE THE LOCUS, not one geometry: the (core, shell) curve to aim at, with the slope that tells a synthesis how much peak shift a thickness error buys. Inside that locus neighbouring cores are a TIE in wavelength once a realistic thickness tolerance is admitted -- core 70 and core 80 gold are separated by no measurable wavelength difference at all, both being on target by construction. What still separates them is the RANKING quantity, absorbed fraction 0.647 against 0.541, and that quantity carries no engine-published interval; the movement measured on it by doubling the declared wavelength grid is 3.5e-08 to 1.7e-07 relative on the three selected candidates, against a 0.106 gap in absorbed fraction between the two gold ones, so the ORDER on the frontier is not a numerical artefact.",
+  "and_the_part_this_engine_does_not_measure_at_all": "the model error. The engine's own exclusions put it three to four orders of magnitude above the interval: the Rakic permittivity is BULK gold and silver, and a 5-7 nm shell is thinner than the electron mean free path, so surface scattering broadens and red-shifts a real nanoshell by tens of nanometres. No gate in the engine constrains the twelve shelved Drude-Lorentz coefficients either. A measured UV-vis spectrum of these particles will not land on 808.0 nm, and this study does not claim it will; what it claims is the geometry to start from and the slope to correct along."
+ },
+ "risk_flags": [
+  {
+   "flag": "the selected peak positions are exact to a picometre and accurate to no such thing",
+   "detail": "The interval published on every candidate is a DISCRETIZATION interval: 6.8e-04 to 1.3e-03 nm on the three selected geometries. The engine's own exclusions state that its model error is three to four orders of magnitude larger, because the Rakic Drude-Lorentz fits are bulk metal and a 5-7 nm shell has surface-scattering damping that shifts and broadens a real resonance by tens of nanometres, and because no run-time gate constrains those twelve shelved coefficients -- the engine's author measured a 1 % error in gold's plasma frequency moving the published peak by 3.95 nm with every gate still passing. Nothing in this study measures either effect. Reading the half-width as the error bar on a nanoshell prediction is the specific misreading the engine's exclusions warn about."
+  },
+  {
+   "flag": "a 1 nm shell-thickness error costs 27 to 58 nm of peak position",
+   "detail": "Measured on this study's own records, in results/C_geometry_sensitivity/: at the selected gold 70 nm core, +1 nm of shell moves the maximum -33.39 nm and -1 nm moves it +45.17 nm; at the silver candidate the same perturbations give -42.72 and +58.45 nm. A 2 nm core-diameter error costs 7.6 to 9.2 nm. Seeded-growth shells are not controlled to a nanometre, so the honest deliverable is the locus and its slope, and the first wet-lab step is a UV-vis measurement that re-tunes along it -- not a single geometry believed to a picometre."
+  },
+  {
+   "flag": "the locus stops at a 100 nm core because the engine refuses a two-peaked spectrum, not because the target becomes unreachable",
+   "detail": "The bisection converges at core 120, 140, 160, 180 and 200 nm as well, and those runs are in results/F_boundary/ with verdict out_of_scope: `the_published_maximum_is_the_only_one_in_the_window` fails because a second local maximum of Q_ext reaches a quarter of the global maximum. That refusal is correct and is the engine working, but it means the on-target set reported here is the set for which 'the resonance' is ONE number. A larger particle whose spectrum has a quadrupole shoulder may still be the right photothermal absorber, and this study cannot rank it: that would need a figure of merit integrated over the spectrum, which is not this engine's published observable."
+  },
+  {
+   "flag": "every record in this study carries three physlite warnings and escalation_required = true, and they are a naming collision rather than a physics flag",
+   "detail": "The lane's independent Tier -1 screen reads `extinction_efficiency_at_peak`, `scattering_efficiency_at_peak` and `absorption_efficiency_at_peak` as thermodynamic efficiencies bounded by one, and flags them as above one: on the selected gold candidate Q_ext = 11.68, Q_sca = 4.12, Q_abs = 7.56. A Mie efficiency is a cross section divided by the GEOMETRIC cross section and is expected to exceed one on resonance -- that is what a plasmonic antenna is. So the screen's `implausible` verdict and the resulting `recommended_next_action.escalation_required = true` on every record here, including the engine's own reference geometry, are a unit-naming collision in the screen, not a finding about the physics. It is reported rather than silenced because the consequence is real: no record in this study is clean in the escalation sense, and a reader who triages on that flag will dismiss it here and be trained to dismiss it elsewhere. Nothing in the screen or in the engine was edited by this study."
+  },
+  {
+   "flag": "the ranking quantity carries no engine-published interval",
+   "detail": "The engine publishes an uncertainty on the peak WAVELENGTH only; none of the five `*_at_peak` secondaries -- the ones that do the ranking here -- carries an interval and no gate constrains one. What this study could measure, it did: doubling the declared wavelength grid moves the peak by 1.6e-04 to 2.8e-04 nm and the absorbed fraction by 3.5e-08 to 1.7e-07 relative, which is far below the 0.106 absorbed-fraction gap that separates the two gold candidates, so the ORDER on the frontier is not a numerical artefact. That is a numerical statement and not an accuracy statement; the ranking inherits the same bulk-permittivity model error as the peak."
+  },
+  {
+   "flag": "the engine's registry fragment quotes stale measured numbers, and none of them was inherited here",
+   "detail": "The engine's reviewer found the fragment's `scope` and `params` prose giving the homogeneous-collapse residual as 3.0e-16 where the run measures 1.144e-16, the angular integral as 1.9e-15 against 3.763e-16, the optical theorem as 1.1e-13 against 1.420e-13, and the small-sphere dipole gap as '0.000 nm' where the gate itself says 0.0231 nm; the golden-case text also quotes the grid-free Brent value 680.3590 nm as the observable and names the wrong failing gate for its inconclusive case. Every number in this study is read out of a record in results/ by tools/verify_plasmon_tuning.py, never out of that prose. This study's own reproduction of the reference geometry reads 680.3584306219055 nm with a half-width of 6.6158e-04 nm, and the four self-check residuals on that record are 1.144e-16, 3.763e-16, 1.420e-13 and 0.0231 nm -- the report's numbers, not the fragment's."
+  },
+  {
+   "flag": "the published peak is the coarser of two numbers the engine holds",
+   "detail": "The observable is the parabolic interpolant of the grid maximum; the engine also computes a grid-free Brent maximum of the same analytic series and uses it only to widen the interval. On the selected geometries the ladder half-width before widening is 6.10e-04 to 1.14e-03 nm and the published, widened half-width is 6.84e-04 to 1.29e-03 nm. The bisection in this study was run against the OBSERVABLE, so the locus is a locus of the published quantity; a reader who wants this engine's best estimate of each candidate's maximum should read the `grid_free_peak_wavelength_nm` secondary in the same record, which sits within the published interval on every selected candidate."
+  },
+  {
+   "flag": "one particle, one wavelength, no ensemble and no medium",
+   "detail": "The engine is ONE concentric two-layer sphere in an unbounded non-absorbing host. There is no dimer, no aggregate, no substrate, no concentration and no multiple scattering, and a real injected colloid has all of them: aggregation alone shifts an ensemble spectrum by hundreds of nanometres, which is 10^5 half-widths. There is also no eccentric core, no incomplete shell and no roughness, and seeded-growth nanoshells are eccentric and rough. Tissue is an absorbing, scattering medium and the host here is a single real constant, 1.333."
+  },
+  {
+   "flag": "nothing here is a photothermal dose",
+   "detail": "The ranking quantity is the absorbed fraction of extinction and the absorption cross section of a single particle at one wavelength. A photothermal conversion efficiency, a temperature rise, a fluence limit, a particle concentration, biodistribution and clearance are all outside this engine and outside this study. The selection says which particle absorbs most at 808 nm, not that it heats a tumour."
+  }
+ ],
+ "claim_boundary": "A GEOMETRY-TO-PEAK MAP of the exact Aden-Kerker coated-sphere series, and a three-member frontier of (core diameter, shell thickness, material pair) that the series puts on 808.0 nm in water. 14 on-target geometries were solved and are published in outputs/target_locus.csv; six material pairs were mapped over a declared 17 x 11 geometry grid and only the two dielectric-core/metal-shell pairs reach the target at all, the four metal-core pairs falling 111 to 319 nm short. NO MEASURED SPECTRUM IS PREDICTED. The published interval is the series' truncation error, sub-picometre, and the engine's own exclusions put its model error three to four orders of magnitude higher because the permittivity is bulk metal and the shells are thinner than the electron mean free path. The geometry sensitivity measured here -- 27 to 58 nm of peak per nanometre of shell -- is what a synthesis will actually meet, so the deliverable is the locus and its slope, to be re-tuned against a UV-vis measurement. No photothermal conversion efficiency, no dose, no ensemble, no aggregation, no substrate, no eccentric or incomplete shell, no quantum size effect, no synthesis route and no stability claim.",
+ "engine_evidence": [
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/A_target_locus/silica_core_gold_shell__core70nm_shell5.9904nm.json",
+   "sha256": "08f40858d6d7e3e4c6f9aefcbd18f8c8b32ac4f5e1b12d6a02704f5ea9355dff",
+   "application_relevance": "a SELECTED geometry: silica core (n = 1.45) / gold shell, core 70 nm and shell 5.9904 nm, whose extinction maximum this record puts at 807.9999033 nm -- 9.67e-05 nm from the declared 808.0 nm target, inside this run's own published half-width of 1.295e-03 nm. The absorbed fraction 0.6471 and the absorption cross section 39899.5 nm^2 that rank it are read from this record's own secondaries",
+   "application_input_bindings": {
+    "core_diameter_nm": 70.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 5.99041748046875,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/A_target_locus/silica_core_gold_shell__core80nm_shell7.1674nm.json",
+   "sha256": "6fc85e6faabfaf7cd3bc031f20493ceaf8d6889142a77c7f7c67a8957a9ba936",
+   "application_relevance": "a SELECTED geometry: silica core (n = 1.45) / gold shell, core 80 nm and shell 7.1674 nm, whose extinction maximum this record puts at 807.9999967 nm -- 3.32e-06 nm from the declared 808.0 nm target, inside this run's own published half-width of 8.371e-04 nm. The absorbed fraction 0.5408 and the absorption cross section 43359.0 nm^2 that rank it are read from this record's own secondaries",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 7.16741943359375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/A_target_locus/silica_core_silver_shell__core80nm_shell5.5602nm.json",
+   "sha256": "714b04bff8501d33e6748b007830e058b47f46bcd3cb905f80b37edb50dfcd44",
+   "application_relevance": "a SELECTED geometry: silica core (n = 1.45) / silver shell, core 80 nm and shell 5.5602 nm, whose extinction maximum this record puts at 807.9999464 nm -- 5.36e-05 nm from the declared 808.0 nm target, inside this run's own published half-width of 6.836e-04 nm. The absorbed fraction 0.4795 and the absorption cross section 43726.3 nm^2 that rank it are read from this record's own secondaries",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 5.5601654052734375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__core_plus_2nm.json",
+   "sha256": "a2586b54a08053fa626bff771535edc83556f44023bd9b4b37e51797d3469b6d",
+   "application_relevance": "the interval the selection actually rests on: core diameter moved by +2 nm from the selected geometry moves the extinction maximum by +8.5020 nm, which is 6566 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 72.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 5.99041748046875,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__shell_minus_1nm.json",
+   "sha256": "3cff13c1f6ecf5b483a714700bfe2471a9e609b2c7306302ca3a383ea73fece8",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by -1 nm from the selected geometry moves the extinction maximum by +45.1680 nm, which is 34882 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 70.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 4.99041748046875,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core70nm__shell_plus_1nm.json",
+   "sha256": "0deb371309c453c15416cd5b443bb30f1878ece02cfff83021c334f2089f4774",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by +1 nm from the selected geometry moves the extinction maximum by -33.3909 nm, which is 25787 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 70.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 6.99041748046875,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__core_plus_2nm.json",
+   "sha256": "6d44bae81d77ad8ceb5cf691d02b839bce59b2da6d2e5be8b88b7dd18bac89b3",
+   "application_relevance": "the interval the selection actually rests on: core diameter moved by +2 nm from the selected geometry moves the extinction maximum by +7.6039 nm, which is 9084 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 82.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 7.16741943359375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__shell_minus_1nm.json",
+   "sha256": "91d404349e13ff49cb006e5e5d2338eb2471d452d5e58d410a4a106c301040b6",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by -1 nm from the selected geometry moves the extinction maximum by +34.8729 nm, which is 41660 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 6.16741943359375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_gold_shell__core80nm__shell_plus_1nm.json",
+   "sha256": "491a199281763c1eaecf961e7da7b7b484e01055cf0fc079d770b821cfd8caaa",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by +1 nm from the selected geometry moves the extinction maximum by -26.9453 nm, which is 32190 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 8.16741943359375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__core_plus_2nm.json",
+   "sha256": "b2f3bb73a2ca4c294440d1f1eed38e72bc875223320cf035a0b1834aba11a335",
+   "application_relevance": "the interval the selection actually rests on: core diameter moved by +2 nm from the selected geometry moves the extinction maximum by +9.1559 nm, which is 13394 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 82.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 5.5601654052734375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__shell_minus_1nm.json",
+   "sha256": "71d22abbfdfc7bcec5603de711f24a3cc5f22b45e1d2897136c63e29f29bf047",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by -1 nm from the selected geometry moves the extinction maximum by +58.4482 nm, which is 85506 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 4.5601654052734375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/C_geometry_sensitivity/silica_core_silver_shell__core80nm__shell_plus_1nm.json",
+   "sha256": "815a06a86e9cad48ccaf77a1466edf23f6bde7c6b41649ed1cae4e6fcc51a8ad",
+   "application_relevance": "the interval the selection actually rests on: shell thickness moved by +1 nm from the selected geometry moves the extinction maximum by -42.7161 nm, which is 62491 times the selected run's numerical half-width. This is why the product is a locus and not one geometry",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 6.5601654052734375,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/B_tuning_range/silica_core_gold_shell__blue_edge__core10nm_shell12nm.json",
+   "sha256": "0f3386a064003bc6cf819a8c87184ae9fa0e8b5a2cb3993cd6178b04cfd445ff",
+   "application_relevance": "the blue edge of the silica core (n = 1.45) / gold shell tuning range over the declared geometry grid, at 529.3932 nm from core 10 nm / shell 12 nm. The 808.0 nm target lies inside this pair's range, which is why the pair is selectable at all",
+   "application_input_bindings": {
+    "core_diameter_nm": 10.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 12.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/B_tuning_range/silica_core_gold_shell__red_edge__core120nm_shell3nm.json",
+   "sha256": "1fa0f9ef16e6071bca719c485cc97f168a9f8e6c574d66711e3fcb92a7b88dcb",
+   "application_relevance": "the red edge of the silica core (n = 1.45) / gold shell tuning range over the declared geometry grid, at 1295.3519 nm from core 120 nm / shell 3 nm. The 808.0 nm target lies inside this pair's range, which is why the pair is selectable at all",
+   "application_input_bindings": {
+    "core_diameter_nm": 120.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 3.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/B_tuning_range/silica_core_silver_shell__blue_edge__core10nm_shell12nm.json",
+   "sha256": "8f6a5d27a201a44172e54f5afa439ac9b5192238cc21e0a3fd25cbd230f4b44d",
+   "application_relevance": "the blue edge of the silica core (n = 1.45) / silver shell tuning range over the declared geometry grid, at 425.1919 nm from core 10 nm / shell 12 nm. The 808.0 nm target lies inside this pair's range, which is why the pair is selectable at all",
+   "application_input_bindings": {
+    "core_diameter_nm": 10.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 12.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "decision_path",
+   "record_path": "results/B_tuning_range/silica_core_silver_shell__red_edge__core50nm_shell1nm.json",
+   "sha256": "6354b07140bbf006ccbee8761362ff3e47d343c2042f291d94b661c5ffeebb5d",
+   "application_relevance": "the red edge of the silica core (n = 1.45) / silver shell tuning range over the declared geometry grid, at 1314.8573 nm from core 50 nm / shell 1 nm. The 808.0 nm target lies inside this pair's range, which is why the pair is selectable at all",
+   "application_input_bindings": {
+    "core_diameter_nm": 50.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 1.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "negative_control",
+   "record_path": "results/B_tuning_range/gold_core_silica_shell__red_edge__core140nm_shell100nm.json",
+   "sha256": "647de6e9be0fefc2d229855a0a6b123bcf62aaa28a7004ecb3a882917c06a42a",
+   "application_relevance": "the reddest SUPPORTED run of the gold core / silica shell (n = 1.45) architecture anywhere in the declared geometry grid, at 697.3338 nm. It falls 110.67 nm short of the 808.0 nm target -- 80006 times this run's own half-width -- so a metal-core particle of this pair cannot be put on the laser line by choosing its geometry. This is the control that makes the dielectric-core choice a result rather than an assumption",
+   "application_input_bindings": {
+    "core_diameter_nm": 140.0,
+    "core_material_code": 0,
+    "host_refractive_index": 1.333,
+    "shell_index": 1.45,
+    "shell_material_code": 2,
+    "shell_thickness_nm": 100.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "negative_control",
+   "record_path": "results/B_tuning_range/silver_core_silica_shell__red_edge__core70nm_shell75nm.json",
+   "sha256": "21d82d4ef971afa2fcae427d1dd85b47afd1fd0cd8e4fc83dd5c4428c64b2285",
+   "application_relevance": "the reddest SUPPORTED run of the silver core / silica shell (n = 1.45) architecture anywhere in the declared geometry grid, at 489.2046 nm. It falls 318.80 nm short of the 808.0 nm target -- 56214 times this run's own half-width -- so a metal-core particle of this pair cannot be put on the laser line by choosing its geometry. This is the control that makes the dielectric-core choice a result rather than an assumption",
+   "application_input_bindings": {
+    "core_diameter_nm": 70.0,
+    "core_material_code": 1,
+    "host_refractive_index": 1.333,
+    "shell_index": 1.45,
+    "shell_material_code": 2,
+    "shell_thickness_nm": 75.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "negative_control",
+   "record_path": "results/B_tuning_range/gold_core_silver_shell__red_edge__core100nm_shell12nm.json",
+   "sha256": "c1cc42431030cb6510cf4dc13d4b02d5f04485bebb5d0d234678c97c1a24fbac",
+   "application_relevance": "the reddest SUPPORTED run of the gold core / silver shell architecture anywhere in the declared geometry grid, at 583.1750 nm. It falls 224.82 nm short of the 808.0 nm target -- 431674 times this run's own half-width -- so a metal-core particle of this pair cannot be put on the laser line by choosing its geometry. This is the control that makes the dielectric-core choice a result rather than an assumption",
+   "application_input_bindings": {
+    "core_diameter_nm": 100.0,
+    "core_material_code": 0,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 12.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "negative_control",
+   "record_path": "results/B_tuning_range/silver_core_gold_shell__red_edge__core100nm_shell20nm.json",
+   "sha256": "b9f9558a9e16b6d21a7409ed60a129eeb7a1bd6eedd7aea43b98ac1dc049dbd1",
+   "application_relevance": "the reddest SUPPORTED run of the silver core / gold shell architecture anywhere in the declared geometry grid, at 632.1654 nm. It falls 175.83 nm short of the 808.0 nm target -- 110108 times this run's own half-width -- so a metal-core particle of this pair cannot be put on the laser line by choosing its geometry. This is the control that makes the dielectric-core choice a result rather than an assumption",
+   "application_input_bindings": {
+    "core_diameter_nm": 100.0,
+    "core_material_code": 1,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 20.0,
+    "wavelength_grid_points": 401,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/E_engine_reference/registry_default_silica_core_gold_shell.json",
+   "sha256": "e705b509c9fb528e41ea7412537e892ddbb0510dfda886ea801bc83087f944ad",
+   "application_relevance": "the engine's OWN registered reference geometry, re-run inside this study on the registry default window: core 60 nm / shell 10 nm, window [400, 900] nm on 161 points returns 680.3584306219055 nm. The closed-form self-checks on this record read: homogeneous collapse 1.144e-16, angular integral 3.763e-16, lossless optical theorem 1.420e-13, dipole-limit peak gap 0.0231 nm, Frohlich gate not_applicable. This leg is a check that this study ran the registered engine, and it is NOT the design",
+   "application_input_bindings": {
+    "core_diameter_nm": 60.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "dipole_limit_tolerance_nm": 1.0,
+    "frohlich_tolerance_nm": 10.0,
+    "homogeneous_collapse_tolerance": 1e-10,
+    "host_refractive_index": 1.333,
+    "ladder_convergence_tolerance_nm": 1.0,
+    "multipole_convergence_tolerance": 1e-10,
+    "multipole_order_margin": 12,
+    "optical_theorem_tolerance": 1e-09,
+    "quasistatic_reference_diameter_nm": 2.0,
+    "shell_index": 1.45,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 10.0,
+    "wavelength_grid_points": 161,
+    "wavelength_max_nm": 900.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/E_engine_reference/solid_gold_40nm_homogeneous.json",
+   "sha256": "fcbeaad62409bef60123811f0b59f3fdc275919f7ae1236816f9f5c07e79c53e",
+   "application_relevance": "the engine's OWN registered reference geometry, re-run inside this study on the registry default window: core 40 nm / shell 0 nm, window [400, 900] nm on 161 points returns 526.4939216637996 nm. The closed-form self-checks on this record read: homogeneous collapse 2.526e-17, angular integral 2.532e-15, lossless optical theorem 1.081e-13, dipole-limit peak gap 0.0183 nm, Frohlich gate passed. This leg is a check that this study ran the registered engine, and it is NOT the design",
+   "application_input_bindings": {
+    "core_diameter_nm": 40.0,
+    "core_index": 1.45,
+    "core_material_code": 0,
+    "dipole_limit_tolerance_nm": 1.0,
+    "frohlich_tolerance_nm": 10.0,
+    "homogeneous_collapse_tolerance": 1e-10,
+    "host_refractive_index": 1.333,
+    "ladder_convergence_tolerance_nm": 1.0,
+    "multipole_convergence_tolerance": 1e-10,
+    "multipole_order_margin": 12,
+    "optical_theorem_tolerance": 1e-09,
+    "quasistatic_reference_diameter_nm": 2.0,
+    "shell_index": 1.45,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 0.0,
+    "wavelength_grid_points": 161,
+    "wavelength_max_nm": 900.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/E_engine_reference/solid_silver_40nm_homogeneous.json",
+   "sha256": "3321c1c681d8d61787c096e94c282dc6cc6cc48ec63ed86080714f2081347617",
+   "application_relevance": "the engine's OWN registered reference geometry, re-run inside this study on the registry default window: core 40 nm / shell 0 nm, window [400, 900] nm on 161 points returns 423.1272182352791 nm. The closed-form self-checks on this record read: homogeneous collapse 2.989e-16, angular integral 1.621e-15, lossless optical theorem 3.373e-14, dipole-limit peak gap 0.0446 nm, Frohlich gate passed. This leg is a check that this study ran the registered engine, and it is NOT the design",
+   "application_input_bindings": {
+    "core_diameter_nm": 40.0,
+    "core_index": 1.45,
+    "core_material_code": 1,
+    "dipole_limit_tolerance_nm": 1.0,
+    "frohlich_tolerance_nm": 10.0,
+    "homogeneous_collapse_tolerance": 1e-10,
+    "host_refractive_index": 1.333,
+    "ladder_convergence_tolerance_nm": 1.0,
+    "multipole_convergence_tolerance": 1e-10,
+    "multipole_order_margin": 12,
+    "optical_theorem_tolerance": 1e-09,
+    "quasistatic_reference_diameter_nm": 2.0,
+    "shell_index": 1.45,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 0.0,
+    "wavelength_grid_points": 161,
+    "wavelength_max_nm": 900.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/D_grid_refinement/silica_core_gold_shell__core70nm__grid801.json",
+   "sha256": "c6999e56a23ab72cf9304480e9732ed51ed3863584fe02f6a722db7bf38ea669",
+   "application_relevance": "the declared 401-point grid refined once to 801 points on a selected geometry: the published maximum moves +0.0002769 nm, which the selected run's own half-width of 1.295e-03 nm covers. The interval this study selects on is therefore a usable estimate of its own grid error at the declared setting",
+   "application_input_bindings": {
+    "core_diameter_nm": 70.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 5.99041748046875,
+    "wavelength_grid_points": 801,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/D_grid_refinement/silica_core_gold_shell__core80nm__grid801.json",
+   "sha256": "0ec0ac57f9c6d8b0f8ee58eaf084eb31a05b63c1818c093ad5b4e172b366418b",
+   "application_relevance": "the declared 401-point grid refined once to 801 points on a selected geometry: the published maximum moves +0.0001839 nm, which the selected run's own half-width of 8.371e-04 nm covers. The interval this study selects on is therefore a usable estimate of its own grid error at the declared setting",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 0,
+    "shell_thickness_nm": 7.16741943359375,
+    "wavelength_grid_points": 801,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  },
+  {
+   "engine_id": "mie_coated_sphere",
+   "role": "independent_validation",
+   "record_path": "results/D_grid_refinement/silica_core_silver_shell__core80nm__grid801.json",
+   "sha256": "a170827c46c2645ecc998f6e7eb0101bdeb36d1ad64798341f9b384041f48f54",
+   "application_relevance": "the declared 401-point grid refined once to 801 points on a selected geometry: the published maximum moves +0.0001645 nm, which the selected run's own half-width of 6.836e-04 nm covers. The interval this study selects on is therefore a usable estimate of its own grid error at the declared setting",
+   "application_input_bindings": {
+    "core_diameter_nm": 80.0,
+    "core_index": 1.45,
+    "core_material_code": 2,
+    "host_refractive_index": 1.333,
+    "shell_material_code": 1,
+    "shell_thickness_nm": 5.5601654052734375,
+    "wavelength_grid_points": 801,
+    "wavelength_max_nm": 1400.0,
+    "wavelength_min_nm": 400.0
+   }
+  }
+ ],
+ "decision_sha256": "2268017d9db1b6855e6ab198c3173aa95dbd6db6745fb1206cf25db4561d03c8"
+}

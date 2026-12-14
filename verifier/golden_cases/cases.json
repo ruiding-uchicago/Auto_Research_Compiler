@@ -1,0 +1,432 @@
+{
+ "schema": "physroute.golden_cases.v1",
+ "cases": [
+  {
+   "id": "registered_engine_contract_coverage",
+   "title": "All registered engines execute or fail closed on their declared default contract",
+   "scientific_question": "Does every registered engine either return an internally checked default result or abstain before solver dispatch when a required upstream artifact or typed numeric handoff is absent?",
+   "nodes": [
+    {
+     "id": "surface_descriptor",
+     "engine": "uma_surface",
+     "role": "Surface-adsorption electronic descriptor",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "surface_vibrational_entropy",
+     "engine": "uma_vibrations",
+     "role": "Adsorbate vibrational entropy and ZPE, the terms that turn the surface-adsorption electronic descriptor into a free energy",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "gas_kinetics",
+     "engine": "cantera_kinetics",
+     "role": "Reversible gas kinetics",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "mixture_equilibrium",
+     "engine": "pygaps_isotherm",
+     "role": "Binary adsorption equilibrium",
+     "params": {
+      "saturation_A_mol_per_kg": 0.1,
+      "saturation_B_mol_per_kg": 0.06
+     },
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "porous_transport",
+     "engine": "openpnm_transport",
+     "role": "Reactive porous-domain transport",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "thin_film_optics",
+     "engine": "solcore_optics",
+     "role": "Thin-film optical generation",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "photovoltaic_device",
+     "engine": "ngspice_circuit",
+     "role": "Two-diode photovoltaic readout",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "mos_capacitor",
+     "engine": "devsim_moscap",
+     "role": "MOS electrostatics",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "gcmc_loading",
+     "engine": "raspa3_gcmc",
+     "role": "Seed-replicated molecular adsorption",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "liquid_column",
+     "engine": "cadet_column",
+     "role": "Liquid-column residence time",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "gas_column",
+     "engine": "ruptura_column",
+     "role": "Gas-column breakthrough with an explicit local-linearization handoff",
+     "params": {
+      "temperature_K": 298.0,
+      "total_pressure_Pa": 100000.0,
+      "target_mole_fraction": 0.5
+     },
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "periodic_optics",
+     "engine": "grcwa_grating",
+     "role": "Periodic grating optics",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "thermochemistry",
+     "engine": "pmutt_thermo",
+     "role": "Partition-function thermochemistry",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "benchmark_mlip",
+     "engine": "uma_interaction",
+     "role": "Benchmark molecular MLIP interaction",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "pfas_mlip_pre_relax",
+     "engine": "uma_complex",
+     "role": "PFAS/receptor MLIP pre-relaxation",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "solid_state_migration_barrier",
+     "engine": "uma_solid_migration",
+     "role": "Cation vacancy migration barrier by CI-NEB, the lane's only statement about transport inside a solid. Runs at its declared defaults; this is the most expensive node in the suite at about 3 minutes on a quiet machine",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "two_dimensional_channel_capacitance",
+     "engine": "sheet_gate_capacitance",
+     "role": "Series gate capacitance of a 2-D FET channel: the double layer in series with the sheet's own quantum capacitance, which is the quantity chemfet_transduction currently takes as a declared scalar",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "sheet_physisorption",
+     "engine": "uma_sheet_adsorption",
+     "role": "Non-specific physisorption of a molecule on a 2-D channel -- the binding that competes with receptor recognition on a bare rGO sensor. Runs the benzene-on-graphene benchmark, whose measured value on graphite is -0.50 eV",
+     "params": {
+      "guest_code": 9
+     },
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "pfas_xtb_requires_geometry",
+     "engine": "xtb_complex",
+     "role": "Expected refusal without a content-addressed UMA geometry",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "pfas_dft_requires_geometry",
+     "engine": "pyscf_complex",
+     "role": "Expected refusal without a content-addressed xTB geometry",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "electronic_delta_requires_sources",
+     "engine": "binding_delta",
+     "role": "Expected refusal without same-geometry xTB and DFT evidence",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "competitive_binding_requires_sources",
+     "engine": "competitive_binding",
+     "role": "Expected refusal without three corrected ligand energies",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "transduction_requires_sources",
+     "engine": "chemfet_transduction",
+     "role": "Expected refusal without occupancy and electrolyte evidence",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "fet_requires_gate_shift",
+     "engine": "devsim_fet",
+     "role": "Expected refusal without a typed effective gate shift",
+     "params": {},
+     "expect": {
+      "verdict": "out_of_scope"
+     }
+    },
+    {
+     "id": "fdtd",
+     "engine": "meep_fdtd",
+     "role": "Finite-difference time-domain optics",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "plasmon_resonance",
+     "engine": "meep_lspr_cylinder",
+     "role": "Two-dimensional FDTD plasmon resonance of a metal nanocylinder, gated against the exact cylindrical-harmonic series; the transverse geometry and dispersive metal response that the 1-D slab engine above cannot represent",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "benchmark_xtb",
+     "engine": "xtb_molecular",
+     "role": "Benchmark tight-binding interaction",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "materials_plausibility",
+     "engine": "materials_gate",
+     "role": "Composition-level materials screen",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "electrolyte_context",
+     "engine": "solution_chemistry",
+     "role": "Electrolyte screening length",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "diatomic_dft",
+     "engine": "pyscf_dft",
+     "role": "Lightweight quantum-chemistry reference",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "poisson_pde",
+     "engine": "skfem_poisson",
+     "role": "Continuum Poisson solve",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "elasticity_pde",
+     "engine": "skfem_elasticity",
+     "role": "Continuum linear-elasticity solve on a pressurised clamped plate",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "battery",
+     "engine": "pybamm_battery",
+     "role": "Battery discharge simulation",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "impedance",
+     "engine": "pyimpspec_eis",
+     "role": "Electrochemical impedance consistency",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "voltammetric_peak_current",
+     "engine": "voltammetry_diffusion",
+     "role": "Diffusion-controlled faradaic current: the peak of a reversible linear sweep, the quantity the impedance engine above cannot reach because it takes every resistance as a declared input rather than solving for one",
+     "params": {},
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "hydration_free_energy",
+     "engine": "openmm_solvation",
+     "role": "Explicit-solvent hydration free energy with a BAR sampling error bar; the desolvation term four studies rest on",
+     "params": {
+      "production_ps_per_window": 8.0,
+      "equilibration_ps_per_window": 2.0
+     },
+     "expect": {
+      "verdict": "supported"
+     }
+    },
+    {
+     "id": "membrane_water_mobility",
+     "engine": "nafion_water_diffusion",
+     "role": "Ensemble water mean-square displacement at a declared lag inside hydrated Na+-form Nafion, with the uncertainty taken from independent seeds: the membrane-side transport number the two PEM studies declare instead of computing. The observable is a DISPLACEMENT AT A STATED LAG and not a diffusion coefficient, so it asserts nothing about the transport regime; the log-log MSD slope is published beside it as the diagnostic that says whether the apparent diffusivity may be read as a self-diffusion coefficient. Runs at the study's own settings (lambda = 12 at 353 K, 3 seeds of 1.2 ns) and is by far the most expensive node in this suite -- one to two hours, not the three minutes the CI-NEB node takes. The engine's cheap refusal paths are exercised instead by the three negative controls in studies/pem_membrane_hydration_floor, which all abstain before any MD",
+     "params": {
+      "hydration_lambda": 12.0,
+      "temperature_K": 353.15,
+      "seed_count": 3,
+      "production_ps": 1200.0,
+      "equilibration_ps": 800.0,
+      "compression_ps": 400.0,
+      "chain_count": 32,
+      "msd_fit_start_ps": 250.0,
+      "msd_lag_ps": 500.0
+     },
+     "expect": {
+      "verdict": "supported"
+     }
+    }
+   ],
+   "handoffs": [
+    {
+     "id": "reject_surface_electronic_energy_as_reaction_enthalpy",
+     "source_node": "surface_descriptor",
+     "source_observable": "adsorption_energy_kJ_per_mol",
+     "target_node": "gas_kinetics",
+     "target_parameter": "delta_h_J_per_mol",
+     "expect": "rejected",
+     "apply": false,
+     "context": {
+      "attestations": []
+     },
+     "scientific_reason": "An electronic adsorption energy is not a reaction enthalpy; unit conversion cannot supply stoichiometry, ZPE, thermal, entropy, or reference-state corrections."
+    },
+    {
+     "id": "apply_optical_current_to_device",
+     "source_node": "thin_film_optics",
+     "source_observable": "spectral_Jsc_A_per_m2",
+     "target_node": "photovoltaic_device",
+     "target_parameter": "photocurrent_density_A_per_m2",
+     "expect": "accepted",
+     "apply": true,
+     "context": {
+      "attestations": [
+       "same illumination spectrum",
+       "same collection convention",
+       "same sign convention"
+      ]
+     },
+     "scientific_reason": "The generated current density is transferred only after area, short-circuit state, illumination, collection, and sign conventions are made explicit."
+    },
+    {
+     "id": "apply_operating_secant_to_linear_column",
+     "source_node": "mixture_equilibrium",
+     "source_observable": "operating_secant_coefficient_A",
+     "target_node": "gas_column",
+     "target_parameter": "henry_coefficient_mol_per_kg_Pa",
+     "adapter_id": "pygaps_operating_secant_to_ruptura_linear_v1",
+     "expect": "accepted",
+     "apply": true,
+     "context": {
+      "attestations": [
+       "local linearization is intentionally accepted"
+      ],
+      "identities": {
+       "source": {
+        "adsorbent": "contract_fixture_langmuir_solid",
+        "component": "A"
+       },
+       "target": {
+        "adsorbent": "contract_fixture_langmuir_solid",
+        "component": "A"
+       }
+      }
+     },
+     "scientific_reason": "The finite-pressure operating secant is an explicit local linearization for this column trajectory, never relabelled as a zero-pressure Henry tangent."
+    }
+   ],
+   "artifact_handoffs": [],
+   "relations": [],
+   "claim_boundary": [
+    "This case checks runtime contracts and fail-closed routing; it is not a realistic application co-design.",
+    "A supported default establishes internal consistency only within each engine's declared model scope.",
+    "The PFAS molecular multi-fidelity path is executed separately by pfas_molecular_chain.json, and the realistic co-design studies have their own acceptance records."
+   ]
+  }
+ ]
+}

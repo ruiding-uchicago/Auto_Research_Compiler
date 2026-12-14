@@ -1,0 +1,519 @@
+{
+ "claim_boundary": "ONE COMPOSITION, chosen among eleven on the signed 0 K competing-phase margin of a quasirandom fcc solid solution against a PROTOTYPE hull, computed on the UMA-S-1p1 `omat` head with SevenNet 7net-0 as a single-point second opinion. No temperature, no entropy in the observable, no solvus, no miscibility-gap boundary, no kinetics, no processing route, no defect or grain structure, no mechanical or corrosion property. The hull is the declared prototype set only and is knowingly missing real phases in both aluminide systems, which makes those margins FLOORS. Magnetism is nowhere: Fe-Cr was refused by the engine and Ni's own ferromagnetism is unrepresented in the selected composition. No experimental value is reproduced anywhere in this study except the equiatomic Cu-Ni mixing enthalpy, and the selected composition is not that one -- at x_Ni = 0.25 the engine's single live external reference gate reports not_applicable, so the selected number is confronted with no measurement at all.",
+ "decision_sha256": "b398d048472a11425f5a43e8286c8eaaa52d5ff67cc0208e8169fab57ffdf981",
+ "decision_status": "design_selected",
+ "engine_evidence": [
+  {
+   "application_input_bindings": {
+    "system_code": 2,
+    "target_b_fraction": 0.25
+   },
+   "application_relevance": "the competing-phase margin of the Cu-25 at.% Ni disordered fcc solid solution, +7.322 meV/atom over a measured seed interval of half-width 0.124 -- one rung of the composition ranking this design selects on, and the selected composition",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A01_CuNi_x0.250.json",
+   "role": "decision_path",
+   "sha256": "002837572399519ed74d9c1c0d3893facb3a563dba575dafe3971ebe0b481348"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 2,
+    "target_b_fraction": 0.375
+   },
+   "application_relevance": "the competing-phase margin of the Cu-37.5 at.% Ni disordered fcc solid solution, +16.603 meV/atom over a measured seed interval of half-width 0.904 -- one rung of the composition ranking this design selects on, and a composition the ranking places above the selected one",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A02_CuNi_x0.375.json",
+   "role": "decision_path",
+   "sha256": "ae302eae5530ab86f563a4a869478a6764dad319e8ff93a70a060504ddf60d9d"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 2,
+    "target_b_fraction": 0.5
+   },
+   "application_relevance": "the competing-phase margin of the Cu-50 at.% Ni disordered fcc solid solution, +26.031 meV/atom over a measured seed interval of half-width 0.577 -- one rung of the composition ranking this design selects on, and a composition the ranking places above the selected one",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A03_CuNi_x0.500.json",
+   "role": "decision_path",
+   "sha256": "eedae7e0a79b57442aa47fac2ed939d5065d60fed6bc8593dc90624111214466"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 2,
+    "target_b_fraction": 0.75
+   },
+   "application_relevance": "the competing-phase margin of the Cu-75 at.% Ni disordered fcc solid solution, +27.020 meV/atom over a measured seed interval of half-width 0.264 -- one rung of the composition ranking this design selects on, and a composition the ranking places above the selected one",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A05_CuNi_x0.750.json",
+   "role": "decision_path",
+   "sha256": "927db95b4aa58c2ffb8aa91318f985c577f4c2bea87144beabaa3fed56c8f8e9"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 2,
+    "target_b_fraction": 0.625
+   },
+   "application_relevance": "the competing-phase margin of the Cu-62.5 at.% Ni disordered fcc solid solution, +31.281 meV/atom over a measured seed interval of half-width 2.338 -- one rung of the composition ranking this design selects on, and a composition the ranking places above the selected one",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A04_CuNi_x0.625.json",
+   "role": "decision_path",
+   "sha256": "70aa46914b2c69c1a1c1be433d003149ee5ff6f6ef8591b6bba354955b4b6961"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 0,
+    "target_b_fraction": 0.75
+   },
+   "application_relevance": "the competing-phase margin of the Ni-75 at.% Al disordered fcc solid solution, +72.5 meV/atom, 10x the selected candidate's, which the ranking rejects: an aluminide composition forms ordered intermetallics rather than a random solid solution, and the engine says so without being told",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A08_NiAl_x0.750.json",
+   "role": "decision_path",
+   "sha256": "6d63463973a39a8d17d3fd25cd432f219978ee874facc14b6541280b6432d886"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 1,
+    "target_b_fraction": 0.25
+   },
+   "application_relevance": "the competing-phase margin of the Ti-25 at.% Al disordered fcc solid solution, +75.8 meV/atom, 10x the selected candidate's, which the ranking rejects: an aluminide composition forms ordered intermetallics rather than a random solid solution, and the engine says so without being told",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A09_TiAl_x0.250.json",
+   "role": "decision_path",
+   "sha256": "687404898370cc4afada372523e2bc4949b901ec82bcbb8b9245f61f9e272d82"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 0,
+    "target_b_fraction": 0.25
+   },
+   "application_relevance": "the competing-phase margin of the Ni-25 at.% Al disordered fcc solid solution, +111.4 meV/atom, 15x the selected candidate's, which the ranking rejects: an aluminide composition forms ordered intermetallics rather than a random solid solution, and the engine says so without being told",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A06_NiAl_x0.250.json",
+   "role": "decision_path",
+   "sha256": "e4b304e7bb0a28d15881625ec65dad1b1c9fe398ba576581f51fca069349e916"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 1,
+    "target_b_fraction": 0.5
+   },
+   "application_relevance": "the competing-phase margin of the Ti-50 at.% Al disordered fcc solid solution, +137.0 meV/atom, 19x the selected candidate's, which the ranking rejects: an aluminide composition forms ordered intermetallics rather than a random solid solution, and the engine says so without being told",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A10_TiAl_x0.500.json",
+   "role": "decision_path",
+   "sha256": "d5cdda1a9e382c1cb12a3ae13579d4aa837077aa9e85a47d27152682d2ede803"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 1,
+    "target_b_fraction": 0.75
+   },
+   "application_relevance": "the competing-phase margin of the Ti-75 at.% Al disordered fcc solid solution, +156.7 meV/atom, 21x the selected candidate's, which the ranking rejects: an aluminide composition forms ordered intermetallics rather than a random solid solution, and the engine says so without being told",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A11_TiAl_x0.750.json",
+   "role": "decision_path",
+   "sha256": "99c1dff8cb7d738c055098a4793f3d33f00c420d50b2508493cc3ba1aa37192f"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 0,
+    "target_b_fraction": 0.5
+   },
+   "application_relevance": "NEGATIVE CONTROL: equiatomic Ni-Al as a disordered fcc solid solution sits +243.3 meV/atom ABOVE its own prototype hull, 33x the selected candidate, because B2 NiAl is what that composition actually forms. A design criterion that cannot reject this composition is not measuring anything, and this is also the engine's own reference case, so the number is independently reproduced (the engine's reviewer recomputed +243.3405 meV/atom by a from-scratch lower envelope)",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/A_composition_grid/A07_NiAl_x0.500.json",
+   "role": "negative_control",
+   "sha256": "9098c234b71aec0d50670e67c2bc3c3ac081fcc9b23baea664f3506382f9c402"
+  },
+  {
+   "application_input_bindings": {
+    "base_seed": 41000037,
+    "system_code": 2,
+    "target_b_fraction": 0.25
+   },
+   "application_relevance": "INDEPENDENT RE-SEED of the selected composition: three Monte Carlo seeds this study had not used (base_seed 41000037) give +8.475 meV/atom against +7.322, i.e. 1.153 meV/atom away, which is 9x the first triple's own published half-width of 0.124. The selection survives -- the six-seed envelope 7.157..10.138 meV/atom still does not reach the runner-up's interval, whose low edge is 16.000 -- and the three-seed interval is shown to be a FLOOR on the ensemble width rather than its measure",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/C_independent_reseed/C1_CuNi_x0.250_seed41000037.json",
+   "role": "independent_validation",
+   "sha256": "0086598b3051329fe9b3658fae2ffe280b1292aab55137e0a918996f618ad2c8"
+  },
+  {
+   "application_input_bindings": {
+    "supercell_sites": 32,
+    "system_code": 2,
+    "target_b_fraction": 0.25
+   },
+   "application_relevance": "CELL-SIZE CHECK on the selected composition: doubling the supercell from 16 to 32 sites moves the margin from +7.322 to +6.338 meV/atom, 0.984 meV/atom or 13 %, which is 9.4x smaller than the 9.28 meV/atom separation the selection rests on. The 16-site answer is not an artefact of the cell at the level the selection needs, though the second potential's single-point discrepancy grows from 8.36 to 12.43 meV/atom on the larger cell",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/C_independent_reseed/C2_CuNi_x0.250_32sites.json",
+   "role": "independent_validation",
+   "sha256": "96f238d0ae71be8f2846c295e934d67127bb3a2327d189d65131b46e4fa5b5f0"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 0,
+    "target_b_fraction": 0.0
+   },
+   "application_relevance": "DETERMINISM GUARD, one of two byte-identical requests: the engine's independent reviewer found that the sign-agreement gate had no dead band and flipped the lane verdict between `supported` and `inconclusive` on identical input at the x = 0 endpoint. A ranking built on verdicts is meaningless if the verdict is a coin flip, so this was run before any candidate. Both runs return `supported` with 5.9604645663569045e-05 meV/atom, identical to every digit, and the sign gate reports not_applicable inside a dead band rather than grading float noise",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/B_determinism_pair/B1_NiAl_endpoint_run1.json",
+   "role": "independent_validation",
+   "sha256": "d5af0554805891e71c1d8229f9a168d74a702354a030bd3ec1a56f28809a2194"
+  },
+  {
+   "application_input_bindings": {
+    "system_code": 0,
+    "target_b_fraction": 0.0
+   },
+   "application_relevance": "DETERMINISM GUARD, one of two byte-identical requests: the engine's independent reviewer found that the sign-agreement gate had no dead band and flipped the lane verdict between `supported` and `inconclusive` on identical input at the x = 0 endpoint. A ranking built on verdicts is meaningless if the verdict is a coin flip, so this was run before any candidate. Both runs return `supported` with 5.9604645663569045e-05 meV/atom, identical to every digit, and the sign gate reports not_applicable inside a dead band rather than grading float noise",
+   "engine_id": "alloy_formation_hull",
+   "record_path": "results/B_determinism_pair/B2_NiAl_endpoint_run2.json",
+   "role": "independent_validation",
+   "sha256": "74a37467ae27d7c63a939131cf58751fd542d00db1da74854fe7a0f76b5c0d00"
+  }
+ ],
+ "risk_flags": [
+  {
+   "detail": "The independent review of this engine found `the_two_potentials_agree_on_the_sign_of_the_margin` had no dead band and flipped the lane verdict between `supported` and `inconclusive` on byte-identical input. It is fixed: the gate now grades the sign against a dead band equal to the larger of the measured seed half-width and sign_resolution_floor_meV_per_atom, and this study re-ran the reviewer's exact case twice, getting 5.9604645663569045e-05 meV/atom and `supported` BOTH times. The consequence to carry: inside that dead band the sign is not confronted, and the gate says not_applicable. For the selected candidate the margin +7.322 is far outside its 1.000 meV/atom dead band, so its sign IS confronted and the two potentials agree on it -- but a future candidate with a margin of a few meV/atom would be selected on a sign nothing checked.",
+   "flag": "the reviewer's NONDETERMINISM defect is fixed, and the fix means the sign of a small margin is not confronted at all"
+  },
+  {
+   "detail": "The selected composition's own published half-width is 0.124 meV/atom over seeds [7.157, 7.404, 7.404]. An independent triple (base_seed 41000037) returned 7.404, 7.882 and 10.138 -- a half-width of 1.367, and a central value 1.153 meV/atom away from the first triple, 9x the first triple's half-width. Three quasirandom realisations of a 16-site cell do not sample the ensemble. Everything in this study that rests on a width therefore uses the six-seed envelope 7.157..10.138; every three-seed half-width in the ranked list is a FLOOR.",
+   "flag": "THE PUBLISHED THREE-SEED INTERVAL UNDERSTATES THE ENSEMBLE WIDTH BY ABOUT AN ORDER OF MAGNITUDE, measured"
+  },
+  {
+   "detail": "Cu-Ni has no published prototype band in the engine's table at all, and its solid-solution band (+0.01 to +0.15 eV/atom at equiatomic, from calorimetry) is only read when the nominated composition is within composition_tolerance of x = 0.5. At the selected composition `the_disordered_alloy_matches_its_published_mixing_enthalpy` reports not_applicable. The nearest external confrontation in this study is the equiatomic run, which measures +0.0260 eV/atom inside that band -- a different composition, and a band whose own width is 0.14 eV/atom against a +0.0260 eV/atom value.",
+   "flag": "the selected number is confronted with NO measured value, because the engine's one live external reference gate does not apply at x_Ni = 0.25"
+  },
+  {
+   "detail": "`published_band_slack_eV_per_atom` no longer widens a wholly-positive band below zero, so a Cu-Ni mixing enthalpy of the wrong SIGN can no longer pass the one gate whose whole content is the sign. But the engine's own exclusions record that all five band numbers (B2 NiAl, L1_2 Ni3Al, L1_0 TiAl and both edges of the Cu-Ni band) were written from memory and were not checked against a compilation by the builder or by the reviewer. This study did not check them either: it has no document, and it will not launder a remembered number by restating it. A band wrong by more than about 0.2 eV/atom would change a gate verdict; none of the aluminide bands touches the selected candidate, whose system has no band.",
+   "flag": "the reviewer's second defect, the band slack that could carry a band across zero, is fixed -- and the five band numbers themselves are still unverified against any document"
+  },
+  {
+   "detail": "Real Ni-Al also has D0_11 Al3Ni and D5_13 Al3Ni2; real Ti-Al has D0_19 Ti3Al and D0_22 TiAl3. A hull missing a phase sits too HIGH, so every margin measured against it is too LOW -- flatteringly stable. That bias runs in favour of the candidates this study REJECTED, so it cannot have manufactured the rejection: the aluminide margins (+73 to +243 meV/atom) would only get larger with the missing phases in. It does mean those numbers are not the real distances. On Ni-Al the L1_0 prototype also relaxes down the Bain path into B2, so the declared prototype count overstates the independent competing phases by one there; the relaxed cell parameters are in the records.",
+   "flag": "the prototype hull is knowingly incomplete, which makes the rejected aluminide margins FLOORS"
+  },
+  {
+   "detail": "The engine's own exclusions say so, and its reviewer demonstrated it: the relaxed disordered cell appended to the PDEntry list left the Ni-Al margin unchanged at 243.3405, because a point above the lower envelope is not a vertex of it. That failure would drive EVERY margin to zero or negative and is worth the whole selection. What this study does about it: `competing_phase_count` is checked on every record (5 for Cu-Ni: two elements plus three prototypes; 6 for the aluminides), and the hull each margin is measured against is rebuilt from scratch by tools/verify_alloy_margin.py with a brute-force lower envelope that never sees the candidate. Both checks are structural, not physical.",
+   "flag": "no gate can see the candidate being added to its own hull while it sits above that hull"
+  },
+  {
+   "detail": "8.36 meV/atom on the selected candidate at 16 sites, 12.43 at 32 sites, against a separation of 9.28 meV/atom to the runner-up. The engine's exclusions forbid adding it to the seed spread. The reason the selection still stands is not that this number is small, it is that SevenNet's own ranking puts the same composition lowest; where the two potentials disagree about an ordering (CuNi_x0.500 versus CuNi_x0.750) this study publishes no preference.",
+   "flag": "the second potential is a single point on the first potential's geometries, so the method spread is a LOWER BOUND -- and it is as large as the selection's separation"
+  },
+  {
+   "detail": "Two shells of PAIR correlations are matched and nothing else: triplet and higher correlations are free, which is why three cells can all reach alpha_1 = alpha_2 = 0 and still differ in energy. Doubling the cell to 32 sites moves the selected margin by 0.984 meV/atom (13 %), which is smaller than the separation but is not nothing, and it is one cell size, not a convergence study. A 64-site check was not run.",
+   "flag": "a pair-correlation quasirandom cell is not an SQS, and 16 sites is small"
+  },
+  {
+   "detail": "The margin is a 0 K enthalpy difference with no configurational, vibrational or thermal-expansion entropy in it. The engine's ideal-entropy crossover temperature for the selected composition is 151 K and for equiatomic Cu-Ni 436 K; the measured Cu-Ni miscibility gap closes below roughly 600 K, so these are the right order of magnitude, which is a sanity observation and NOT a validation -- no phase boundary was computed and none was compared.",
+   "flag": "zero temperature, and the crossover temperature is an upper bound rather than a solvus"
+  },
+  {
+   "detail": "The Cu-Ni margin falls monotonically toward the Cu-rich end over the sampled grid, so the 25 at.% floor -- not the physics -- is what stops the selection from running to a dilute alloy. That floor is a metallurgical constraint declared in PREREGISTERED.json before the runs (a solid-solution alloy, not a dilute doping), and a reader who wants a different window gets a different answer from the same eleven records. What the records do decide, and what a window cannot fake, is the choice BETWEEN the two edges: Cu-rich beats Ni-rich by 19.7 meV/atom.",
+   "flag": "the selected composition sits ON the edge of a window this study chose"
+  },
+  {
+   "detail": "Two of the engine's published-reference gates report not_applicable as their normal outcome for any system with no measured value on file, and the contract counts a skipped physical check as a reason to escalate. The engine's registry fragment names adding them to `contract.INAPPLICABLE_BY_DESIGN` as an optional judgement call for whoever registers it. This study is not allowed to edit src/contract.py and did not, so the flag is live on all 15 records here. It is honest -- the external confrontation really did not happen -- but it means escalation_required carries no triage information in this study.",
+   "flag": "every record in this study carries escalation_required = True, on a clean run"
+  },
+  {
+   "detail": "The UMA `omat` head takes no spin argument. Fe-Cr is refused outright by the engine at the default attestation, but Ni is deliberately not refused, and the selected composition is a Cu-Ni alloy. Its 0.62 muB moment is an unstated assumption inside every margin in the Cu-Ni column, including the selected one.",
+   "flag": "nickel's ferromagnetism is nowhere in the selected number"
+  }
+ ],
+ "schema": "physroute.application_decision.v1",
+ "selected_design": {
+  "adjacent_pairs_the_second_potential_reverses": [
+   [
+    "CuNi_x0.500",
+    "CuNi_x0.750"
+   ]
+  ],
+  "adjacent_pairs_the_seed_interval_does_not_separate": [
+   [
+    "NiAl_x0.750",
+    "TiAl_x0.250"
+   ]
+  ],
+  "competing_phase_margin_meV_per_atom": 7.321901619433913,
+  "ideal_entropy_crossover_temperature_K": 151.0969763164209,
+  "not_selected": [
+   "CuNi_x0.375",
+   "CuNi_x0.500",
+   "CuNi_x0.625",
+   "CuNi_x0.750",
+   "NiAl_x0.250",
+   "NiAl_x0.500",
+   "NiAl_x0.750",
+   "TiAl_x0.250",
+   "TiAl_x0.500",
+   "TiAl_x0.750"
+  ],
+  "nothing_in_the_candidate_set_is_below_its_hull": true,
+  "ranked_candidates": [
+   {
+    "competing_phase_count": 5.0,
+    "composition": "Cu-25 at.% Ni",
+    "formation_energy_of_the_solid_solution_eV_per_atom": 0.007321901619433913,
+    "hull_formation_energy_eV_per_atom": 0.0,
+    "ideal_entropy_crossover_temperature_K": 151.0969763164209,
+    "label": "CuNi_x0.250",
+    "margin_meV_per_atom": 7.321901619433913,
+    "potential_discrepancy_meV_per_atom": 8.360557258129564,
+    "record_path": "results/A_composition_grid/A01_CuNi_x0.250.json",
+    "seed_half_width_meV_per_atom": 0.12370944023132324,
+    "seed_interval_meV_per_atom": [
+     7.156975567340407,
+     7.404394447803053
+    ],
+    "sevennet_margin_meV_per_atom": 15.682458877563477,
+    "system": "Cu-Ni",
+    "system_code": 2,
+    "target_b_fraction": 0.25
+   },
+   {
+    "competing_phase_count": 5.0,
+    "composition": "Cu-37.5 at.% Ni",
+    "formation_energy_of_the_solid_solution_eV_per_atom": 0.016602855175733715,
+    "hull_formation_energy_eV_per_atom": 0.0,
+    "ideal_entropy_crossover_temperature_K": 291.23162026955004,
+    "label": "CuNi_x0.375",
+    "margin_meV_per_atom": 16.602855175733712,
+    "potential_discrepancy_meV_per_atom": 1.6222981115180772,
+    "record_path": "results/A_composition_grid/A02_CuNi_x0.375.json",
+    "seed_half_width_meV_per_atom": 0.903874635695967,
+    "seed_interval_meV_per_atom": [
+     15.999834984541383,
+     17.807584255933318
+    ],
+    "sevennet_margin_meV_per_atom": 18.22515328725179,
+    "system": "Cu-Ni",
+    "system_code": 2,
+    "target_b_fraction": 0.375
+   },
+   {
+    "competing_phase_count": 5.0,
+    "composition": "Cu-50 at.% Ni",
+    "formation_energy_of_the_solid_solution_eV_per_atom": 0.026031052072843064,
+    "hull_formation_energy_eV_per_atom": 0.0,
+    "ideal_entropy_crossover_temperature_K": 435.8061663951121,
+    "label": "CuNi_x0.500",
+    "margin_meV_per_atom": 26.031052072843064,
+    "potential_discrepancy_meV_per_atom": 1.8518418073652683,
+    "record_path": "results/A_composition_grid/A03_CuNi_x0.500.json",
+    "seed_half_width_meV_per_atom": 0.5770325660705566,
+    "seed_interval_meV_per_atom": [
+     25.26183426380202,
+     26.415899395943132
+    ],
+    "sevennet_margin_meV_per_atom": 27.882893880208332,
+    "system": "Cu-Ni",
+    "system_code": 2,
+    "target_b_fraction": 0.5
+   },
+   {
+    "competing_phase_count": 5.0,
+    "composition": "Cu-75 at.% Ni",
+    "formation_energy_of_the_solid_solution_eV_per_atom": 0.027020278076332598,
+    "hull_formation_energy_eV_per_atom": 0.0,
+    "ideal_entropy_crossover_temperature_K": 557.5986306243736,
+    "label": "CuNi_x0.750",
+    "margin_meV_per_atom": 27.0202780763326,
+    "potential_discrepancy_meV_per_atom": 5.372268458209227,
+    "record_path": "results/A_composition_grid/A05_CuNi_x0.750.json",
+    "seed_half_width_meV_per_atom": 0.2643764019012451,
+    "seed_interval_meV_per_atom": [
+     26.667915284635413,
+     27.196668088437903
+    ],
+    "sevennet_margin_meV_per_atom": 21.64800961812337,
+    "system": "Cu-Ni",
+    "system_code": 2,
+    "target_b_fraction": 0.75
+   },
+   {
+    "competing_phase_count": 5.0,
+    "composition": "Cu-62.5 at.% Ni",
+    "formation_energy_of_the_solid_solution_eV_per_atom": 0.03128132099906589,
+    "hull_formation_energy_eV_per_atom": 0.0,
+    "ideal_entropy_crossover_temperature_K": 548.7074182303867,
+    "label": "CuNi_x0.625",
+    "margin_meV_per_atom": 31.281320999065887,
+    "potential_discrepancy_meV_per_atom": 2.659448732932262,
+    "record_path": "results/A_composition_grid/A04_CuNi_x0.625.json",
+    "seed_half_width_meV_per_atom": 2.3384988307957304,
+    "seed_interval_meV_per_atom": [
+     29.365886002778563,
+     34.042883664370024
+    ],
+    "sevennet_margin_meV_per_atom": 28.621872266133625,
+    "system": "Cu-Ni",
+    "system_code": 2,
+    "target_b_fraction": 0.625
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ni-75 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.25664391244451207,
+    "hull_formation_energy_eV_per_atom": -0.3291751481592655,
+    "ideal_entropy_crossover_temperature_K": 1496.7765171693404,
+    "label": "NiAl_x0.750",
+    "margin_meV_per_atom": 72.53123571475346,
+    "potential_discrepancy_meV_per_atom": 41.04623446861902,
+    "record_path": "results/A_composition_grid/A08_NiAl_x0.750.json",
+    "seed_half_width_meV_per_atom": 8.0203115940094,
+    "seed_interval_meV_per_atom": [
+     61.84186786413193,
+     77.88249105215073
+    ],
+    "sevennet_margin_meV_per_atom": 31.48500124613444,
+    "system": "Ni-Al",
+    "system_code": 0,
+    "target_b_fraction": 0.75
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ti-25 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.17289770363519696,
+    "hull_formation_energy_eV_per_atom": -0.2486884118989119,
+    "ideal_entropy_crossover_temperature_K": 1564.0399785121235,
+    "label": "TiAl_x0.250",
+    "margin_meV_per_atom": 75.79070826371492,
+    "potential_discrepancy_meV_per_atom": 1.0469903548560495,
+    "record_path": "results/A_composition_grid/A09_TiAl_x0.250.json",
+    "seed_half_width_meV_per_atom": 4.047751426697225,
+    "seed_interval_meV_per_atom": [
+     73.0915665626518,
+     81.18706941604626
+    ],
+    "sevennet_margin_meV_per_atom": 76.83769861857097,
+    "system": "Ti-Al",
+    "system_code": 1,
+    "target_b_fraction": 0.25
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ni-25 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.32361189896861614,
+    "hull_formation_energy_eV_per_atom": -0.4349787272512904,
+    "ideal_entropy_crossover_temperature_K": 2298.199551165661,
+    "label": "NiAl_x0.250",
+    "margin_meV_per_atom": 111.36682828267426,
+    "potential_discrepancy_meV_per_atom": 11.398553848266715,
+    "record_path": "results/A_composition_grid/A06_NiAl_x0.250.json",
+    "seed_half_width_meV_per_atom": 7.455110549926758,
+    "seed_interval_meV_per_atom": [
+     106.39655590057384,
+     121.30677700042736
+    ],
+    "sevennet_margin_meV_per_atom": 99.96827443440755,
+    "system": "Ni-Al",
+    "system_code": 0,
+    "target_b_fraction": 0.25
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ti-50 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.26420544149975017,
+    "hull_formation_energy_eV_per_atom": -0.40120930038392544,
+    "ideal_entropy_crossover_temperature_K": 2293.6885668151267,
+    "label": "TiAl_x0.500",
+    "margin_meV_per_atom": 137.00385888417526,
+    "potential_discrepancy_meV_per_atom": 15.936652819315228,
+    "record_path": "results/A_composition_grid/A10_TiAl_x0.500.json",
+    "seed_half_width_meV_per_atom": 5.733326077461683,
+    "seed_interval_meV_per_atom": [
+     133.17504525184566,
+     144.64169740676903
+    ],
+    "sevennet_margin_meV_per_atom": 121.06720606486003,
+    "system": "Ti-Al",
+    "system_code": 1,
+    "target_b_fraction": 0.5
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ti-75 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.21400499747445245,
+    "hull_formation_energy_eV_per_atom": -0.370661779306829,
+    "ideal_entropy_crossover_temperature_K": 3232.8167304934873,
+    "label": "TiAl_x0.750",
+    "margin_meV_per_atom": 156.6567818323765,
+    "potential_discrepancy_meV_per_atom": 35.690108935038865,
+    "record_path": "results/A_composition_grid/A11_TiAl_x0.750.json",
+    "seed_half_width_meV_per_atom": 1.3931244611744518,
+    "seed_interval_meV_per_atom": [
+     155.72297573089512,
+     158.50922465324402
+    ],
+    "sevennet_margin_meV_per_atom": 192.34689076741537,
+    "system": "Ti-Al",
+    "system_code": 1,
+    "target_b_fraction": 0.75
+   },
+   {
+    "competing_phase_count": 6.0,
+    "composition": "Ni-50 at.% Al",
+    "formation_energy_of_the_solid_solution_eV_per_atom": -0.4150099232792858,
+    "hull_formation_energy_eV_per_atom": -0.658350296318531,
+    "ideal_entropy_crossover_temperature_K": 4073.951172109021,
+    "label": "NiAl_x0.500",
+    "margin_meV_per_atom": 243.34037303924524,
+    "potential_discrepancy_meV_per_atom": 28.635064760843534,
+    "record_path": "results/A_composition_grid/A07_NiAl_x0.500.json",
+    "seed_half_width_meV_per_atom": 21.13309502601622,
+    "seed_interval_meV_per_atom": [
+     229.25102710723812,
+     271.51721715927056
+    ],
+    "sevennet_margin_meV_per_atom": 214.7053082784017,
+    "system": "Ni-Al",
+    "system_code": 0,
+    "target_b_fraction": 0.5
+   }
+  ],
+  "seed_half_width_meV_per_atom": 0.12370944023132324,
+  "seed_interval_meV_per_atom": [
+   7.156975567340407,
+   7.404394447803053
+  ],
+  "selected_label": "CuNi_x0.250",
+  "selected_tie_set": [
+   "CuNi_x0.250"
+  ],
+  "six_seed_envelope_meV_per_atom": [
+   7.156975567340407,
+   10.138399899005446
+  ],
+  "system": "Cu-Ni",
+  "target_b_fraction": 0.25,
+  "the_asymmetry_that_decides_between_the_two_window_edges": "the two edges of the declared window are both 25/75 splits of the same two elements, and they are not equivalent: Cu-25 at.% Ni sits at +7.32 meV/atom and Cu-75 at.% Ni at +27.02, separated by 19.7 meV/atom against a combined seed half-width of 0.39. Over the five sampled Cu-Ni fractions the margin is skewed toward the Ni-rich side and is largest at x_Ni = 0.625 (+31.28 meV/atom) rather than at equiatomic -- five points, so the location of that maximum is bracketed and not resolved. Choosing between the two window edges is therefore a measurement, not a convention.",
+  "the_single_actionable_row": "Cu-25 at.% Ni, on a 16-site quasirandom fcc cell, margin +7.322 meV/atom with a six-seed envelope of 7.16..10.14. The nearest rung of the same ranking, Cu-37.5 at.% Ni, is +16.60 meV/atom. If a wet-lab route can only make one composition on this phase-competition criterion, it is this one -- and the criterion says nothing about whether it can be cast, rolled or welded.",
+  "what_is_selected": "one composition: Cu-25 at.% Ni as a disordered fcc substitutional solid solution, realised on a 16-site quasirandom cell",
+  "what_that_means": "EVERY candidate's margin is positive: at 0 K not one of the eleven nominated disordered solid solutions beats the hull of its own competing phases, which is the expected answer and is why the selection is the least-penalised composition rather than a discovery of a stable random alloy. The selected candidate's penalty is +7.32 meV/atom; 2 of the eleven sit below k_B T at room temperature (25.85 meV/atom) and CuNi_x0.250 is the smallest of them by 9.3 meV/atom. The engine's own ideal-entropy crossover temperature for the selected composition is 151 K -- ideal configurational entropy alone would pay for the penalty above that temperature. That number is an UPPER BOUND on the effect of the term it describes, not a solvus."
+ },
+ "selection_margin": {
+  "combined_seed_half_width_of_that_pair_meV_per_atom": 1.0275840759272903,
+  "read_it_as": "a RANKING of eleven nominated compositions on one 0 K thermodynamic criterion, with the top of the ranking resolved by the engine's own measured interval and the middle of it not. It is not a prediction of a mixing enthalpy, not a phase diagram, and not a statement that the selected alloy is single-phase at any temperature.",
+  "separation_in_units_of_that_interval": 9.03181917053812,
+  "separation_to_the_best_rejected_candidate_meV_per_atom": 9.2809535562998,
+  "the_interval_the_selection_rests_on": "the engine's own measured replicate spread over Monte Carlo seeds: half-width 0.124 meV/atom on the selected candidate (3 seeds, values [7.157, 7.404, 7.404]) and 0.904 on the runner-up. Nothing here is an assumed bar.",
+  "the_selection_survives_that_widening": "worst case over six seeds against the runner-up's own interval: 10.138 (the six-seed high edge) against 16.000 (the runner-up's low edge), a gap of 5.86 meV/atom that does not close.",
+  "the_three_seed_interval_is_a_floor_not_a_measure": "an independent triple of seeds on the same composition lands 1.153 meV/atom away, 9x the first triple's half-width. The six-seed envelope is 7.157..10.138 meV/atom, half-width 1.491 -- 12x wider than the published three-seed half-width. READ THE SIX-SEED ENVELOPE, and treat any three-seed half-width from this engine as a lower bound on the ensemble width.",
+  "what_the_interval_does_not_cover": "the model-form spread between potentials. SevenNet 7net-0, evaluated as a single point on the UMA geometries, differs by 8.36 meV/atom on the selected candidate and by 12.43 on the 32-site cell -- comparable to, and on the larger cell bigger than, the 9.28 meV/atom separation the selection rests on. The engine's own exclusions forbid adding that number to the seed spread (one is a measured width, the other is knowingly short), so it is reported beside the selection and not folded into it. WHAT MATTERS FOR A RANKING is whether the second potential reorders it, and on the selected candidate it does not: SevenNet also puts CuNi_x0.250 lowest (+15.68 meV/atom against +18.23 for the runner-up).",
+  "where_the_ranking_is_NOT_resolved": "adjacent pairs the seed interval does not separate: NiAl_x0.750 vs TiAl_x0.250 (gap 3.259 meV/atom against a combined half-width of 12.068); adjacent pairs the SECOND POTENTIAL reverses: CuNi_x0.500 vs CuNi_x0.750 (UMA +26.031 and +27.020, SevenNet +27.883 and +21.648, so the order swaps; UMA separates them by only 1.18x their combined seed half-width). No preference is claimed inside either list, and neither touches the top of the ranking, where the seed interval separates the leader by 9.0x and the second potential agrees about it."
+ },
+ "selection_objective": {
+  "direction": "Choose one binary composition to cast as a SINGLE-PHASE substitutional disordered fcc solid solution. Ranked on the engine's signed competing-phase margin -- the formation energy of the quasirandom solid solution minus the convex hull of everything it competes with at its own composition -- lowest first, because that margin IS the 0 K driving force toward decomposing or ordering into something else.",
+  "explicitly_not_the_objective": "a transition temperature, a solvus, a phase fraction, a measured enthalpy, a processing route, a grain structure or any mechanical property. The margin is a 0 K enthalpy difference against a PROTOTYPE hull on one machine-learning potential.",
+  "hard_constraints": [
+   "both elements at 25 at.%% or more: a solid-solution alloy, not a dilute doping, which is a different metallurgical object",
+   "the fraction must be realisable exactly in the 16-site cell within the engine's composition_tolerance of 0.01, i.e. a multiple of 1/16 -- a margin at the wrong composition is measured against the wrong competing phases",
+   "verdict `supported`; an out_of_scope or inconclusive run is not ranked against a supported one",
+   "Fe-Cr is not a candidate: the engine refuses it as magnetically unstated at the default attestation and this study does not attest what it cannot check"
+  ],
+  "tie_rule": "fixed before the runs: any candidate whose margin is within the SUM of its own and the leader's measured seed half-width is published as a tie with the leader rather than ranked against it. The interval is the engine's own replicate spread over Monte Carlo seeds; no bar is assumed."
+ },
+ "study_id": "alloy_phase_competition_margin",
+ "validation_status": "in_silico_candidate_for_wet_lab"
+}

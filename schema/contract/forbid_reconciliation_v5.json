@@ -1,0 +1,1259 @@
+{
+ "direct_registered_edge_forbids_recovered_into_normalized_index": 58,
+ "nonedge_or_policy_prohibition_records_preserved": 137,
+ "nonedge_policy_registry": [
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.0",
+   "record": {
+    "rule": "No physical self-loops on the same canonical entity.",
+    "reason": "They are artifacts of alias merging or template pressure, not physical relations."
+   }
+  },
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.1",
+   "record": {
+    "rule": "No all-to-all edges from a flat components list.",
+    "reason": "Only locally evidenced pairs or root-centered containment are deterministic."
+   }
+  },
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.2",
+   "record": {
+    "rule": "No substrate→film edge is invented in this skeleton.",
+    "reason": "mechanical_support is not in the frozen intrinsic variant edge pool; route elsewhere or keep substrate as scoped metadata/independent material."
+   }
+  },
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.3",
+   "record": {
+    "rule": "No medium/material contact edge is invented.",
+    "reason": "phase_contact/mass_transport are not in the frozen intrinsic edge pool."
+   }
+  },
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.4",
+   "record": {
+    "rule": "No process→process edge is invented.",
+    "reason": "The closed edge set has no process sequence relation; chronology remains metadata."
+   }
+  },
+  {
+   "origin_path": "01_intrinsic_material_system.fine_wiring.common_forbidden.5",
+   "record": {
+    "rule": "No dynamic edge or fine-slot type is created for sintering, melt-quenching, cation exchange, pyrolysis, hot injection, forging, rolling, or water cooling.",
+    "reason": "Use explicit process coarse fallback unless the frozen fine vocabulary already has an exact slot."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.0.forbidden.11",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.0.forbidden.13",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.1.forbidden.12",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.1.forbidden.14",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.2.forbidden.12",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.2.forbidden.14",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.3.forbidden.13",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.3.forbidden.15",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.4.forbidden.14",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.4.forbidden.16",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.5.forbidden.14",
+   "record": {
+    "pair": [
+     "any_slot",
+     "any_edge",
+     "same_occurrence"
+    ],
+    "reason": "Physical self-loops are forbidden globally; same-slot multi-occurrence edges must satisfy min_occurrences and distinct occurrence_role."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.5.forbidden.16",
+   "record": {
+    "pattern": "each dielectric occurrence independently couples to both capacitor terminals",
+    "reason": "A multi-dielectric series stack must not be drawn as several parallel capacitors."
+   }
+  },
+  {
+   "origin_path": "02_field_effect_device.fine_wiring.5.forbidden.18",
+   "record": {
+    "pattern": "recognition_interface occurrence with target edge but no path to device core",
+    "reason": "An isolated recognition branch must not enter the default build."
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.0.forbidden.3",
+   "record": {
+    "edge": "space_charge_junction",
+    "reason": "not in this skeleton edge pool; p-n/heterojunction text inside a chemiresistor remains structure/mechanism metadata"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.0.forbidden.4",
+   "record": {
+    "node_role": "synthesis precursor/template as device support or active layer",
+    "reason": "precursors and removed templates are not retained device components"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.1.forbidden.1",
+   "record": {
+    "node_role": "pressure/strain/human motion as detect_target species",
+    "reason": "mechanical stimulus is a condition; human-motion wording is task context, not a material species"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.1.forbidden.2",
+   "record": {
+    "edge": "surface_binding",
+    "when": "used to connect pressure/strain to the film",
+    "reason": "mechanical stimulus couples through field_transduction"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.1.forbidden.3",
+   "record": {
+    "parse": "% strain as mechanical_stress",
+    "reason": "stress and strain are distinct dimensions"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.1.forbidden.4",
+   "record": {
+    "edge": "mechanical_load_transfer",
+    "when": "only film-on-substrate support is stated",
+    "reason": "load sharing must be explicit"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.2.forbidden.2",
+   "record": {
+    "edge": "thermal_transport",
+    "when": "only an operating temperature is reported",
+    "reason": "a physical heat path must be explicit"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.3.forbidden.1",
+   "record": {
+    "edge": "capacitive_coupling",
+    "when": "used merely because MgO/AlOx is an insulating tunnel barrier",
+    "reason": "TMR tunneling is not capacitive gating; collapse the explicit multilayer to a sensing root rather than fake an edge"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.3.forbidden.2",
+   "record": {
+    "edge": "space_charge_junction",
+    "reason": "not in this skeleton edge pool"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.3.forbidden.3",
+   "record": {
+    "node_role": "unconnected tunnel_barrier inserted only from material identity",
+    "reason": "local role and a valid frozen relation are both required"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.4.forbidden.2",
+   "record": {
+    "edge": "space_charge_junction",
+    "when": "a mandatory p-n/Schottky depletion junction is explicit",
+    "reason": "such a root routes to junction_stack_device.photodetector instead"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.4.forbidden.3",
+   "record": {
+    "node_role": "optical filter/cap forced into substrate or active layer without role evidence",
+    "reason": "retain as metadata when no valid frozen slot relation exists"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.5.forbidden.1",
+   "record": {
+    "edge": "space_charge_junction",
+    "reason": "not in the frozen memristor edge pool; p-n barrier text remains structure/mechanism metadata"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.5.forbidden.2",
+   "record": {
+    "edge": "ionic_transport",
+    "when": "supported only by a post-hoc oxygen-vacancy/filament mechanism claim",
+    "reason": "post-measurement mechanism cannot generate performance-view topology"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.5.forbidden.3",
+   "record": {
+    "edge": "capacitive_coupling",
+    "when": "used to stand in for electron tunneling/current transport through a dielectric",
+    "reason": "capacitive coupling does not imply DC passage"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.5.forbidden.5",
+   "record": {
+    "node_role": "individual internal sublayers connected across missing relations",
+    "reason": "use a verbatim delimited active-stack root or quarantine"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.6.forbidden.1",
+   "record": {
+    "node_role": "same physical PCM occurrence duplicated as switching_layer and phase_change_material",
+    "reason": "one physical occurrence receives one fine slot; switching_layer satisfies the active-layer requirement"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.6.forbidden.3",
+   "record": {
+    "edge": "thermal_transport",
+    "when": "no distinct heat-path component is explicit",
+    "reason": "Joule heating is captured by field_transduction/conditions, not an invented heater node"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.7.forbidden.1",
+   "record": {
+    "route_cue": "mandatory gate/channel path",
+    "reason": "route to field_effect_device"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.7.forbidden.2",
+   "record": {
+    "route_cue": "mandatory p-n/Schottky/depletion junction",
+    "reason": "route to junction_stack_device"
+   }
+  },
+  {
+   "origin_path": "04_resistive_switching_transducer.fine_wiring.7.forbidden.3",
+   "record": {
+    "node_role": "active fine slot chosen from material identity alone",
+    "reason": "local role/topology evidence is required"
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.0.routing_prohibitions.0",
+   "record": {
+    "trigger": "explicit membrane contactor / membrane absorption / nonselective gas–liquid membrane interface",
+    "action": "quarantine_pending_CR-STM-003",
+    "reason": "The membrane supplies area and phase separation but not selectivity; pressure_driven_membrane would assert false selective_permeation."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.0.routing_prohibitions.1",
+   "record": {
+    "trigger": "membrane_distillation with porous hydrophobic membrane and thermal vapor-pressure driving",
+    "action": "route_to_membrane_distillation",
+    "reason": "Thermal MD is excluded from the accepted nonthermal scope."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.0.routing_prohibitions.2",
+   "record": {
+    "trigger": "electrodialysis/EDI whose defining circuit is electrically driven",
+    "action": "route_to_ion_exchange_or_electrochemical_cell_by_local_circuit_evidence",
+    "reason": "CR-STM-002 broadening explicitly excludes electrical driving."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.1.routing_prohibitions.0",
+   "record": {
+    "trigger": "pervaporation or vapour permeation through a dense solution–diffusion membrane",
+    "action": "route_to_pressure_driven_membrane_semantic_alias_pending_CR-STM-002",
+    "reason": "PV/VP are nonthermal continuous membrane separation and are not porous hydrophobic MD."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.1.routing_prohibitions.1",
+   "record": {
+    "trigger": "MD label without hot/cold or thermal-gradient evidence",
+    "action": "quarantine_or_route_by_other_membrane_evidence",
+    "reason": "Do not infer an air gap, condenser or thermal driver from the label alone."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.2.routing_prohibitions.0",
+   "record": {
+    "trigger": "batch/fixed-bed ion-exchange resin without a continuous membrane path",
+    "action": "route_to_sorption_contactor",
+    "reason": "Resin exchange is one-sided capture/release, not through-membrane transport."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.2.routing_prohibitions.1",
+   "record": {
+    "trigger": "ionic membrane separation lacking fixed charge, IEC, named ion-exchanger or stoichiometric counterion exchange",
+    "action": "route_to_pressure_driven_membrane_semantic_alias_pending_CR-STM-002",
+    "reason": "Ionic identity alone is not ion exchange."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.2.routing_prohibitions.2",
+   "record": {
+    "trigger": "multi-membrane stack with unresolved per-ion donor/receiver direction",
+    "action": "quarantine_that_ion_occurrence",
+    "reason": "Never apply one feed→permeate direction to every ion in an electrodialysis stack."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.3.routing_prohibitions.0",
+   "record": {
+    "trigger": "explicit nonselective membrane contactor whose selectivity comes from a liquid absorbent/extractant",
+    "action": "quarantine_pending_CR-STM-003",
+    "reason": "Requiring surface_binding would misstate the defining physics."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.4.routing_prohibitions.0",
+   "record": {
+    "trigger": "instrument-only HPLC/GC/MS method optimization with no material-bearing stationary/selective phase",
+    "action": "exclude_or_audit_only",
+    "reason": "Frozen skeleton exclusion rule."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.4.routing_prohibitions.1",
+   "record": {
+    "trigger": "classic liquid–liquid partition chromatography, thick-liquid-film WCOT or coating-only SPME with no defensible surface_binding",
+    "action": "quarantine",
+    "reason": "Do not fabricate adsorption merely to satisfy the frozen any-of group."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.4.routing_prohibitions.2",
+   "record": {
+    "trigger": "countercurrent chromatography / centrifugal partition chromatography with two liquid phases and no solid stationary material",
+    "action": "route_to_liquid_liquid_extraction",
+    "reason": "Its defining physics is repeated liquid–liquid partition/extraction."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.5.routing_prohibitions.0",
+   "record": {
+    "trigger": "removal-only filter/bed with no load–elute recovery sequence",
+    "action": "route_to_sorption_contactor",
+    "reason": "SPE requires capture plus analyte recovery/elution evidence."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.7.routing_prohibitions.0",
+   "record": {
+    "trigger": "one root combines leaching, solvent extraction and crystallization",
+    "action": "split_into_separate_canonical_roots",
+    "reason": "Each process stage has a different physical topology."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.7.slot_assignment_prohibitions.0",
+   "record": {
+    "pattern": [
+     "ore_or_MHP",
+     "assign_to",
+     "adsorbent_phase"
+    ],
+    "reason": "A leachable solid feed is not an adsorbent; use active_layer coarse fallback occurrence_role=leachable_solid_phase."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.7.slot_assignment_prohibitions.1",
+   "record": {
+    "pattern": [
+     "solid_residue",
+     "assign_to",
+     "retentate"
+    ],
+    "reason": "retentate is a medium slot; solid residue uses active_layer coarse fallback occurrence_role=leach_residue."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.8.slot_assignment_prohibitions.0",
+   "record": {
+    "pattern": [
+     "target_ion_only",
+     "assign_to",
+     "guessed_crystal_product"
+    ],
+    "reason": "Crystal composition and hydration state must be explicit; otherwise quarantine."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.8.slot_assignment_prohibitions.1",
+   "record": {
+    "pattern": [
+     "ordinary_precipitate",
+     "force_any_of",
+     "constituent_of"
+    ],
+    "reason": "Use constituent_of only for an explicit solid solution/co-crystal/seed composite."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.8.routing_prohibitions.0",
+   "record": {
+    "trigger": "one root combines upstream leaching/extraction and crystallization",
+    "action": "split_into_separate_canonical_roots",
+    "reason": "Stage-specific products, media and conditions must remain separate."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.9.routing_prohibitions.0",
+   "record": {
+    "trigger": "drug or gene delivery",
+    "action": "route_to_biointerface_delivery_scaffold",
+    "reason": "Biological delivery is outside nonbio_release."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.9.routing_prohibitions.1",
+   "record": {
+    "trigger": "simple single-matrix release with no explicit barrier and no retained constituent satisfying the frozen any-of group",
+    "action": "quarantine",
+    "reason": "Do not invent a shell or additive."
+   }
+  },
+  {
+   "origin_path": "06_selective_transport_module.fine_wiring.9.slot_assignment_prohibitions.0",
+   "record": {
+    "pattern": [
+     "controlled_release_label_only",
+     "instantiate",
+     "diffusion_layer"
+    ],
+    "reason": "A shell/coating/barrier must be explicit."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.0.forbidden.0",
+   "record": {
+    "edge": "optical_excitation",
+    "reason": "Frozen thermocatalytic constraint forbids optical_excitation."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.0.forbidden.1",
+   "record": {
+    "source_slots": [
+     "catalyst_layer",
+     "co_catalyst"
+    ],
+    "edge": "reaction_conversion",
+    "target_slots": [
+     "product"
+    ],
+    "reason": "reaction_conversion is species-to-species; catalyst activation is represented separately."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.0.forbidden.2",
+   "record": {
+    "source_slots": [
+     "catalyst_support",
+     "substrate"
+    ],
+    "edge": "catalytic_activation",
+    "target_slots": [
+     "reactant",
+     "co_reactant",
+     "contaminant"
+    ],
+    "reason": "Support identity alone does not make it catalytic; assign a separate catalyst_layer role only with explicit active-function evidence."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.0.forbidden.3",
+   "record": {
+    "source_slots": [
+     "catalyst_layer"
+    ],
+    "edge": "surface_binding",
+    "target_slots": [
+     "reactant",
+     "co_reactant"
+    ],
+    "evidence_absent": true,
+    "reason": "catalyzes/performance language does not prove adsorption."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.0.forbidden.4",
+   "record": {
+    "route_guard": "light is used only as a heat source and no band/exciton/photocarrier evidence exists",
+    "edge": "optical_excitation",
+    "reason": "Photothermal operation remains thermocatalytic; attach illumination through operating_condition only."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.1.forbidden.0",
+   "record": {
+    "source_slots": [
+     "illumination"
+    ],
+    "edge": "operating_condition",
+    "target_slots": [
+     "photocatalyst"
+    ],
+    "reason": "Illumination may also carry an operating_condition edge for numeric intensity/wavelength/dose, but optical_excitation remains mandatory and operating_condition alone cannot satisfy the variant.",
+    "edge_alone_forbidden": true
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.1.forbidden.1",
+   "record": {
+    "source_slots": [
+     "photocatalyst"
+    ],
+    "edge": "space_charge_junction",
+    "target_slots": [
+     "photocatalyst"
+    ],
+    "evidence_absent": true,
+    "reason": "Composite/doping/PL quenching alone does not establish a built-in junction."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.1.forbidden.2",
+   "record": {
+    "source_slots": [
+     "photocatalyst"
+    ],
+    "edge": "surface_binding",
+    "target_slots": [
+     "contaminant",
+     "reactant"
+    ],
+    "evidence_absent": true,
+    "reason": "Photodegradation or activity language proves reaction context, not adsorption."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.1.forbidden.3",
+   "record": {
+    "source_slots": [
+     "photocatalyst"
+    ],
+    "edge": "electronic_contact",
+    "target_slots": [
+     "photocatalyst"
+    ],
+    "reason": "active_layer–active_layer is not an allowed electronic_contact endpoint. Use space_charge_junction only for built-in-field evidence, energy_transfer only for excitation-energy transfer, and emit no surrogate for net carrier injection pending CR-CAT-001."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.1.forbidden.4",
+   "record": {
+    "route_guard": "Any explicit electrode + electrolyte/ionic circuit",
+    "reason": "Route to electrochemical_cell.photoelectrochemical instead of catalytic_reactor.photocatalytic."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.2.forbidden.0",
+   "record": {
+    "edge": "surface_binding",
+    "reason": "Frozen homogeneous constraint forbids surface_binding; coordination belongs to catalyst/site identity or mechanism metadata, not a fabricated surface edge."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.2.forbidden.1",
+   "record": {
+    "source_slots": [
+     "catalyst_support",
+     "substrate"
+    ],
+    "edge": "mechanical_support",
+    "target_slots": [
+     "catalyst_layer"
+    ],
+    "reason": "An immobilized/supported catalyst is not homogeneous; reroute to heterogeneous or biocatalytic as appropriate."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.2.forbidden.2",
+   "record": {
+    "edge": "space_charge_junction",
+    "reason": "Do not emit for ordinary molecular complexes or dissolved redox couples; no depletion junction exists."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.3.forbidden.0",
+   "record": {
+    "source_slots": [
+     "catalyst_layer"
+    ],
+    "edge": "surface_binding",
+    "target_slots": [
+     "reactant",
+     "contaminant"
+    ],
+    "evidence_absent": true,
+    "reason": "Heterogeneous phase identity does not automatically prove adsorption."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.3.forbidden.1",
+   "record": {
+    "source_slots": [
+     "catalyst_support"
+    ],
+    "edge": "catalytic_activation",
+    "target_slots": [
+     "reactant",
+     "co_reactant",
+     "contaminant"
+    ],
+    "reason": "Support must have explicit active-function evidence and be separately slotted as catalyst_layer/binding_site."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.4.forbidden.0",
+   "record": {
+    "source_slots": [
+     "contaminant"
+    ],
+    "edge": "reaction_conversion",
+    "target_slots": [
+     "product"
+    ],
+    "evidence_absent": true,
+    "reason": "Do not create generic degraded-contaminant products."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.4.forbidden.1",
+   "record": {
+    "source_slots": [
+     "product"
+    ],
+    "source_role": "named ROS",
+    "edge": "reaction_conversion",
+    "target_slots": [
+     "product"
+    ],
+    "evidence_absent": true,
+    "reason": "The ROS→downstream-product bridge requires explicit named ROS, named product, and causal attack evidence."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.4.forbidden.2",
+   "record": {
+    "route_guard": "semiconductor/photoabsorber + illumination + explicit light-driven conversion",
+    "reason": "Route to photocatalytic even when an oxidant is also present."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.4.forbidden.3",
+   "record": {
+    "route_guard": "only UV/H2O2, ozonation, or oxidant treatment with no material active phase",
+    "reason": "The frozen variant requires active_layer; such records are outside graphable catalytic_reactor instances."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.4.forbidden.4",
+   "record": {
+    "source_slots": [
+     "product"
+    ],
+    "source_role": "named ROS",
+    "duplicate_as": [
+     "reactant",
+     "co_reactant"
+    ],
+    "reason": "One named ROS entity is instantiated once as product within the root."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.5.forbidden.0",
+   "record": {
+    "source_slots": [
+     "enzyme"
+    ],
+    "edge": "surface_binding",
+    "target_slots": [
+     "reactant"
+    ],
+    "evidence_absent": true,
+    "reason": "Catalysis does not automatically prove an extracted stable binding event."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.5.forbidden.1",
+   "record": {
+    "route_guard": "Enzyme is only a recognition element in a sensor with an electrode circuit",
+    "reason": "Route to electrochemical_cell.electrochemical_sensor, not catalytic_reactor.biocatalytic."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.6.forbidden.0",
+   "record": {
+    "source_slots": [
+     "antimicrobial_active",
+     "photocatalyst"
+    ],
+    "edge": "catalytic_activation",
+    "target_slots": [
+     "target_organism"
+    ],
+    "reason": "The catalyst activates a chemical reactant/ROS precursor, not the organism itself."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.6.forbidden.1",
+   "record": {
+    "source_slots": [
+     "target_organism"
+    ],
+    "edge": "reaction_conversion",
+    "target_slots": [
+     "product"
+    ],
+    "reason": "Do not invent a generic killed/inactivated organism product; use explicit chemical ROS generation plus contact/binding and mechanism metadata."
+   }
+  },
+  {
+   "origin_path": "07_catalytic_reactor.delivery_1_fine_wiring.variants.6.forbidden.2",
+   "record": {
+    "route_guard": "Antimicrobial effect lacks catalytic/ROS evidence",
+    "reason": "Route to biointerface_delivery_scaffold antimicrobial_surface/antibiofilm rather than this variant."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.0.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.0.local_forbidden.9",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.1.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.1.local_forbidden.6",
+   "record": {
+    "id": "generic_characterization_is_not_optical_assay",
+    "pattern": [
+     "Raman_or_SERS_characterization_only",
+     "route",
+     "optical_assay"
+    ],
+    "reason": "A Raman spectrum used only to characterize a catalyst, battery, junction, or synthesized material stays with that primary root unless an independent optical assay/readout system is extracted."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.1.local_forbidden.7",
+   "record": {
+    "id": "instrument_only_raman_no_graph",
+    "pattern": [
+     "spectrometer_plus_analyte_without_material_active_component",
+     "build",
+     "raman"
+    ],
+    "reason": "The frozen minimum requires an active_layer material and a physical edge; instrument-only analytical methods are excluded/quarantined."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.1.local_forbidden.9",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.2.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.2.local_forbidden.8",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.3.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.3.local_forbidden.6",
+   "record": {
+    "id": "noble_metal_identity_is_not_plasmonic_role",
+    "pattern": [
+     "Au_or_Ag_without_SPR_LSPR_or_optical_resonance_evidence",
+     "assign",
+     "sensing_layer"
+    ],
+    "reason": "The same metals may be electrodes, catalysts, contacts, or synthesis reagents; optical-role evidence is mandatory."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.3.local_forbidden.7",
+   "record": {
+    "id": "no_prism_as_active_layer",
+    "pattern": [
+     "optical_prism_or_coupler",
+     "assign",
+     "sensing_layer"
+    ],
+    "reason": "A prism/fiber/coupler is support/instrumentation unless it is itself the functionalized sensing body."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.3.local_forbidden.9",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.4.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.4.local_forbidden.6",
+   "record": {
+    "id": "intrinsic_material_color_is_not_assay",
+    "pattern": [
+     "powder_color_or_visual_appearance_only",
+     "route",
+     "colorimetric"
+    ],
+    "reason": "A material being colored is not an analytical colorimetric readout without an assay target/response relation."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.4.local_forbidden.9",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.5.local_forbidden.5",
+   "record": {
+    "id": "no_cross_root_component_import",
+    "pattern": [
+     "component_from_other_root",
+     "any_physical_edge",
+     "optical_assay_root"
+    ],
+    "reason": "Spectroscopy, synthesis, electrochemical, or photocatalytic subsystems in the same paper remain separate canonical roots unless evidence binds them to this assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.5.local_forbidden.6",
+   "record": {
+    "id": "photocatalyst_pl_characterization_not_optical_assay",
+    "pattern": [
+     "PL_used_to_argue_charge_separation_in_photocatalysis",
+     "route",
+     "photoluminescence"
+    ],
+    "reason": "The frozen exclusion/routing policy keeps a photocatalytic conversion root in catalytic_reactor; PL is auxiliary characterization unless an independent optical assay root exists."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.5.local_forbidden.7",
+   "record": {
+    "id": "junction_emission_not_pl_assay",
+    "pattern": [
+     "electrically_injected_LED_or_photodiode_stack",
+     "route",
+     "photoluminescence"
+    ],
+    "reason": "Electrical junction emitters/detectors route to junction_stack_device, not optical_assay."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.fine_wiring.5.local_forbidden.9",
+   "record": {
+    "id": "ICT_direction_not_edge_orientation",
+    "pattern": [
+     "reverse_duplicate_ICT_pair",
+     "emit_as_second_semantic_edge",
+     "same_occurrences"
+    ],
+    "reason": "The frozen ICT edge is undirected; donor/acceptor direction is stored in evidence metadata, not as a second reversed whitelist pair."
+   }
+  },
+  {
+   "origin_path": "08_optical_assay.shared_forbidden_rules.2",
+   "record": {
+    "id": "no_role_casting_to_fit_endpoint_pair",
+    "pattern": [
+     "active_material_without_recognition_role",
+     "retype_as_recognition_interface",
+     "solely_to_emit_ICT"
+    ],
+    "reason": "Slot assignment follows local role evidence, not the endpoint needed by a desired edge."
+   }
+  },
+  {
+   "origin_path": "10_electromechanical_transducer.wiring_dsl.definitionally_implied_zero_mask.forbidden.0",
+   "record": "frequency as a generic resonator property"
+  },
+  {
+   "origin_path": "10_electromechanical_transducer.wiring_dsl.definitionally_implied_zero_mask.forbidden.1",
+   "record": "structural phase duplicated from the same active component"
+  },
+  {
+   "origin_path": "10_electromechanical_transducer.wiring_dsl.definitionally_implied_zero_mask.forbidden.2",
+   "record": "actuating_layer for electrostatic comb drives"
+  },
+  {
+   "origin_path": "10_electromechanical_transducer.wiring_dsl.definitionally_implied_zero_mask.forbidden.3",
+   "record": "electrolyte identity inferred from an ionic-actuator application label alone"
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.0.forbidden.4",
+   "record": {
+    "route_cue": "generic CFRP/GFRP/composite name without recoverable matrix and reinforcement occurrences",
+    "reason": "The required two-endpoint load path is not established."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.0.forbidden.5",
+   "record": {
+    "node_role": "crack, void, ply angle or test fixture used as a second structural endpoint",
+    "reason": "These are geometry/protocol, not material load-path nodes."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.1.forbidden.3",
+   "record": {
+    "node_role": "chemical additive, dopant, curing agent or nucleation catalyst promoted to filler solely because strength changes",
+    "reason": "A retained mechanically participating second phase is required."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.1.forbidden.4",
+   "record": {
+    "route_cue": "monolithic alloy with precipitation/Orowan/transformation strengthening but no composite load path",
+    "reason": "Route to intrinsic_material_system."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.2.forbidden.3",
+   "record": {
+    "slot_assignment": [
+     "sandwich_core",
+     "scaffold_matrix"
+    ],
+    "reason": "A panel core is an independent load-bearing member, not a matrix that encloses another phase."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.2.forbidden.5",
+   "record": {
+    "node_role": "PTFE crack starter/release film treated as a load-transferring interlayer",
+    "reason": "It intentionally interrupts bonding and remains test-geometry metadata."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.3.forbidden.3",
+   "record": {
+    "route_cue": "bolt/rivet/pin-only or braze/weld/seam-only joint without adhesive",
+    "reason": "Route to laminate joined-member topology reuse, not adhesive_joint."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.3.forbidden.4",
+   "record": {
+    "role_only_cue": "well-bonded interface, strong adhesion or good interfacial bonding used to invent adhesive_layer",
+    "reason": "These phrases do not entail a retained adhesive phase."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.3.forbidden.5",
+   "record": {
+    "node_role": "release film/crack starter treated as adhesive or primer",
+    "reason": "It interrupts bonding and is test geometry."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.4.forbidden.0",
+   "record": {
+    "node_role": "crack, notch, pore, void, delamination front or damage zone instantiated as a material fine slot",
+    "reason": "These are geometry/damage metadata."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.4.forbidden.2",
+   "record": {
+    "node_role": "PTFE insert/crack starter as interfacial_layer carrying load",
+    "reason": "It intentionally removes adhesion."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.4.forbidden.3",
+   "record": {
+    "route_cue": "single homogeneous material with only tensile/fracture/fatigue metrics and no second structural phase/member",
+    "reason": "Route to intrinsic_material_system or quarantine."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.4.forbidden.4",
+   "record": {
+    "route_precedence": "fiber, particle, laminate, adhesive, tribology or scaffold architecture is recoverable",
+    "reason": "Architecture-first routing takes precedence; fracture/fatigue remains the label/protocol."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.4.forbidden.5",
+   "record": {
+    "view_exclusion": [
+     "mechanism_node",
+     "mechanism_effect",
+     "tested_target"
+    ],
+    "when": "post-hoc fracture explanation in performance_prediction_view",
+    "reason": "Keep in full KG but exclude from the default prediction view to prevent leakage."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.5.forbidden.5",
+   "record": {
+    "edge": "protective_barrier",
+    "when": "supported only by low friction or wear resistance",
+    "reason": "protective_barrier is environmental blocking, not generic antiwear behavior."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.5.forbidden.6",
+   "record": {
+    "node_role": "tribometer fixture, holder, load cell or inferred air retained as support/medium",
+    "reason": "Instrumentation and unreported ambient are not material-system endpoints."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.6.forbidden.0",
+   "record": {
+    "node_role": "pore, pore size, porosity, unit cell or void instantiated as a material node",
+    "reason": "Architecture/geometry is not a frozen material slot."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.6.forbidden.4",
+   "record": {
+    "slot_assignment": [
+     "sandwich core",
+     "scaffold_matrix"
+    ],
+    "reason": "Panel-level sandwich cores route laminate as load_bearing_member; a cell-resolved core framework uses structural_scaffold."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.6.forbidden.5",
+   "record": {
+    "route_cue": "cell response, release, antimicrobial activity or tissue integration is primary and mechanics is incidental",
+    "reason": "Route to biointerface_delivery_scaffold."
+   }
+  },
+  {
+   "origin_path": "11_structural_load_path.fine_wiring.6.forbidden.6",
+   "record": {
+    "route_cue": "single homogeneous porous material without explicit strut/member occurrence or second phase",
+    "reason": "Route intrinsic/quarantine; do not synthesize members."
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.2.forbidden.4",
+   "record": {
+    "id": "BDS-TS-F05",
+    "reason": "Fabrication tooling is not a functional scaffold component unless independently studied as the material system.",
+    "entity_pattern": "mandrel, mold, collector, former, or fabrication fixture"
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.3.forbidden.3",
+   "record": {
+    "id": "BDS-II-F04",
+    "entity_pattern": "fabrication counter-electrode, electrolyte bath, mandrel, mold, stylus, assay fixture",
+    "reason": "Process apparatus is not part of the final implant-interface physical graph unless the paper studies it as a functional material component."
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.4.forbidden.4",
+   "record": {
+    "id": "BDS-AM-F05",
+    "pattern": "antibiotic or antimicrobial material name alone",
+    "reason": "Material identity cannot satisfy either frozen any-of group; the local contact and killing/barrier evidence gates remain mandatory."
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.5.forbidden.4",
+   "record": {
+    "id": "BDS-AB-F05",
+    "pattern": "antibiotic or antimicrobial material name alone",
+    "reason": "Material identity cannot satisfy either frozen any-of group; the local contact and killing/barrier evidence gates remain mandatory."
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.5.forbidden.5",
+   "record": {
+    "id": "BDS-AB-F06",
+    "pattern": "planktonic bacteria only",
+    "reason": "Route to antimicrobial_surface unless biofilm/attached-community/EPS/MBIC/MBEC evidence is explicit."
+   }
+  },
+  {
+   "origin_path": "13_biointerface_delivery_scaffold.fine_wiring.variants.6.forbidden.3",
+   "record": {
+    "id": "BDS-CI-F04",
+    "mapping": "mammalian cell or tissue → target_organism",
+    "reason": "target_organism is reserved for bacteria/fungi/biofilm and other organismal antimicrobial targets; use species coarse fallback for mammalian cells/tissues."
+   }
+  }
+ ],
+ "condition_key_policy": "All recovered and legacy forbid conditions are compiled through the same closed predicate AST; plural guards is accepted as legacy input and normalized."
+}

@@ -1,0 +1,100 @@
+{
+ "adsorbates": {
+  "10": {
+   "definition": "octane.json",
+   "name": "octane",
+   "note": "octane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/octane.json"
+  },
+  "11": {
+   "definition": "nonane.json",
+   "name": "nonane",
+   "note": "nonane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/nonane.json"
+  },
+  "12": {
+   "definition": "2-methylpentane.json",
+   "name": "2-methylpentane",
+   "note": "2-methylpentane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/2-methylpentane.json"
+  },
+  "13": {
+   "definition": "3-methylpentane.json",
+   "name": "3-methylpentane",
+   "note": "3-methylpentane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/3-methylpentane.json"
+  },
+  "14": {
+   "definition": "22-dimethylbutane.json",
+   "name": "22-dimethylbutane",
+   "note": "22-dimethylbutane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/22-dimethylbutane.json"
+  },
+  "15": {
+   "definition": "23-dimethylbutane.json",
+   "name": "23-dimethylbutane",
+   "note": "23-dimethylbutane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/23-dimethylbutane.json"
+  },
+  "16": {
+   "definition": "benzene.json",
+   "name": "benzene",
+   "note": "benzene, copied verbatim from RASPA3's own examples/non_basic/5_md_benzene_in_irmof_1/benzene.json"
+  },
+  "17": {
+   "definition": "C2H2.json",
+   "name": "C2H2",
+   "note": "C2H2, copied verbatim from RASPA3's own examples/density_grids/5_mc_adsorption_of_c2h2_in_cpl_1_split_density_equitable_binning/C2H2.json"
+  },
+  "18": {
+   "definition": "argon.json",
+   "name": "argon",
+   "note": "single-site Lennard-Jones argon (classic LJ parameters). NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature"
+  },
+  "19": {
+   "definition": "krypton.json",
+   "name": "krypton",
+   "note": "single-site Lennard-Jones krypton, O. Talu and A. L. Myers, AIChE J. 2001, 47, 1160-1168. NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature"
+  },
+  "2": {
+   "definition": "N2.json",
+   "name": "N2",
+   "note": "three-site N2 with a charged centre-of-mass site. Its pseudo-atoms are already in the built-in MFI force field, so this is the one added adsorbate the pinned fixtures could in principle carry too"
+  },
+  "20": {
+   "definition": "xenon.json",
+   "name": "xenon",
+   "note": "single-site Lennard-Jones xenon, O. Talu and A. L. Myers, AIChE J. 2001, 47, 1160-1168. NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature"
+  },
+  "3": {
+   "definition": "water.json",
+   "name": "water",
+   "note": "TIP5P-Ew. Read this one carefully: with ChargeMethod=None a water loading is Lennard-Jones on the oxygen site alone, and water in a polar framework is electrostatics-dominated. It is a humidity axis, not a humidity prediction"
+  },
+  "4": {
+   "definition": "ethane.json",
+   "name": "ethane",
+   "note": "TraPPE-UA ethane, two CH3 united-atom sites at the TraPPE C-C bond length. NOT a RASPA3 file: RASPA3's data directory has no ethane. The CH3 pseudo-atom and the harmonic bond form are RASPA3's own, taken unmodified from butane.json (M. G. Martin and J. I. Siepmann, J. Phys. Chem. B 1998, 102, 2569-2577)"
+  },
+  "5": {
+   "definition": "propane.json",
+   "name": "propane",
+   "note": "propane, copied verbatim from RASPA3's own examples/basic/4_mc_binary_mixture_propane_butane_in_box/propane.json"
+  },
+  "6": {
+   "definition": "butane.json",
+   "name": "butane",
+   "note": "butane, copied verbatim from RASPA3's own examples/auxiliary/1_mc_ideal_gas_rosenbluth_weight_butane/butane.json"
+  },
+  "7": {
+   "definition": "pentane.json",
+   "name": "pentane",
+   "note": "pentane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/pentane.json"
+  },
+  "8": {
+   "definition": "hexane.json",
+   "name": "hexane",
+   "note": "hexane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/hexane.json"
+  },
+  "9": {
+   "definition": "heptane.json",
+   "name": "heptane",
+   "note": "heptane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/heptane.json"
+  }
+ },
+ "frameworks": {}
+}

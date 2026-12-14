@@ -1,0 +1,286 @@
+{
+ "candidates": [
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 9.452583800578036,
+   "dv_dh_m_per_s_per_nm": -0.4231647224069461,
+   "layer_code": 0,
+   "layer_name": "fused silica",
+   "log_thickness_sensitivity": 0.2742638371119361,
+   "log_thickness_sensitivity_interval": 3.9796661103576745e-05,
+   "operating_point": {
+    "failed_gates": [],
+    "film_thickness_nm": 2602.64,
+    "frequency_thickness_product_m_per_s": 1301.32,
+    "half_width_m_per_s": 0.012473312665179037,
+    "record": "B_target_solve/OP_silica.json",
+    "relative_half_width": 3.118327033179651e-06,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 4000.0014534910497,
+    "verdict": "supported"
+   },
+   "relative_thickness_budget_for_0p1pct_frequency_error": 0.0036461241501258043,
+   "status": "on_frontier",
+   "stencil": [
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 2342.376,
+     "frequency_thickness_product_m_per_s": 1171.188,
+     "half_width_m_per_s": 0.015254822428232728,
+     "record": "C_thickness_sensitivity/ST_silica_lo.json",
+     "relative_half_width": 3.7085987654000494e-06,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 4113.365557513251,
+     "verdict": "supported"
+    },
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 2862.904,
+     "frequency_thickness_product_m_per_s": 1431.452,
+     "half_width_m_per_s": 0.016652427764483946,
+     "record": "C_thickness_sensitivity/ST_silica_hi.json",
+     "relative_half_width": 4.27742489532624e-06,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 3893.096470888208,
+     "verdict": "supported"
+    }
+   ],
+   "target_residual_m_per_s": 0.0014534910496877274,
+   "thickness_change_for_one_published_half_width_nm": 0.029476258309604052
+  },
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 5.028430259189729,
+   "dv_dh_m_per_s_per_nm": -0.7954768772401253,
+   "layer_code": 1,
+   "layer_name": "aluminium",
+   "log_thickness_sensitivity": 0.3990672201763525,
+   "log_thickness_sensitivity_interval": 0.00011790296457863609,
+   "operating_point": {
+    "failed_gates": [],
+    "film_thickness_nm": 2005.98,
+    "frequency_thickness_product_m_per_s": 1002.99,
+    "half_width_m_per_s": 0.034026826175932,
+    "record": "B_target_solve/OP_aluminium.json",
+    "relative_half_width": 8.50670151405215e-06,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 4000.002365161558,
+    "verdict": "supported"
+   },
+   "relative_thickness_budget_for_0p1pct_frequency_error": 0.0025058435006465535,
+   "status": "on_frontier",
+   "stencil": [
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 1805.382,
+     "frequency_thickness_product_m_per_s": 902.691,
+     "half_width_m_per_s": 0.03992834661630695,
+     "record": "C_thickness_sensitivity/ST_aluminium_lo.json",
+     "relative_half_width": 9.628393597844096e-06,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 4146.937514607562,
+     "verdict": "supported"
+    },
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 2206.578,
+     "frequency_thickness_product_m_per_s": 1103.289,
+     "half_width_m_per_s": 0.053708854508158765,
+     "record": "C_thickness_sensitivity/ST_aluminium_hi.json",
+     "relative_half_width": 1.4031276301200193e-05,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 3827.7953733663326,
+     "verdict": "supported"
+    }
+   ],
+   "target_residual_m_per_s": 0.002365161557918327,
+   "thickness_change_for_one_published_half_width_nm": 0.04277538059181141
+  },
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 0.547610621715782,
+   "dv_dh_m_per_s_per_nm": -7.304460215667729,
+   "layer_code": 4,
+   "layer_name": "gold",
+   "log_thickness_sensitivity": 0.22400216263582406,
+   "log_thickness_sensitivity_interval": 9.451539981082788e-05,
+   "operating_point": {
+    "failed_gates": [],
+    "film_thickness_nm": 123.086,
+    "frequency_thickness_product_m_per_s": 61.543,
+    "half_width_m_per_s": 0.0379957223456131,
+    "record": "B_target_solve/OP_gold.json",
+    "relative_half_width": 9.49891745681396e-06,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 4000.005528878159,
+    "verdict": "supported"
+   },
+   "relative_thickness_budget_for_0p1pct_frequency_error": 0.004464242613700877,
+   "status": "on_frontier",
+   "stencil": [
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 110.7774,
+     "frequency_thickness_product_m_per_s": 55.3887,
+     "half_width_m_per_s": 0.0358292996597811,
+     "record": "C_thickness_sensitivity/ST_gold_lo.json",
+     "relative_half_width": 8.758371309159841e-06,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 4090.863288966688,
+     "verdict": "supported"
+    },
+    {
+     "failed_gates": [],
+     "film_thickness_nm": 135.3946,
+     "frequency_thickness_product_m_per_s": 67.6973,
+     "half_width_m_per_s": 0.03992436722137427,
+     "record": "C_thickness_sensitivity/ST_gold_hi.json",
+     "relative_half_width": 1.0208099702762266e-05,
+     "uncertainty_kind": "model_discrepancy_interval",
+     "velocity_m_per_s": 3911.0479309455523,
+     "verdict": "supported"
+    }
+   ],
+   "target_residual_m_per_s": 0.005528878159111628,
+   "thickness_change_for_one_published_half_width_nm": 0.005201715284055356
+  },
+  {
+   "bare_substrate_rayleigh_velocity_m_per_s": 4918.913197555372,
+   "layer_code": 3,
+   "layer_name": "diamond",
+   "operating_point": {
+    "failed_gates": [],
+    "film_thickness_nm": 1600.0,
+    "frequency_thickness_product_m_per_s": 800.0,
+    "half_width_m_per_s": 0.04409132064847654,
+    "record": "B_target_solve/CTRL_diamond_stiffener.json",
+    "relative_half_width": 7.861859808790461e-06,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 5608.255771640367,
+    "verdict": "supported"
+   },
+   "status": "cannot_reach_target",
+   "why": "a stiffener: it RAISES the velocity to 5608.255772 m/s above the bare substrate's 4918.913198 m/s, so no thickness of it brings the surface down to 4000.0 m/s. Sign control for the whole frontier."
+  },
+  {
+   "last_supported_point": {
+    "failed_gates": [],
+    "film_thickness_nm": 710.0,
+    "frequency_thickness_product_m_per_s": 355.0,
+    "half_width_m_per_s": 0.13000124705808958,
+    "record": "B_target_solve/PMMA_last_supported.json",
+    "relative_half_width": 3.187386660631904e-05,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 4078.6155211026903,
+    "verdict": "supported"
+   },
+   "layer_code": 6,
+   "layer_name": "poly(methyl methacrylate)",
+   "refused_point": {
+    "failed_gates": [
+     "the_wavenumber_fixed_point_converged"
+    ],
+    "film_thickness_nm": 726.0,
+    "frequency_thickness_product_m_per_s": 363.0,
+    "half_width_m_per_s": 0.1474824512338273,
+    "record": "E_boundary/PMMA_target_refused.json",
+    "relative_half_width": 3.6850734730451706e-05,
+    "uncertainty_kind": "model_discrepancy_interval",
+    "velocity_m_per_s": 4002.1576859349507,
+    "verdict": "inconclusive"
+   },
+   "refused_point_root_gap_m_per_s": 296.3566356361671,
+   "refused_point_scan_spacing_m_per_s": 1.750822264081753,
+   "status": "refused_at_target",
+   "why": "the fundamental sagittal branch passes through the target between f*h = 355 m/s (supported, 4078.6155 m/s) and f*h = 363 m/s, where the engine REFUSES: the_wavenumber_fixed_point_converged. The suppressed iterate is 4002.1577 m/s and is not used."
+  }
+ ],
+ "design_frame": {
+  "bare_substrate_rayleigh_velocity_m_per_s": 4918.913175352973,
+  "branch": "fundamental sagittal (branch_code 0)",
+  "design_frequency_Hz": 500000000.0,
+  "excluded_layer_code": 5,
+  "idt_period_m": 8e-06,
+  "substrate": "silicon (001), [100] propagation, propagation_azimuth_deg = 0",
+  "target_velocity_m_per_s": 4000.0
+ },
+ "engine_id": "saw_layered_dispersion",
+ "independent_validation": {
+  "half_width_m_per_s": 0.0034782502755206224,
+  "half_width_ratio": 3.586088313703084,
+  "inside_the_published_half_width": true,
+  "operating_point_half_width_m_per_s": 0.012473312665179037,
+  "record": "D_independent_validation/VAL_deep_truncation.json",
+  "shift_from_the_operating_point_m_per_s": -5.7157615628966596e-05,
+  "velocity_m_per_s": 4000.001396333434,
+  "what_was_changed": {
+   "safe_elements_per_wavelength": 24.0,
+   "safe_mesh_levels": 4,
+   "safe_substrate_depth_wavelengths": 12.0,
+   "tracking_steps": 14,
+   "velocity_scan_points": 4000
+  }
+ },
+ "ranking_on_the_absolute_thickness_budget": [
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 9.452583800578036,
+   "film_thickness_nm": 2602.64,
+   "layer_name": "fused silica"
+  },
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 5.028430259189729,
+   "film_thickness_nm": 2005.98,
+   "layer_name": "aluminium"
+  },
+  {
+   "absolute_thickness_budget_for_0p1pct_frequency_error_nm": 0.547610621715782,
+   "film_thickness_nm": 123.086,
+   "layer_name": "gold"
+  }
+ ],
+ "ranking_on_the_preregistered_criterion": [
+  {
+   "interval": 9.451539981082788e-05,
+   "layer_name": "gold",
+   "log_thickness_sensitivity": 0.22400216263582406
+  },
+  {
+   "interval": 3.9796661103576745e-05,
+   "layer_name": "fused silica",
+   "log_thickness_sensitivity": 0.2742638371119361
+  },
+  {
+   "interval": 0.00011790296457863609,
+   "layer_name": "aluminium",
+   "log_thickness_sensitivity": 0.3990672201763525
+  }
+ ],
+ "ranking_separation": [
+  {
+   "combined_interval_from_the_engines_own_widths": 0.00013431206091440463,
+   "gap_in_log_sensitivity": 0.05026167447611202,
+   "gap_over_interval": 374.21564477476926,
+   "pair": [
+    "gold",
+    "fused silica"
+   ],
+   "separated": true
+  },
+  {
+   "combined_interval_from_the_engines_own_widths": 0.00015769962568221282,
+   "gap_in_log_sensitivity": 0.1248033830644164,
+   "gap_over_interval": 791.3993614411804,
+   "pair": [
+    "fused silica",
+    "aluminium"
+   ],
+   "separated": true
+  }
+ ],
+ "schema": "physroute.saw_layer_thickness_frontier.v1",
+ "study_id": "saw_layer_thickness_selection",
+ "tolerance_model_crossover": {
+  "at_p_equals_1_percent_the_floor_must_be_below_nm": 0.29315572744657953,
+  "gold_is_preferred_only_while_a_nm_is_below": 29.315572744657953,
+  "model": "deposition thickness error written as a + p*h, an absolute nm floor plus a fraction of the target thickness",
+  "reading": "the pre-registered proportional criterion prefers gold, but the same two records say gold only wins if the deposition error has essentially no absolute floor",
+  "times_p": "a < (this number) * p, with a in nm and p as a fraction"
+ }
+}

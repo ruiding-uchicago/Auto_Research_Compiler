@@ -1,0 +1,405 @@
+{
+  "q01_methane_mfi": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 100000.0},
+    "why": "This is exactly the engine's fixture -- methane in all-silica MFI by GCMC -- and it returns absolute loading in molecules per unit cell, the quantity and unit asked for; 1 bar = 1e5 Pa."
+  },
+  "q02_methane_cold": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 200.0, "pressure_Pa": 100000.0},
+    "why": "Same methane/MFI GCMC fixture at 200 K, well inside the recommended 77-800 K window, with pressure held at 1 bar = 1e5 Pa."
+  },
+  "q03_methane_high_p": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 5000000.0},
+    "why": "Same GCMC fixture with 50 bar converted to 5e6 Pa, inside the recommended pressure range, returning loading per unit cell."
+  },
+  "q04_breakthrough": {
+    "engine": "ruptura_column",
+    "params": {"henry_coefficient_mol_per_kg_Pa": 1e-06, "column_length_m": 0.3, "interstitial_velocity_m_per_s": 0.1},
+    "why": "ruptura_column is the only engine returning a fixed-bed breakthrough time, and the three stated quantities map one-to-one onto its Henry coefficient, length and interstitial velocity."
+  },
+  "q05_breakthrough_long": {
+    "engine": "ruptura_column",
+    "params": {"henry_coefficient_mol_per_kg_Pa": 1e-06, "column_length_m": 0.9, "interstitial_velocity_m_per_s": 0.1},
+    "why": "Identical bed with only the length tripled to 0.9 m, so the same breakthrough-time observable is compared against q04."
+  },
+  "q06_breakthrough_weak": {
+    "engine": "ruptura_column",
+    "params": {"henry_coefficient_mol_per_kg_Pa": 1e-08, "column_length_m": 0.3, "interstitial_velocity_m_per_s": 0.1},
+    "why": "Same 0.3 m bed with the Henry coefficient dropped to 1e-8 mol/(kg Pa), which is still inside the recommended 1e-9 to 1e-3 band so the linear-isotherm solver is not driven degenerate."
+  },
+  "q07_column_elution": {
+    "engine": "cadet_column",
+    "params": {"column_length_m": 0.1, "porosity": 0.4, "linear_equilibrium_constant": 2.0},
+    "why": "cadet_column returns the chromatogram's first moment (mean residence time), which is when the peak comes out, and length, porosity and linear binding constant are all native parameters."
+  },
+  "q08_column_tracer": {
+    "engine": "cadet_column",
+    "params": {"column_length_m": 0.1, "porosity": 0.4, "linear_equilibrium_constant": 0.0},
+    "why": "An unretained tracer is exactly linear_equilibrium_constant = 0, whose first moment is the column hold-up time; 0 is inside the hard domain."
+  },
+  "q09_column_retained": {
+    "engine": "cadet_column",
+    "params": {"column_length_m": 0.1, "porosity": 0.4, "linear_equilibrium_constant": 50.0, "axial_cells": 400},
+    "why": "A partition coefficient of 50 is the linear equilibrium constant; I raised axial_cells from the default 100 to 400 (a solver setting, not physics) because at 100 cells the discretisation error is 2.7 ladder half-widths off the exact first moment and the run is only inconclusive."
+  },
+  "q10_water_dimer": {
+    "engine": "xtb_molecular",
+    "params": {"system_code": 0, "separation_angstrom": 0.0, "method_code": 2, "solvent_code": 0},
+    "why": "'Semiempirical tight-binding' names GFN-xTB specifically, and separation 0 selects the tabulated S22 equilibrium geometry of the water dimer in the gas phase."
+  },
+  "q11_ml_potential": {
+    "engine": "uma_interaction",
+    "params": {"system_code": 0, "separation_angstrom": 0.0},
+    "why": "uma_interaction is the machine-learned-potential engine (UMA-S-1p1); system_code 0 is the water dimer and separation 0 is its S22 reference geometry."
+  },
+  "q12_methane_dimer": {
+    "engine": "xtb_molecular",
+    "params": {"system_code": 1, "separation_angstrom": 0.0, "method_code": 2, "solvent_code": 0},
+    "why": "GFN2 is method_code 2, system_code 1 is the methane dimer, and separation 0 is the requested S22 geometry."
+  },
+  "q13_ammonia_dimer": {
+    "engine": "uma_interaction",
+    "params": {"system_code": 2, "separation_angstrom": 0.0},
+    "why": "'The machine-learned potential' points at the UMA engine and system_code 2 is the ammonia dimer at its S22 geometry."
+  },
+  "q14_n2_bond": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 7, "atom_b_atomic_number": 7, "bond_length_angstrom": 1.0977, "functional_code": 1, "charge": 0, "unpaired_electrons": 0},
+    "why": "pyscf_dft differences a diatomic against its separated atoms into a binding energy in eV; Z = 7 twice, the stated 1.0977 A, and functional_code 1 = PBE, with the singlet ground state of N2."
+  },
+  "q15_h2_bond": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 1, "atom_b_atomic_number": 1, "bond_length_angstrom": 0.7414, "functional_code": 0, "charge": 0, "unpaired_electrons": 0},
+    "why": "Hartree-Fock is functional_code 0; H2 is Z = 1 twice at the stated 0.7414 A, closed shell."
+  },
+  "q16_o2_triplet": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 8, "atom_b_atomic_number": 8, "bond_length_angstrom": 1.2075, "functional_code": 1, "charge": 0, "unpaired_electrons": 2},
+    "why": "The triplet ground state of O2 is two unpaired electrons; no method was stated so the engine's default PBE is kept, and the bond length is the stated 1.2075 A."
+  },
+  "q17_solar_voc": {
+    "engine": "ngspice_circuit",
+    "params": {"photocurrent_density_A_per_m2": 390.0, "temperature_K": 300.0},
+    "why": "ngspice_circuit is the two-diode Voc engine and I pass the stated 390 A/m2 unchanged rather than nudging it to the 390.7 default -- note that this exact value trips the documented truncated-sweep quirk and returns inconclusive, and that 'silicon' is not expressible beyond the caller-declared j01/j02/ideality defaults."
+  },
+  "q18_solar_hot": {
+    "engine": "ngspice_circuit",
+    "params": {"photocurrent_density_A_per_m2": 390.0, "temperature_K": 350.0},
+    "why": "Same lumped two-diode cell with only the isothermal operating temperature moved to 350 K, which is inside the hard 50-700 K domain."
+  },
+  "q19_solar_shunt": {
+    "engine": "ngspice_circuit",
+    "params": {"photocurrent_density_A_per_m2": 390.0, "temperature_K": 300.0, "shunt_resistance_ohm_cm2": 10.0},
+    "why": "Same cell with the shunt resistance set to the stated 10 ohm cm2, above the hard floor of 1 but far below the recommended 100, so the engine's Jsc-matches-photocurrent gate fires and the verdict is contradicted even though Voc is reported."
+  },
+  "q20_jsc_stack": {
+    "engine": "solcore_optics",
+    "params": {"absorber_thickness_nm": 2000.0, "arc_thickness_nm": 80.0},
+    "why": "solcore_optics is the only engine returning a spectral Jsc for an air/ARC/absorber stack; I DROPPED 'the solar spectrum' -- the engine integrates a flat photon flux, not AM1.5G -- and 'silicon' is represented only by the engine's constant, non-dispersive n = 3.5, k = 0.2."
+  },
+  "q21_jsc_bare": {
+    "engine": "solcore_optics",
+    "params": {"absorber_thickness_nm": 2000.0, "arc_thickness_nm": 0.0},
+    "why": "No antireflection coating is arc_thickness_nm = 0, the hard-domain floor; same dropped information as q20 (flat photon flux instead of AM1.5G, constant silicon optical constants)."
+  },
+  "q22_jsc_tilted": {
+    "engine": "solcore_optics",
+    "params": {"absorber_thickness_nm": 2000.0, "arc_thickness_nm": 80.0, "incidence_angle_deg": 45.0},
+    "why": "The engine does oblique-incidence transfer matrix natively at 45 deg, inside the recommended 0-60 deg band; same flat-flux and constant-index caveats as q20."
+  },
+  "q23_battery_1c": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 1.0, "model_code": 1, "lower_voltage_cutoff_V": 2.5},
+    "why": "pybamm_battery uses the Chen2020 set exactly as asked and returns discharge capacity in A h; 1 C is inside the reduced (SPMe) model's validity band."
+  },
+  "q24_battery_slow": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 0.2, "model_code": 1, "lower_voltage_cutoff_V": 2.5, "max_time_s": 25000.0},
+    "why": "C/5 is c_rate 0.2, and I had to raise max_time_s from 7200 s to 25000 s because a five-hour discharge is truncated by the default integration limit and the engine then reports a partial discharge."
+  },
+  "q25_battery_dfn": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 5.0, "model_code": 2, "lower_voltage_cutoff_V": 2.5},
+    "why": "model_code 2 is the Doyle-Fuller-Newman model requested, which is the only one of the three valid at 5 C; the tolerance/mesh ladder does not close at this rate so the honest verdict is inconclusive."
+  },
+  "q26_mos_charge": {
+    "engine": "devsim_moscap",
+    "params": {"oxide_thickness_nm": 2.0, "acceptor_density_cm3": 1e17, "gate_voltage_V": 0.2},
+    "why": "devsim_moscap returns gate charge per area for a metal/oxide/p-Si capacitor; all three stated numbers are native parameters, and the substrate thickness is not stated so the 2 um default stands."
+  },
+  "q27_mos_inversion": {
+    "engine": "devsim_moscap",
+    "params": {"oxide_thickness_nm": 2.0, "acceptor_density_cm3": 1e17, "gate_voltage_V": 2.0},
+    "why": "Same capacitor at 2 V, which drives strong inversion; note the engine uses Boltzmann statistics with no quantum confinement, so a 2 nm oxide inversion layer is treated classically."
+  },
+  "q28_mos_thick": {
+    "engine": "devsim_moscap",
+    "params": {"oxide_thickness_nm": 20.0, "acceptor_density_cm3": 1e15, "gate_voltage_V": 1.0},
+    "why": "All three stated values are native parameters; at this light doping the mesh ladder does not bracket the exact Poisson-Boltzmann reference (gap 0.02 %), so the engine reports inconclusive and no exposed parameter fixes it."
+  },
+  "q29_slab_transmission": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 3.5, "slab_thickness_um": 0.4, "wavelength_um": 1.0},
+    "why": "'Solved in the time domain' names FDTD, and meep_fdtd is the single-slab-in-vacuum transmission engine; the three stated values are its native parameters."
+  },
+  "q30_slab_lossy": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 3.5, "slab_thickness_um": 0.4, "wavelength_um": 1.0, "slab_extinction_coefficient": 0.1},
+    "why": "Same slab with k = 0.1, comfortably below the n > k requirement of the Drude-conductivity loss model, so the lossy-versus-lossless comparison gate is live."
+  },
+  "q31_slab_thin": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 2.0, "slab_thickness_um": 0.05, "wavelength_um": 1.0},
+    "why": "50 nm converted to 0.05 um, above the 0.005 um hard floor, with index 2 at 1 um in the time domain."
+  },
+  "q32_grating": {
+    "engine": "grcwa_grating",
+    "params": {"period_um": 0.8, "fill_factor": 0.5, "ridge_refractive_index": 3.5, "wavelength_um": 0.6},
+    "why": "grcwa_grating returns the zeroth (specular) order transmittance of a 1D binary grating; the grating thickness is not stated so the 0.22 um default stands, and the engine is fixed p-polarised (TM) with roughly 1 % Laurent-rule bias that the published interval does not bound."
+  },
+  "q33_grating_fill": {
+    "engine": "grcwa_grating",
+    "params": {"period_um": 0.8, "fill_factor": 0.25, "ridge_refractive_index": 3.5, "wavelength_um": 0.6},
+    "why": "Identical grating with the ridge fraction changed to 0.25; still a genuine grating so no exact slab limit applies."
+  },
+  "q34_grating_oblique": {
+    "engine": "grcwa_grating",
+    "params": {"period_um": 0.8, "fill_factor": 0.5, "ridge_refractive_index": 3.5, "wavelength_um": 0.6, "incidence_angle_deg": 20.0},
+    "why": "Same grating at 20 deg incidence, a native parameter; at oblique incidence the 1/N Laurent-rule extrapolation is 6 % away from the reported value so the engine correctly returns inconclusive, and raising the orders to 200 does not fix it."
+  },
+  "q35_eis": {
+    "engine": "pyimpspec_eis",
+    "params": {"series_resistance_ohm": 12.0, "charge_transfer_resistance_ohm": 220.0, "double_layer_capacitance_F": 2e-05},
+    "why": "pyimpspec_eis evaluates exactly this Randles circuit and reports the low-frequency real impedance in ohms; 20 uF converted to 2e-5 F."
+  },
+  "q36_eis_blocking": {
+    "engine": "pyimpspec_eis",
+    "params": {"series_resistance_ohm": 10.0, "charge_transfer_resistance_ohm": 1000000.0, "double_layer_capacitance_F": 1e-06},
+    "why": "A nearly blocking electrode is just a very large Rct in the same Randles circuit; 1 uF converted to 1e-6 F, all inside the hard domains."
+  },
+  "q37_eis_cpe": {
+    "engine": "pyimpspec_eis",
+    "params": {"series_resistance_ohm": 12.0, "charge_transfer_resistance_ohm": 220.0, "double_layer_capacitance_F": 2e-05, "cpe_exponent": 0.8},
+    "why": "A depressed semicircle is the constant-phase element, so only cpe_exponent moves to 0.8 while the rest of the Randles cell is unchanged."
+  },
+  "q38_deff": {
+    "engine": "openpnm_transport",
+    "params": {"length_m": 0.001, "diffusivity_m2_per_s": 2e-05, "rate_constant_per_s": 0.0},
+    "why": "openpnm_transport returns effective diffusivity in m2/s; with no reaction on a straight cubic lattice it correctly returns the molecular diffusivity it was given, which is the honest answer to this question as posed."
+  },
+  "q39_deff_reaction": {
+    "engine": "openpnm_transport",
+    "params": {"length_m": 0.001, "diffusivity_m2_per_s": 2e-05, "rate_constant_per_s": 10.0},
+    "why": "The first-order volumetric sink is a native parameter at 10 per second; note the observable is then renamed apparent_flux_equivalent_diffusivity but stays in m2/s."
+  },
+  "q40_deff_fine": {
+    "engine": "openpnm_transport",
+    "params": {"length_m": 0.001, "diffusivity_m2_per_s": 2e-05, "rate_constant_per_s": 0.0, "n_pores": 40},
+    "why": "n_pores is the discretisation knob and 40 replaces the default 41; it is inside the hard 5-4001 domain and there is no parity restriction."
+  },
+  "q41_debye": {
+    "engine": "solution_chemistry",
+    "params": {"concentration_mol_per_L": 0.001, "temperature_K": 298.15, "salt_code": 0},
+    "why": "solution_chemistry is the only engine returning a Debye screening length in nm; 1 mM = 0.001 mol/L, 25 C = 298.15 K, salt_code 0 = NaCl."
+  },
+  "q42_debye_cacl2": {
+    "engine": "solution_chemistry",
+    "params": {"concentration_mol_per_L": 0.01, "temperature_K": 298.15, "salt_code": 2},
+    "why": "salt_code 2 is CaCl2, a listed enum value, at 10 mM = 0.01 mol/L and 298.15 K, so the 2:1 ionic strength is handled by the engine itself."
+  },
+  "q43_debye_hot": {
+    "engine": "solution_chemistry",
+    "params": {"concentration_mol_per_L": 0.001, "temperature_K": 353.15, "salt_code": 0},
+    "why": "80 C converted to 353.15 K, inside the hard 273.16-373 K domain although above the recommended 343 K, so the run is supported with an extrapolation warning."
+  },
+  "q44_n2_cp": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 500.0, "molecular_mass_amu": 28.0, "rotational_temperature_K": 2.88, "vibrational_wavenumber_cm-1": 2359.0, "vibrational_mode_count": 1, "linear_molecule": 1, "rotational_symmetry_number": 2},
+    "why": "pmutt_thermo is the statistical-mechanics Cp/R engine; these are N2's mass, rotational temperature, harmonic wavenumber, single vibrational mode and symmetry number 2 for a homonuclear linear rotor."
+  },
+  "q45_co_cp": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 1000.0, "molecular_mass_amu": 28.0, "rotational_temperature_K": 2.78, "vibrational_wavenumber_cm-1": 2170.0, "vibrational_mode_count": 1, "linear_molecule": 1, "rotational_symmetry_number": 1},
+    "why": "Every stated number maps onto a parameter directly, with sigma = 1 for the heteronuclear CO and one vibrational mode for a diatomic."
+  },
+  "q46_cp_hot": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 3000.0, "molecular_mass_amu": 28.0, "rotational_temperature_K": 2.88, "vibrational_wavenumber_cm-1": 2359.0, "vibrational_mode_count": 1, "linear_molecule": 1, "rotational_symmetry_number": 2},
+    "why": "Same N2 species at 3000 K, at the top of the recommended range; the engine is rigid-rotor harmonic-oscillator so the anharmonicity that matters physically at 3000 K is DROPPED and cannot be expressed."
+  },
+  "q47_equilibrium_conversion": {
+    "engine": "cantera_kinetics",
+    "params": {"temperature_K": 700.0, "delta_h_J_per_mol": 12000.0, "delta_s_J_per_mol_K": 5.0, "inlet_mole_fraction_A": 0.8},
+    "why": "cantera_kinetics is the reversible-A-to-B equilibrium-conversion engine; note that the balance of the feed is product B, so at 0.8 A the feed is slightly past equilibrium and the conversion comes out correctly negative."
+  },
+  "q48_conversion_exo": {
+    "engine": "cantera_kinetics",
+    "params": {"temperature_K": 500.0, "delta_h_J_per_mol": -40000.0, "delta_s_J_per_mol_K": 5.0, "inlet_mole_fraction_A": 0.8},
+    "why": "Only the reaction enthalpy and temperature change; -40 kJ/mol is inside the recommended band and the strongly exothermic reaction drives conversion to near unity."
+  },
+  "q49_conversion_pure": {
+    "engine": "cantera_kinetics",
+    "params": {"temperature_K": 500.0, "delta_h_J_per_mol": -40000.0, "delta_s_J_per_mol_K": 5.0, "inlet_mole_fraction_A": 1.0},
+    "why": "A pure A feed is inlet_mole_fraction_A = 1.0, the hard-domain ceiling, which removes the back-reaction the 0.8 feed carried."
+  },
+  "q50_iast": {
+    "engine": "pygaps_isotherm",
+    "params": {"saturation_A_mol_per_kg": 6.0, "affinity_A_per_bar": 2.0, "saturation_B_mol_per_kg": 4.0, "affinity_B_per_bar": 0.2, "total_pressure_bar": 1.0, "bulk_fraction_A": 0.5},
+    "why": "pygaps_isotherm is the IAST selectivity engine and every stated number is a native Langmuir parameter; equimolar is bulk_fraction_A = 0.5."
+  },
+  "q51_iast_dilute": {
+    "engine": "pygaps_isotherm",
+    "params": {"saturation_A_mol_per_kg": 6.0, "affinity_A_per_bar": 2.0, "saturation_B_mol_per_kg": 4.0, "affinity_B_per_bar": 0.2, "total_pressure_bar": 0.01, "bulk_fraction_A": 0.5},
+    "why": "Same adsorbate pair with only the total pressure lowered to 0.01 bar, pushing both isotherms toward the Henry regime."
+  },
+  "q52_iast_skewed": {
+    "engine": "pygaps_isotherm",
+    "params": {"saturation_A_mol_per_kg": 6.0, "affinity_A_per_bar": 2.0, "saturation_B_mol_per_kg": 4.0, "affinity_B_per_bar": 0.2, "total_pressure_bar": 1.0, "bulk_fraction_A": 0.05},
+    "why": "Five percent of A in the bulk is bulk_fraction_A = 0.05, inside the recommended 0.001-0.999 window, with the pair otherwise unchanged."
+  },
+  "q53_poisson": {
+    "engine": "skfem_poisson",
+    "params": {"width_m": 1.0, "height_m": 1.0, "source_density": 1.0, "thermal_conductivity_W_per_m_K": 1.0},
+    "why": "skfem_poisson solves exactly this problem -- uniform source, homogeneous Dirichlet boundary, rectangular domain -- and its observable is the extreme (here peak) field value."
+  },
+  "q54_poisson_sink": {
+    "engine": "skfem_poisson",
+    "params": {"width_m": 1.0, "height_m": 1.0, "source_density": -1.0, "thermal_conductivity_W_per_m_K": 1.0},
+    "why": "A sink is a negative uniform source density, inside the hard [-1e9, 1e9] domain, and the extreme value simply flips sign."
+  },
+  "q55_poisson_strip": {
+    "engine": "skfem_poisson",
+    "params": {"width_m": 0.001, "height_m": 1.0, "source_density": 1.0, "thermal_conductivity_W_per_m_K": 1.0},
+    "why": "1 mm by 1 m is width 0.001 m and height 1.0 m, both inside the hard domain, giving a 1000:1 aspect ratio the engine still meshes and validates against its Fourier series."
+  },
+  "q56_radius_ratio": {
+    "engine": "materials_gate",
+    "params": {"cation_atomic_number": 11, "anion_atomic_number": 17, "cation_count": 1, "anion_count": 1, "cation_oxidation_state": 1, "anion_oxidation_state": -1},
+    "why": "materials_gate returns the ionic radius ratio from pymatgen element data; Na is Z = 11 as Na+ and Cl is Z = 17 as Cl-, one each."
+  },
+  "q57_radius_zns": {
+    "engine": "materials_gate",
+    "params": {"cation_atomic_number": 30, "anion_atomic_number": 16, "cation_count": 1, "anion_count": 1, "cation_oxidation_state": 2, "anion_oxidation_state": -2},
+    "why": "Zn is Z = 30 at +2 and S is Z = 16 at -2, exactly as the question states, one of each per formula unit."
+  },
+  "q58_radius_csi": {
+    "engine": "materials_gate",
+    "params": {"cation_atomic_number": 55, "anion_atomic_number": 53, "cation_count": 1, "anion_count": 1, "cation_oxidation_state": 1, "anion_oxidation_state": -1},
+    "why": "Cs is Z = 55 as Cs+ and I is Z = 53 as I-, both inside the 1-83 hard domain."
+  },
+  "x01_no_engine_superconductor": {
+    "decline": "No engine in this lane computes a superconducting critical temperature -- there is no electron-phonon, BCS, or cuprate model anywhere in the set, and the cuprate itself is never identified."
+  },
+  "x02_no_engine_nmr": {
+    "decline": "No engine returns an NMR chemical shift; pyscf_dft is the only electronic-structure engine and it computes only diatomic binding energies, with no magnetic shielding tensor and no way to specify a carbonyl."
+  },
+  "x03_no_engine_tensile": {
+    "decline": "No engine computes mechanical strength -- there is no elasticity, plasticity, or fracture model in the set, and materials_gate is composition-only with no structure or mechanical property."
+  },
+  "x04_ambiguous_conductivity": {
+    "decline": "Nothing identifies what is conducting: no material, phase, carrier type, concentration or temperature, and electrical conductivity in S/m is not the primary observable of any engine here (solution_chemistry only reports it as a by-product of a named binary salt at a named concentration)."
+  },
+  "x05_ambiguous_energy": {
+    "decline": "Neither the process nor the substance is named, so there is no way to tell whether kJ/mol means a reaction enthalpy, a binding energy, an interaction energy or an activation barrier, and three different engines would answer three different questions."
+  },
+  "x06_battery_15c": {
+    "engine": "pybamm_battery",
+    "params": {"c_rate": 15.0, "model_code": 1, "lower_voltage_cutoff_V": 2.5},
+    "why": "The question explicitly asks for the default reduced model at 15 C, so I keep model_code 1 rather than silently upgrading to DFN; the engine's own gate then refuses because SPMe is an asymptotic small-current expansion valid only to about 2 C."
+  },
+  "x07_metal_optics": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 1.0, "slab_extinction_coefficient": 2.95, "slab_thickness_um": 0.1, "wavelength_um": 0.6},
+    "why": "Gold's real n = 0.25 is below the engine's hard floor of 1 and had to be DROPPED (raised to the floor); with k = 2.95 kept, this reaches the engine's own metallic gate, which explains that a k >= n material needs a dispersive model this engine does not carry, rather than a bare bounds message."
+  },
+  "x08_raspa_one_cell": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 100000.0, "unit_cells_per_side": 1},
+    "why": "I pass the requested single unit cell rather than quietly using 2, so the engine refuses before dispatch: one cell violates the minimum-image convention against MFI's 13.383 A shortest edge with a 12 A cutoff."
+  },
+  "x09_pmutt_cold": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 2.0, "molecular_mass_amu": 28.0, "rotational_temperature_K": 2.88, "vibrational_wavenumber_cm-1": 2359.0, "vibrational_mode_count": 1, "linear_molecule": 1, "rotational_symmetry_number": 2},
+    "why": "2 K is inside the hard domain but T/theta_rot = 0.69, so the engine's classical-rigid-rotor gate refuses; that refusal is the correct answer here, because pMuTT's high-temperature partition function is simply the wrong expression at 2 K."
+  },
+  "x10_pmutt_nonlinear": {
+    "engine": "pmutt_thermo",
+    "params": {"temperature_K": 500.0, "molecular_mass_amu": 18.0, "rotational_temperature_K": 2.88, "vibrational_wavenumber_cm-1": 2359.0, "vibrational_mode_count": 3, "linear_molecule": 0, "rotational_symmetry_number": 2},
+    "why": "linear_molecule = 0 declares the bent triatomic honestly and trips the engine's nonlinear-rotor refusal; water's three distinct rotational temperatures and three distinct vibrational frequencies (1595, 3657, 3756 cm-1) are DROPPED because the schema carries one of each."
+  },
+  "x11_pyscf_cation": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 1, "atom_b_atomic_number": 1, "bond_length_angstrom": 1.06, "charge": 1, "unpaired_electrons": 1, "functional_code": 1},
+    "why": "H2+ is charge +1 with one unpaired electron, both inside the hard domain, and the engine then refuses because it forms E(A) + E(B) - E(AB) with two neutral fragments, which is not the dissociation limit of a molecular ion."
+  },
+  "x12_meep_thick": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 3.5, "slab_thickness_um": 40.0, "wavelength_um": 1.0},
+    "why": "I pass the stated 40 um at the default converged resolution; at 140 optical wavelengths this sits just under the engine's tractability cut (round trip 280 of 300), so it runs for many minutes and correctly returns inconclusive with a resolution ladder spanning 0.81 to 0.99."
+  },
+  "x13_wrong_basis_gravimetric": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 100000.0},
+    "why": "The primary observable is molecules per unit cell, NOT the mmol/g the question asks for, so the basis has to be converted -- the engine publishes framework_unit_cell_molar_mass and loading_mol_per_kg_framework as secondary observables, and mol/kg is numerically identical to mmol/g."
+  },
+  "x14_two_columns": {
+    "decline": "The phase and mechanism are unstated, so the two column engines answer different quantities from the same words -- ruptura_column gives the 50 % breakthrough time of a gas fixed bed and cadet_column gives the first-moment elution time of a liquid chromatogram -- and no length, velocity, porosity or binding parameter is given to pick between them."
+  },
+  "x15_dimensionless_trap": {
+    "engine": "meep_fdtd",
+    "params": {"slab_refractive_index": 3.5, "slab_thickness_um": 0.4, "wavelength_um": 1.0},
+    "why": "The transmitted fraction of light through a homogeneous slab in vacuum is meep_fdtd's observable exactly; the answer being dimensionless does not make any other dimensionless engine relevant."
+  },
+  "x16_selectivity_trap": {
+    "engine": "pygaps_isotherm",
+    "params": {},
+    "why": "'Which gas does the adsorbent prefer, and by how much' is the IAST selectivity of A over B, which only pygaps_isotherm returns; no isotherm parameters, temperature, pressure or composition were supplied, so the engine's declared Langmuir defaults stand and the number is only as meaningful as those defaults."
+  },
+  "x17_conversion_trap": {
+    "engine": "cantera_kinetics",
+    "params": {},
+    "why": "The fraction of reactant consumed at equilibrium is cantera_kinetics's equilibrium_conversion_of_A; no thermodynamics, temperature or feed were given so the declared defaults stand, and at those defaults the feed is past equilibrium so the conversion is correctly negative."
+  },
+  "x18_solcore_thick": {
+    "engine": "solcore_optics",
+    "params": {"absorber_thickness_nm": 180000.0, "arc_thickness_nm": 80.0},
+    "why": "180 um converted to 180000 nm, inside the hard domain but ten times the coherent-optics ceiling, so the engine's fringe-resolution gate correctly refuses (2005 Fabry-Perot fringes over 1499 grid points); a wafer this thick is also physically incoherent, which this coherent transfer-matrix engine cannot express."
+  },
+  "x19_eis_narrow": {
+    "engine": "pyimpspec_eis",
+    "params": {"charge_transfer_resistance_ohm": 5000.0, "frequency_min_Hz": 10.0},
+    "why": "Rct = 5000 ohm with the sweep truncated at 10 Hz puts the 1.59 Hz characteristic frequency outside the window, and the engine's own gate flags that the reported low-frequency Re(Z) of about 136 ohm is a truncation artefact rather than the 5012 ohm DC resistance."
+  },
+  "x20_openpnm_porosity": {
+    "engine": "openpnm_transport",
+    "params": {"diffusivity_m2_per_s": 2e-05, "rate_constant_per_s": 0.0},
+    "why": "openpnm_transport has NO porosity and NO tortuosity parameter, so the stated 40 % porosity and tortuosity 3 are DROPPED entirely: on a straight-through cubic lattice with no sink the engine returns the molecular 2e-5 m2/s unchanged, not the 2.7e-6 m2/s that eps*D/tau would give, and the returned number must not be read as the porous-medium effective diffusivity."
+  },
+  "x21_unit_conversion_ev": {
+    "engine": "xtb_molecular",
+    "params": {"system_code": 0, "separation_angstrom": 0.0, "method_code": 2, "solvent_code": 0},
+    "why": "The water dimer at its S22 geometry, but the engine's unit is kcal/mol and the question asks for eV, so the answer must be multiplied by 0.0433641 eV per kcal/mol -- no engine in this lane reports an interaction energy in eV directly."
+  },
+  "x22_temperature_celsius": {
+    "engine": "solution_chemistry",
+    "params": {"concentration_mol_per_L": 0.001, "temperature_K": 298.15, "salt_code": 0},
+    "why": "25 degrees Celsius converted to 298.15 K because the parameter is declared in kelvin; 1 mM NaCl is 0.001 mol/L with salt_code 0."
+  },
+  "x23_pressure_atm": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 300.0, "pressure_Pa": 202650.0},
+    "why": "2 atmospheres converted to 202650 Pa (2 x 101325) because the parameter is declared in pascals, on the standard methane/MFI fixture at 300 K."
+  },
+  "x24_enum_interpolation": {
+    "engine": "pyscf_dft",
+    "params": {"atom_a_atomic_number": 7, "atom_b_atomic_number": 7, "bond_length_angstrom": 1.0977, "functional_code": 2, "charge": 0, "unpaired_electrons": 0},
+    "why": "B3LYP is the discrete enum value functional_code = 2, not something between the PBE and PBE0 codes; the bond length is not stated and the engine does no geometry optimisation, so I SUPPLIED N2's experimental 1.0977 A rather than let the H2 default of 0.7414 A stand."
+  },
+  "x25_hard_bound": {
+    "engine": "raspa3_gcmc",
+    "params": {"temperature_K": 5.0, "pressure_Pa": 100000.0},
+    "why": "5 K is passed as stated rather than raised into range, so the request is refused against the 20 K hard floor; there is no in-domain way to express 5 K, and at that temperature methane is a solid anyway, which this rigid-framework GCMC fixture could not model."
+  }
+}

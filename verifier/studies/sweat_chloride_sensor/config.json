@@ -1,0 +1,101 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "sweat_chloride_sensor",
+  "source": "studies/sweat_chloride_sensor/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "sweat_chloride_sensor",
+    "CONCENTRATIONS_M": [
+      0.01,
+      0.03,
+      0.06,
+      0.1
+    ],
+    "CENTROID_NM": [
+      0.3,
+      0.5,
+      0.7,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "NOMINAL_CENTROID_NM": 1.0,
+    "RECEPTOR_DENSITY_PER_NM2": 0.5,
+    "INTERFACIAL_CAPACITANCE_F_PER_M2": 0.2,
+    "BOUND_CHARGE_E": -1.0,
+    "FARADAY": 96485.33212,
+    "GAS_CONSTANT": 8.31446261815324,
+    "TEMPERATURE_K": 298.15,
+    "WORKER_TIMEOUT_S": 600.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 66,
+      "container": "str",
+      "help": ""
+    },
+    "CONCENTRATIONS_M": {
+      "type": "array",
+      "line": 70,
+      "container": "list",
+      "help": "The clinical decision points. 30 and 60 mmol/L bracket the diagnostic threshold; 10 and 100 are there so the Debye trend is a curve and not two points."
+    },
+    "CENTROID_NM": {
+      "type": "array",
+      "line": 74,
+      "container": "list",
+      "help": "Charge-centroid distances swept. 0.3 nm is a receptor sitting on the oxide; 2 nm is a long tether."
+    },
+    "NOMINAL_CENTROID_NM": {
+      "type": "number",
+      "line": 75,
+      "container": "float",
+      "help": ""
+    },
+    "RECEPTOR_DENSITY_PER_NM2": {
+      "type": "number",
+      "line": 77,
+      "container": "float",
+      "help": "Device anchor. Only the ISE comparison uses these -- the crossing and the ceiling do not."
+    },
+    "INTERFACIAL_CAPACITANCE_F_PER_M2": {
+      "type": "number",
+      "line": 78,
+      "container": "float",
+      "help": ""
+    },
+    "BOUND_CHARGE_E": {
+      "type": "number",
+      "line": 79,
+      "container": "float",
+      "help": ""
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 80,
+      "container": "float",
+      "help": ""
+    },
+    "GAS_CONSTANT": {
+      "type": "number",
+      "line": 81,
+      "container": "float",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 82,
+      "container": "float",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 83,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

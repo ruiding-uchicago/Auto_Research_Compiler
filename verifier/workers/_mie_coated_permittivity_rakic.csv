@@ -1,0 +1,52 @@
+# Drude-Lorentz permittivity of gold and silver, on the shelf so that this engine needs no
+# solver interpreter and no third-party optics package.
+#
+# SOURCE
+#   A. D. Rakic, A. B. Djurisic, J. M. Elazar and M. L. Majewski, "Optical properties of
+#   metallic films for vertical-cavity optoelectronic devices", Applied Optics 37(22),
+#   5271-5283 (1998), the Lorentz-Drude (LD) parameter set of their Table 1.
+#   The same parameter values as Meep's `meep.materials` Au and Ag entries -- the table
+#   `workers/meep_lspr_cylinder.py` integrates, so the two engines cannot disagree about
+#   the material. This is a format change, not a second source.
+#
+# WHY IT IS COPIED RATHER THAN IMPORTED
+#   That table lives only inside the Meep interpreter, which has meep and nothing
+#   else -- no scipy, so no Bessel functions, so no Mie series. Declaring it would trade a
+#   working engine for a table lookup. Copying six numbers per metal and CHECKING the copy
+#   is the cheaper provenance.
+#
+# THE CHECK, MEASURED
+#   `eps(lambda)` rebuilt from these rows was compared against
+#   `meep.materials.Au.epsilon(1/lambda)[0,0]` and `.Ag` over 351 wavelengths from 250 to
+#   2000 nm, evaluated in the two interpreters separately. Largest relative deviation:
+#   8.599e-16 for gold, 1.458e-15 for silver -- double-precision round-off and nothing else.
+#
+# THE MODEL THIS FILE IS THE PARAMETERS OF
+#   With f = 1/lambda in inverse micrometres and every energy converted by
+#   1 eV = 1/1.23984193 um^-1,
+#
+#     eps(f) = 1 - strength_0 * fp^2 / (f^2 + i gamma_0 f)                  [Drude, term 0]
+#                + sum_{k>=1} strength_k * fp^2 / (f_k^2 - f^2 - i gamma_k f)  [Lorentzian]
+#
+#   in the exp(-i omega t) convention, so a lossy metal has Im(eps) > 0. Term 0 carries
+#   resonance_eV = 0 and is the free-electron Drude pole; meep spells it as a
+#   DrudeSusceptibility with frequency 1e-10 and sigma = f_0 fp^2 / frequency^2, which is
+#   the same limit written so that a general Lorentzian routine can evaluate it.
+#
+# valid_lambda_min_um / valid_lambda_max_um are meep's own `valid_freq_range` for each
+# metal, converted to wavelength. Outside them the fit still returns a number and it is an
+# extrapolation of a six-term sum; `dispersion_model_covers_the_shelved_fit_support`
+# refuses the run rather than reporting it.
+material,plasma_frequency_eV,valid_lambda_min_um,valid_lambda_max_um,term,term_type,strength,resonance_eV,damping_eV
+gold,9.03,0.24797,6.1992,0,drude,0.760,0.000,0.053
+gold,9.03,0.24797,6.1992,1,lorentz,0.024,0.415,0.241
+gold,9.03,0.24797,6.1992,2,lorentz,0.010,0.830,0.345
+gold,9.03,0.24797,6.1992,3,lorentz,0.071,2.969,0.870
+gold,9.03,0.24797,6.1992,4,lorentz,0.601,4.304,2.494
+gold,9.03,0.24797,6.1992,5,lorentz,4.384,13.320,2.214
+silver,9.01,0.24797,12.398,0,drude,0.845,0.000,0.048
+silver,9.01,0.24797,12.398,1,lorentz,0.065,0.816,3.886
+silver,9.01,0.24797,12.398,2,lorentz,0.124,4.481,0.452
+silver,9.01,0.24797,12.398,3,lorentz,0.011,8.185,0.065
+silver,9.01,0.24797,12.398,4,lorentz,0.840,9.083,0.916
+silver,9.01,0.24797,12.398,5,lorentz,5.646,20.290,2.419

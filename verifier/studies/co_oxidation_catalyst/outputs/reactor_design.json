@@ -1,0 +1,2880 @@
+{
+  "canonical_result_sha256": "550724694c58e04a8c47fb53e88a3999e3e0fd5df2507ab63236cab59aea92a2",
+  "claim_boundary": "Selection is conditional on the declared mean-field energetics and nonporous external-area reactor model; it is not a validated catalyst recommendation.",
+  "decision": "feasible_model_scenario_operating_point",
+  "declared_grid": {
+    "local_robustness_fraction": 0.1,
+    "particle_diameter_m": [
+      0.001,
+      0.002,
+      0.003,
+      0.004
+    ],
+    "selection_objective": "maximize converted inlet CO molar flow per target bed volume; then minimize target pressure-drop fraction, target length, metal name, particle diameter, and velocity",
+    "superficial_velocity_m_per_s": [
+      0.3,
+      0.5,
+      0.8,
+      1.2
+    ]
+  },
+  "grid_point_count": 96,
+  "local_robustness_rule": "all four independent diameter/velocity corners at +/-10% must pass every target-design gate",
+  "nominal_feasible_count": 8,
+  "points": [
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997763,
+      "particle_Re_range": [
+        7.8420085480858175,
+        7.842008548085824
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "fdf15c51e1639e7f8f0e400e0d57159f9679df929c182246d56d821c53f1f10e",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999998176,
+      "particle_Re_range": [
+        13.070014246809695,
+        13.070014246809707
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "9055be247fa02782c8988717f129378bbfc0e4b13a6fa1dae6775f9e516d46b7",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999998516,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895524
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "4749480e02d825b5ae40e36ecdf90e12179b226496bdf2f8e1d756baac0fdf0d",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999998772,
+      "particle_Re_range": [
+        31.368034192343274,
+        31.36803419234329
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "e3a242765dcf7d0d1fde1b71df86d8468dfd3d35c60085dd52080e2574ed4545",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999996624,
+      "particle_Re_range": [
+        15.684017096171633,
+        15.684017096171647
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "5fe94c2abfef862ba9586da03fa60f3957186941381c6b61eb77db1ee87eae8d",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997319,
+      "particle_Re_range": [
+        26.140028493619397,
+        26.140028493619415
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "8394cf721c889d01ec3afeaaa35571938ac8935be220c9489330c38d5cd736cc",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997865,
+      "particle_Re_range": [
+        41.82404558979103,
+        41.824045589791055
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "622ac8e0b793e8ba317f4d2c63dee8784da891f35c5d961c97eca13ea572f05f",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.999999999999826,
+      "particle_Re_range": [
+        62.73606838468654,
+        62.73606838468659
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "3c98cb60a4d1588e12a0d6a1c5457866b835e440419a07aa0364432229af9c7b",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999995777,
+      "particle_Re_range": [
+        23.52602564425745,
+        23.526025644257476
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "e4187bda5fb40525e0ff7947ab614e138354de690dad73d696f9d3e865dd166b",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999996692,
+      "particle_Re_range": [
+        39.21004274042909,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "60f9562d1d9e7c6e237eb897c85ce2cd06ab7ac55f9ff6562631cf86464e7ce5",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997389,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.7360683846866
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "b0275603c648e20e8743ad104e9b32bb98583e947c0b1b7d8d66a50235fb8c59",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997888,
+      "particle_Re_range": [
+        94.10410257702982,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "dffdf758dd482b757b43cde859ee5a2c9d9dee4e4e92bd4b7fa571bba9ee4985",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999995083,
+      "particle_Re_range": [
+        31.36803419234327,
+        31.368034192343295
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "9f03d96d6ef9b0394796a9618f3903f8314e8c643c12e2b3874e90fd9a73e339",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999996178,
+      "particle_Re_range": [
+        52.28005698723878,
+        52.28005698723883
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "eb97cd8e0ef5f3a5311a3b11595c7e03a2177208244bda2ad8db9d402ec095c4",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997002,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "9cee598c3cb0a7d53b175180c635386a746eed536d8be4668890ae76fe3c61f8",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Au",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999997585,
+      "particle_Re_range": [
+        125.47213676937308,
+        125.47213676937318
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "6067988c8957c3c84c192c00d8211e774c136f27726badb6995eb553d9f68377",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        7.842008548085819,
+        7.842008548085825
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "e3dbc9564d5574732f8a2517fcdf6ff67cb548dab6024043890312dbaacf1124",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        13.070014246809698,
+        13.070014246809707
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "82a1a278a6120a42e34ff3890e11ff26eefca1e1445c8361e17e1912a2afaf1e",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895524
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "daf85d67e4ea46b2242f65b194a1045e499ee71de0633ad61cb2bec3343c1186",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        31.368034192343277,
+        31.3680341923433
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "2413d898ec1fedc7537b9ff5052fb084f6371d5f99cac1538177301230794001",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        15.684017096171639,
+        15.68401709617165
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "92abec4089ec41e085832cd7752007cfbb6ed631cd541a9c6194bc53d704c89c",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        26.140028493619397,
+        26.140028493619415
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "29ff0f12ef2a245ba237b64c6144bfff054873b125085db7a42b77d3dc7d0da9",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        41.82404558979103,
+        41.82404558979105
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "cf2cef588fe7c154edd078c9de22ce1ab1edabe8387ac8a6add90002615900d7",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        62.736068384686554,
+        62.73606838468659
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "c3a9732745e1b7740a49143ce35d96bf692643ad693d19d82b1cc932bcd488c8",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        23.52602564425746,
+        23.52602564425747
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "6095d36fb891ab9aabd8f5942fadcc2511854a215babe85f1c624355f0831ae0",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        39.210042740429095,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "d178fb26a836035a6b716d9dc87c686336f5ec89336f94cd2c5515e93a913a46",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "a34f5cc2dfd0d10e3477dd3df894fd1ef20164708d83e1183ceaa11897683fe5",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        94.10410257702983,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "b7c067f0b7ae0d8ae7f663ff81b34ecb791772c2bd49729ca4daeff309250275",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        31.368034192343277,
+        31.3680341923433
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "2bb220740bc97c6d3b8803d2f8c98ea7752ed1df61b607e01482749435e1eb2a",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        52.280056987238794,
+        52.28005698723883
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "821570aeba198b6b197ba5dcc9ef8736c5a49e275034355d559e2565b001ac8e",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "eb983047dbbd3289233e12ed03abbeb2daa38af655f1aab4f76cc37d5ceb3fca",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Cu",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.0,
+      "particle_Re_range": [
+        125.47213676937311,
+        125.47213676937318
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "45888931979203193adf6e4e38d6c6812474ed1468744cdfe69cf64995bcb5e9",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999942973,
+      "particle_Re_range": [
+        7.8420085480858175,
+        7.842008548085824
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "41cdc7b77fa5276504ff5dd786d90ec6c3181f6a53efdadc332cb8e4122d0cff",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999953534,
+      "particle_Re_range": [
+        13.070014246809695,
+        13.07001424680971
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "108276e2e9b2da95538a1219e78076a32fda429076fc3a92d37dfc8cea28bf0f",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999962178,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895528
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "b102a44eab4ff1c206bb71bbd0c8e34e6cd9ad1bdebe0f6bf9cd7c0c5ba60eea",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999968705,
+      "particle_Re_range": [
+        31.368034192343277,
+        31.368034192343295
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "903dfa0cdc8d033a0298c770fe23c87c55192bfd48f815d8dc3d53fe85877763",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999914039,
+      "particle_Re_range": [
+        15.684017096171635,
+        15.684017096171647
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "1e967cd96b6f00ddc67c534b39eca9cd05dc9c57b1674940a2d214db2ae30284",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999931757,
+      "particle_Re_range": [
+        26.14002849361939,
+        26.14002849361942
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "a941aeb1c1a3e3bae4481751a1115b0ef2a52c61781cc38bfb85dac6780a3cf0",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999945597,
+      "particle_Re_range": [
+        41.82404558979102,
+        41.824045589791055
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "ec5e4c1002fe3051b1e14c5f11aabb8b2775682b0f2ebd66b3a70f435a535eb9",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999955672,
+      "particle_Re_range": [
+        62.73606838468655,
+        62.7360683846866
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "aa5f97d0db279ad4ec88f670e397f8707bd6e973ba78007aa965c7974436e79a",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999892494,
+      "particle_Re_range": [
+        23.52602564425745,
+        23.526025644257476
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "3ea5f1c90759c0ea3e62a24b71d0ebe376968820818390a19dae0eb5efb05637",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999915754,
+      "particle_Re_range": [
+        39.21004274042909,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "68c6344546234d6f63d99327dee70c4e9878e6b60906890da593f70dce5cf341",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999933508,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "dc08bcabadd42f21993b1cba2eb89cee743128177fd67bd0e04cb1cb97f1a21c",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999946215,
+      "particle_Re_range": [
+        94.1041025770298,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "fc814167ef26fcdae4834d4fd3e9f23b7aaae7ea56159f7793fcbff41b9113e6",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999874815,
+      "particle_Re_range": [
+        31.36803419234327,
+        31.368034192343295
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "4943bfd946979f8e23c9e21494f12f526af62c470a57266c0338584fb5db53ad",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999999999902696,
+      "particle_Re_range": [
+        52.28005698723878,
+        52.28005698723883
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "cf2d79cbd803eb9aad021e3945a65135e65ef2da189248c220925691f244073f",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999999999923677,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "0d2ac32eba30529e22b11a7d602bbb2fc30741de740409a5b3c9d47129261f81",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Ni",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.999999999993853,
+      "particle_Re_range": [
+        125.47213676937308,
+        125.4721367693732
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "6f0cacf7b563d46127a87d8cca1922fb300c9424eaa7a41ecca7a6b1f1d46e01",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.21304337022361267,
+      "feasible": false,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.996023068391357,
+      "particle_Re_range": [
+        7.842008548085818,
+        7.842008548085824
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "71192c5ac327f32364ddda20bd950c9c7ed219a4001fada15df25f4e3d047cdd",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": 0.30889306883537543,
+      "target_pressure_drop_fraction": 0.02344652521216617
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.20775683167348305,
+      "feasible": false,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.996757677035532,
+      "particle_Re_range": [
+        13.070014246809698,
+        13.070014246809707
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "a2e2173e5bf5fe67f26b34bc6f80111d44d676c88615723b6c90b738a0143a21",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": 0.5279218328892952,
+      "target_pressure_drop_fraction": 0.07460738917515664
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9973595952288038,
+      "particle_Re_range": [
+        20.91202279489551,
+        20.912022794895524
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "edf2e0d98c4ff73d85cc47e722567b88628fac43aaae7b327f61394c7b91b9f9",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9978143784691418,
+      "particle_Re_range": [
+        31.368034192343277,
+        31.36803419234329
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "0d7719b61971b764cd9a65518923324a0afdb6a70571d4ee361032dc38d39b5d",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.10689796052708744,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9940189717037476,
+      "particle_Re_range": [
+        15.684017096171637,
+        15.684017096171646
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "88b3e9b39fe13c5a3142b25c4dd67bfe50911adc2b21178707b34d2bf5743cd2",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 0.6156115617072734,
+      "target_pressure_drop_fraction": 0.013159183213448
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.10538683409355272,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9952464951276895,
+      "particle_Re_range": [
+        26.140028493619397,
+        26.140028493619415
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "fd9261bc991e53d43185a4bcb3dfd7a8c3fd954b2442ab55cf0ed9340a436431",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.0407312100767228,
+      "target_pressure_drop_fraction": 0.04351856321731962
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9962071697262272,
+      "particle_Re_range": [
+        41.82404558979102,
+        41.82404558979106
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "d2508b3a20529573b58602bc20b5ad30f27b2e6a7719e0f4ade6b4ddcde92449",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9969076542844637,
+      "particle_Re_range": [
+        62.73606838468655,
+        62.73606838468659
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "abf446464825e65b57208d5befe9793f69dc1e775a4faeff618c4f5319635f20",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.07129815582217114,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.992532194386244,
+      "particle_Re_range": [
+        23.526025644257455,
+        23.52602564425747
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "7dead81a5320d2a44071238bcfbaaa51fbd8eaf283cfc91df6715829928d78c7",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 0.9229919016073483,
+      "target_pressure_drop_fraction": 0.009776730228442498
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.07054431441958213,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.994139014607744,
+      "particle_Re_range": [
+        39.210042740429095,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "01d0373bcfa419e3252566ab3ecef598d496a7d6df093ecb2edea28ec310c6a8",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.5547584277308175,
+      "target_pressure_drop_fraction": 0.03359289218896089
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9953687941984382,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "96c28ae945ee2e1b4b7a2e38e7225ac8e75ac8fb6470e21e505f5279415d3098",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9962505894662314,
+      "particle_Re_range": [
+        94.10410257702982,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "ae4e53bbd44aeadec5f3881994c6c852a2d9952e3afc85cbf688accf09156206",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.05346452754264085,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9913156666300545,
+      "particle_Re_range": [
+        31.36803419234327,
+        31.368034192343295
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "fdf0e9b23e03ff6ec681471d5adf2d208a59049af33686957cfee75138bcf4ee",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.230865088462956,
+      "target_pressure_drop_fraction": 0.008094243844909421
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.05299900523872229,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9932373493828781,
+      "particle_Re_range": [
+        52.28005698723878,
+        52.28005698723884
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "eab960998262a2a20bdea95657e24879dca26f747316e39475528dea4a940056",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 2.0694608677712254,
+      "target_pressure_drop_fraction": 0.028707068711006922
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9946879982315925,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "fea02999c6af65cb8529d8d1f09b6c5f58bf3f8c4032132f3008a0d3a56ebbf6",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9957176217897624,
+      "particle_Re_range": [
+        125.4721367693731,
+        125.47213676937318
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "f08bf2f59f352d30a61a7fea9c851012412fd1b98cd89b48f204fd644e2b73ad",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9991670920770013,
+      "particle_Re_range": [
+        7.8420085480858175,
+        7.842008548085824
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "da20631f6f3ee0bb8770c5d54a7730383b386cd808348e58766c59f23e1d2a59",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9993213488078688,
+      "particle_Re_range": [
+        13.070014246809698,
+        13.070014246809707
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "935dedf7def1660461db5bebca7c41c5628d91174c280651771e15515cae451a",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.999447605748784,
+      "particle_Re_range": [
+        20.91202279489551,
+        20.912022794895528
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "4229749a66e955df7a0f528b1b6390e55ec5436fd0ab07b4abd22ef83ce83292",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9995429184029142,
+      "particle_Re_range": [
+        31.368034192343274,
+        31.368034192343295
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "d689b6cb6e43bd7cdcf21f0c41d22e1b8e8ba2b56461f17d2d572fb5d4ab538e",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.021933796604230494,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9987453260084214,
+      "particle_Re_range": [
+        15.684017096171635,
+        15.684017096171647
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "4eb3c2d18996be97e9371a65932bfd38e651fc199af72ff4a81fc694f6ece07c",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 3.0002840643972273,
+      "target_pressure_drop_fraction": 0.0658807521181054
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.999003823361544,
+      "particle_Re_range": [
+        26.14002849361939,
+        26.140028493619415
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "670a96368ace6912458f0b0aaeda45c94500a757ce0992669b9126ab41715e4f",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9992057676823546,
+      "particle_Re_range": [
+        41.82404558979102,
+        41.824045589791055
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "829b5126af12e154d8c34095c61a19f3fec3e3dde2f7a934d0b5766dadc63dce",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9993528190663484,
+      "particle_Re_range": [
+        62.736068384686554,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "3586366abc5ae39c6dc823af4327d2b8f9d29ed5a31af465e454adc141e8b5e6",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.014748751158377578,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.998431543015355,
+      "particle_Re_range": [
+        23.52602564425745,
+        23.526025644257476
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "9c3a4aef1d90bce4c3c4312b7df46aa48e5ba27736e1ec36718ea968ac9f1e13",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 4.4619113656970715,
+      "target_pressure_drop_fraction": 0.04819228922333174
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.998770627909532,
+      "particle_Re_range": [
+        39.21004274042909,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "e06866461698424cd19651ee461d381bed8a8ca336bb8e77decea94eae39bf6e",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9990295494029203,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "591cb54ecd913dc34fe5e223b2b83c21f91a8fd474a077705a7634d80281c30a",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9992148875096918,
+      "particle_Re_range": [
+        94.1041025770298,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "8a4e4dcefa9e2b4e7b4dd456288abedaab54f81e622f45dd29c66e9c4130a6b8",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9981742312903139,
+      "particle_Re_range": [
+        31.36803419234327,
+        31.3680341923433
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "64875d805eca2875648e25cf9a32326ab66cb315b594e5f0756bab1feefa3287",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9985804598827325,
+      "particle_Re_range": [
+        52.28005698723878,
+        52.28005698723884
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "8b09720a0c3074578316805461f81cf8524bd1da23e453ffc1d06ab11365d5ed",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9988862764162156,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "920e55252d4da21bd753a4c46e0c6a78bbe4c209b1075e72ea0aa1b2292c7155",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Pt",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9991028985846077,
+      "particle_Re_range": [
+        125.4721367693731,
+        125.47213676937318
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "b90deb03b0a152a2b1293159c90d36a1103c84ce5efda27decb0f14b9cdaddcf",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999991323290321,
+      "particle_Re_range": [
+        7.8420085480858175,
+        7.842008548085824
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "181fe84c228f25ec7d9d59d78d1aab77375de2f367ffcd510b8c7af11d7c83db",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999992931360057,
+      "particle_Re_range": [
+        13.070014246809698,
+        13.070014246809706
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "465f4e12d8d9b9aec9323f4fb27a44e693b4c359c1b72938c58a23d3816b0a50",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": false
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999994079585559,
+      "particle_Re_range": [
+        20.912022794895506,
+        20.91202279489553
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "fc2b7f28e4c1aae32e799959a93d494d7457ecfa1000b8c15dae159f9ed2f8a1",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.999999492596195,
+      "particle_Re_range": [
+        31.368034192343274,
+        31.36803419234329
+      ],
+      "particle_diameter_m": 0.001,
+      "record_sha256": "4a691448d0ed531466224f2bca4062af7a2337c0c859ceb847fe841c175dfe4b",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999986923980035,
+      "particle_Re_range": [
+        15.684017096171635,
+        15.684017096171647
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "8d67c164ed79c2641ce828f82857a4a8329adec6ee1583ce6bc562ed17242ead",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999989620749737,
+      "particle_Re_range": [
+        26.14002849361939,
+        26.14002849361942
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "f404428f3485542959fa865e66d58175c734eaae2d8221b7ab24d2f680514d7f",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999991726536916,
+      "particle_Re_range": [
+        41.82404558979102,
+        41.824045589791055
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "a95da6cf15eee1a65e3b4104281dce16e1d68e3740281a5fce4e5b672933ea10",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999993235783154,
+      "particle_Re_range": [
+        62.73606838468655,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.002,
+      "record_sha256": "d1a47bf9d232150f6e2c4c3209937d39ea9142e0d97a19660b2bdc8a88b6a0fe",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999983648549227,
+      "particle_Re_range": [
+        23.52602564425745,
+        23.526025644257476
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "67dd7caf7bd2cc86ae5a668d08e5760d3e97ba4fae767fb391ba20c181990826",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999987188020945,
+      "particle_Re_range": [
+        39.21004274042909,
+        39.210042740429124
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "22109b592057e22fe16f0ba2a351a83bf82a263fa08a96a6cc3ad9b7fb22d25e",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999989889068026,
+      "particle_Re_range": [
+        62.73606838468653,
+        62.73606838468658
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "ed915fa08a038c789bdaa3740cc13b60dc30db651e5e664cb35326bfb1a3dd8c",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999991821620363,
+      "particle_Re_range": [
+        94.1041025770298,
+        94.10410257702988
+      ],
+      "particle_diameter_m": 0.003,
+      "record_sha256": "64d3c2c8d2aa03290087d7cd41d8f4e35b1190d37b499a6717ca68837da68a89",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999980961027719,
+      "particle_Re_range": [
+        31.368034192343274,
+        31.3680341923433
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "3c1aa8ea044f84ef82d9857e3e433e8535bd08a01a05260ba2a8e17ec17ae28d",
+      "superficial_velocity_m_per_s": 0.3,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "max_design_length_reached",
+      "minimum_film_effectiveness": 0.9999985203302596,
+      "particle_Re_range": [
+        52.28005698723878,
+        52.28005698723884
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "28abafb577943e1c201d5c3f74a4a2ae00ad4bf5f157ff6d02acf41135354e5d",
+      "superficial_velocity_m_per_s": 0.5,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999988394639908,
+      "particle_Re_range": [
+        83.64809117958204,
+        83.64809117958211
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "45b4b28324f91ae9fd7ae3cbe02cd08292e5661415f20ca892c8f05fbd45ade1",
+      "superficial_velocity_m_per_s": 0.8,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    },
+    {
+      "candidate": "Rh",
+      "converted_CO_productivity_mol_per_m3_bed_s": null,
+      "feasible": false,
+      "integration_stop_reason": "pressure_drop_limit_reached",
+      "minimum_film_effectiveness": 0.9999990653984459,
+      "particle_Re_range": [
+        125.47213676937308,
+        125.47213676937318
+      ],
+      "particle_diameter_m": 0.004,
+      "record_sha256": "be30c00ea83d8426aa710d8ba405f1471a45bd9e3f1fa0067c73b9de8afb9424",
+      "superficial_velocity_m_per_s": 1.2,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": null,
+      "target_pressure_drop_fraction": null
+    }
+  ],
+  "robustness_attempts": [
+    {
+      "candidate": "Pd",
+      "corners": [
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.11889493209671506,
+          "feasible": false,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9941097864230167,
+          "particle_Re_range": [
+            12.704053847899027,
+            12.704053847899036
+          ],
+          "particle_diameter_m": 0.0018000000000000002,
+          "record_sha256": "a76fa2ba38eb2df26d57067f45dbe62202e12ef064bb93436334c19373be45fd",
+          "superficial_velocity_m_per_s": 0.27,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": false
+          },
+          "target_length_m": 0.49814451580563934,
+          "target_pressure_drop_fraction": 0.011295438356873855
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.11855978961519788,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9945903530944785,
+          "particle_Re_range": [
+            15.527176925209918,
+            15.527176925209929
+          ],
+          "particle_diameter_m": 0.0018000000000000002,
+          "record_sha256": "f7a4ccc8bdad73c132795c6e9cfc4ce5232836fbdc9841c4563d7da6ce5a7dfa",
+          "superficial_velocity_m_per_s": 0.33,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 0.6105643633536253,
+          "target_pressure_drop_fraction": 0.017723247135471243
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.09730182125645871,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9933963170716306,
+          "particle_Re_range": [
+            15.527176925209924,
+            15.52717692520993
+          ],
+          "particle_diameter_m": 0.0022,
+          "record_sha256": "13fc8ce763d24f92c4a53e84b5936de186df5046fc1ba91d817a2e04e1eb49a4",
+          "superficial_velocity_m_per_s": 0.27,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 0.6086921870142398,
+          "target_pressure_drop_fraction": 0.009638122798207971
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.09707417644300309,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9939521929838192,
+          "particle_Re_range": [
+            18.977660686367678,
+            18.977660686367688
+          ],
+          "particle_diameter_m": 0.0022,
+          "record_sha256": "d5dba1c2f2b7c2eaae16e557a573fe29d1e326a37791c484c930cd374fe2eb64",
+          "superficial_velocity_m_per_s": 0.33,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 0.7457017418864813,
+          "target_pressure_drop_fraction": 0.015217793511796751
+        }
+      ],
+      "grid_record_sha256": "88b3e9b39fe13c5a3142b25c4dd67bfe50911adc2b21178707b34d2bf5743cd2",
+      "passed": false
+    },
+    {
+      "candidate": "Pd",
+      "corners": [
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.11752087926669694,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.995284099818661,
+          "particle_Re_range": [
+            21.17342307983171,
+            21.17342307983173
+          ],
+          "particle_diameter_m": 0.0018000000000000002,
+          "record_sha256": "76de4edee11990b37ba85910b211cf4822641e4def8dda3ec6cdec0f7ca4c399",
+          "superficial_velocity_m_per_s": 0.45,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 0.8399480266914323,
+          "target_pressure_drop_fraction": 0.03639408984384884
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.11621785956144051,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9956996571754597,
+          "particle_Re_range": [
+            25.878628208683203,
+            25.878628208683217
+          ],
+          "particle_diameter_m": 0.0018000000000000002,
+          "record_sha256": "a4b0a5f6e81a8bb3ebf1e6467c9689b4badf83a42dff707c62114affe923616e",
+          "superficial_velocity_m_per_s": 0.55,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 1.038113286244009,
+          "target_pressure_drop_fraction": 0.05922720002460691
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.09634367701014701,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9947491501217437,
+          "particle_Re_range": [
+            25.878628208683196,
+            25.87862820868322
+          ],
+          "particle_diameter_m": 0.0022,
+          "record_sha256": "72559c36c165ea8115fd7968df09c3dccd2ca55e296ba573f8921aed706de21f",
+          "superficial_velocity_m_per_s": 0.45,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 1.024576118521071,
+          "target_pressure_drop_fraction": 0.03156661496617896
+        },
+        {
+          "candidate": "Pd",
+          "converted_CO_productivity_mol_per_m3_bed_s": 0.09541127080920007,
+          "feasible": true,
+          "integration_stop_reason": "target_conversion_reached",
+          "minimum_film_effectiveness": 0.9952234442488835,
+          "particle_Re_range": [
+            31.629434477279467,
+            31.629434477279492
+          ],
+          "particle_diameter_m": 0.0022,
+          "record_sha256": "beb193a4e2165bc1b249244a2ee4366c3ff50e7d6edec84630c5d527c45762e0",
+          "superficial_velocity_m_per_s": 0.55,
+          "target_design_gates": {
+            "all_external_film_roots_bracketed": true,
+            "feed_preflight": true,
+            "film_effectiveness_numerically_physical": true,
+            "pressure_drop_at_target_below_declared_limit": true,
+            "solver_converged": true,
+            "target_conversion_reached": true,
+            "target_length_within_declared_maximum": true,
+            "wakao_reported_Re_domain": true
+          },
+          "target_length_m": 1.2644974025221585,
+          "target_pressure_drop_fraction": 0.051685938301164525
+        }
+      ],
+      "grid_record_sha256": "fd9261bc991e53d43185a4bcb3dfd7a8c3fd954b2442ab55cf0ed9340a436431",
+      "passed": true
+    }
+  ],
+  "schema": "catalysis_v2.reactor_design_sweep.v1",
+  "selected": {
+    "candidate": "Pd",
+    "converted_CO_productivity_mol_per_m3_bed_s": 0.10538683409355272,
+    "feasible": true,
+    "integration_stop_reason": "target_conversion_reached",
+    "minimum_film_effectiveness": 0.9952464951276895,
+    "particle_Re_range": [
+      26.140028493619397,
+      26.140028493619415
+    ],
+    "particle_diameter_m": 0.002,
+    "record_sha256": "fd9261bc991e53d43185a4bcb3dfd7a8c3fd954b2442ab55cf0ed9340a436431",
+    "superficial_velocity_m_per_s": 0.5,
+    "target_design_gates": {
+      "all_external_film_roots_bracketed": true,
+      "feed_preflight": true,
+      "film_effectiveness_numerically_physical": true,
+      "pressure_drop_at_target_below_declared_limit": true,
+      "solver_converged": true,
+      "target_conversion_reached": true,
+      "target_length_within_declared_maximum": true,
+      "wakao_reported_Re_domain": true
+    },
+    "target_length_m": 1.0407312100767228,
+    "target_pressure_drop_fraction": 0.04351856321731962
+  },
+  "selected_robustness_corners": [
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.11752087926669694,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.995284099818661,
+      "particle_Re_range": [
+        21.17342307983171,
+        21.17342307983173
+      ],
+      "particle_diameter_m": 0.0018000000000000002,
+      "record_sha256": "76de4edee11990b37ba85910b211cf4822641e4def8dda3ec6cdec0f7ca4c399",
+      "superficial_velocity_m_per_s": 0.45,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 0.8399480266914323,
+      "target_pressure_drop_fraction": 0.03639408984384884
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.11621785956144051,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9956996571754597,
+      "particle_Re_range": [
+        25.878628208683203,
+        25.878628208683217
+      ],
+      "particle_diameter_m": 0.0018000000000000002,
+      "record_sha256": "a4b0a5f6e81a8bb3ebf1e6467c9689b4badf83a42dff707c62114affe923616e",
+      "superficial_velocity_m_per_s": 0.55,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.038113286244009,
+      "target_pressure_drop_fraction": 0.05922720002460691
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.09634367701014701,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9947491501217437,
+      "particle_Re_range": [
+        25.878628208683196,
+        25.87862820868322
+      ],
+      "particle_diameter_m": 0.0022,
+      "record_sha256": "72559c36c165ea8115fd7968df09c3dccd2ca55e296ba573f8921aed706de21f",
+      "superficial_velocity_m_per_s": 0.45,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.024576118521071,
+      "target_pressure_drop_fraction": 0.03156661496617896
+    },
+    {
+      "candidate": "Pd",
+      "converted_CO_productivity_mol_per_m3_bed_s": 0.09541127080920007,
+      "feasible": true,
+      "integration_stop_reason": "target_conversion_reached",
+      "minimum_film_effectiveness": 0.9952234442488835,
+      "particle_Re_range": [
+        31.629434477279467,
+        31.629434477279492
+      ],
+      "particle_diameter_m": 0.0022,
+      "record_sha256": "beb193a4e2165bc1b249244a2ee4366c3ff50e7d6edec84630c5d527c45762e0",
+      "superficial_velocity_m_per_s": 0.55,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": true,
+        "solver_converged": true,
+        "target_conversion_reached": true,
+        "target_length_within_declared_maximum": true,
+        "wakao_reported_Re_domain": true
+      },
+      "target_length_m": 1.2644974025221585,
+      "target_pressure_drop_fraction": 0.051685938301164525
+    }
+  ],
+  "selection_rule": "maximize converted inlet CO molar flow per target bed volume; then minimize target pressure-drop fraction, target length, metal name, particle diameter, and velocity"
+}

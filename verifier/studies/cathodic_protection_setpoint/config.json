@@ -1,0 +1,244 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "cathodic_protection_setpoint",
+  "source": "studies/cathodic_protection_setpoint/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "cathodic_protection_setpoint",
+    "BOLTZMANN_EV_PER_K": 8.617333262e-05,
+    "TEMPERATURE_K": 298.15,
+    "FARADAY": 96485.33212,
+    "FINISHES": {
+      "13": {
+        "symbol": "Al",
+        "name": "aluminium",
+        "plated_as": "ion-vapour-deposited aluminium, AMS 2427 -- the qualified cadmium replacement on aerospace fasteners",
+        "hydride_former": false
+      },
+      "28": {
+        "symbol": "Ni",
+        "name": "nickel",
+        "plated_as": "electroless and sulfamate nickel, a common underplate",
+        "hydride_former": false
+      },
+      "29": {
+        "symbol": "Cu",
+        "name": "copper",
+        "plated_as": "copper strike, usually an underlayer rather than a finish",
+        "hydride_former": false
+      },
+      "46": {
+        "symbol": "Pd",
+        "name": "palladium",
+        "plated_as": "palladium and palladium-nickel on connector hardware",
+        "hydride_former": true
+      },
+      "47": {
+        "symbol": "Ag",
+        "name": "silver",
+        "plated_as": "silver plate on high-temperature and anti-galling fasteners, AMS 2410",
+        "hydride_former": false
+      },
+      "78": {
+        "symbol": "Pt",
+        "name": "platinum",
+        "plated_as": "not a fastener finish; carried because it is the only metal here with a measured hydrogen adsorption energy",
+        "hydride_former": false
+      },
+      "79": {
+        "symbol": "Au",
+        "name": "gold",
+        "plated_as": "gold plate on connector and space-hardware fasteners, MIL-DTL-45204",
+        "hydride_former": false
+      }
+    },
+    "CSE_VS_SHE_V": 0.316,
+    "CSE_VS_SHE_SPREAD_V": 0.002,
+    "NACE_PROTECTION_V_CSE": -0.85,
+    "NACE_OVERPROTECTION_LIMIT_V_CSE": -1.1,
+    "SURFACE_PH": [
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0
+    ],
+    "NOMINAL_PH": 9.0,
+    "BULK_NEUTRAL_PH": 7.0,
+    "COVERAGE_THRESHOLDS": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "NOMINAL_COVERAGE": 0.01,
+    "H2_ZPE_EV": 0.2728,
+    "H2_ENTROPY_J_PER_MOL_K": 130.68,
+    "H2_ENTROPY_500K_J_PER_MOL_K": 145.737,
+    "H2_THERMAL_ENTHALPY_J_PER_MOL": 8468.0,
+    "SITE_DEGENERACY_EV": 0.02,
+    "SITE_NAMES": [
+      "ontop",
+      "bridge",
+      "fcc",
+      "hcp"
+    ],
+    "PT_MEASURED_EADS_EV": -0.45,
+    "PT_MEASURED_HALF_WIDTH_EV": 0.1,
+    "SLAB": {
+      "facet_code": 0,
+      "adsorbate_code": 1,
+      "site_code": 2,
+      "supercell_size": 2,
+      "n_layers": 4,
+      "free_layers": 2,
+      "vacuum_angstrom": 10.0
+    },
+    "WORKER_TIMEOUT_S": 1800.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 111,
+      "container": "str",
+      "help": ""
+    },
+    "BOLTZMANN_EV_PER_K": {
+      "type": "number",
+      "line": 113,
+      "container": "float",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 114,
+      "container": "float",
+      "help": ""
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 115,
+      "container": "float",
+      "help": ""
+    },
+    "FINISHES": {
+      "type": "object",
+      "line": 122,
+      "container": "dict",
+      "help": "--- the finishes ------------------------------------------------------------------ Every fcc metal the surface engine will build that anyone actually plates a fastener with, plus the three that anchor the hydrogen volcano. Iron and zinc are NOT here and cannot be: the engine refuses both (they are not fcc at room temperature), which is a real hole and is recorded as one rather than filled by subs"
+    },
+    "CSE_VS_SHE_V": {
+      "type": "number",
+      "line": 152,
+      "container": "float",
+      "help": "--- the electrochemistry ------------------------------------------------------------ Cu/CuSO4 (saturated) against the standard hydrogen electrode. Reported between +0.314 and +0.318 V depending on temperature and saturation; the spread is carried as an uncertainty on every CSE number rather than hidden in the point value."
+    },
+    "CSE_VS_SHE_SPREAD_V": {
+      "type": "number",
+      "line": 153,
+      "container": "float",
+      "help": ""
+    },
+    "NACE_PROTECTION_V_CSE": {
+      "type": "number",
+      "line": 156,
+      "container": "float",
+      "help": "NACE SP0169. The protection criterion, and the over-protection caution for high-strength steel that this study is trying to reproduce."
+    },
+    "NACE_OVERPROTECTION_LIMIT_V_CSE": {
+      "type": "number",
+      "line": 157,
+      "container": "float",
+      "help": ""
+    },
+    "SURFACE_PH": {
+      "type": "array",
+      "line": 162,
+      "container": "list",
+      "help": "--- the two swept constants --------------------------------------------------------- 8.1 was a bisection probe left over from moving the nominal off 7.0; it produced the same survivor set as 8.0 at every threshold and is dropped."
+    },
+    "NOMINAL_PH": {
+      "type": "number",
+      "line": 167,
+      "container": "float",
+      "help": "Inside the range an ACTIVELY PROTECTED surface occupies, not the bulk-neutral value. The protecting current makes hydroxide at the surface; pH 7 is the one point in this sweep that cathodic protection guarantees is wrong, and it is also where the headline agreement looks best, which is why it is not the nominal."
+    },
+    "BULK_NEUTRAL_PH": {
+      "type": "number",
+      "line": 168,
+      "container": "float",
+      "help": "carried only for contrast"
+    },
+    "COVERAGE_THRESHOLDS": {
+      "type": "array",
+      "line": 169,
+      "container": "list",
+      "help": ""
+    },
+    "NOMINAL_COVERAGE": {
+      "type": "number",
+      "line": 170,
+      "container": "float",
+      "help": ""
+    },
+    "H2_ZPE_EV": {
+      "type": "number",
+      "line": 176,
+      "container": "float",
+      "help": "1/2 h nu, nu = 4401.21 cm^-1"
+    },
+    "H2_ENTROPY_J_PER_MOL_K": {
+      "type": "number",
+      "line": 177,
+      "container": "float",
+      "help": "JANAF, 298.15 K, 1 bar"
+    },
+    "H2_ENTROPY_500K_J_PER_MOL_K": {
+      "type": "number",
+      "line": 178,
+      "container": "float",
+      "help": ""
+    },
+    "H2_THERMAL_ENTHALPY_J_PER_MOL": {
+      "type": "number",
+      "line": 182,
+      "container": "float",
+      "help": "H(298.15) - H(0) for H2, JANAF. The common CHE assembly dG = dE + dZPE - T dS omits this; including it is equally defensible and shifts every free energy by half of it. Both are computed so the reader can see how much of any agreement is convention."
+    },
+    "SITE_DEGENERACY_EV": {
+      "type": "number",
+      "line": 185,
+      "container": "float",
+      "help": "The engine's own site-degeneracy threshold. Below this a site preference is not a result."
+    },
+    "SITE_NAMES": {
+      "type": "array",
+      "line": 186,
+      "container": "tuple",
+      "help": "index == site_code on (111)"
+    },
+    "PT_MEASURED_EADS_EV": {
+      "type": "number",
+      "line": 189,
+      "container": "float",
+      "help": "--- the one measured anchor ----------------------------------------------------------"
+    },
+    "PT_MEASURED_HALF_WIDTH_EV": {
+      "type": "number",
+      "line": 190,
+      "container": "float",
+      "help": ""
+    },
+    "SLAB": {
+      "type": "object",
+      "line": 193,
+      "container": "dict",
+      "help": "--- fixed surface construction, shared by both engines --------------------------------"
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 196,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

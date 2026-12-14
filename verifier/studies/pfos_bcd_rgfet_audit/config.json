@@ -1,0 +1,893 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "pfos_bcd_rgfet_audit",
+  "source": [
+    "studies/pfos_bcd_rgfet_audit/build_inputs.py",
+    "studies/pfos_bcd_rgfet_audit/source_data.py",
+    "studies/pfos_bcd_rgfet_audit/molecular_model.py",
+    "studies/pfos_bcd_rgfet_audit/fit_adapter.py",
+    "studies/pfos_bcd_rgfet_audit/run_device.py",
+    "studies/pfos_bcd_rgfet_audit/finalize_design.py",
+    "studies/pfos_bcd_rgfet_audit/pyscf_feasibility.py",
+    "studies/pfos_bcd_rgfet_audit/build_portfolio_evidence.py",
+    "studies/pfos_bcd_rgfet_audit/workers/uma_stage.py",
+    "studies/pfos_bcd_rgfet_audit/workers/xtb_stage.py"
+  ],
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "ANALYTES": [
+      "PFOS",
+      "SDS",
+      "TCAA"
+    ],
+    "POSES": [
+      "wide_thread_head_out",
+      "narrow_thread_head_out",
+      "external_wide_rim"
+    ],
+    "THRESHOLD_CURRENT_A": 1e-06,
+    "EQUAL_TEST_CONCENTRATION_NM": 0.2,
+    "CALIBRATION_ROW_COUNT": 13,
+    "MEASUREMENT_DRAIN_VOLTAGE_V": 0.05,
+    "MEASUREMENT_GATE_SCAN_V": [
+      0.0,
+      1.5
+    ],
+    "MEASUREMENT_REPORTED_CYCLE": 20,
+    "COVALENT_RADII_A": {
+      "H": 0.31,
+      "C": 0.76,
+      "O": 0.66,
+      "F": 0.57,
+      "S": 1.05,
+      "Cl": 1.02
+    },
+    "EXPECTED_FORMULAS": {
+      "beta-CD": {
+        "C": 42,
+        "H": 70,
+        "O": 35
+      },
+      "PFOS": {
+        "C": 8,
+        "F": 17,
+        "O": 3,
+        "S": 1
+      },
+      "SDS": {
+        "C": 12,
+        "H": 25,
+        "O": 4,
+        "S": 1
+      },
+      "TCAA_source_neutral": {
+        "C": 2,
+        "Cl": 3,
+        "H": 1,
+        "O": 2
+      },
+      "TCAA_aqueous_anion": {
+        "C": 2,
+        "Cl": 3,
+        "O": 2
+      }
+    },
+    "BOND_CUTOFF_FACTOR": 1.25,
+    "CHARGE_TOLERANCE_E": 1e-05,
+    "MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": 0.75,
+    "HOST_OH_MIN_A": 0.75,
+    "HOST_OH_MAX_A": 1.25,
+    "COVALENT_BOND_RATIO_MIN": 0.7,
+    "COVALENT_BOND_RATIO_MAX": 1.35,
+    "INCLUSION_HYDROPHOBIC_CENTER_MAX_A": 3.5,
+    "TRAIN_PPT": [
+      0.25,
+      0.4,
+      0.5,
+      1.0,
+      50.0,
+      100.0
+    ],
+    "HELD_OUT_PPT": [
+      10.0
+    ],
+    "DOMAIN_PPT": [
+      0.25,
+      100.0
+    ],
+    "TARGET_PPT": 4.0,
+    "MC_DRAWS": 2000,
+    "SEED": 20250814,
+    "MODEL_NAMES": [
+      "log_linear",
+      "log_pchip",
+      "hill_3_parameter"
+    ],
+    "MODEL_FORM_SPREAD_LIMIT_MV": 25.0,
+    "MC_SUCCESS_FRACTION_MIN": 0.95,
+    "NEGATIVE_CONTROL_PPT": 0.1,
+    "HELD_OUT_SEM_MULTIPLE": 3.0,
+    "HELD_OUT_RELATIVE_TOLERANCE": 0.2,
+    "BASELINE_GATES_V": [
+      -0.8,
+      -0.6,
+      -0.4,
+      -0.2,
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "DRAIN_V": 0.05,
+    "CURRENT_FLOOR": 1e-06,
+    "GATE_RANGE_V": [
+      -1.0,
+      1.0
+    ],
+    "MIN_WORST_CASE_ABSOLUTE_RELATIVE_SIGNAL": 0.01,
+    "OUT_OF_RANGE_CONTROL_GATES_V": [
+      1.05
+    ],
+    "ZERO_SHIFT_CONTROL_MAX": 1e-10,
+    "ORGANIC_INTERFERENTS": [
+      "OA",
+      "OSA",
+      "PFO",
+      "PFOA",
+      "MB",
+      "TCAA",
+      "NOM"
+    ],
+    "DESIGN_SCORE_WEIGHTS": {
+      "device_transduction": 0.35,
+      "molecular_coverage": 0.2,
+      "adapter_model_form_stability": 0.15,
+      "fet_interferent_panel": 0.15,
+      "qcm_surface_separation": 0.15
+    },
+    "ENGINE_EVIDENCE_ROLES": [
+      "independent_validation",
+      "decision_path",
+      "negative_control"
+    ],
+    "SELECTIVITY_CUTOFF_PERCENT": 50.0,
+    "SELECTIVITY_Z_VALUE": 1.96,
+    "QCM_CONCENTRATION_MM": 0.2,
+    "APPLICATION_CONTEXT": {
+      "uma_complex": {
+        "application_relevance": "beta-CD host-guest pose feasibility for the PFOS remote-gate selectivity case",
+        "application_input_context": {
+          "receptor_proxy": "unmodified beta-cyclodextrin public geometry",
+          "analytes": [
+            "PFOS",
+            "SDS",
+            "TCAA"
+          ],
+          "matrix": "tap-water PFOS ChemFET design; molecular energies are diagnostic only"
+        }
+      },
+      "xtb_complex": {
+        "application_relevance": "implicit-water constrained refinement of beta-CD host-guest poses for PFOS/interferent comparison",
+        "application_input_context": {
+          "receptor_proxy": "unmodified beta-cyclodextrin public geometry",
+          "analytes": [
+            "PFOS",
+            "SDS",
+            "TCAA"
+          ],
+          "solvent": "GFN2-xTB ALPB water"
+        }
+      },
+      "pyscf_complex": {
+        "application_relevance": "lightweight counterpoise cross-check of analyte/beta-CD proxy complexes used in the PFOS sensor study",
+        "application_input_context": {
+          "analytes": [
+            "PFOA",
+            "PFBA",
+            "acetate"
+          ],
+          "role": "independent molecular validation; no voltage conversion"
+        }
+      },
+      "binding_delta": {
+        "application_relevance": "solvation and model-form sensitivity diagnostic for PFAS carboxylate/receptor proxy interactions",
+        "application_input_context": {
+          "analytes": [
+            "PFOA",
+            "PFBA",
+            "acetate"
+          ],
+          "target_quantity": "interaction-energy correction diagnostic, not calibrated free energy"
+        }
+      },
+      "competitive_binding": {
+        "application_relevance": "PFOA/PFBA/acetate competition proxy for occupancy in the PFOS remote-gate sensor matrix",
+        "application_input_context": {
+          "concentrations_M": {
+            "PFOA": 1e-08,
+            "PFBA": 1e-07,
+            "acetate": 0.001
+          },
+          "temperature_K": 298.15,
+          "role": "independent validation; not used to rank the empirical PFOS adapter"
+        }
+      },
+      "solution_chemistry": {
+        "application_relevance": "Debye screening diagnostic for the remote-gate PFOS sensor electrolyte",
+        "application_input_context": {
+          "electrolyte": "10 mM NaCl",
+          "temperature_K": 298.15,
+          "target": "PFOS in tap-water proxy"
+        }
+      },
+      "chemfet_transduction": {
+        "application_relevance": "occupancy-to-screened-charge diagnostic for the PFOS/PFOA beta-CD remote-gate transducer",
+        "application_input_context": {
+          "electrolyte": "10 mM NaCl",
+          "receptor_density_per_nm2": 0.05,
+          "role": "independent companion validation; not the empirical concentration-to-voltage fit"
+        }
+      },
+      "devsim_fet": {
+        "application_relevance": "conditional transfer-curve response of the PFOS remote-gate FET operating-point candidate",
+        "application_input_context": {
+          "drain_voltage_V": 0.05,
+          "gate_scan_V": [
+            -0.8,
+            0.8
+          ],
+          "target_concentration_ppt": 4.0,
+          "device": "2-D nMOS reference fixture; not a calibrated CD4007UB"
+        }
+      },
+      "PySCF feasibility": {
+        "application_relevance": "basis-size feasibility check for a full beta-CD/PFOS complex in the PFOS sensor case",
+        "application_input_context": {
+          "complex": "beta-CD/PFOS host-guest proxy",
+          "role": "independent feasibility audit; no DFT voltage mapping"
+        }
+      },
+      "PFOS empirical adapter": {
+        "application_relevance": "measured PFOS concentration-to-threshold-shift adapter for the beta-CD/rGO remote-gate design",
+        "application_input_context": {
+          "target_concentration_ppt": 4.0,
+          "matrix": "tap water",
+          "selection_fit_role": "training records only; 10 ppt is independent validation-only"
+        }
+      },
+      "DEVSIM 2-D nMOS controls": {
+        "application_relevance": "negative-control checks for the PFOS remote-gate FET simulation boundary",
+        "application_input_context": {
+          "controls": [
+            "zero effective shift",
+            "out-of-range gate input"
+          ],
+          "device": "2-D nMOS reference fixture"
+        }
+      }
+    },
+    "FEASIBILITY_BASIS": "def2-svp",
+    "FEASIBILITY_MAX_MEMORY_MB": 2000,
+    "FEASIBILITY_MAX_AO": 800,
+    "COMPANION_ANALYTES": {
+      "0": "PFOA",
+      "1": "PFBA",
+      "2": "acetate"
+    },
+    "COMPANION_RECEPTOR_CODE": 0,
+    "COMPANION_POSE_CODE": 0,
+    "COMPANION_XTB_PARAMS": {
+      "fmax_eV_per_A": 0.08,
+      "max_steps": 240
+    },
+    "COMPANION_PYSCF_PARAMS": {
+      "functional_code": 0,
+      "basis_code": 0,
+      "grid_level": 1
+    },
+    "COMPANION_DECLARED_MODEL_DISCREPANCY_EV": 0.2,
+    "COMPANION_COMPETITIVE_MATRIX": {
+      "pfoa_concentration_M": 1e-08,
+      "pfba_concentration_M": 1e-07,
+      "acetate_concentration_M": 0.001,
+      "temperature_K": 298.15,
+      "common_non_electronic_correction_eV": 0.35,
+      "common_correction_half_width_eV": 0.35,
+      "differential_correction_half_width_eV": 0.15
+    },
+    "COMPANION_SOLUTION_PARAMS": {
+      "concentration_mol_per_L": 0.01,
+      "temperature_K": 298.15,
+      "salt_code": 0
+    },
+    "COMPANION_TRANSDUCTION_CONSTANTS": {
+      "receptor_density_per_nm2": 0.05,
+      "effective_bound_charge_e": -1.0,
+      "charge_centroid_distance_nm": 1.0,
+      "interfacial_capacitance_F_per_m2": 0.2,
+      "declared_transduction_relative_half_width": 0.5
+    },
+    "COMPANION_FET_CONSTANTS": {
+      "drain_voltage_V": 0.05,
+      "gate_sweep_min_V": -0.8,
+      "gate_sweep_max_V": 0.8,
+      "gate_point_count": 5,
+      "current_floor_A_per_cm": 1e-06
+    },
+    "COMPANION_TIMEOUTS_S": {
+      "xtb_complex": 300.0,
+      "pyscf_complex": 900.0,
+      "binding_delta": 120.0,
+      "competitive_binding": 120.0,
+      "solution_chemistry": 120.0,
+      "chemfet_transduction": 120.0,
+      "devsim_fet": 300.0
+    },
+    "COMPANION_HANDOFF_CONTEXT": {
+      "attestations": [
+        "same geometry",
+        "same fragments",
+        "same charge and spin",
+        "same solvent model",
+        "same receptor",
+        "declared analyte identity",
+        "same free-energy correction protocol",
+        "same solution composition",
+        "same receptor surface",
+        "same electrolyte",
+        "same temperature",
+        "same charge convention",
+        "same device",
+        "same drain bias",
+        "same effective gate-shift convention"
+      ]
+    },
+    "UMA_STAGE_FMAX_EV_PER_A": 0.1,
+    "UMA_STAGE_MAX_STEPS": 160,
+    "UMA_STAGE_MAX_STEP_A": 0.08,
+    "XTB_STAGE_FMAX_EV_PER_A": 0.1,
+    "XTB_STAGE_MAX_STEPS": 120,
+    "XTB_STAGE_MAX_STEP_A": 0.08,
+    "XTB_STAGE_SEPARATED_TRANSLATION_A": 35.0,
+    "XTB_STAGE_SEPARATED_RESIDUAL_MAX_EV": 0.15
+  },
+  "meta": {
+    "ANALYTES": {
+      "type": "array",
+      "line": 28,
+      "container": "tuple",
+      "file": "build_inputs.py",
+      "name_in_source": "ANALYTES",
+      "help": "the candidate set, lifted to module level 2026-08-18 for config.json Nine content-addressed host/guest poses: three analytes x three declared beta-CD poses. Declared before any quantum result is inspected."
+    },
+    "POSES": {
+      "type": "array",
+      "line": 29,
+      "container": "tuple",
+      "file": "build_inputs.py",
+      "name_in_source": "POSES",
+      "help": "the three declared beta-CD poses, fixed before any quantum result is seen"
+    },
+    "THRESHOLD_CURRENT_A": {
+      "type": "number",
+      "line": 24,
+      "container": "float",
+      "file": "source_data.py",
+      "name_in_source": "THRESHOLD_CURRENT_A",
+      "help": "measured-data extraction constants, lifted 2026-08-18 for config.json The threshold-current definition used to read Vth off the published transfer curves."
+    },
+    "EQUAL_TEST_CONCENTRATION_NM": {
+      "type": "number",
+      "line": 27,
+      "container": "float",
+      "file": "source_data.py",
+      "name_in_source": "EQUAL_TEST_CONCENTRATION_NM",
+      "help": "Fig. 3a is an equal-molar selectivity panel; this is the concentration every analyte was tested at."
+    },
+    "CALIBRATION_ROW_COUNT": {
+      "type": "number",
+      "line": 29,
+      "container": "int",
+      "file": "source_data.py",
+      "name_in_source": "CALIBRATION_ROW_COUNT",
+      "help": "Fig. 2c must contain exactly this many finite calibration records."
+    },
+    "MEASUREMENT_DRAIN_VOLTAGE_V": {
+      "type": "number",
+      "line": 31,
+      "container": "float",
+      "file": "source_data.py",
+      "name_in_source": "MEASUREMENT_DRAIN_VOLTAGE_V",
+      "help": "The measurement context the paper reports, carried verbatim into the record."
+    },
+    "MEASUREMENT_GATE_SCAN_V": {
+      "type": "array",
+      "line": 32,
+      "container": "list",
+      "file": "source_data.py",
+      "name_in_source": "MEASUREMENT_GATE_SCAN_V",
+      "help": "the gate scan window the paper reports, V"
+    },
+    "MEASUREMENT_REPORTED_CYCLE": {
+      "type": "number",
+      "line": 33,
+      "container": "int",
+      "file": "source_data.py",
+      "name_in_source": "MEASUREMENT_REPORTED_CYCLE",
+      "help": "which measurement cycle the reported curves come from"
+    },
+    "COVALENT_RADII_A": {
+      "type": "object",
+      "line": 17,
+      "container": "dict",
+      "file": "molecular_model.py",
+      "name_in_source": "COVALENT_RADII_A",
+      "help": "covalent radii used for bond inference, angstrom"
+    },
+    "EXPECTED_FORMULAS": {
+      "type": "object",
+      "line": 19,
+      "container": "dict",
+      "file": "molecular_model.py",
+      "name_in_source": "EXPECTED_FORMULAS",
+      "help": "The formula every parsed fragment must come out as, or the parse is rejected."
+    },
+    "BOND_CUTOFF_FACTOR": {
+      "type": "number",
+      "line": 30,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "BOND_CUTOFF_FACTOR",
+      "help": "geometry construction and gate limits, lifted 2026-08-18 for config.json Two heavy atoms are bonded when their separation is under this multiple of the sum of their covalent radii."
+    },
+    "CHARGE_TOLERANCE_E": {
+      "type": "number",
+      "line": 32,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "CHARGE_TOLERANCE_E",
+      "help": "Topology charge tolerance: beta-CD must come out neutral to this."
+    },
+    "MIN_INTERFRAGMENT_HEAVY_DISTANCE_A": {
+      "type": "number",
+      "line": 34,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "MIN_INTERFRAGMENT_HEAVY_DISTANCE_A",
+      "help": "no heavy-atom collapse"
+    },
+    "HOST_OH_MIN_A": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "HOST_OH_MIN_A",
+      "help": "host hydroxyl protons stay covalent"
+    },
+    "HOST_OH_MAX_A": {
+      "type": "number",
+      "line": 36,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "HOST_OH_MAX_A",
+      "help": "upper end of the host O-H range"
+    },
+    "COVALENT_BOND_RATIO_MIN": {
+      "type": "number",
+      "line": 37,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "COVALENT_BOND_RATIO_MIN",
+      "help": "the fragment covalent graph stays intact"
+    },
+    "COVALENT_BOND_RATIO_MAX": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "COVALENT_BOND_RATIO_MAX",
+      "help": "upper end of the bond-length ratio gate"
+    },
+    "INCLUSION_HYDROPHOBIC_CENTER_MAX_A": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "file": "molecular_model.py",
+      "name_in_source": "INCLUSION_HYDROPHOBIC_CENTER_MAX_A",
+      "help": "a declared inclusion pose keeps the cavity"
+    },
+    "TRAIN_PPT": {
+      "type": "array",
+      "line": 21,
+      "container": "tuple",
+      "file": "fit_adapter.py",
+      "name_in_source": "TRAIN_PPT",
+      "help": "the six calibration concentrations the adapter is fitted on, ppt"
+    },
+    "HELD_OUT_PPT": {
+      "type": "array",
+      "line": 22,
+      "container": "tuple",
+      "file": "fit_adapter.py",
+      "name_in_source": "HELD_OUT_PPT",
+      "help": "held out of the fit and used as a diagnostic only, ppt"
+    },
+    "DOMAIN_PPT": {
+      "type": "array",
+      "line": 23,
+      "container": "tuple",
+      "file": "fit_adapter.py",
+      "name_in_source": "DOMAIN_PPT",
+      "help": "the calibration domain; outside it the adapter refuses, ppt"
+    },
+    "TARGET_PPT": {
+      "type": "number",
+      "line": 24,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "TARGET_PPT",
+      "help": "the concentration the design is quoted at, ppt"
+    },
+    "MC_DRAWS": {
+      "type": "number",
+      "line": 25,
+      "container": "int",
+      "file": "fit_adapter.py",
+      "name_in_source": "MC_DRAWS",
+      "help": "Monte-Carlo draws per model form for the shift interval"
+    },
+    "SEED": {
+      "type": "number",
+      "line": 26,
+      "container": "int",
+      "file": "fit_adapter.py",
+      "name_in_source": "SEED",
+      "help": "RNG seed; the Monte-Carlo interval is reproducible from it"
+    },
+    "MODEL_NAMES": {
+      "type": "array",
+      "line": 27,
+      "container": "tuple",
+      "file": "fit_adapter.py",
+      "name_in_source": "MODEL_NAMES",
+      "help": "the three model forms whose spread IS the model-form uncertainty"
+    },
+    "MODEL_FORM_SPREAD_LIMIT_MV": {
+      "type": "number",
+      "line": 32,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "MODEL_FORM_SPREAD_LIMIT_MV",
+      "help": "acceptance gates, lifted to module level 2026-08-18 so config.json can reach them The largest spread between the three model forms at the target concentration that still counts as one answer. Gate `target_model_form_spread_le_25_mV`."
+    },
+    "MC_SUCCESS_FRACTION_MIN": {
+      "type": "number",
+      "line": 34,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "MC_SUCCESS_FRACTION_MIN",
+      "help": "Fraction of Monte-Carlo draws that must produce a usable fit, per model form."
+    },
+    "NEGATIVE_CONTROL_PPT": {
+      "type": "number",
+      "line": 36,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "NEGATIVE_CONTROL_PPT",
+      "help": "The out-of-domain negative control. Below DOMAIN_PPT[0], so the fit MUST refuse it."
+    },
+    "HELD_OUT_SEM_MULTIPLE": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "HELD_OUT_SEM_MULTIPLE",
+      "help": "The held-out check is diagnostic only: a prediction passes if it is inside max(HELD_OUT_SEM_MULTIPLE * SEM, HELD_OUT_RELATIVE_TOLERANCE * |observed|)."
+    },
+    "HELD_OUT_RELATIVE_TOLERANCE": {
+      "type": "number",
+      "line": 41,
+      "container": "float",
+      "file": "fit_adapter.py",
+      "name_in_source": "HELD_OUT_RELATIVE_TOLERANCE",
+      "help": "Relative arm of the held-out diagnostic tolerance."
+    },
+    "BASELINE_GATES_V": {
+      "type": "array",
+      "line": 21,
+      "container": "list",
+      "file": "run_device.py",
+      "name_in_source": "BASELINE_GATES_V",
+      "help": "the DEVSIM baseline gate sweep, V"
+    },
+    "DRAIN_V": {
+      "type": "number",
+      "line": 22,
+      "container": "float",
+      "file": "run_device.py",
+      "name_in_source": "DRAIN_V",
+      "help": "drain bias held for every DEVSIM case, V"
+    },
+    "CURRENT_FLOOR": {
+      "type": "number",
+      "line": 23,
+      "container": "float",
+      "file": "run_device.py",
+      "name_in_source": "CURRENT_FLOOR",
+      "help": "current floor for the threshold read, A per cm"
+    },
+    "GATE_RANGE_V": {
+      "type": "array",
+      "line": 24,
+      "container": "tuple",
+      "file": "run_device.py",
+      "name_in_source": "GATE_RANGE_V",
+      "help": "the sidecar's accepted gate range; outside it a case is refused, V"
+    },
+    "MIN_WORST_CASE_ABSOLUTE_RELATIVE_SIGNAL": {
+      "type": "number",
+      "line": 27,
+      "container": "float",
+      "file": "run_device.py",
+      "name_in_source": "MIN_WORST_CASE_ABSOLUTE_RELATIVE_SIGNAL",
+      "help": "The smallest worst-case absolute relative current response that still counts as a robust operating point. Gate `robust_signal_gate_pass`."
+    },
+    "OUT_OF_RANGE_CONTROL_GATES_V": {
+      "type": "array",
+      "line": 30,
+      "container": "list",
+      "file": "run_device.py",
+      "name_in_source": "OUT_OF_RANGE_CONTROL_GATES_V",
+      "help": "Out-of-range negative control: a gate voltage outside GATE_RANGE_V, which the sidecar MUST reject before any solver directory is created."
+    },
+    "ZERO_SHIFT_CONTROL_MAX": {
+      "type": "number",
+      "line": 32,
+      "container": "float",
+      "file": "run_device.py",
+      "name_in_source": "ZERO_SHIFT_CONTROL_MAX",
+      "help": "A zero empirical shift must move the current by no more than this, relatively."
+    },
+    "ORGANIC_INTERFERENTS": {
+      "type": "array",
+      "line": 16,
+      "container": "tuple",
+      "file": "finalize_design.py",
+      "name_in_source": "ORGANIC_INTERFERENTS",
+      "help": "the Fig. 3a organic interferent panel"
+    },
+    "DESIGN_SCORE_WEIGHTS": {
+      "type": "object",
+      "line": 19,
+      "container": "dict",
+      "file": "finalize_design.py",
+      "name_in_source": "DESIGN_SCORE_WEIGHTS",
+      "help": "Weights of the five design-score components. They sum to 1."
+    },
+    "ENGINE_EVIDENCE_ROLES": {
+      "type": "array",
+      "line": 26,
+      "container": "set",
+      "file": "finalize_design.py",
+      "name_in_source": "ENGINE_EVIDENCE_ROLES",
+      "help": "the roles a piece of engine evidence may declare"
+    },
+    "SELECTIVITY_CUTOFF_PERCENT": {
+      "type": "number",
+      "line": 31,
+      "container": "float",
+      "file": "finalize_design.py",
+      "name_in_source": "SELECTIVITY_CUTOFF_PERCENT",
+      "help": "measured-data gates, lifted to module level 2026-08-18 for config.json Fig. 3a selectivity: an organic interferent passes when its mean response plus SELECTIVITY_Z_VALUE standard errors stays below this percentage of the PFOS response."
+    },
+    "SELECTIVITY_Z_VALUE": {
+      "type": "number",
+      "line": 33,
+      "container": "float",
+      "file": "finalize_design.py",
+      "name_in_source": "SELECTIVITY_Z_VALUE",
+      "help": "z for the one-sided interval on the measured selectivity and QCM panels."
+    },
+    "QCM_CONCENTRATION_MM": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "finalize_design.py",
+      "name_in_source": "QCM_CONCENTRATION_MM",
+      "help": "Fig. 3d QCM: the single concentration at which PFOS and SDS surface densities are compared."
+    },
+    "APPLICATION_CONTEXT": {
+      "type": "object",
+      "line": 38,
+      "container": "dict",
+      "file": "finalize_design.py",
+      "name_in_source": "APPLICATION_CONTEXT",
+      "help": "Per-engine application relevance carried verbatim into the decision."
+    },
+    "FEASIBILITY_BASIS": {
+      "type": "string",
+      "line": 17,
+      "container": "str",
+      "file": "pyscf_feasibility.py",
+      "name_in_source": "FEASIBILITY_BASIS",
+      "help": "the basis whose AO count is being counted"
+    },
+    "FEASIBILITY_MAX_MEMORY_MB": {
+      "type": "number",
+      "line": 18,
+      "container": "int",
+      "file": "pyscf_feasibility.py",
+      "name_in_source": "FEASIBILITY_MAX_MEMORY_MB",
+      "help": "PySCF max_memory for the build, MiB"
+    },
+    "FEASIBILITY_MAX_AO": {
+      "type": "number",
+      "line": 21,
+      "container": "int",
+      "file": "pyscf_feasibility.py",
+      "name_in_source": "FEASIBILITY_MAX_AO",
+      "help": "The predeclared lightweight gate: above this many atomic orbitals the full system is not feasible inside this branch's compute budget."
+    },
+    "COMPANION_ANALYTES": {
+      "type": "object",
+      "line": 32,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "ANALYTES",
+      "help": "the three companion analytes scored against the beta-CD host"
+    },
+    "COMPANION_RECEPTOR_CODE": {
+      "type": "number",
+      "line": 33,
+      "container": "int",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "RECEPTOR_CODE",
+      "help": "receptor index in the shared companion library"
+    },
+    "COMPANION_POSE_CODE": {
+      "type": "number",
+      "line": 34,
+      "container": "int",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "POSE_CODE",
+      "help": "pose index in the shared companion library"
+    },
+    "COMPANION_XTB_PARAMS": {
+      "type": "object",
+      "line": 40,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "XTB_PARAMS",
+      "help": "companion-chain inputs, lifted to module level 2026-08-18 for config.json This file re-runs the reusable candidate-lane engines on the retained beta-CD companion complexes. These are that chain's inputs; the study's OWN UMA/xTB/DEVSIM stages are configured in workers/uma_stage.py, workers/xtb_stage.py and run_device.py."
+    },
+    "COMPANION_PYSCF_PARAMS": {
+      "type": "object",
+      "line": 42,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "PYSCF_PARAMS",
+      "help": "Deliberately light, but a real CP-HF cross-check on the small companion complexes."
+    },
+    "COMPANION_DECLARED_MODEL_DISCREPANCY_EV": {
+      "type": "number",
+      "line": 44,
+      "container": "float",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "DECLARED_MODEL_DISCREPANCY_EV",
+      "help": "The caller-declared model discrepancy added on top of the measured pose and basis widths."
+    },
+    "COMPANION_COMPETITIVE_MATRIX": {
+      "type": "object",
+      "line": 46,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "COMPETITIVE_MATRIX",
+      "help": "The assay matrix for the competitive_binding leg."
+    },
+    "COMPANION_SOLUTION_PARAMS": {
+      "type": "object",
+      "line": 56,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "SOLUTION_PARAMS",
+      "help": "The supporting electrolyte for the companion chain, 10 mM NaCl."
+    },
+    "COMPANION_TRANSDUCTION_CONSTANTS": {
+      "type": "object",
+      "line": 59,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "TRANSDUCTION_CONSTANTS",
+      "help": "Receptor layer and interface for the companion chemfet_transduction leg."
+    },
+    "COMPANION_FET_CONSTANTS": {
+      "type": "object",
+      "line": 67,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "FET_CONSTANTS",
+      "help": "The devsim_fet sweep for the companion chain."
+    },
+    "COMPANION_TIMEOUTS_S": {
+      "type": "object",
+      "line": 75,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "TIMEOUTS_S",
+      "help": "Per-engine wall-clock ceilings for the companion chain, seconds."
+    },
+    "COMPANION_HANDOFF_CONTEXT": {
+      "type": "object",
+      "line": 80,
+      "container": "dict",
+      "file": "build_portfolio_evidence.py",
+      "name_in_source": "HANDOFF_CONTEXT",
+      "help": "The attestations every typed handoff in the companion chain carries."
+    },
+    "UMA_STAGE_FMAX_EV_PER_A": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "FMAX_EV_PER_A",
+      "help": "UMA BFGS force convergence tolerance, eV/A"
+    },
+    "UMA_STAGE_MAX_STEPS": {
+      "type": "number",
+      "line": 36,
+      "container": "int",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "MAX_STEPS",
+      "help": "UMA BFGS step ceiling"
+    },
+    "UMA_STAGE_MAX_STEP_A": {
+      "type": "number",
+      "line": 37,
+      "container": "float",
+      "file": "workers/uma_stage.py",
+      "name_in_source": "MAX_STEP_A",
+      "help": "maximum single UMA BFGS displacement, A"
+    },
+    "XTB_STAGE_FMAX_EV_PER_A": {
+      "type": "number",
+      "line": 35,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "FMAX_EV_PER_A",
+      "help": "xTB BFGS force convergence tolerance, eV/A"
+    },
+    "XTB_STAGE_MAX_STEPS": {
+      "type": "number",
+      "line": 36,
+      "container": "int",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "MAX_STEPS",
+      "help": "xTB BFGS step ceiling"
+    },
+    "XTB_STAGE_MAX_STEP_A": {
+      "type": "number",
+      "line": 37,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "MAX_STEP_A",
+      "help": "maximum single xTB BFGS displacement, A"
+    },
+    "XTB_STAGE_SEPARATED_TRANSLATION_A": {
+      "type": "number",
+      "line": 38,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "SEPARATED_TRANSLATION_A",
+      "help": "separated-reference translation, A"
+    },
+    "XTB_STAGE_SEPARATED_RESIDUAL_MAX_EV": {
+      "type": "number",
+      "line": 39,
+      "container": "float",
+      "file": "workers/xtb_stage.py",
+      "name_in_source": "SEPARATED_RESIDUAL_MAX_EV",
+      "help": "the separated reference must come back within this of zero, eV"
+    }
+  }
+}

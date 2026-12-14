@@ -1,0 +1,221 @@
+{
+  "problems": [
+    {
+      "id": "dev_01_thin_oxide_logic_stack",
+      "title": "Modern thin-oxide logic gate stack at inversion onset",
+      "scenario": "A device engineer is checking the inversion-charge budget of a logic-style gate stack: 1.6 nm of SiO2 over a heavily doped 5e17 cm^-3 channel implant, the doping level used to hold short-channel effects in check at nominal drive. With flat-band referenced to zero the classical threshold for this stack sits near 1.1 V, so a 1.2 V gate bias places the surface just past the onset of strong inversion, which is exactly where a threshold extraction is anchored. The 2 um substrate is far thicker than the 50 nm maximum depletion width, so the back contact does not perturb the answer. This case is the SiO2 reference leg of the high-k comparison and the heavily doped end of the doping sweep.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 5e17,
+        "gate_voltage_V": 1.2,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 1.6,
+        "silicon_thickness_um": 2.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_02_thick_oxide_power_stack",
+      "title": "Thick-oxide legacy power stack on a lightly doped substrate",
+      "scenario": "A power-device group is re-qualifying a legacy 70 nm gate oxide grown over a lightly doped 1e15 cm^-3 substrate, the resistivity a drift-region-adjacent body actually carries. The question is how little inversion charge a 2 V gate can muster once the oxide capacitance has fallen to roughly 5e-8 F/cm^2, two orders below a logic stack. The 15 um substrate is chosen deliberately: the depletion region reaches almost 0.9 um at threshold here, so a thin slab would clip it and corrupt the charge. Paired against dev_01 this is the lightly doped, thick-oxide extreme of the study, 500x lower doping and 44x thicker dielectric.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 1e15,
+        "gate_voltage_V": 2.0,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 70.0,
+        "silicon_thickness_um": 15.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_03_high_k_gate_replacement",
+      "title": "High-k dielectric swapped in at identical physical thickness",
+      "scenario": "The same stack as dev_01 with SiO2 replaced by an HfO2-like dielectric of relative permittivity 22 at unchanged 1.6 nm physical thickness, the substitution a gate-stack team makes to cut leakage without thinning the film further. Every other input is held fixed so the difference in gate charge is attributable to the dielectric alone: the 5.6x higher oxide capacitance should both lower the threshold and multiply the inversion charge at the same 1.2 V. This is the controlled partner of dev_01 and the whole point of the comparison is that only one parameter moves.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 5e17,
+        "gate_voltage_V": 1.2,
+        "oxide_relative_permittivity": 22.0,
+        "oxide_thickness_nm": 1.6,
+        "silicon_thickness_um": 2.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_04_accumulation_bias",
+      "title": "Accumulation branch of a 10 nm gate-oxide C-V sweep",
+      "scenario": "First of three points on a common reference stack, 10 nm SiO2 over a 1e16 cm^-3 p-substrate, the workhorse geometry a C-V metrologist uses to extract oxide thickness. A -1.5 V gate drives the p-type surface into hole accumulation, where the semiconductor is a near-perfect plate and the measured charge should track the oxide capacitance almost exactly. This is the leg of the sweep that calibrates oxide thickness before any threshold work begins.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 1e16,
+        "gate_voltage_V": -1.5,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 10.0,
+        "silicon_thickness_um": 5.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_05_depletion_bias",
+      "title": "Depletion branch of the same 10 nm stack",
+      "scenario": "The identical stack as dev_04 biased to +0.4 V, comfortably between flat-band and the roughly 0.84 V classical threshold, so the surface is depleted but not yet inverted. Here the silicon contributes a series depletion capacitance of its own and the gate charge should fall well below the accumulation value, which is the regime a doping profile is extracted from. Holding oxide, doping, thickness and temperature fixed against dev_04 isolates the bias dependence cleanly.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 1e16,
+        "gate_voltage_V": 0.4,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 10.0,
+        "silicon_thickness_um": 5.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_06_inversion_onset_bias",
+      "title": "Onset-of-inversion branch of the same 10 nm stack",
+      "scenario": "The third point of the reference sweep, the same 10 nm / 1e16 cm^-3 stack pushed to +1.1 V, roughly 0.26 V past the classical threshold of 0.84 V. The depletion width should pin near its 0.30 um maximum while the electron sheet at the surface takes over the incremental charge, the transition that defines the threshold. This is the room-temperature control for the 400 K automotive case in dev_07.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 1e16,
+        "gate_voltage_V": 1.1,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 10.0,
+        "silicon_thickness_um": 5.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "dev_07_automotive_400K_hot_stack",
+      "title": "Automotive 400 K threshold shift at fixed gate bias",
+      "scenario": "An automotive qualification team needs the under-hood behaviour of the dev_06 stack at 400 K, a routine junction temperature for a smart-power gate oxide. Nothing changes but temperature: the intrinsic carrier density climbs by roughly three decades, the Fermi potential collapses from about 0.35 V to 0.24 V, and the same 1.1 V gate that barely inverted the surface at 300 K should now be well into strong inversion. Read against dev_06 this quantifies the thermal threshold shift a driver circuit has to tolerate.",
+      "engine": "devsim_moscap",
+      "params": {
+        "acceptor_density_cm3": 1e16,
+        "gate_voltage_V": 1.1,
+        "oxide_relative_permittivity": 3.9,
+        "oxide_thickness_nm": 10.0,
+        "silicon_thickness_um": 5.0,
+        "temperature_K": 400.0
+      }
+    },
+    {
+      "id": "cir_01_good_silicon_cell",
+      "title": "Healthy silicon-like cell at STC, low series resistance",
+      "scenario": "Baseline for a cell-screening campaign: a full 243.4 cm^2 wafer-size cell at 25 C under one sun, 400 A/m^2 of photocurrent, a well-passivated 1e-12 A/m^2 bulk saturation current, a modest 1e-8 A/m^2 depletion-recombination term and a healthy 0.5 ohm cm^2 series resistance from a properly fired front grid. The 10 k-ohm cm^2 shunt is high enough to be a second-order loss. Every subsequent circuit case is this cell with exactly one parameter degraded, so this run sets the Voc, fill factor and Pmax the others are measured against.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-08,
+        "photocurrent_density_A_per_m2": 400.0,
+        "series_resistance_ohm_cm2": 0.5,
+        "shunt_resistance_ohm_cm2": 10000.0,
+        "temperature_K": 298.15
+      }
+    },
+    {
+      "id": "cir_02_series_resistance_fill_factor_killer",
+      "title": "Same cell with a badly fired contact: series resistance loss",
+      "scenario": "The dev-line question is what a mis-fired screen-printed contact costs in delivered power. The cir_01 cell is rerun with series resistance raised from 0.5 to 8 ohm cm^2 and nothing else touched, which at 40 mA/cm^2 puts the normalised series resistance near 0.37 and should gut the fill factor while leaving open-circuit voltage essentially untouched, since no current flows through Rs at Voc. Comparing Voc, FF and Pmax across cir_01 and cir_02 is the standard fingerprint that separates a contact problem from a junction problem.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-08,
+        "photocurrent_density_A_per_m2": 400.0,
+        "series_resistance_ohm_cm2": 8.0,
+        "shunt_resistance_ohm_cm2": 10000.0,
+        "temperature_K": 298.15
+      }
+    },
+    {
+      "id": "cir_03_shunt_leakage_killer",
+      "title": "Same cell with an edge-isolation failure: low shunt resistance",
+      "scenario": "The complementary failure mode: a cell whose laser edge isolation did not fully cut the emitter, modelled by dropping the shunt from 10 k-ohm cm^2 to 120 ohm cm^2 with every other parameter identical to cir_01. At 120 ohm cm^2 the leak drains tens of A/m^2 near maximum power, so the fill factor should collapse from the low-voltage side while Voc barely moves, the mirror image of the cir_02 signature. Running both degradations against the same baseline is what lets a production diagnostic tell them apart from an I-V curve alone.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-08,
+        "photocurrent_density_A_per_m2": 400.0,
+        "series_resistance_ohm_cm2": 0.5,
+        "shunt_resistance_ohm_cm2": 120.0,
+        "temperature_K": 298.15
+      }
+    },
+    {
+      "id": "cir_04_low_light_shunt_dominated",
+      "title": "Low-light operation where shunt leakage dominates",
+      "scenario": "An energy-yield modeller wants the 0.1-sun behaviour of a moderately shunted cell, the condition an overcast morning or a partially shaded string actually sees. Photocurrent is cut tenfold to 40 A/m^2 while the shunt is held at a mediocre 300 ohm cm^2, so the leakage path now diverts a majority of the generated current at open circuit rather than a few percent. Both Voc and fill factor should fall hard, which is precisely why low-light performance is the most sensitive shunt screen available and why datasheet efficiency at one sun hides the defect.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-08,
+        "photocurrent_density_A_per_m2": 40.0,
+        "series_resistance_ohm_cm2": 0.5,
+        "shunt_resistance_ohm_cm2": 300.0,
+        "temperature_K": 298.15
+      }
+    },
+    {
+      "id": "cir_05_high_recombination_j02",
+      "title": "High depletion-region recombination: J02 raised a hundredfold",
+      "scenario": "A materials group is quantifying the penalty of a defective space-charge region, the signature of an unpassivated perimeter or a contaminated junction. The cir_01 cell is rerun with the ideality-2 saturation current raised from 1e-8 to 1e-6 A/m^2, holding the n=2 ideality and every other parameter fixed. Because the n=1 term still dominates at open circuit the expected outcome is a fill-factor and Pmax loss with only a small Voc penalty, the asymmetry that distinguishes a J02 problem from a bulk-lifetime problem in a two-diode fit.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-06,
+        "photocurrent_density_A_per_m2": 400.0,
+        "series_resistance_ohm_cm2": 0.5,
+        "shunt_resistance_ohm_cm2": 10000.0,
+        "temperature_K": 298.15
+      }
+    },
+    {
+      "id": "cir_06_concentrator_high_photocurrent",
+      "title": "Concentrator die at 1000 A/m^2 with a heavy front grid",
+      "scenario": "A concentrator designer is sizing the front metallisation for a small 1 cm^2 die running at 100 mA/cm^2, roughly two and a half suns of optical concentration. Series resistance is dropped to 0.15 ohm cm^2 to represent the dense grid that concentration demands, the shunt is raised to 1e5 ohm cm^2 for a well-passivated die, and J02 is tightened to 1e-9 A/m^2. The interesting number is how much of the logarithmic Voc gain from higher injection survives the resistive loss, since at ten times the current density the same grid that was adequate at one sun would cost several fill-factor points.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 1.0,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 1e-12,
+        "j02_A_per_m2": 1e-09,
+        "photocurrent_density_A_per_m2": 1000.0,
+        "series_resistance_ohm_cm2": 0.15,
+        "shunt_resistance_ohm_cm2": 100000.0,
+        "temperature_K": 300.0
+      }
+    },
+    {
+      "id": "cir_07_hot_rooftop_voc_loss",
+      "title": "Rooftop cell at 330 K: temperature-driven Voc loss",
+      "scenario": "A rooftop module reaches roughly 57 C on a hot afternoon and the plant model needs the Voc that string sizing has to survive. The cir_01 cell is re-declared at its 330 K operating values: the saturation currents are not free parameters here, so J01 is scaled from 1e-12 to 9e-11 A/m^2 by the usual T^3 exp(-Eg/kT) law and J02 from 1e-8 to 9.5e-8 A/m^2 through ni(T), while photocurrent rises slightly to 410 A/m^2 from bandgap narrowing. The expected result is a clear Voc drop despite the warmer thermal voltage, because the exponential growth of J01 outruns the kT/q prefactor, which is the whole reason temperature coefficients are negative.",
+      "engine": "ngspice_circuit",
+      "params": {
+        "area_cm2": 243.4,
+        "ideality_1": 1.0,
+        "ideality_2": 2.0,
+        "j01_A_per_m2": 9e-11,
+        "j02_A_per_m2": 9.5e-08,
+        "photocurrent_density_A_per_m2": 410.0,
+        "series_resistance_ohm_cm2": 0.5,
+        "shunt_resistance_ohm_cm2": 10000.0,
+        "temperature_K": 330.0
+      }
+    }
+  ]
+}

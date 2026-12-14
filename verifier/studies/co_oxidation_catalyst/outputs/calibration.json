@@ -1,0 +1,267 @@
+{
+  "candidate_comparisons": {
+    "Au": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 5.74,
+          "predicted_eV": 5.6402685426208485
+        },
+        "O_O": {
+          "periodic_DFT_eV": 7.22,
+          "predicted_eV": 6.927023891715642
+        }
+      },
+      "CO": {
+        "UMA_eV": -0.05174410343170521,
+        "UMA_minus_periodic_DFT_eV": -0.35174410343170504,
+        "periodic_DFT_literature_eV": 0.2999999999999998
+      },
+      "O": {
+        "UMA_eV": -0.21344797530174375,
+        "UMA_minus_periodic_DFT_eV": -0.11344797530174366,
+        "periodic_DFT_literature_eV": -0.10000000000000009
+      }
+    },
+    "Cu": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 4.18,
+          "predicted_eV": 4.292579986160996
+        },
+        "O_O": {
+          "periodic_DFT_eV": 4.74,
+          "predicted_eV": 4.721971298611635
+        }
+      },
+      "CO": {
+        "UMA_eV": -0.5782195329666173,
+        "UMA_minus_periodic_DFT_eV": -0.4182195329666172,
+        "periodic_DFT_literature_eV": -0.16000000000000014
+      },
+      "O": {
+        "UMA_eV": -1.8082732430934918,
+        "UMA_minus_periodic_DFT_eV": -0.1682732430934919,
+        "periodic_DFT_literature_eV": -1.64
+      }
+    },
+    "Ni": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 3.25,
+          "predicted_eV": 3.1672600415170202
+        },
+        "O_O": {
+          "periodic_DFT_eV": null,
+          "predicted_eV": 3.6910376187188527
+        }
+      },
+      "CO": {
+        "UMA_eV": -1.8003035783767665,
+        "UMA_minus_periodic_DFT_eV": -0.6903035783767661,
+        "periodic_DFT_literature_eV": -1.1100000000000003
+      },
+      "O": {
+        "UMA_eV": -2.6604594460964215,
+        "UMA_minus_periodic_DFT_eV": -0.3004594460964216,
+        "periodic_DFT_literature_eV": -2.36
+      }
+    },
+    "Pd": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 4.2,
+          "predicted_eV": 3.921965633134537
+        },
+        "O_O": {
+          "periodic_DFT_eV": 5.34,
+          "predicted_eV": 5.409260418540157
+        }
+      },
+      "CO": {
+        "UMA_eV": -1.6873341798782313,
+        "UMA_minus_periodic_DFT_eV": -0.49733417987823114,
+        "periodic_DFT_literature_eV": -1.1900000000000002
+      },
+      "O": {
+        "UMA_eV": -1.4732863179683697,
+        "UMA_minus_periodic_DFT_eV": -0.3132863179683698,
+        "periodic_DFT_literature_eV": -1.16
+      }
+    },
+    "Pt": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 4.04,
+          "predicted_eV": 4.070211374345122
+        },
+        "O_O": {
+          "periodic_DFT_eV": 5.35,
+          "predicted_eV": 5.509490081863066
+        }
+      },
+      "CO": {
+        "UMA_eV": -1.4686917066574061,
+        "UMA_minus_periodic_DFT_eV": -0.42869170665740586,
+        "periodic_DFT_literature_eV": -1.0400000000000003
+      },
+      "O": {
+        "UMA_eV": -1.3222429028987897,
+        "UMA_minus_periodic_DFT_eV": -0.2322429028987898,
+        "periodic_DFT_literature_eV": -1.0899999999999999
+      }
+    },
+    "Rh": {
+      "BEP_transition_states": {
+        "O_CO": {
+          "periodic_DFT_eV": 3.1,
+          "predicted_eV": 3.106614056476327
+        },
+        "O_O": {
+          "periodic_DFT_eV": 3.79,
+          "predicted_eV": 3.9774080853557363
+        }
+      },
+      "CO": {
+        "UMA_eV": -1.6921519041061366,
+        "UMA_minus_periodic_DFT_eV": -0.29215190410613645,
+        "periodic_DFT_literature_eV": -1.4000000000000001
+      },
+      "O": {
+        "UMA_eV": -2.1714646092891705,
+        "UMA_minus_periodic_DFT_eV": -0.011464609289170369,
+        "periodic_DFT_literature_eV": -2.16
+      }
+    }
+  },
+  "canonical_result_sha256": "50acdb549e89aff5d3845d8055c5c439b104c7ebaa23a585d672b6def039bc84",
+  "descriptor_use_policy": "Nominal rates use the tabulated periodic-DFT adsorption energies directly. UMA is a pre-screen and discrepancy bound, not a replacement for those anchors.",
+  "fits": {
+    "O_CO": {
+      "covariance": [
+        [
+          0.0015700050366833887,
+          -0.005075041281079054
+        ],
+        [
+          -0.005075041281079053,
+          0.019680876637596444
+        ]
+      ],
+      "intercept_eV": 1.833048370621767,
+      "loo_residuals_eV": {
+        "Ag": -0.2638458909546335,
+        "Au": 0.19001072918509365,
+        "Cu": -0.13021689193169284,
+        "Ni": 0.10593871531905963,
+        "Pd": 0.3181359722783945,
+        "Pt": -0.034545393826465265,
+        "Rh": -0.00862299512229514,
+        "Ru": -0.20775724485510416
+      },
+      "loo_rmse_eV": 0.18692896098976547,
+      "max_abs_residual_eV": 0.27803436686546323,
+      "metals": [
+        "Ag",
+        "Au",
+        "Cu",
+        "Ni",
+        "Pd",
+        "Pt",
+        "Rh",
+        "Ru"
+      ],
+      "name": "TS(O-CO) = slope * [E(O*) + E(CO*)] + intercept",
+      "r_squared": 0.9796757025158506,
+      "residuals_eV": {
+        "Ag": -0.17922353290059334,
+        "Au": 0.09973145737915168,
+        "Cu": -0.11257998616099663,
+        "Ni": 0.08273995848297977,
+        "Pd": 0.27803436686546323,
+        "Pt": -0.030211374345121556,
+        "Rh": -0.006614056476327068,
+        "Ru": -0.13187683284457608
+      },
+      "rmse_eV": 0.14019569957402553,
+      "slope": 0.6738442782299259
+    },
+    "O_O": {
+      "covariance": [
+        [
+          0.002388674788839765,
+          -0.006401648434090571
+        ],
+        [
+          -0.006401648434090568,
+          0.023878285154860034
+        ]
+      ],
+      "intercept_eV": 3.1898893021043055,
+      "loo_residuals_eV": {
+        "Ag": -0.1923563640276873,
+        "Au": 0.5531776878289785,
+        "Cu": 0.02140312632372776,
+        "Pd": -0.08165693647845895,
+        "Pt": -0.18959315557885414,
+        "Rh": -0.25657868294484576,
+        "Ru": 0.5520976399311612
+      },
+      "loo_rmse_eV": 0.3287905245825461,
+      "max_abs_residual_eV": 0.29297610828435783,
+      "metals": [
+        "Ag",
+        "Au",
+        "Cu",
+        "Pd",
+        "Pt",
+        "Rh",
+        "Ru"
+      ],
+      "name": "TS(O-O) = slope * [2 E(O*)] + intercept",
+      "r_squared": 0.9772287539702159,
+      "residuals_eV": {
+        "Ag": -0.14518658513236637,
+        "Au": 0.29297610828435783,
+        "Cu": 0.01802870138836532,
+        "Pd": -0.06926041854015708,
+        "Pt": -0.15949008186306646,
+        "Rh": -0.18740808535573628,
+        "Ru": 0.2503403612186039
+      },
+      "rmse_eV": 0.1833284941232174,
+      "slope": 0.71592616659221
+    }
+  },
+  "schema": "catalysis_v2.periodic_dft_bep_calibration.v1",
+  "sources": {
+    "catmap_2015": {
+      "doi": "10.1007/s10562-015-1495-6",
+      "role": "published descriptor/BEP microkinetic formulation",
+      "title": "CatMAP: A Software Package for Descriptor-Based Microkinetic Mapping of Catalytic Trends",
+      "url": "https://doi.org/10.1007/s10562-015-1495-6"
+    },
+    "catmap_energy_table": {
+      "role": "exact machine-readable periodic-DFT formation and transition-state energies",
+      "title": "CatMAP tutorial 2 CO oxidation energy table",
+      "url": "https://github.com/SUNCAT-Center/catmap/blob/master/tutorials/2-creating_microkinetic_model/energies.txt"
+    },
+    "catmap_mechanism": {
+      "role": "three-step mechanism, 500 K conditions, and frozen-adsorbate convention",
+      "title": "CatMAP tutorial 2 named CO oxidation mechanism",
+      "url": "https://github.com/SUNCAT-Center/catmap/blob/master/tutorials/2-creating_microkinetic_model/CO_oxidation.mkm"
+    },
+    "falsig_2008": {
+      "doi": "10.1002/anie.200801479",
+      "role": "primary DFT/microkinetic CO oxidation study",
+      "title": "Trends in the Catalytic CO Oxidation Activity of Nanoparticles",
+      "url": "https://doi.org/10.1002/anie.200801479"
+    },
+    "wakao_funazkri_1978": {
+      "doi": "10.1016/0009-2509(78)85120-3",
+      "role": "Sh = 2 + 1.1 Re^0.6 Sc^(1/3), reported for Re=15-8500",
+      "title": "Effect of fluid dispersion coefficients on particle-to-fluid mass transfer coefficients in packed beds",
+      "url": "https://doi.org/10.1016/0009-2509(78)85120-3"
+    }
+  },
+  "transition_state_use_policy": "Rates use the two fitted transition-state scaling relations; source-metal residuals and leave-one-metal-out residuals remain in the record."
+}

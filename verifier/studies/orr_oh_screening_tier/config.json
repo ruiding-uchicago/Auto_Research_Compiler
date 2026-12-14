@@ -1,0 +1,174 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "orr_oh_screening_tier",
+  "source": "studies/orr_oh_screening_tier/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "orr_oh_screening_tier",
+    "SITE_DEGENERACY_EV": 0.02,
+    "PROMOTION_WINDOW_EV": 0.2,
+    "WINDOW_SWEEP_EV": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "SITE_NAMES": [
+      "ontop",
+      "bridge",
+      "fcc",
+      "hcp"
+    ],
+    "SCREEN_SITE_CODE": 0,
+    "ANCHOR_SYMBOL": "Pt",
+    "ANCHOR_LEG_CODES": [
+      0,
+      1
+    ],
+    "ADSORBATE_OH": 3,
+    "TEMPERATURE_K": 298.15,
+    "OXYGEN_REFERENCE_SHIFT_EV": 0.236,
+    "METALS": {
+      "13": {
+        "symbol": "Al",
+        "name": "aluminium",
+        "platinum_group": false,
+        "role": "an sp metal, carried to anchor the strong-binding end"
+      },
+      "28": {
+        "symbol": "Ni",
+        "name": "nickel",
+        "platinum_group": false,
+        "role": "the PGM-free metal an alkaline cell actually runs on"
+      },
+      "46": {
+        "symbol": "Pd",
+        "name": "palladium",
+        "platinum_group": true,
+        "role": "the platinum-group metal closest to platinum for ORR and the usual first substitute for it"
+      },
+      "47": {
+        "symbol": "Ag",
+        "name": "silver",
+        "platinum_group": false,
+        "role": "the non-precious ORR cathode an ALKALINE cell actually runs on, and the one weak-binding metal here with a real ORR application"
+      },
+      "78": {
+        "symbol": "Pt",
+        "name": "platinum",
+        "platinum_group": true,
+        "role": "the incumbent ORR cathode, and the ANCHOR this screen is referenced to"
+      }
+    },
+    "OUTSIDE_THE_ENGINE": {
+      "Pt3Ni / Pt-skin alloys": "the actual state of the art for ORR; no alloy slab can be built by this engine at all",
+      "Fe-N-C single-atom sites": "the leading PGM-free ORR cathode; not a metal facet",
+      "Ru": "hcp; ase cannot guess an fcc lattice constant for it",
+      "Co": "hcp and magnetic",
+      "oxides (IrO2, RuO2, perovskites)": "no oxide surface is in this engine's construction"
+    },
+    "NOT_COMPUTED": {
+      "Cu": "a coinage metal on the strong-binding side. Bracketed here by Ni and Al",
+      "Rh": "a platinum-group metal on the strong-binding side of platinum. Bracketed here by Pd",
+      "Ir": "the platinum-group metal a PEM cell already carries on its ANODE. Its cathode behaviour is a genuinely live question and NOT covered here -- this is the most costly of the four omissions",
+      "Au": "a coinage metal at the weak-binding end. Ag covers that end here"
+    },
+    "NOT_COMPUTED_REASON": "compute budget. The box this ran on was carrying another workspace's UMA job at a load average above 100 on 16 cores, and a surface record costing about 290 s of CPU was taking about 48 min of wall clock. These four were dropped BEFORE any ddG_OH had been computed for any of them, so the restriction cannot have been chosen on the basis of what they would have shown."
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 95,
+      "container": "str",
+      "help": ""
+    },
+    "SITE_DEGENERACY_EV": {
+      "type": "number",
+      "line": 98,
+      "container": "float",
+      "help": "two candidates, or two sites, within 20 meV: unordered"
+    },
+    "PROMOTION_WINDOW_EV": {
+      "type": "number",
+      "line": 99,
+      "container": "float",
+      "help": "the declared screening budget, swept below"
+    },
+    "WINDOW_SWEEP_EV": {
+      "type": "array",
+      "line": 100,
+      "container": "tuple",
+      "help": ""
+    },
+    "SITE_NAMES": {
+      "type": "array",
+      "line": 101,
+      "container": "tuple",
+      "help": ""
+    },
+    "SCREEN_SITE_CODE": {
+      "type": "number",
+      "line": 102,
+      "container": "int",
+      "help": "atop, uniform across every metal"
+    },
+    "ANCHOR_SYMBOL": {
+      "type": "string",
+      "line": 103,
+      "container": "str",
+      "help": ""
+    },
+    "ANCHOR_LEG_CODES": {
+      "type": "array",
+      "line": 104,
+      "container": "tuple",
+      "help": "the two Pt sites the lane certifies: atop and bridge"
+    },
+    "ADSORBATE_OH": {
+      "type": "number",
+      "line": 105,
+      "container": "int",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 106,
+      "container": "float",
+      "help": ""
+    },
+    "OXYGEN_REFERENCE_SHIFT_EV": {
+      "type": "number",
+      "line": 107,
+      "container": "float",
+      "help": "what the engine says code 1 does to every O/OH result"
+    },
+    "METALS": {
+      "type": "object",
+      "line": 109,
+      "container": "dict",
+      "help": ""
+    },
+    "OUTSIDE_THE_ENGINE": {
+      "type": "object",
+      "line": 125,
+      "container": "dict",
+      "help": "Named because their absence is a hole in the answer, not a detail."
+    },
+    "NOT_COMPUTED": {
+      "type": "object",
+      "line": 138,
+      "container": "dict",
+      "help": "Metals the engine CAN build that this study did not compute. Named, with the reason, so the candidate set is a declared restriction and not a silently curated subset. This is a COMPUTE-BUDGET exclusion, not a refusal, and the distinction is load-bearing: no ddG_OH is published for any of them, and none is counted as refused by the screen."
+    },
+    "NOT_COMPUTED_REASON": {
+      "type": "string",
+      "line": 147,
+      "container": "str",
+      "help": ""
+    }
+  }
+}

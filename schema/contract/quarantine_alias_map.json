@@ -1,0 +1,390 @@
+[
+ {
+  "source_alias": "Au also appears as growth catalyst; local electrode cue must override material prior",
+  "canonical_code": "Q_ENTITY_UNRESOLVED"
+ },
+ {
+  "source_alias": "Au source/drain occurrence split comes from layout cue, not material name alone",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "DOI mismatch: content-only topology stress test; CsSnI3/SnF2 priors are domain priors, not sample-only evidence",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "DOI mismatch: content-only topology stress test; no fill-rate or sole-prior evidence",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "IDT occurrence roles missing",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "If a required edge cannot be realized without an omitted component or fake interface, quarantine and record the relevant change-request dependency.",
+  "canonical_code": "Q_REQUIRED_EDGE_MISSING"
+ },
+ {
+  "source_alias": "If no legal required-edge or any-of realizer is supported, quarantine the route/variant. Never fabricate a node, receiving compartment, binding edge or product.",
+  "canonical_code": "Q_REQUIRED_EDGE_MISSING"
+ },
+ {
+  "source_alias": "If separated occurrences are explicit but cannot be deterministically distinguished, quarantine that branch rather than collapse them into a bypass node.",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "PDMS microfluidic_channel remains metadata-only unless a legal evidenced edge exists",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "absorber_charge_transfer_unresolved",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "absorber_coupling_unresolved",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "acceleration condition not in frozen slots",
+  "canonical_code": "Q_MINIMUM_SLOT_UNSATISFIED"
+ },
+ {
+  "source_alias": "air/vacuum gap omitted",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "analyte_anchor_unresolved",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "anchor not explicit",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "apply te_mode_resolution first; quarantine only when topology text, bound performance quantities, and explicit objective all fail to determine generator versus cooler. Bulk material routes intrinsic_material_system.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "aptamer-on-SiO2 anchor requires CR-FED-001A",
+  "canonical_code": "Q_CHANGE_REQUEST_PENDING"
+ },
+ {
+  "source_alias": "bulk monolithic substrate",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "charge_trap_slot_unresolved",
+  "canonical_code": "Q_MINIMUM_SLOT_UNSATISFIED"
+ },
+ {
+  "source_alias": "coarse_fallback",
+  "canonical_code": "Q_MINIMUM_SLOT_UNSATISFIED"
+ },
+ {
+  "source_alias": "coarse_fallback only if parent role is explicit; otherwise omit optional node or quarantine if required endpoint",
+  "canonical_code": "Q_ENDPOINT_PAIR_ILLEGAL"
+ },
+ {
+  "source_alias": "complete_gate_path_view",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "complete_photocharge_path_view",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "compressed_drive_representation; no field_transduction edge is available in the frozen catalytic_reactor edge pool",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "conductive diaphragm and moving plate conflated",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "covered-channel ISFET complete path unresolved",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "distinct absorber disconnected",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "do not attach target directly to channel when aptamer branch is present",
+  "canonical_code": "Q_ENTITY_UNRESOLVED"
+ },
+ {
+  "source_alias": "do not create a duplicate sensing_layer for the same MXene occurrence",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "do not instantiate illumination; quarantine under current six-variant registry and record registry_gap=CR-OA-02",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "electrolyte fine slots unavailable",
+  "canonical_code": "Q_MINIMUM_SLOT_UNSATISFIED"
+ },
+ {
+  "source_alias": "electrolyte–dielectric series capacitor requires CR-FED-002A",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "electrostatic and self-heated devices have no distinct active_layer",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "extended_gate_recognition_anchor_unresolved",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "flexible substrate described only as fabrication support",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "floating_gate_variant",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "frequency result leakage",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "frequency result leakage risk",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "frozen ionic/mass any-of excludes major dry/field/magnetic/photo branches",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "frozen_contract_boundary_dssc_electrolyte",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "frozen_contract_boundary_gate_branch",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "gate_path_series_unresolved",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "graph is excluded from the complete-path default build in frozen-v3 mode",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "internal electrodes/order not extracted",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "missing explicit host/active interface",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "missing source/drain/channel/gate role",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "monolithic mechanical resonator",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "monolithic quartz",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "monolithic stack lacks distinct structural endpoint",
+  "canonical_code": "Q_ENDPOINT_PAIR_ILLEGAL"
+ },
+ {
+  "source_alias": "net absorber-to-channel charge transfer waits for CR-FED-003; never mapped to energy_transfer",
+  "canonical_code": "Q_CHANGE_REQUEST_PENDING"
+ },
+ {
+  "source_alias": "no parallel SiO2 and PS capacitor paths",
+  "canonical_code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED"
+ },
+ {
+  "source_alias": "omit",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "omit_edge",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "omit_edge_keep_metadata",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "paper contains multiple device/subsystem mentions; canonical root and per-device layout must be separated before wiring",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "piezoelectric_or_active_material_resonator",
+  "canonical_code": "Q_ENTITY_UNRESOLVED"
+ },
+ {
+  "source_alias": "pure capacitive transduction has no active_layer",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine only after deterministic topology, performance-cue, and objective rules all fail",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine variant; never infer adsorption or a product node merely to satisfy the any-of group",
+  "canonical_code": "Q_ANY_OF_EDGE_GROUP_UNSATISFIED"
+ },
+ {
+  "source_alias": "quarantine variant; phase_contact, PL quenching, or the word composite cannot be promoted to the frozen any-of members",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine; a named catalyst with no bound reactant/species is insufficient",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine; contaminant-removal percentage alone does not establish a catalytic/reaction edge",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine; do not build a degradation-rate graph whose catalyst and contaminant are disconnected",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine; enzyme name without bound substrate/reaction evidence is insufficient",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "quarantine; organism contact alone is not sufficient for this ROS-specific variant",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine; physical phase_contact does not satisfy the frozen any-of group",
+  "canonical_code": "Q_ANY_OF_EDGE_GROUP_UNSATISFIED"
+ },
+ {
+  "source_alias": "quarantine_variant",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant and record any_of_unrealized.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant and report the missing group.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant and report the missing group/target state.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant even when antimicrobial performance is reported.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant; biological outcome metrics alone cannot supply the edge.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant; never create an unmentioned medium, carrier, cargo, or edge.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant; never duplicate one scaffold mention into two nodes solely to satisfy the group.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "quarantine_variant; never fabricate a component, material identity, or interface merely to satisfy a required edge",
+  "canonical_code": "Q_REQUIRED_EDGE_MISSING"
+ },
+ {
+  "source_alias": "quarantine_variant; never leave the cell/tissue species isolated.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "recognition branch unanchored",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "recognition_complete_view",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "requires_CR_FED_001B",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "requires_CR_FED_001C_002A",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "requires_CR_FED_003",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "requires_CR_FED_005",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "route planktonic-only cases to antimicrobial_surface or quarantine unresolved cases.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "same-body active/matrix",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "same-body mover/heater",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "sensing film is active_layer and active-active MLT pair is rejected",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "true floating gate absent",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "1D-1R includes a diode subelement, but the extracted artifact does not resolve its two terminal materials. Build two zero-mask terminal roles following the explicit memory class, without creating a junction edge.",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "Quarantine when routing evidence is not met or a required endpoint cannot be filled by definition.",
+  "canonical_code": "Q_ENDPOINT_PAIR_ILLEGAL"
+ },
+ {
+  "source_alias": "Dielectric material identity or the tunnelling mechanism cannot be inferred from the variant name; quarantine if the necessary insulating endpoint still cannot be built.",
+  "canonical_code": "Q_VARIANT_UNRESOLVED"
+ },
+ {
+  "source_alias": "In the current artifacts every electrocatalysis record lacks at least one evidence-bound required endpoint: electrode/conductive network, electrolyte, or an explicit species/charge-transfer endpoint.",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "Quarantine when there is no entity-bound target, no recognized interface, or no local evidence for any of surface_binding/phase_contact/interfacial_charge_transfer; also quarantine when a solid gate and a solution gate both appear but cannot be shown to be two independent occurrences.",
+  "canonical_code": "Q_OCCURRENCE_AMBIGUOUS"
+ },
+ {
+  "source_alias": "Without an explicit phototransistor function, or when the gate-controlled transistor backbone does not hold, this variant cannot be routed from photoconductivity alone.",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "Quarantine when there is no electrolyte-gating cue or neither ionic_transport nor phase_contact can be satisfied.",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ },
+ {
+  "source_alias": "If the text mentions two 'gates' but they cannot be confirmed as independent top/bottom gates of the same device, dual_gate cannot be routed.",
+  "canonical_code": "Q_EVIDENCE_INSUFFICIENT"
+ }
+]

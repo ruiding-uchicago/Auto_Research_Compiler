@@ -1,0 +1,539 @@
+{
+ "claim_boundary": "A MEASUREMENT SETTING -- one frequency and one declared electrode condition -- for telling an oxide-dominated electrode from a charge-transfer-dominated one when the two have the same dc polarisation resistance, ranked in units of the engine's own sensitivity interval over 236 supported forward runs. NO SPECTRUM WAS MEASURED OR FITTED: the engine is forward-only, both electrodes are declared circuits, and no element value here is an estimate of anything real. The uncertainty is a sensitivity to a declared 5 % element tolerance on the elements the engine's own SVD analysis measures as unidentifiable -- not a confidence interval, not instrument noise, and not a statement that the topology is right for any electrode. The discrimination is CONDITIONAL on a declared bare-area fraction: at 0.288 an intact film reads the same selected number as the faradaic alternative, and no spectrum can determine that fraction because it enters only as the product f*Q. Above 20 kHz the study publishes a TIE rather than a selection. No diffusion impedance, no dc bias, no temperature dependence of any element, no pore geometry, no corrosion rate, no film thickness and no coverage measurement.",
+ "decision_status": "design_selected",
+ "engine_evidence": [
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.0,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "THE SELECTED SETTING, oxide-dominated branch: Re Z(1 Hz) = 29516.150793974437 ohm with the engine's measured sensitivity interval [29076.292325170616, 29968.53525503729] ohm, half-width 446.121 ohm (1.511 %) dominated by bare_area_fraction. This is the number the selection publishes and the denominator of the separation",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f1.json",
+   "role": "decision_path",
+   "sha256": "75f172c317f7df4bbc2602f8cb7e723db40babd946c880fe68613c182337d44b"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 1.0,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "THE SELECTED SETTING, charge-transfer-dominated branch: Re Z(1 Hz) = 5576.466153517078 ohm, interval half-width 0.00124 ohm, and the same closed-form dc real impedance as the film electrode to 2.38e-09 relative. Separation 23939.7 ohm = 53.66 engine half-widths",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f1.json",
+   "role": "decision_path",
+   "sha256": "86ca7d579f439ee76ff998cf40ecd74a3548a82c5e2af13c5e85bb07524722b5"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 0.316227766,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "the next-best decade point, oxide-dominated branch: the ranking that makes 1 Hz a choice. Re Z = 30564.657429376337 ohm and the separation here is 42.55 half-widths against 53.66 at the selected setting",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f0p316228.json",
+   "role": "decision_path",
+   "sha256": "91a70d1ed5c90ecff93f053e775b5979e53de330396e910652d11be93db90031"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 0.316227766,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "the next-best decade point, charge-transfer-dominated branch, Re Z = 10466.954032091682 ohm",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f0p316228.json",
+   "role": "decision_path",
+   "sha256": "25aaa755f186927b183a4eb9032061e354af78dbf2e7087c545dbfbc5175ddd6"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 0.01,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "the lowest swept frequency, oxide-dominated branch: this is where the measurement nearly fails, because both electrodes are approaching the dc limit the pair was matched at. Separation 677.4 ohm = 1.37 half-widths, and this record's own dc-ladder secondary is the closed-form value the matching was done against",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f0p01.json",
+   "role": "decision_path",
+   "sha256": "91fe61a222e8720587632a17f8230ed4c980dc041a9bdfba2d16ad4bc5392f22"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 0.01,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "the lowest swept frequency, charge-transfer-dominated branch, Re Z = 30266.753750488322 ohm; its dc closed form agrees with the film electrode's, which is the constructed degeneracy the selection exists to break",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f0p01.json",
+   "role": "decision_path",
+   "sha256": "048e4c8d9cf7a37e79ba670580e0bb63138f125c81e9170b08cc5a6325e179e4"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 31622.7766,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "THE PUBLISHED TIE, oxide-dominated branch: at 31.6 kHz the separation is 0.1345 ohm against a combined half-width of 0.2380 ohm (0.565 half-widths) and the two intervals overlap. The high-frequency end of the sweep is NOT selectable and is published as a tie rather than as a small margin",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f31622p8.json",
+   "role": "decision_path",
+   "sha256": "faaa8d923208c60e9b3356978e14cc04d55fccbb683089d7d743e4d1ad9677e7"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 31622.7766,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "THE PUBLISHED TIE, charge-transfer-dominated branch at 31.6 kHz: Re Z = 16.85311086872376 ohm with interval [16.833834256011823, 16.872504094687113] ohm, which overlaps the film electrode's",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f31622p8.json",
+   "role": "decision_path",
+   "sha256": "af3d53f51f291efab52e7caa7ade288a81bb3ccf10707cbde25c1e8cdde53539"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 0.79432823,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "lower edge of the usable band: at 0.794 Hz the separation is still 53.44 half-widths, 99.6 % of the optimum, which is what makes the deliverable a band rather than a point",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f0p79432823.json",
+   "role": "independent_validation",
+   "sha256": "4acdc4b79be8a1905249ed17b1dc84e439393d01e69adc60483d5088d4e8120d"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 0.79432823,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "lower edge of the usable band, charge-transfer-dominated branch, Re Z = 6116.300161921756 ohm",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f0p79432823.json",
+   "role": "independent_validation",
+   "sha256": "253f51b70fb419719fcc34a35113240c0de1aa70a83c39596d92d80254a3f324"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.58489319,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "upper edge of the usable band: at 1.585 Hz the separation is 49.94 half-widths, so a lock-in set anywhere within a factor of two of 1 Hz loses under 10 % of the margin",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p02_f1p58489319.json",
+   "role": "independent_validation",
+   "sha256": "151cee466b46bac905abd6e94ff669190ed96a1fff974d0eb66c73edc775d500"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 27038.23076923077,
+    "declared_frequency_Hz": 1.58489319,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "upper edge of the usable band, charge-transfer-dominated branch, Re Z = 4866.399241952784 ohm",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p02_f1p58489319.json",
+   "role": "independent_validation",
+   "sha256": "b2705ef6929e500df5de181d213a1a640b5213e8a18bfc7d286787ba3728c608"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.2,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.0,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "the far end of the electrode-condition tier: at the engine's own soft ceiling of 0.2 for bare_area_fraction the selected frequency still separates the two mechanisms by 7.47 half-widths (2384 ohm). The run carries one warning gate, because 0.2 is where the engine declares a film with defects stops being a description of the electrode",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p2_f1.json",
+   "role": "independent_validation",
+   "sha256": "2d77944f91803df4fe405ef90c6e8ba339ff3fa3e26e78f245295b5414b40179"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.2,
+    "charge_transfer_resistance_ohm": 6264.344,
+    "declared_frequency_Hz": 1.0,
+    "oxide_resistance_ohm": 4000.0
+   },
+   "application_relevance": "the far end of the tier, charge-transfer-dominated branch, DC-matched at that condition: Re Z = 5249.720714069655 ohm",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ct_fb0p2_f1.json",
+   "role": "independent_validation",
+   "sha256": "28db66f764d20911876c54601e6cc7368859b7c91fa6da06c2ffd63ed4886145"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.0,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 316.227766,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "THE ARTEFACT, kept as evidence: at bare_area_fraction = 0 the interval half-width collapses to 0.335 ohm and the ratio inflates to 26203 half-widths, because the fraction has an exactly zero Jacobian column and is ranked the most identifiable element. This is the record behind the pre-registered exclusion of f = 0, and the reason the tier is published with that row marked unusable",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/F_frequency_scan/F_ox_fb0p0_f316p228.json",
+   "role": "independent_validation",
+   "sha256": "a1f882fee3957fcc7f91e93a992e9df9c58c313bdb9a12c6db65287b2b9a8d82"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.0,
+    "element_tolerance_relative": 0.3,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "the margin at the widest declared element tolerance, 0.30, the engine's soft ceiling: the film half-width grows to 3026.9 ohm, the dominant element changes to charge_transfer_resistance_ohm, and the separation is still 7.91 half-widths. This is the smallest margin reachable through any declared setting of the interval knobs",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/T_interval_ladders/T_ox_tol0p3.json",
+   "role": "independent_validation",
+   "sha256": "1c489af087a443d29dfba0646ba6635288d83a7f5aacfd96ddd35d9cfe98b417"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.29,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.0,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "THE CONFOUND, bracketing record: an oxide-dominated electrode with 29 % of its area bare reads 5547.8 ohm at the selected 1 Hz, against the charge-transfer-dominated electrode's 5576.5 ohm -- a difference of 28.7 ohm inside a half-width of 244.9 ohm. The crossing is at bare_area_fraction 0.288, which is what makes the declared coverage a precondition of the selection rather than a caveat on it",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/C_coverage_confound/C_ox_fb0p29.json",
+   "role": "independent_validation",
+   "sha256": "3ff418af9dd3611cfe3b122d335c93fb7b64d8ba02d9c8d08099bd66ebb18276"
+  },
+  {
+   "application_input_bindings": {
+    "bare_area_fraction": 0.02,
+    "charge_transfer_resistance_ohm": 2200.0,
+    "declared_frequency_Hz": 1.0,
+    "non_passive_control": 1.0,
+    "oxide_resistance_ohm": 40000.0
+   },
+   "application_relevance": "the engine's own declared non-causal control at the selected setting: R_ct replaced by -R_ct. Verdict `contradicted` with `kramers_kronig_consistent` failed at 3.983 % against the 1 % tolerance, while the selected passive run measures 0.000516 %. The screen that carries the selection is shown rejecting something, and the passivity and non-inductive gates both pass on this control, so it is the causality screen and not a cheap one that does the work",
+   "engine_id": "oxide_stack_eis",
+   "record_path": "results/N_negative_control/N_negctl_nonpassive_fb0p02_f1.json",
+   "role": "negative_control",
+   "sha256": "9cc984dff023d80e04eae56b4f61bcec14c4517df0e1ac629e89e450d5e34921"
+  }
+ ],
+ "payload_sha256": "af215abb4b25c1827bd5adf02d996951bba0ee857f02b046515396a12d292f4a",
+ "risk_flags": [
+  {
+   "detail": "An independent review of this engine found that two mutations touching ONLY the extraction of the headline number passed every gate and returned verdict `supported`: reading the spectrum at f instead of at 2*pi*f published 30766.212 ohm instead of 29516.151, and multiplying the extracted real part by 1.05 published 30991.958 ohm, each with all 17 worker gates and all 51 lane gates green. The engine now carries `the_published_primary_matches_the_independent_point_closed_form` (measured 1.233e-16 relative on the selected run) and `the_published_primary_lies_on_the_screened_spectrum`. Both are AGREEMENTS BETWEEN TWO ROUTES THROUGH THE SAME FILE at machine precision. They make an extraction slip in one route detectable; they do not confront the number with any measured impedance. And this study's observable is a DIFFERENCE of two such numbers, so an extraction error common to both runs would cancel in the separation and be invisible here -- which is why the two genuine independent references (the f = 1 collapse against an independently coded single-Randles closed form, measured 3.393e-16, and the dc limit against the parallel-conductance closed form) are the checks that actually carry the circuit algebra, and why the DC-matching constraint is stated in terms of the closed form rather than the swept spectrum",
+   "flag": "THE PUBLISHED PRIMARY THIS WHOLE SELECTION IS BUILT ON WAS UNGATED, and what closes it now is code-versus-code, not a confrontation with any measurement"
+  },
+  {
+   "detail": "The reviewer replaced the measured envelope with a flat `primary +/- 1.5 %` band and nothing caught it: `the_sensitivity_interval_is_not_degenerate` only ever asked whether the half-width was positive, and that condition turned out to be not merely weak but unfalsifiable, because an element whose perturbation is a no-op gets variance exactly 0 from the pseudo-inverse and is ranked the most identifiable of the seven. The engine now emits that gate `not_applicable` and carries `the_published_interval_is_the_measured_excursion_envelope`, which recomputes the envelope from the record's own recorded excursions and re-evaluates the dominant excursion through the independent scalar route (measured 0.0 and 1.251e-16 relative on the selected run). That is a real failable test and it was demonstrated failing on the fabricated band. IT IS STILL NOT AN EXTERNAL REFERENCE: no measured spectrum, no repeat experiment and no published error budget constrains the denominator of S. S is a ratio of two engine-internal quantities, and the honest reading of '53.7 half-widths' is 'the separation is 53.7 times the smear this engine's own element tolerance puts on it', not 'a lock-in would resolve it 53.7 times over'",
+   "flag": "THE UNCERTAINTY THIS STUDY RANKS ON WAS ALSO UNGATED UNTIL THE SAME REVIEW, and its gate is still a self-recomputation"
+  },
+  {
+   "detail": "Measured on this engine, at the selected 1 Hz: the oxide-dominated electrode's own Re Z runs from 41760 ohm at bare-area fraction 0 to 4158 ohm at 0.4, and it CROSSES the charge-transfer-dominated electrode's 5576 ohm at a bare-area fraction of 0.288 -- bracketed by archived records at 0.28 (5721.6 ohm) and 0.29 (5547.8 ohm). So an intact-film electrode with 29 % of its area bare reads exactly the same selected number as a leaky-film electrode with a sluggish reaction and 2 % bare. That is only 1.44x above the engine's own soft ceiling of 0.2 for bare_area_fraction. The engine's registry exclusion says why this cannot be fixed by measuring harder: f is correlated with Q at -1.0000 on the default set because the bare branch depends only on the product f*Q, so no spectrum determines the fraction. The selected measurement is a two-way discrimination CONDITIONAL on a declared coverage, not a three-way one",
+   "flag": "THE COVERAGE CONFOUND -- the selection is void unless the bare-area fraction is declared or bounded, because an unknown fraction can imitate the other mechanism outright"
+  },
+  {
+   "detail": "At bare_area_fraction = 0 the ratio reaches 26203 half-widths at 316.227766 Hz -- three orders above anything else measured -- on a half-width of 0.335 ohm. That is the documented coupling: with the bare branch absent, bare_area_fraction has an exactly zero Jacobian column, `np.linalg.pinv` gives it variance 0, it is ranked the MOST identifiable element and never enters the perturbed set, so the denominator collapses. The record is kept and cited as evidence of the artefact rather than deleted, and the pre-registered exclusion of f = 0 is what keeps it out of the selection. Anyone re-ranking these records without that exclusion will select a pristine film and a wrong frequency",
+   "flag": "the best-looking electrode condition in the sweep is an artefact of the engine's own interval machinery and was excluded before ranking"
+  },
+  {
+   "detail": "The engine generates a spectrum from declared elements and never fits one. There is no measured or digitised impedance anywhere in this study, and there cannot be until `src/artifacts.py` grows an `impedance_spectrum` artifact kind with a real content schema -- the follow-on the engine's own SHARED_FILE_EDITS names, whose critical field is the declared sign convention of the imaginary part. So the claim has the form IF an electrode is one of these two declared circuits THEN 1 Hz separates them by 53.7 engine half-widths. It does not say that any real passivated electrode is either circuit, and the selected setting has not been shown to discriminate anything on a bench",
+   "flag": "FORWARD ONLY: this selects a measurement to make, and nothing here has measured one"
+  },
+  {
+   "detail": "One pair of element sets was DC-matched, with R_s, C_ox, Q, alpha and the bare-area fraction held identical and only R_ox and R_ct differing. The optimum at 1 Hz is set by the faradaic corner of that pair -- 2.519 Hz on the film electrode and 0.1456 Hz on the faradaic one -- which is a function of Q and alpha. Those were not swept, so the selected frequency does not transfer to an electrode with a different double layer. The selected 1.0 Hz is also the engine's own default `declared_frequency_Hz`; that is a coincidence of the default element set, not evidence, and the honest deliverable is the band 0.5-1.58489319 Hz rather than the point",
+   "flag": "the comparator pair is a construction, not a survey, and the selected frequency coincides with the engine's own default"
+  },
+  {
+   "detail": "The same review found R_ox = 0 and R_ct = 0 were inside the declared hard domain while `impedance()` mapped 1/R -> 0.0 there, turning a SHORT into an OPEN: at R_ox = 0 the dc ladder returned 110011.999 ohm against the closed form's correct 2212 ohm. The hard lower bound is now 1e-9 ohm on both and the worker refuses them in `element_values_are_physically_signed`. Nothing in this study is within nine orders of that bound, but every element value here is DECLARED by this study, so a reader re-running the sweep with a shorted film gets a refusal rather than a number -- which is the correct outcome and is stated so that the refusal is not read as a failure of the sweep",
+   "flag": "two inputs the registry used to declare admissible were where the engine contradicted itself by 50x, and the fix is a bound rather than a model"
+  },
+  {
+   "detail": "`the_bazant_thornton_ajdari_rc_time_is_recovered` measures relative error 0.0 at a 1e-6 tolerance and is an EXACT ALGEBRAIC IDENTITY given Nernst-Einstein and Debye-Huckel, not a third reference; it is a code-mutation sentinel and the engine's own exclusion now says so. And no electrolyte quantity enters the observable at all, so the concentration, permittivity, diffusivity and temperature declared in every record here are worth exactly zero in the selected number -- they move only the lambda_D/L envelope gate and two secondaries. Separately, the lane's generic per-parameter envelope gates fire BEFORE the worker is invoked, so refusals of out-of-domain inputs belong to the lane and not to the worker's own gates, which a previous report got wrong. The checks that actually carry this study are the f = 1 collapse and the dc closed form",
+   "flag": "what this engine confronts, stated exactly, because two of its gates read like references and are not"
+  },
+  {
+   "detail": "A real passivated electrode at 1 Hz may well have a mass-transport tail, and this circuit has no element for one: no Warburg, no finite-length diffusion, no pore transmission line, no current distribution across the electrode. A Warburg contribution at 1 Hz would move both predictions and is not in either interval. `pyimpspec_eis` does carry a semi-infinite Warburg coefficient, but its declared interpreter does not exist on this machine and `pyimpspec` is importable in no interpreter here, so the comparison could not be made. There is also no dc bias and no potential dependence of any element, so nothing here speaks to a corrosion rate",
+   "flag": "no diffusion impedance, no bias, no temperature dependence -- and the one engine in this lane that carries a Warburg tail cannot be run"
+  },
+  {
+   "detail": "`non_passive_control = 1` replaces R_ct by -R_ct at the selected setting: a declared negative resistance with a pole in the right half plane. The engine returns verdict `contradicted` with `kramers_kronig_consistent` failed at a worst residual of 3.983 % against the 1 % tolerance, while the passive selected run measures 0.000516 %. Worth knowing: on that control the passivity and non-inductive gates both PASS, so the Kramers-Kronig screen is the only thing in this engine that catches it. The control's own observable (53642.3 ohm) is not a prediction about anything and must not be read as one",
+   "flag": "the negative control is kept in the evidence and its number is not physics"
+  }
+ ],
+ "schema": "physroute.application_decision.v1",
+ "selected_design": {
+  "declared_electrode_condition": {
+   "bare_area_fraction": 0.02,
+   "why_this_one": "the largest non-degenerate S of the six conditions measured is at bare_area_fraction 0.005 (184.5 half-widths), and S falls monotonically with bare area from there. 0.02 is selected as the condition the test is SPECIFIED for because it is the engine's own default defective-film condition and the whole tier 0.005-0.2 keeps S >= 7.5, so the test does not need the electrode to be pristine -- it needs the fraction DECLARED, which is the constraint the confound risk flag is about"
+  },
+  "declared_frequency_Hz": 1.0,
+  "separation_at_the_selected_setting": {
+   "read_it_as": "the two predictions do not merely differ: the LOW end of the film electrode's interval (29076.292325170616 ohm) still sits 23500 ohm above the HIGH end of the faradaic electrode's (5576.467394467831 ohm)",
+   "separation_in_engine_half_widths": 53.66165923378643,
+   "separation_ohm": 23939.68464045736,
+   "worst_case_interval_to_interval_gap_ohm": 23499.824930702787
+  },
+  "the_alternatives_this_beats": {
+   "a_dc_or_polarisation_resistance_reading": "separates them by EXACTLY ZERO by construction -- both closed-form dc real impedances are 30958.6667 ohm. That is the reason a frequency has to be chosen at all, and it is why the pair was DC-matched before anything was ranked",
+   "the_kilohertz_region": "the oxide corner at 497 Hz looks like the obvious place to interrogate a film and it is not: at 1 kHz the separation is 54.3 ohm and 8.86 half-widths, because both electrodes have already fallen to within a few hundred ohm of R_s",
+   "the_lowest_swept_frequency_0p01_Hz": "1.37 half-widths -- above the bar, but 39x worse than the selected setting, because at 0.01 Hz both electrodes are still most of the way to their common dc limit",
+   "the_next_best_decade_point_0p316_Hz": "42.55 half-widths"
+  },
+  "the_two_electrodes_being_told_apart": {
+   "charge_transfer_dominated": {
+    "declared": {
+     "bare_area_fraction": 0.02,
+     "charge_transfer_resistance_ohm": 27038.23076923077,
+     "declared_frequency_Hz": 1.0,
+     "oxide_resistance_ohm": 4000.0
+    },
+    "elements_the_engine_measures_as_unidentifiable": [
+     "oxide_capacitance_F"
+    ],
+    "half_width_ohm": 0.00124133930876269,
+    "interval_dominated_by": "oxide_capacitance_F",
+    "note": "the same cell with a leaky film -- R_ox down 10x to 4 kohm -- and a sluggish reaction, R_ct = 27.0 kohm chosen so the DC resistance is unchanged. Its oxide corner is at 4973.6 Hz and its faradaic corner at 0.1456 Hz",
+    "real_impedance_at_selected_frequency_ohm": 5576.466153517078,
+    "sensitivity_interval_ohm": [
+     5576.464911789213,
+     5576.467394467831
+    ]
+   },
+   "dc_real_impedance_closed_form_ohm": {
+    "charge_transfer_dominated": 30958.666592988277,
+    "oxide_dominated": 30958.666666666664
+   },
+   "oxide_dominated": {
+    "declared": {
+     "bare_area_fraction": 0.02,
+     "charge_transfer_resistance_ohm": 2200.0,
+     "declared_frequency_Hz": 1.0,
+     "oxide_resistance_ohm": 40000.0
+    },
+    "elements_the_engine_measures_as_unidentifiable": [
+     "oxide_capacitance_F",
+     "charge_transfer_resistance_ohm",
+     "double_layer_cpe_magnitude_S_s_alpha",
+     "bare_area_fraction"
+    ],
+    "half_width_ohm": 446.12146493333785,
+    "interval_dominated_by": "bare_area_fraction",
+    "note": "an intact passivating film: R_ox = 40 kohm carries the dc resistance and R_ct = 2.2 kohm is small. Its oxide corner is at 497.4 Hz and its faradaic corner at 2.519 Hz",
+    "real_impedance_at_selected_frequency_ohm": 29516.150793974437,
+    "relative_half_width": 0.015114486575411153,
+    "sensitivity_interval_ohm": [
+     29076.292325170616,
+     29968.53525503729
+    ]
+   },
+   "shared_and_held_fixed": {
+    "bare_area_fraction": 0.02,
+    "cpe_exponent": 0.88,
+    "double_layer_cpe_magnitude_S_s_alpha": 4e-05,
+    "oxide_capacitance_F": 8e-09,
+    "series_resistance_ohm": 12.0
+   }
+  },
+  "usable_frequency_band_Hz": {
+   "discriminating_at_all_S_at_least_1": [
+    0.01,
+    16000.0
+   ],
+   "how_to_read_each_edge_of_that_band": "the UPPER edge is a real crossing measured between two archived records, S = 1.016 at 16 kHz and 0.839 at 20 kHz. The LOWER edge is NOT a crossing: 0.01 Hz is the declared floor of the swept window, where S is still 1.37. Where S would actually fall through 1 on the low side is at the dc limit itself, which the pair was matched at, and no swept window reaches it -- so the low side of the band is bounded by the declared sweep and not by the physics",
+   "read_it_as": "the optimum is broad. Every declared frequency in this band separates the two mechanisms by at least 90 % of the best value, so a lock-in need only be set to within a factor of about 3.17, not to a magic frequency",
+   "upper_edge_evidence": {
+    "13000.0": 1.2133153348465866,
+    "16000.0": 1.016302235667919,
+    "20000.0": 0.8392618802343379,
+    "25000.0": 0.6924747342177552
+   },
+   "within_10_percent_of_the_optimum": [
+    0.5,
+    1.58489319
+   ]
+  },
+  "what_is_selected": "ONE MEASUREMENT SETTING: read the real part of the impedance at 1.0 Hz, on an electrode whose bare-area fraction is DECLARED at or below 0.02. That single number separates the two DC-matched mechanisms by 53.66 of the engine's own interval half-widths."
+ },
+ "selection_margin": {
+  "margin_in_engine_half_widths": 53.66165923378643,
+  "robustness_over_the_engines_own_interval_knobs": {
+   "assumed_relative_noise": {
+    "0.001": {
+     "elements_perturbed": [
+      "oxide_capacitance_F"
+     ],
+     "film_half_width_ohm": 0.4547758843345946,
+     "interval_dominated_by": "oxide_capacitance_F",
+     "separation_half_widths": 52497.325537818164
+    },
+    "0.01": {
+     "elements_perturbed": [
+      "oxide_capacitance_F",
+      "charge_transfer_resistance_ohm",
+      "double_layer_cpe_magnitude_S_s_alpha",
+      "bare_area_fraction"
+     ],
+     "film_half_width_ohm": 446.12146493333785,
+     "interval_dominated_by": "bare_area_fraction",
+     "separation_half_widths": 53.66165923378643
+    },
+    "0.05": {
+     "elements_perturbed": [
+      "oxide_resistance_ohm",
+      "oxide_capacitance_F",
+      "charge_transfer_resistance_ohm",
+      "double_layer_cpe_magnitude_S_s_alpha",
+      "bare_area_fraction"
+     ],
+     "film_half_width_ohm": 969.8331633829785,
+     "interval_dominated_by": "oxide_resistance_ohm",
+     "separation_half_widths": 24.684301282663306
+    },
+    "0.1": {
+     "elements_perturbed": [
+      "oxide_resistance_ohm",
+      "oxide_capacitance_F",
+      "charge_transfer_resistance_ohm",
+      "double_layer_cpe_magnitude_S_s_alpha",
+      "bare_area_fraction"
+     ],
+     "film_half_width_ohm": 969.8331633829785,
+     "interval_dominated_by": "oxide_resistance_ohm",
+     "separation_half_widths": 24.684301282663306
+    }
+   },
+   "element_tolerance_relative": {
+    "0.01": {
+     "film_half_width_ohm": 89.20881012734026,
+     "interval_dominated_by": "bare_area_fraction",
+     "separation_half_widths": 268.35486296024925
+    },
+    "0.05": {
+     "film_half_width_ohm": 446.12146493333785,
+     "interval_dominated_by": "bare_area_fraction",
+     "separation_half_widths": 53.66165923378643
+    },
+    "0.1": {
+     "film_half_width_ohm": 901.2946193700045,
+     "interval_dominated_by": "bare_area_fraction",
+     "separation_half_widths": 26.56136870521742
+    },
+    "0.2": {
+     "film_half_width_ohm": 1902.999018489647,
+     "interval_dominated_by": "charge_transfer_resistance_ohm",
+     "separation_half_widths": 12.579944573770145
+    },
+    "0.3": {
+     "film_half_width_ohm": 3026.857637473513,
+     "interval_dominated_by": "charge_transfer_resistance_ohm",
+     "separation_half_widths": 7.909068942340773
+    }
+   },
+   "read_it_as": "the interval is the one declared input the margin depends on, so it was swept over its whole declared range rather than taken at its default. Across element tolerance 0.01 to 0.30 -- the engine's soft ceiling -- S runs 268 down to 7.9, and across assumed noise 0.001 to 0.1 it runs 52497 down to 24.7. THE SMALLEST S REACHABLE THROUGH ANY DECLARED SETTING OF THE INTERVAL KNOBS IS 7.9, still well above the S >= 1 bar, so the selection is not an artefact of the default 5 % tolerance. Note that the interval is NOT linear in the tolerance over that range and the dominant element changes -- bare_area_fraction up to 0.1, charge_transfer_resistance_ohm at 0.2 and above"
+  },
+  "the_electrode_condition_tier": {
+   "0.0": {
+    "best_frequency_on_the_decade_grid_Hz": 316.227766,
+    "film_half_width_ohm": 29.1733324566012,
+    "separation_half_widths_at_1Hz": 1218.246381285079,
+    "separation_ohm_at_1Hz": 36271.25452405245,
+    "usable": false
+   },
+   "0.005": {
+    "best_frequency_on_the_decade_grid_Hz": 1.0,
+    "film_half_width_ohm": 175.71945768654405,
+    "separation_half_widths_at_1Hz": 184.54679852331864,
+    "separation_ohm_at_1Hz": 32428.524561817972,
+    "usable": true
+   },
+   "0.02": {
+    "best_frequency_on_the_decade_grid_Hz": 1.0,
+    "film_half_width_ohm": 446.12146493333785,
+    "separation_half_widths_at_1Hz": 53.66165923378643,
+    "separation_ohm_at_1Hz": 23939.68464045736,
+    "usable": true
+   },
+   "0.05": {
+    "best_frequency_on_the_decade_grid_Hz": 1.0,
+    "film_half_width_ohm": 540.8985551959613,
+    "separation_half_widths_at_1Hz": 26.79972326824542,
+    "separation_ohm_at_1Hz": 14496.00851147356,
+    "usable": true
+   },
+   "0.1": {
+    "best_frequency_on_the_decade_grid_Hz": 1.0,
+    "film_half_width_ohm": 463.87529063795137,
+    "separation_half_widths_at_1Hz": 15.901105687717807,
+    "separation_ohm_at_1Hz": 7376.208097266375,
+    "usable": true
+   },
+   "0.2": {
+    "best_frequency_on_the_decade_grid_Hz": 1.0,
+    "film_half_width_ohm": 319.2416714278934,
+    "separation_half_widths_at_1Hz": 7.468789488736563,
+    "separation_ohm_at_1Hz": 2384.3961418776953,
+    "usable": true
+   }
+  },
+  "the_interval_it_rests_on": {
+   "basis": "each half-width is the engine's own measured excursion envelope: the elements its SVD identifiability analysis places above the declared 0.25 relative-standard-error threshold at 1 % assumed noise, perturbed one at a time by the declared 5 % element tolerance. On the film electrode that set is ['oxide_capacitance_F', 'charge_transfer_resistance_ohm', 'double_layer_cpe_magnitude_S_s_alpha', 'bare_area_fraction'] and the envelope is dominated by bare_area_fraction; on the faradaic electrode it is ['oxide_capacitance_F'] alone",
+   "faradaic_half_width_ohm": 0.00124133930876269,
+   "film_half_width_ohm": 446.12146493333785,
+   "film_relative_half_width": 0.015114486575411153,
+   "kind": "sensitivity_interval",
+   "why_the_two_half_widths_differ_by_six_orders": "NOT because the faradaic prediction is certain. At those element values only oxide_capacitance_F exceeds the 0.25 threshold (measured relative standard errors: R_s 0.0070, R_ox 0.0025, C_ox 0.6040, R_ct 0.0034, Q 0.0040, alpha 0.0022, f 0.0074) and C_ox is nearly invisible in Re Z at 1 Hz, so the envelope is 0.0012 ohm. S is therefore, to six figures, the separation divided by the FILM electrode's half-width alone, and it is reported that way rather than dressed up as a two-sided quantity"
+  },
+  "the_published_tie": {
+   "at_16_kHz": {
+    "separation_half_widths": 1.016302235667919
+   },
+   "at_20_kHz": {
+    "separation_half_widths": 0.8392618802343379,
+    "separation_ohm": 0.30179232362614883
+   },
+   "at_31_6_kHz": {
+    "intervals_overlap": true,
+    "separation_half_widths": 0.5651271116693427,
+    "separation_ohm": 0.1344857030240938
+   },
+   "read_it_as": "the engine's own interval crosses the separation between 16 kHz (S = 1.016) and 20 kHz (S = 0.839). Above that the two mechanisms ARE NOT SEPARABLE by this measurement and this study publishes the tie rather than a small number: at 31.6 kHz the separation is 0.134 ohm against a combined half-width of 0.238 ohm and the two intervals overlap outright",
+   "where": "at and above 20 kHz on this pair"
+  },
+  "the_tier_reads_as": "1 Hz is the best decade-grid frequency for EVERY non-degenerate condition, and S falls from 184.5 at bare-area fraction 0.005 to 7.47 at 0.2, the engine's own soft ceiling for calling the electrode a film with defects. The test survives the whole tier. bare_area_fraction = 0 is listed and marked unusable: its apparent 26203 half-widths is a vanishing denominator, not a better measurement"
+ },
+ "selection_objective": {
+  "direction": "Select the single-frequency impedance MEASUREMENT -- one declared frequency and one declared electrode condition -- that best separates an oxide-dominated electrode from a charge-transfer-dominated one when the two are constructed to have the SAME dc polarisation resistance. Ranked on the separation measured in units of the engine's OWN published interval: S(f) = |Re Z_film(f) - Re Z_faradaic(f)| / (half_width_film(f) + half_width_faradaic(f)), where each half-width is that run's `sensitivity_interval` -- the envelope of Re Z over the elements the engine's own SVD identifiability analysis measures as unidentifiable at the declared 1 % noise, each perturbed by the declared 5 % element tolerance. No assumed instrument precision and no literature bar enters the ranking.",
+  "explicitly_not_the_objective": "a fitted element value, a film thickness, a coverage measurement, a corrosion rate, a polarisation resistance at a stated overpotential, or any claim that a real electrode HAS these element values. This engine is forward-only: it never fits a measured or digitised spectrum, and nothing here is a fitted number.",
+  "hard_constraints": [
+   "the two electrodes must be DC-MATCHED: their closed-form dc real impedances must agree to better than 1e-8 relative, so that nothing the selection buys could have been had from a dc resistance reading. Measured on the selected pair: 30958.666666666664 ohm against 30958.666592988277 ohm, 2.38e-09 relative",
+   "both runs at the chosen frequency must return verdict `supported`; a frequency at which either run is refused, contradicted or inconclusive is not selectable",
+   "the declared frequency must lie inside the swept window AND the window must resolve at least 5 % of the closed-form dc-to-R_s real span -- the engine's own `the_declared_frequency_is_inside_the_swept_window` and `the_swept_window_resolves_the_circuit_dispersion` envelope gates, not a rule added here",
+   "the electrode condition must have a NON-DEGENERATE interval. bare_area_fraction = 0 is excluded before any ranking: the fraction then has an exactly zero Jacobian column, `np.linalg.pinv` gives it variance 0, it is ranked the MOST identifiable of the seven elements and drops out of the perturbed set, so S inflates by the denominator vanishing. Measured: 26203 half-widths at 316.227766 Hz on a half-width of 0.335 ohm",
+   "S >= 1 for a frequency to be called discriminating at all: a separation smaller than the interval the engine itself publishes is a tie and is published as one"
+  ]
+ },
+ "study_id": "oxide_layer_impedance_discrimination",
+ "validation_status": "in_silico_candidate_for_wet_lab"
+}

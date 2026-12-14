@@ -1,0 +1,1241 @@
+{
+ "by_strength": {
+  "hand": 38,
+  "paraphrase": 18,
+  "verbatim": 11
+ },
+ "cue_count": 67,
+ "cues": {
+  "AlGaN_GaN": {
+   "cue": "AlGaN_GaN",
+   "definition_text": "AlGaN/GaN heterostructure explicitly named.",
+   "edges": {
+    "capacitive_coupling": 1,
+    "space_charge_junction": 2
+   },
+   "operators": {
+    "evidence_any": 3
+   },
+   "phases": {
+    "conditional": 3
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 3,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "Dexter": {
+   "cue": "Dexter",
+   "definition_text": "[{\"id\": \"CR-OA-04A\", \"pair\": [\"recognition_interface\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": [\"optical_assay\"], \"guards\": [\"distinct donor and acceptor occurrences\", \"explicit FRET/Dexter/exciton/energy-transfer direction\", \"no net electron/hole transfer evidence\"]}, {\"id\": \"CR-OA-04B\", \"pair\": [\"species\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": ",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "edge_types.energy_transfer.scoped_endpoint_overrides",
+   "strength": "verbatim"
+  },
+  "FRET": {
+   "cue": "FRET",
+   "definition_text": "[\"via_mechanism FRET/quenching/plasmonic injection/energy transfer\"]",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "edge_types.energy_transfer.evidence_sources",
+   "strength": "verbatim"
+  },
+  "HEMT": {
+   "cue": "HEMT",
+   "definition_text": "High-electron-mobility transistor explicitly named.",
+   "edges": {
+    "capacitive_coupling": 1,
+    "space_charge_junction": 2
+   },
+   "operators": {
+    "evidence_any": 3
+   },
+   "phases": {
+    "conditional": 3
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 3,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "InAlN_GaN": {
+   "cue": "InAlN_GaN",
+   "definition_text": "InAlN/GaN heterostructure explicitly named.",
+   "edges": {
+    "capacitive_coupling": 1,
+    "space_charge_junction": 2
+   },
+   "operators": {
+    "evidence_any": 3
+   },
+   "phases": {
+    "conditional": 3
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 3,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "MIS_HEMT": {
+   "cue": "MIS_HEMT",
+   "definition_text": "Metal-insulator-semiconductor HEMT: gate separated by an insulator.",
+   "edges": {
+    "capacitive_coupling": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "capacitive_coupling",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "PIRET": {
+   "cue": "PIRET",
+   "definition_text": "Plasmon-induced resonance energy transfer: a plasmonic donor transfers energy to an acceptor without net charge crossing the interface.",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "specificity.charge_vs_energy",
+   "strength": "hand"
+  },
+  "Schottky_gate": {
+   "cue": "Schottky_gate",
+   "definition_text": "A metal-semiconductor rectifying gate contact.",
+   "edges": {
+    "space_charge_junction": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "cargo_flux": {
+   "cue": "cargo_flux",
+   "definition_text": "Net movement of a loaded cargo out of the carrier.",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_none": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "coated_QCM": {
+   "cue": "coated_QCM",
+   "definition_text": "[{\"id\": \"CR-EM-04\", \"pair\": [\"active_layer\", \"active_layer\"], \"directed\": false, \"allowed_skeletons\": [\"electromechanical_transducer\"], \"guards\": [\"different canonical_component_id\", \"explicit bonded/coated interface or separate layer entities\", \"functional stress/acoustic load sharing\", \"no same-material role clone\"]}, {\"id\": \"V5-QCM-FILM-RESONATOR\", \"fine_guarded\": true, \"directed\": false, \"allo",
+   "edges": {
+    "mechanical_load_transfer": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "mechanical_load_transfer",
+   "references": 1,
+   "source": "edge_types.mechanical_load_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "coating_failed": {
+   "cue": "coating_failed",
+   "definition_text": "The coating is reported breached, delaminated or otherwise failed.",
+   "edges": {
+    "protective_barrier": 2
+   },
+   "operators": {
+    "evidence_none": 2
+   },
+   "phases": {
+    "conditional": 2
+   },
+   "primary_edge": "protective_barrier",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "composition_or_bonding_change": {
+   "cue": "composition_or_bonding_change",
+   "definition_text": "\"Create only for explicit chemical species/precursor-to-product conversion with composition or bonding change. Organisms, cells, tissues, biofilms and generic biological outcomes are not chemical reactant/product endpoints.\"",
+   "edges": {
+    "reaction_conversion": 86
+   },
+   "operators": {
+    "evidence_all": 86
+   },
+   "phases": {
+    "conditional": 77,
+    "forbidden": 9
+   },
+   "primary_edge": "reaction_conversion",
+   "references": 86,
+   "source": "edge_types.reaction_conversion.boundary_rule",
+   "strength": "paraphrase"
+  },
+  "conventional_HEMT_gate": {
+   "cue": "conventional_HEMT_gate",
+   "definition_text": "A directly-contacting (non-insulated) HEMT gate.",
+   "edges": {
+    "space_charge_junction": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "current_carrying_thermal_component": {
+   "cue": "current_carrying_thermal_component",
+   "definition_text": "A thermal component that also carries electrical current (a Joule heater), as opposed to one that is only thermally coupled.",
+   "edges": {
+    "electronic_contact": 27
+   },
+   "operators": {
+    "evidence_any": 27
+   },
+   "phases": {
+    "conditional": 23,
+    "forbidden": 4
+   },
+   "primary_edge": "electronic_contact",
+   "references": 27,
+   "source": "electronic_contact.global_guards",
+   "strength": "hand"
+  },
+  "degradation": {
+   "cue": "degradation",
+   "definition_text": "Degradation of the protected substrate or the coating itself is reported -- the barrier's failure mode, distinct from `coating_failed`, which is the breach.",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_none": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "deposited_film": {
+   "cue": "deposited_film",
+   "definition_text": "[{\"id\": \"CR-EM-04\", \"pair\": [\"active_layer\", \"active_layer\"], \"directed\": false, \"allowed_skeletons\": [\"electromechanical_transducer\"], \"guards\": [\"different canonical_component_id\", \"explicit bonded/coated interface or separate layer entities\", \"functional stress/acoustic load sharing\", \"no same-material role clone\"]}, {\"id\": \"V5-QCM-FILM-RESONATOR\", \"fine_guarded\": true, \"directed\": false, \"allo",
+   "edges": {
+    "mechanical_load_transfer": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "mechanical_load_transfer",
+   "references": 1,
+   "source": "edge_types.mechanical_load_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "desorption_as_release": {
+   "cue": "desorption_as_release",
+   "definition_text": "Desorption is reported as the release mechanism.",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_none": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "dissolution": {
+   "cue": "dissolution",
+   "definition_text": "\"Fallback only. It is never a solid-interface, cargo-release, dissolution, mass-transport, selective-permeation, ionic-transport, surface-binding or thermal-transport surrogate.\"",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_none": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "edge_types.phase_contact.boundary_rule",
+   "strength": "verbatim"
+  },
+  "electron_injection": {
+   "cue": "electron_injection",
+   "definition_text": "\"Net electronic charge crosses a material-material or material-species interface during injection, redox, photogating or directed carrier transfer.\"",
+   "edges": {
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 509,
+    "forbidden": 1,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 514,
+   "source": "edge_types.interfacial_charge_transfer.physics",
+   "strength": "paraphrase"
+  },
+  "electronic_conductivity_explicit": {
+   "cue": "electronic_conductivity_explicit",
+   "definition_text": "The endpoint material is explicitly stated to be electronically conducting, rather than inferred from its slot.",
+   "edges": {
+    "electronic_contact": 27
+   },
+   "operators": {
+    "evidence_any": 27
+   },
+   "phases": {
+    "conditional": 23,
+    "forbidden": 4
+   },
+   "primary_edge": "electronic_contact",
+   "references": 27,
+   "source": "electronic_contact.global_guards",
+   "strength": "hand"
+  },
+  "exciton_transfer": {
+   "cue": "exciton_transfer",
+   "definition_text": "[{\"id\": \"CR-OA-04A\", \"pair\": [\"recognition_interface\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": [\"optical_assay\"], \"guards\": [\"distinct donor and acceptor occurrences\", \"explicit FRET/Dexter/exciton/energy-transfer direction\", \"no net electron/hole transfer evidence\"]}, {\"id\": \"CR-OA-04B\", \"pair\": [\"species\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": ",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "edge_types.energy_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "explicit_association_or_exposure": {
+   "cue": "explicit_association_or_exposure",
+   "definition_text": "A species is explicitly associated with, or exposed to, the surface.",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_any": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_carrier_passage": {
+   "cue": "explicit_carrier_passage",
+   "definition_text": "[\"explicit conductive carrier-passage evidence or a fixed topology whose two resolved endpoint roles are electronically conducting\", \"any thermal_path endpoint requires explicit metallic/electronically conductive current-carrying evidence\", \"an explicit dielectric, insulating gap or gas gap between endpoints forbids electronic_contact\", \"same-evidence generic contact is suppressed by explicit spac",
+   "edges": {
+    "electronic_contact": 328
+   },
+   "operators": {
+    "evidence_any": 328
+   },
+   "phases": {
+    "conditional": 154,
+    "forbidden": 94,
+    "required": 33,
+    "shared": 1,
+    "template": 46
+   },
+   "primary_edge": "electronic_contact",
+   "references": 328,
+   "source": "edge_types.electronic_contact.global_guards",
+   "strength": "paraphrase"
+  },
+  "explicit_carrier_selective_interface": {
+   "cue": "explicit_carrier_selective_interface",
+   "definition_text": "An interface explicitly described as selective for one carrier type -- an electron- or hole-transport/blocking layer.",
+   "edges": {
+    "electronic_contact": 9,
+    "space_charge_junction": 3
+   },
+   "operators": {
+    "evidence_any": 12
+   },
+   "phases": {
+    "conditional": 12
+   },
+   "primary_edge": "electronic_contact",
+   "references": 12,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_conductive_heater": {
+   "cue": "explicit_conductive_heater",
+   "definition_text": "The heater is electronically conductive, so it may terminate an electronic_contact edge.",
+   "edges": {
+    "electronic_contact": 1
+   },
+   "operators": {
+    "evidence_all": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "electronic_contact",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_direct_lower_contact_to_PCM": {
+   "cue": "explicit_direct_lower_contact_to_PCM",
+   "definition_text": "The lower electrode contacts the phase-change layer directly, with no intervening heater plug.",
+   "edges": {
+    "electronic_contact": 2
+   },
+   "operators": {
+    "evidence_any": 2
+   },
+   "phases": {
+    "required": 2
+   },
+   "primary_edge": "electronic_contact",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_energy_transfer": {
+   "cue": "explicit_energy_transfer",
+   "definition_text": "[{\"id\": \"CR-OA-04A\", \"pair\": [\"recognition_interface\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": [\"optical_assay\"], \"guards\": [\"distinct donor and acceptor occurrences\", \"explicit FRET/Dexter/exciton/energy-transfer direction\", \"no net electron/hole transfer evidence\"]}, {\"id\": \"CR-OA-04B\", \"pair\": [\"species\", \"recognition_interface\"], \"directed\": true, \"allowed_skeletons\": ",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "edge_types.energy_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "explicit_gate_oxide": {
+   "cue": "explicit_gate_oxide",
+   "definition_text": "A gate oxide layer is explicitly identified.",
+   "edges": {
+    "capacitive_coupling": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "capacitive_coupling",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_heat_path": {
+   "cue": "explicit_heat_path",
+   "definition_text": "\"Temperature as an operating variable uses operating_condition; thermal_transport requires an explicit heat path.\"",
+   "edges": {
+    "thermal_transport": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "any_of": 1
+   },
+   "primary_edge": "thermal_transport",
+   "references": 1,
+   "source": "edge_types.thermal_transport.boundary_rule",
+   "strength": "paraphrase"
+  },
+  "explicit_heater_terminal_or_circuit": {
+   "cue": "explicit_heater_terminal_or_circuit",
+   "definition_text": "The heater has its own terminals or drive circuit.",
+   "edges": {
+    "electronic_contact": 1
+   },
+   "operators": {
+    "evidence_all": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "electronic_contact",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_in_path_heater_plug": {
+   "cue": "explicit_in_path_heater_plug",
+   "definition_text": "A heater element sits in the current path between an electrode and the switching layer.",
+   "edges": {
+    "electronic_contact": 4
+   },
+   "operators": {
+    "evidence_any": 4
+   },
+   "phases": {
+    "forbidden": 1,
+    "required": 3
+   },
+   "primary_edge": "electronic_contact",
+   "references": 4,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_insulator_between_endpoints": {
+   "cue": "explicit_insulator_between_endpoints",
+   "definition_text": "An explicit dielectric or insulating layer lies between the two endpoints. Decides the contact/capacitive pair: its presence selects capacitive_coupling and forbids electronic_contact on the same occurrence pair.",
+   "edges": {
+    "electronic_contact": 328
+   },
+   "operators": {
+    "evidence_none": 328
+   },
+   "phases": {
+    "conditional": 154,
+    "forbidden": 94,
+    "required": 33,
+    "shared": 1,
+    "template": 46
+   },
+   "primary_edge": "electronic_contact",
+   "references": 328,
+   "source": "capacitive_coupling.physics + specificity.contact_vs_capacitive",
+   "strength": "hand"
+  },
+  "explicit_junction_or_contact_for_this_pair": {
+   "cue": "explicit_junction_or_contact_for_this_pair",
+   "definition_text": "A junction or contact is asserted for this specific occurrence pair, rather than inferred from the layer stack in general.",
+   "edges": {
+    "electronic_contact": 9,
+    "space_charge_junction": 3
+   },
+   "operators": {
+    "evidence_any": 12
+   },
+   "phases": {
+    "conditional": 12
+   },
+   "primary_edge": "electronic_contact",
+   "references": 12,
+   "source": "specificity.junction_vs_contact",
+   "strength": "hand"
+  },
+  "explicit_mobile_ion": {
+   "cue": "explicit_mobile_ion",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "explicit_nonrelease_contact": {
+   "cue": "explicit_nonrelease_contact",
+   "definition_text": "Contact between carrier and medium with no cargo release reported.",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_any": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "explicit_pair_adjacency": {
+   "cue": "explicit_pair_adjacency",
+   "definition_text": "\"space_charge_junction encodes built-in field/band bending. A generic contact inferred from the same undifferentiated adjacency evidence is suppressed when explicit junction evidence exists; both aspects may coexist only with independent pair-bound carrier-passage and junction evidence.\"",
+   "edges": {
+    "electronic_contact": 9,
+    "space_charge_junction": 3
+   },
+   "operators": {
+    "evidence_any": 12
+   },
+   "phases": {
+    "conditional": 12
+   },
+   "primary_edge": "electronic_contact",
+   "references": 12,
+   "source": "edge_types.electronic_contact.boundary_rule",
+   "strength": "paraphrase"
+  },
+  "explicit_product_species": {
+   "cue": "explicit_product_species",
+   "definition_text": "\"Create only for explicit chemical species/precursor-to-product conversion with composition or bonding change. Organisms, cells, tissues, biofilms and generic biological outcomes are not chemical reactant/product endpoints.\"",
+   "edges": {
+    "reaction_conversion": 86
+   },
+   "operators": {
+    "evidence_all": 86
+   },
+   "phases": {
+    "conditional": 77,
+    "forbidden": 9
+   },
+   "primary_edge": "reaction_conversion",
+   "references": 86,
+   "source": "edge_types.reaction_conversion.boundary_rule",
+   "strength": "paraphrase"
+  },
+  "explicit_reactant_species": {
+   "cue": "explicit_reactant_species",
+   "definition_text": "\"Create only for explicit chemical species/precursor-to-product conversion with composition or bonding change. Organisms, cells, tissues, biofilms and generic biological outcomes are not chemical reactant/product endpoints.\"",
+   "edges": {
+    "reaction_conversion": 86
+   },
+   "operators": {
+    "evidence_all": 86
+   },
+   "phases": {
+    "conditional": 77,
+    "forbidden": 9
+   },
+   "primary_edge": "reaction_conversion",
+   "references": 86,
+   "source": "edge_types.reaction_conversion.boundary_rule",
+   "strength": "paraphrase"
+  },
+  "explicit_separate_heater": {
+   "cue": "explicit_separate_heater",
+   "definition_text": "A heater is a distinct element rather than the sensing layer itself.",
+   "edges": {
+    "thermal_transport": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "any_of": 1
+   },
+   "primary_edge": "thermal_transport",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "fixed_conductive_contact_topology": {
+   "cue": "fixed_conductive_contact_topology",
+   "definition_text": "[\"explicit conductive carrier-passage evidence or a fixed topology whose two resolved endpoint roles are electronically conducting\", \"any thermal_path endpoint requires explicit metallic/electronically conductive current-carrying evidence\", \"an explicit dielectric, insulating gap or gas gap between endpoints forbids electronic_contact\", \"same-evidence generic contact is suppressed by explicit spac",
+   "edges": {
+    "electronic_contact": 328
+   },
+   "operators": {
+    "evidence_any": 328
+   },
+   "phases": {
+    "conditional": 154,
+    "forbidden": 94,
+    "required": 33,
+    "shared": 1,
+    "template": 46
+   },
+   "primary_edge": "electronic_contact",
+   "references": 328,
+   "source": "edge_types.electronic_contact.global_guards",
+   "strength": "paraphrase"
+  },
+  "gas_gap_between_endpoints": {
+   "cue": "gas_gap_between_endpoints",
+   "definition_text": "[\"explicit conductive carrier-passage evidence or a fixed topology whose two resolved endpoint roles are electronically conducting\", \"any thermal_path endpoint requires explicit metallic/electronically conductive current-carrying evidence\", \"an explicit dielectric, insulating gap or gas gap between endpoints forbids electronic_contact\", \"same-evidence generic contact is suppressed by explicit spac",
+   "edges": {
+    "electronic_contact": 328
+   },
+   "operators": {
+    "evidence_none": 328
+   },
+   "phases": {
+    "conditional": 154,
+    "forbidden": 94,
+    "required": 33,
+    "shared": 1,
+    "template": 46
+   },
+   "primary_edge": "electronic_contact",
+   "references": 328,
+   "source": "edge_types.electronic_contact.global_guards",
+   "strength": "paraphrase"
+  },
+  "hole_injection": {
+   "cue": "hole_injection",
+   "definition_text": "[{\"id\": \"CR-GLOBAL-ICT-AA\", \"pair\": [\"active_layer\", \"active_layer\"], \"directed\": false, \"allowed_skeletons\": [\"field_effect_device\", \"catalytic_reactor\", \"optical_assay\"], \"guards\": [\"source and target are distinct physical occurrences\", \"explicit net electron/hole transfer, injection, photogating, hot-carrier injection, or redox evidence is pair-bound\", \"energy_transfer is forbidden for the same",
+   "edges": {
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 509,
+    "forbidden": 1,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 514,
+   "source": "edge_types.interfacial_charge_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "hot_carrier_injection": {
+   "cue": "hot_carrier_injection",
+   "definition_text": "\"Net electronic charge crosses a material-material or material-species interface during injection, redox, photogating or directed carrier transfer.\"",
+   "edges": {
+    "energy_transfer": 220,
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514,
+    "evidence_none": 220
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 714,
+    "forbidden": 16,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 734,
+   "source": "edge_types.interfacial_charge_transfer.physics",
+   "strength": "paraphrase"
+  },
+  "independent_transport_evidence": {
+   "cue": "independent_transport_evidence",
+   "definition_text": "Carrier passage evidenced independently of the adjacency that already supports a junction. This is what lets a generic contact coexist with an explicit space_charge_junction on the same pair instead of being suppressed by it.",
+   "edges": {
+    "electronic_contact": 328
+   },
+   "operators": {
+    "evidence_any": 328
+   },
+   "phases": {
+    "conditional": 154,
+    "forbidden": 94,
+    "required": 33,
+    "shared": 1,
+    "template": 46
+   },
+   "primary_edge": "electronic_contact",
+   "references": 328,
+   "source": "electronic_contact.boundary_rule + specificity.junction_vs_contact",
+   "strength": "hand"
+  },
+  "insulated_gate_HEMT": {
+   "cue": "insulated_gate_HEMT",
+   "definition_text": "Synonym of MIS_HEMT in this contract's usage.",
+   "edges": {
+    "capacitive_coupling": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "capacitive_coupling",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "intact_epoxy_or_polyurethane_barrier": {
+   "cue": "intact_epoxy_or_polyurethane_barrier",
+   "definition_text": "An epoxy or polyurethane coating is reported intact, so the barrier holds.",
+   "edges": {
+    "protective_barrier": 2
+   },
+   "operators": {
+    "evidence_any": 2
+   },
+   "phases": {
+    "conditional": 2
+   },
+   "primary_edge": "protective_barrier",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "intercalation": {
+   "cue": "intercalation",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "ion_exchange": {
+   "cue": "ion_exchange",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "ion_migration": {
+   "cue": "ion_migration",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "ionic_conduction": {
+   "cue": "ionic_conduction",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "lance_cell": {
+   "cue": "lance_cell",
+   "definition_text": "Phase-change memory cell with a lance-shaped bottom electrode heater.",
+   "edges": {
+    "electronic_contact": 4
+   },
+   "operators": {
+    "evidence_any": 4
+   },
+   "phases": {
+    "forbidden": 1,
+    "required": 3
+   },
+   "primary_edge": "electronic_contact",
+   "references": 4,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "mass_loading": {
+   "cue": "mass_loading",
+   "definition_text": "[{\"id\": \"CR-EM-04\", \"pair\": [\"active_layer\", \"active_layer\"], \"directed\": false, \"allowed_skeletons\": [\"electromechanical_transducer\"], \"guards\": [\"different canonical_component_id\", \"explicit bonded/coated interface or separate layer entities\", \"functional stress/acoustic load sharing\", \"no same-material role clone\"]}, {\"id\": \"V5-QCM-FILM-RESONATOR\", \"fine_guarded\": true, \"directed\": false, \"allo",
+   "edges": {
+    "mechanical_load_transfer": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "mechanical_load_transfer",
+   "references": 1,
+   "source": "edge_types.mechanical_load_transfer.scoped_endpoint_overrides",
+   "strength": "paraphrase"
+  },
+  "metal_semiconductor_gate_barrier": {
+   "cue": "metal_semiconductor_gate_barrier",
+   "definition_text": "A metal-semiconductor barrier at the gate, stated explicitly.",
+   "edges": {
+    "space_charge_junction": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "metallic_thermal_component": {
+   "cue": "metallic_thermal_component",
+   "definition_text": "A thermal_path endpoint explicitly stated to be metallic. The edge's global guard requires this before a thermal component may terminate an electronic_contact edge.",
+   "edges": {
+    "electronic_contact": 27
+   },
+   "operators": {
+    "evidence_any": 27
+   },
+   "phases": {
+    "conditional": 23,
+    "forbidden": 4
+   },
+   "primary_edge": "electronic_contact",
+   "references": 27,
+   "source": "electronic_contact.global_guards",
+   "strength": "hand"
+  },
+  "moisture_or_corrosive_species_blocking": {
+   "cue": "moisture_or_corrosive_species_blocking",
+   "definition_text": "The coating is reported to block moisture or corrosive species specifically, rather than providing unspecified protection.",
+   "edges": {
+    "protective_barrier": 2
+   },
+   "operators": {
+    "evidence_any": 2
+   },
+   "phases": {
+    "conditional": 2
+   },
+   "primary_edge": "protective_barrier",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "mushroom_cell": {
+   "cue": "mushroom_cell",
+   "definition_text": "Phase-change memory cell with a bottom heater plug under the PCM layer.",
+   "edges": {
+    "electronic_contact": 4
+   },
+   "operators": {
+    "evidence_any": 4
+   },
+   "phases": {
+    "forbidden": 1,
+    "required": 3
+   },
+   "primary_edge": "electronic_contact",
+   "references": 4,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "net_charge_transfer": {
+   "cue": "net_charge_transfer",
+   "definition_text": "\"Net electronic charge crosses a material-material or material-species interface during injection, redox, photogating or directed carrier transfer.\"",
+   "edges": {
+    "energy_transfer": 220,
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514,
+    "evidence_none": 220
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 714,
+    "forbidden": 16,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 734,
+   "source": "edge_types.interfacial_charge_transfer.physics",
+   "strength": "paraphrase"
+  },
+  "no_distinct_in_path_heater_plug": {
+   "cue": "no_distinct_in_path_heater_plug",
+   "definition_text": "Negation of the above: no separate in-path heater is reported.",
+   "edges": {
+    "electronic_contact": 2
+   },
+   "operators": {
+    "evidence_any": 2
+   },
+   "phases": {
+    "required": 2
+   },
+   "primary_edge": "electronic_contact",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "photogating": {
+   "cue": "photogating",
+   "definition_text": "\"Net electronic charge crosses a material-material or material-species interface during injection, redox, photogating or directed carrier transfer.\"",
+   "edges": {
+    "energy_transfer": 220,
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514,
+    "evidence_none": 220
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 714,
+    "forbidden": 16,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 734,
+   "source": "edge_types.interfacial_charge_transfer.physics",
+   "strength": "verbatim"
+  },
+  "polarization_induced_2DEG": {
+   "cue": "polarization_induced_2DEG",
+   "definition_text": "A two-dimensional electron gas formed by spontaneous or piezoelectric polarization at a nitride heterointerface, stated explicitly.",
+   "edges": {
+    "capacitive_coupling": 1,
+    "space_charge_junction": 2
+   },
+   "operators": {
+    "evidence_any": 3
+   },
+   "phases": {
+    "conditional": 3
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 3,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "redox_charge_transfer": {
+   "cue": "redox_charge_transfer",
+   "definition_text": "\"Net electronic charge crosses a material-material or material-species interface during injection, redox, photogating or directed carrier transfer.\"",
+   "edges": {
+    "interfacial_charge_transfer": 514
+   },
+   "operators": {
+    "evidence_any": 514
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 509,
+    "forbidden": 1,
+    "shared": 3
+   },
+   "primary_edge": "interfacial_charge_transfer",
+   "references": 514,
+   "source": "edge_types.interfacial_charge_transfer.physics",
+   "strength": "paraphrase"
+  },
+  "release": {
+   "cue": "release",
+   "definition_text": "\"Fallback only. It is never a solid-interface, cargo-release, dissolution, mass-transport, selective-permeation, ionic-transport, surface-binding or thermal-transport surrogate.\"",
+   "edges": {
+    "phase_contact": 7
+   },
+   "operators": {
+    "evidence_none": 7
+   },
+   "phases": {
+    "conditional": 7
+   },
+   "primary_edge": "phase_contact",
+   "references": 7,
+   "source": "edge_types.phase_contact.boundary_rule",
+   "strength": "verbatim"
+  },
+  "semiconductor_barrier_explicit": {
+   "cue": "semiconductor_barrier_explicit",
+   "definition_text": "A semiconductor barrier layer is explicitly identified.",
+   "edges": {
+    "capacitive_coupling": 1,
+    "space_charge_junction": 2
+   },
+   "operators": {
+    "evidence_any": 3
+   },
+   "phases": {
+    "conditional": 3
+   },
+   "primary_edge": "space_charge_junction",
+   "references": 3,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "through_coating_transport": {
+   "cue": "through_coating_transport",
+   "definition_text": "Species are reported to cross the coating rather than be blocked by it.",
+   "edges": {
+    "protective_barrier": 2
+   },
+   "operators": {
+    "evidence_none": 2
+   },
+   "phases": {
+    "conditional": 2
+   },
+   "primary_edge": "protective_barrier",
+   "references": 2,
+   "source": "domain",
+   "strength": "hand"
+  },
+  "transference": {
+   "cue": "transference",
+   "definition_text": "{\"required_any\": [\"explicit_mobile_ion_identity\", \"explicit_charge_state_and_mobility\", \"ion_migration\", \"ionic_conduction\", \"transference\", \"intercalation\", \"ion_exchange\"], \"forbidden_as_sole_evidence\": [\"redox_active\", \"electroactive\", \"reactant\", \"analyte\", \"detect_target\", \"species_cooccurrence\"], \"neutral_or_charge_unresolved_fallback\": [\"mass_transport\", \"interfacial_charge_transfer_if_redo",
+   "edges": {
+    "ionic_transport": 188
+   },
+   "operators": {
+    "evidence_any": 188
+   },
+   "phases": {
+    "any_of": 1,
+    "conditional": 180,
+    "forbidden": 6,
+    "required": 1
+   },
+   "primary_edge": "ionic_transport",
+   "references": 188,
+   "source": "edge_types.ionic_transport.species_endpoint_guard",
+   "strength": "verbatim"
+  },
+  "triplet_transfer": {
+   "cue": "triplet_transfer",
+   "definition_text": "Energy transfer through triplet excited states (triplet-triplet annihilation or sensitisation), with no net charge crossing.",
+   "edges": {
+    "energy_transfer": 220
+   },
+   "operators": {
+    "evidence_any": 220
+   },
+   "phases": {
+    "conditional": 205,
+    "forbidden": 15
+   },
+   "primary_edge": "energy_transfer",
+   "references": 220,
+   "source": "specificity.charge_vs_energy",
+   "strength": "hand"
+  },
+  "viscoelastic_loading": {
+   "cue": "viscoelastic_loading",
+   "definition_text": "Load transfer with an explicit time-dependent (viscoelastic) response.",
+   "edges": {
+    "mechanical_load_transfer": 1
+   },
+   "operators": {
+    "evidence_any": 1
+   },
+   "phases": {
+    "conditional": 1
+   },
+   "primary_edge": "mechanical_load_transfer",
+   "references": 1,
+   "source": "domain",
+   "strength": "hand"
+  }
+ },
+ "note": "Operands of evidence_any / evidence_all / evidence_none in normalized_rule_index[*].predicate_ast. These are NOT EVC ids and are absent from evidence_clause_registry; this file is their registry.",
+ "references_by_strength": {
+  "hand": 1285,
+  "paraphrase": 4708,
+  "verbatim": 2316
+ },
+ "total_references": 8309
+}

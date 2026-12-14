@@ -1,0 +1,638 @@
+{
+  "IRMOF-1": {
+    "CO2": [
+      {
+        "loading_mean_mol_per_kg": 0.08475960333333334,
+        "pressure_Pa": 10000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_10000Pa_seed2026281104/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_10000Pa_seed2026289023/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_10000Pa_seed2026296942/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.07940124,
+          0.08930609,
+          0.08557148
+        ],
+        "replicate_seeds": [
+          2026281104,
+          2026289023,
+          2026296942
+        ],
+        "sample_standard_error_mol_per_kg": 0.0028879560922350934,
+        "student_t_95_interval_mol_per_kg": [
+          0.07233272826844572,
+          0.09718647839822095
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 0.849328,
+        "pressure_Pa": 100000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_100000Pa_seed2026281607/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_100000Pa_seed2026289526/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_100000Pa_seed2026297445/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.8732512,
+          0.8227527,
+          0.8519801
+        ],
+        "replicate_seeds": [
+          2026281607,
+          2026289526,
+          2026297445
+        ],
+        "sample_standard_error_mol_per_kg": 0.014637848787418641,
+        "student_t_95_interval_mol_per_kg": [
+          0.7863413366677375,
+          0.9123146633322624
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 4.618424,
+        "pressure_Pa": 500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_500000Pa_seed2026282110/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_500000Pa_seed2026290029/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_500000Pa_seed2026297948/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          4.436077,
+          4.73371,
+          4.685485
+        ],
+        "replicate_seeds": [
+          2026282110,
+          2026290029,
+          2026297948
+        ],
+        "sample_standard_error_mol_per_kg": 0.09223020828882479,
+        "student_t_95_interval_mol_per_kg": [
+          4.221557413733187,
+          5.015290586266813
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 11.383173333333332,
+        "pressure_Pa": 1000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_1000000Pa_seed2026282613/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_1000000Pa_seed2026290532/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_1000000Pa_seed2026298451/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          11.03369,
+          11.28407,
+          11.83176
+        ],
+        "replicate_seeds": [
+          2026282613,
+          2026290532,
+          2026298451
+        ],
+        "sample_standard_error_mol_per_kg": 0.2356516031725175,
+        "student_t_95_interval_mol_per_kg": [
+          10.369164484881988,
+          12.397182181784675
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 20.313779999999998,
+        "pressure_Pa": 2000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_2000000Pa_seed2026283116/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_2000000Pa_seed2026291035/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_2000000Pa_seed2026298954/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          20.25462,
+          20.22491,
+          20.46181
+        ],
+        "replicate_seeds": [
+          2026283116,
+          2026291035,
+          2026298954
+        ],
+        "sample_standard_error_mol_per_kg": 0.07451024918313791,
+        "student_t_95_interval_mol_per_kg": [
+          19.993162397764955,
+          20.63439760223504
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 24.854966666666666,
+        "pressure_Pa": 4000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_4000000Pa_seed2026283619/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_4000000Pa_seed2026291538/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_4000000Pa_seed2026299457/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          24.72902,
+          24.96722,
+          24.86866
+        ],
+        "replicate_seeds": [
+          2026283619,
+          2026291538,
+          2026299457
+        ],
+        "sample_standard_error_mol_per_kg": 0.06910243732636746,
+        "student_t_95_interval_mol_per_kg": [
+          24.557618878851308,
+          25.152314454482024
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 26.166143333333334,
+        "pressure_Pa": 7000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_7000000Pa_seed2026284122/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_7000000Pa_seed2026292041/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_CO2_7000000Pa_seed2026299960/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          26.22254,
+          26.05172,
+          26.22417
+        ],
+        "replicate_seeds": [
+          2026284122,
+          2026292041,
+          2026299960
+        ],
+        "sample_standard_error_mol_per_kg": 0.05721360162680828,
+        "student_t_95_interval_mol_per_kg": [
+          25.91995320553318,
+          26.41233346113349
+        ]
+      }
+    ],
+    "methane": [
+      {
+        "loading_mean_mol_per_kg": 0.04432830000000001,
+        "pressure_Pa": 10000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_10000Pa_seed2026301115/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_10000Pa_seed2026309034/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_10000Pa_seed2026316953/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.04611442,
+          0.04400355,
+          0.04286693
+        ],
+        "replicate_seeds": [
+          2026301115,
+          2026309034,
+          2026316953
+        ],
+        "sample_standard_error_mol_per_kg": 0.00095142782996575,
+        "student_t_95_interval_mol_per_kg": [
+          0.04023430604765739,
+          0.04842229395234263
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 0.44236286666666663,
+        "pressure_Pa": 100000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_100000Pa_seed2026301618/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_100000Pa_seed2026309537/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_100000Pa_seed2026317456/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.4375999,
+          0.4465305,
+          0.4429582
+        ],
+        "replicate_seeds": [
+          2026301618,
+          2026309537,
+          2026317456
+        ],
+        "sample_standard_error_mol_per_kg": 0.0025951698995976737,
+        "student_t_95_interval_mol_per_kg": [
+          0.43119585058869786,
+          0.4535298827446354
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.203587,
+        "pressure_Pa": 500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_500000Pa_seed2026302121/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_500000Pa_seed2026310040/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_500000Pa_seed2026317959/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.19969,
+          2.197904,
+          2.213167
+        ],
+        "replicate_seeds": [
+          2026302121,
+          2026310040,
+          2026317959
+        ],
+        "sample_standard_error_mol_per_kg": 0.004817667104868635,
+        "student_t_95_interval_mol_per_kg": [
+          2.1828565784477503,
+          2.22431742155225
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 4.19625,
+        "pressure_Pa": 1000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1000000Pa_seed2026302624/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1000000Pa_seed2026310543/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1000000Pa_seed2026318462/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          4.234246,
+          4.091356,
+          4.263148
+        ],
+        "replicate_seeds": [
+          2026302624,
+          2026310543,
+          2026318462
+        ],
+        "sample_standard_error_mol_per_kg": 0.05310648054616303,
+        "student_t_95_interval_mol_per_kg": [
+          3.9677328142098607,
+          4.42476718579014
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 6.396481333333334,
+        "pressure_Pa": 1500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1500000Pa_seed2026303127/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1500000Pa_seed2026311046/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_1500000Pa_seed2026318965/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          6.320111,
+          6.511226,
+          6.358107
+        ],
+        "replicate_seeds": [
+          2026303127,
+          2026311046,
+          2026318965
+        ],
+        "sample_standard_error_mol_per_kg": 0.05841140841859948,
+        "student_t_95_interval_mol_per_kg": [
+          6.1451370429081,
+          6.647825623758568
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 9.719155,
+        "pressure_Pa": 2500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_IRMOF_1_methane_2500000Pa_seed2026303630/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_2500000Pa_seed2026311549/result.json",
+          "outputs/raw/raspa/pure_IRMOF_1_methane_2500000Pa_seed2026319468/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          9.894303,
+          9.557051,
+          9.706111
+        ],
+        "replicate_seeds": [
+          2026303630,
+          2026311549,
+          2026319468
+        ],
+        "sample_standard_error_mol_per_kg": 0.09757447980559979,
+        "student_t_95_interval_mol_per_kg": [
+          9.299292013396505,
+          10.139017986603497
+        ]
+      }
+    ]
+  },
+  "MFI": {
+    "CO2": [
+      {
+        "loading_mean_mol_per_kg": 0.3233738,
+        "pressure_Pa": 10000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_10000Pa_seed2026081101/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_10000Pa_seed2026089020/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_10000Pa_seed2026096939/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.329485,
+          0.3224203,
+          0.3182161
+        ],
+        "replicate_seeds": [
+          2026081101,
+          2026089020,
+          2026096939
+        ],
+        "sample_standard_error_mol_per_kg": 0.0032878006067886692,
+        "student_t_95_interval_mol_per_kg": [
+          0.3092263939889883,
+          0.33752120601101165
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 1.6526116666666668,
+        "pressure_Pa": 100000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_100000Pa_seed2026081604/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_100000Pa_seed2026089523/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_100000Pa_seed2026097442/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          1.661446,
+          1.666279,
+          1.63011
+        ],
+        "replicate_seeds": [
+          2026081604,
+          2026089523,
+          2026097442
+        ],
+        "sample_standard_error_mol_per_kg": 0.011337007605380048,
+        "student_t_95_interval_mol_per_kg": [
+          1.6038285229407165,
+          1.701394810392617
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.5191243333333335,
+        "pressure_Pa": 500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_500000Pa_seed2026082107/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_500000Pa_seed2026090026/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_500000Pa_seed2026097945/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.509907,
+          2.515108,
+          2.532358
+        ],
+        "replicate_seeds": [
+          2026082107,
+          2026090026,
+          2026097945
+        ],
+        "sample_standard_error_mol_per_kg": 0.006785033783588955,
+        "student_t_95_interval_mol_per_kg": [
+          2.4899283329625503,
+          2.5483203337041167
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.744249,
+        "pressure_Pa": 1000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_1000000Pa_seed2026082610/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_1000000Pa_seed2026090529/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_1000000Pa_seed2026098448/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.752838,
+          2.727786,
+          2.752123
+        ],
+        "replicate_seeds": [
+          2026082610,
+          2026090529,
+          2026098448
+        ],
+        "sample_standard_error_mol_per_kg": 0.00823408734064278,
+        "student_t_95_interval_mol_per_kg": [
+          2.708817722173214,
+          2.779680277826786
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.9287336666666666,
+        "pressure_Pa": 2000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_2000000Pa_seed2026083113/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_2000000Pa_seed2026091032/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_2000000Pa_seed2026098951/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.902519,
+          2.957043,
+          2.926639
+        ],
+        "replicate_seeds": [
+          2026083113,
+          2026091032,
+          2026098951
+        ],
+        "sample_standard_error_mol_per_kg": 0.01577452973766402,
+        "student_t_95_interval_mol_per_kg": [
+          2.8608558652054983,
+          2.996611468127835
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 3.0701656666666666,
+        "pressure_Pa": 4000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_4000000Pa_seed2026083616/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_4000000Pa_seed2026091535/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_4000000Pa_seed2026099454/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          3.050077,
+          3.064531,
+          3.095889
+        ],
+        "replicate_seeds": [
+          2026083616,
+          2026091535,
+          2026099454
+        ],
+        "sample_standard_error_mol_per_kg": 0.01352154992759505,
+        "student_t_95_interval_mol_per_kg": [
+          3.011982437328225,
+          3.1283488960051082
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 3.1006133333333334,
+        "pressure_Pa": 7000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_CO2_7000000Pa_seed2026084119/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_7000000Pa_seed2026092038/result.json",
+          "outputs/raw/raspa/pure_MFI_CO2_7000000Pa_seed2026099957/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          3.100722,
+          3.138776,
+          3.062342
+        ],
+        "replicate_seeds": [
+          2026084119,
+          2026092038,
+          2026099957
+        ],
+        "sample_standard_error_mol_per_kg": 0.02206466213453335,
+        "student_t_95_interval_mol_per_kg": [
+          3.0056690921684366,
+          3.1955575744982303
+        ]
+      }
+    ],
+    "methane": [
+      {
+        "loading_mean_mol_per_kg": 0.05965287666666667,
+        "pressure_Pa": 10000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_10000Pa_seed2026101112/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_10000Pa_seed2026109031/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_10000Pa_seed2026116950/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.05838152,
+          0.0544374,
+          0.06613971
+        ],
+        "replicate_seeds": [
+          2026101112,
+          2026109031,
+          2026116950
+        ],
+        "sample_standard_error_mol_per_kg": 0.003437454274335073,
+        "student_t_95_interval_mol_per_kg": [
+          0.044861510924202846,
+          0.07444424240913049
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 0.4819906333333333,
+        "pressure_Pa": 100000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_100000Pa_seed2026101615/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_100000Pa_seed2026109534/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_100000Pa_seed2026117453/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          0.4839338,
+          0.4793612,
+          0.4826769
+        ],
+        "replicate_seeds": [
+          2026101615,
+          2026109534,
+          2026117453
+        ],
+        "sample_standard_error_mol_per_kg": 0.0013638657244921424,
+        "student_t_95_interval_mol_per_kg": [
+          0.4761219191208436,
+          0.487859347545823
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 1.4644713333333332,
+        "pressure_Pa": 500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_500000Pa_seed2026102118/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_500000Pa_seed2026110037/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_500000Pa_seed2026117956/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          1.451758,
+          1.470893,
+          1.470763
+        ],
+        "replicate_seeds": [
+          2026102118,
+          2026110037,
+          2026117956
+        ],
+        "sample_standard_error_mol_per_kg": 0.006356777441789519,
+        "student_t_95_interval_mol_per_kg": [
+          1.437118120001313,
+          1.4918245466653535
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 1.8869033333333334,
+        "pressure_Pa": 1000000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_1000000Pa_seed2026102621/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_1000000Pa_seed2026110540/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_1000000Pa_seed2026118459/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          1.95084,
+          1.875013,
+          1.834857
+        ],
+        "replicate_seeds": [
+          2026102621,
+          2026110540,
+          2026118459
+        ],
+        "sample_standard_error_mol_per_kg": 0.0340051422206178,
+        "student_t_95_interval_mol_per_kg": [
+          1.740579206358015,
+          2.0332274603086518
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.1015756666666667,
+        "pressure_Pa": 1500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_1500000Pa_seed2026103124/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_1500000Pa_seed2026111043/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_1500000Pa_seed2026118962/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.135151,
+          2.075448,
+          2.094128
+        ],
+        "replicate_seeds": [
+          2026103124,
+          2026111043,
+          2026118962
+        ],
+        "sample_standard_error_mol_per_kg": 0.01763247814246322,
+        "student_t_95_interval_mol_per_kg": [
+          2.0257031132196475,
+          2.177448220113686
+        ]
+      },
+      {
+        "loading_mean_mol_per_kg": 2.3524963333333333,
+        "pressure_Pa": 2500000.0,
+        "raw_result_paths": [
+          "outputs/raw/raspa/pure_MFI_methane_2500000Pa_seed2026103627/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_2500000Pa_seed2026111546/result.json",
+          "outputs/raw/raspa/pure_MFI_methane_2500000Pa_seed2026119465/result.json"
+        ],
+        "replicate_loadings_mol_per_kg": [
+          2.377844,
+          2.320568,
+          2.359077
+        ],
+        "replicate_seeds": [
+          2026103627,
+          2026111546,
+          2026119465
+        ],
+        "sample_standard_error_mol_per_kg": 0.016858370070811805,
+        "student_t_95_interval_mol_per_kg": [
+          2.27995476691863,
+          2.4250378997480366
+        ]
+      }
+    ]
+  }
+}

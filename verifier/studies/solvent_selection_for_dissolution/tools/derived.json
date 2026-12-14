@@ -1,0 +1,656 @@
+{
+ "rows": [
+  {
+   "record_path": "results/A_pure_solvent_screen/A00_toluene.json",
+   "candidate": "toluene",
+   "kind": "pure",
+   "declared_chi_a": 0.411086,
+   "declared_chi_b": 0.411086,
+   "verdict": "supported",
+   "boundary_K": 374.8740089160072,
+   "band_low_K": 373.0135012669619,
+   "band_high_K": 376.7448601276696,
+   "chi_sensitivity_half_width_K": 1.8656794303538504,
+   "hansen_leg_boundary_K": 375.0809433900922,
+   "chi_model_spread_K": 0.20693447408501697,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5378015880652269,
+   "chi_mix_at_boundary": 0.36901831168460053,
+   "ambient_ceiling_K": 383.8,
+   "headroom_K": 8.926,
+   "sha256": "2519d0771d8d516d74dbecfee1987db0c99ce45d7b420d72394d8822251f61d3",
+   "class": "rejected_on_the_engines_own_kinetic_gap"
+  },
+  {
+   "record_path": "results/B_mixture_screen/B3_toluene70_pxylene30.json",
+   "candidate": "70% toluene / 30% p-xylene",
+   "kind": "mixture",
+   "declared_chi_a": 0.414501,
+   "declared_chi_b": 0.459766,
+   "verdict": "supported",
+   "boundary_K": 376.72049799848656,
+   "band_low_K": 374.9312128956239,
+   "band_high_K": 378.5193215481763,
+   "chi_sensitivity_half_width_K": 1.7940543262762105,
+   "hansen_leg_boundary_K": 376.56312818418667,
+   "chi_model_spread_K": 0.15736981429989783,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5392381250200454,
+   "chi_mix_at_boundary": 0.38343931608892934,
+   "ambient_ceiling_K": 383.8,
+   "headroom_K": 7.0795,
+   "sha256": "31c9fe8571301f4f488a6581f7dd3cd6721ecb2a9bc5e0030c2b05bfef3b60bd",
+   "class": "rejected_on_the_engines_own_kinetic_gap"
+  },
+  {
+   "record_path": "results/B_mixture_screen/B1_decalin50_toluene50.json",
+   "candidate": "50% decalin / 50% toluene",
+   "kind": "mixture",
+   "declared_chi_a": 0.348429,
+   "declared_chi_b": 0.426928,
+   "verdict": "supported",
+   "boundary_K": 379.1241260439082,
+   "band_low_K": 377.5685256655831,
+   "band_high_K": 380.68690537689315,
+   "chi_sensitivity_half_width_K": 1.5591898556550348,
+   "hansen_leg_boundary_K": 379.37040548744835,
+   "chi_model_spread_K": 0.24627944354017473,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5444662234501548,
+   "chi_mix_at_boundary": 0.34627790641198125,
+   "ambient_ceiling_K": 383.8,
+   "headroom_K": 4.6759,
+   "sha256": "4b8ab781640df155644afb731e4e7fcf6ccfb4b440de751d8fffbac27f0f450a",
+   "class": "rejected_on_the_engines_own_kinetic_gap"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A07_chloroform.json",
+   "candidate": "chloroform",
+   "kind": "pure",
+   "declared_chi_a": 0.683933,
+   "declared_chi_b": 0.683933,
+   "verdict": "contradicted",
+   "boundary_K": 379.60978498131254,
+   "band_low_K": 373.62304278988796,
+   "band_high_K": 382.0829394166364,
+   "chi_sensitivity_half_width_K": 4.229948313374223,
+   "hansen_leg_boundary_K": 373.62304278988796,
+   "chi_model_spread_K": 5.986742191424582,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.530492891277554,
+   "chi_mix_at_boundary": 0.6105510202331104,
+   "ambient_ceiling_K": 334.3,
+   "headroom_K": -45.3098,
+   "sha256": "2f4cb757c9075e529390661672bdab177a6bc15ae76aea0f28ad1d8253d1d822",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A06_pxylene.json",
+   "candidate": "p-xylene",
+   "kind": "pure",
+   "declared_chi_a": 0.472574,
+   "declared_chi_b": 0.472574,
+   "verdict": "supported",
+   "boundary_K": 380.65070987967454,
+   "band_low_K": 379.007452601936,
+   "band_high_K": 382.30196193975684,
+   "chi_sensitivity_half_width_K": 1.6472546689104206,
+   "hansen_leg_boundary_K": 379.9393774839243,
+   "chi_model_spread_K": 0.7113323957502189,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5425900445812886,
+   "chi_mix_at_boundary": 0.42136210224339066,
+   "ambient_ceiling_K": 411.5,
+   "headroom_K": 30.8493,
+   "sha256": "2d0c2b1ab326a56a92a979f401f7e5817625d83a0265e0d4ffe9d05760b03da8",
+   "class": "conditional_the_kinetic_gap_straddles_it"
+  },
+  {
+   "record_path": "results/B_mixture_screen/B2_decalin50_pxylene50.json",
+   "candidate": "50% decalin / 50% p-xylene",
+   "kind": "mixture",
+   "declared_chi_a": 0.348981,
+   "declared_chi_b": 0.488891,
+   "verdict": "supported",
+   "boundary_K": 381.4893509394574,
+   "band_low_K": 380.01520003696567,
+   "band_high_K": 382.9699246279046,
+   "chi_sensitivity_half_width_K": 1.4773622954694758,
+   "hansen_leg_boundary_K": 380.9972088624024,
+   "chi_model_spread_K": 0.4921420770550071,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5468604517081856,
+   "chi_mix_at_boundary": 0.3731760669387054,
+   "ambient_ceiling_K": 411.5,
+   "headroom_K": 30.0106,
+   "sha256": "35697d81c111aaabc14104d28bd399576304596475549156bbe67194266561c5",
+   "class": "conditional_the_kinetic_gap_straddles_it"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A12_decalin.json",
+   "candidate": "decalin",
+   "kind": "pure",
+   "declared_chi_a": 0.349965,
+   "declared_chi_b": 0.349965,
+   "verdict": "supported",
+   "boundary_K": 381.75921335526874,
+   "band_low_K": 380.42422547303806,
+   "band_high_K": 383.09946434851474,
+   "chi_sensitivity_half_width_K": 1.33761943773834,
+   "hansen_leg_boundary_K": 382.7644884861234,
+   "chi_model_spread_K": 1.0052751308546704,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5511308588350827,
+   "chi_mix_at_boundary": 0.31164202398756946,
+   "ambient_ceiling_K": 462.2,
+   "headroom_K": 80.4408,
+   "sha256": "4b831bd9edf1c89d95aafba028ecf893783489836e5825ec8d6aeaa509933164",
+   "class": "selected"
+  },
+  {
+   "record_path": "results/B_mixture_screen/B4_toluene50_nhexane50.json",
+   "candidate": "50% toluene / 50% n-hexane",
+   "kind": "mixture",
+   "declared_chi_a": 0.41934,
+   "declared_chi_b": 0.690538,
+   "verdict": "supported",
+   "boundary_K": 382.607491499044,
+   "band_low_K": 378.1119983463328,
+   "band_high_K": 384.3309890510177,
+   "chi_sensitivity_half_width_K": 3.109495352342435,
+   "hansen_leg_boundary_K": 378.1119983463328,
+   "chi_model_spread_K": 4.495493152711163,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5412739191061138,
+   "chi_mix_at_boundary": 0.4936898648989625,
+   "ambient_ceiling_K": 341.9,
+   "headroom_K": -40.7075,
+   "sha256": "f0ff57bd4116034679b25021379d99485063aac41a68d67aba56d0b6552286b8",
+   "class": "rejected_at_ambient_pressure"
+  },
+  {
+   "record_path": "results/B_mixture_screen/B5_decalin50_nhexane50.json",
+   "candidate": "50% decalin / 50% n-hexane",
+   "kind": "mixture",
+   "declared_chi_a": 0.34923,
+   "declared_chi_b": 0.760528,
+   "verdict": "supported",
+   "boundary_K": 386.0063165557101,
+   "band_low_K": 382.15570193234373,
+   "band_high_K": 387.4677052380127,
+   "chi_sensitivity_half_width_K": 2.656001652834476,
+   "hansen_leg_boundary_K": 382.15570193234373,
+   "chi_model_spread_K": 3.8506146233663685,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5479385544910417,
+   "chi_mix_at_boundary": 0.49173285059355615,
+   "ambient_ceiling_K": 341.9,
+   "headroom_K": -44.1063,
+   "sha256": "ed922ab9db6b1370bc1070515bd4901f361ad9ac16a33dcc3248e2999c150d31",
+   "class": "rejected_at_ambient_pressure"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A10_nhexane.json",
+   "candidate": "n-hexane",
+   "kind": "pure",
+   "declared_chi_a": 0.727003,
+   "declared_chi_b": 0.727003,
+   "verdict": "contradicted",
+   "boundary_K": 389.9772208866703,
+   "band_low_K": 385.4997981486959,
+   "band_high_K": 391.57876168053446,
+   "chi_sensitivity_half_width_K": 3.0394817659192768,
+   "hansen_leg_boundary_K": 385.4997981486959,
+   "chi_model_spread_K": 4.477422737974393,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5447462501470005,
+   "chi_mix_at_boundary": 0.6414099685474366,
+   "ambient_ceiling_K": 341.9,
+   "headroom_K": -48.0772,
+   "sha256": "58e42cae09fc747c5d692fd50a7d3433e8957c5ca65bb401452d6c9449a53c0a",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A11_14dioxane.json",
+   "candidate": "1,4-dioxane",
+   "kind": "pure",
+   "declared_chi_a": 0.909039,
+   "declared_chi_b": 0.909039,
+   "verdict": "contradicted",
+   "boundary_K": 391.61541609979315,
+   "band_low_K": 380.79707775370446,
+   "band_high_K": 394.03635976185603,
+   "chi_sensitivity_half_width_K": 6.619641004075788,
+   "hansen_leg_boundary_K": 380.79707775370446,
+   "chi_model_spread_K": 10.818338346088694,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5318930247617826,
+   "chi_mix_at_boundary": 0.800560496737645,
+   "ambient_ceiling_K": 374.5,
+   "headroom_K": -17.1154,
+   "sha256": "2bbc1dc17d0f863f166fcddfd11d9d08ad05f2bdee99c48869c984b5b25b673d",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A13_dichloromethane.json",
+   "candidate": "dichloromethane",
+   "kind": "pure",
+   "declared_chi_a": 1.017548,
+   "declared_chi_b": 1.017548,
+   "verdict": "contradicted",
+   "boundary_K": 394.56518105774813,
+   "band_low_K": 377.18951133310344,
+   "band_high_K": 397.77625994782625,
+   "chi_sensitivity_half_width_K": 10.293374307361404,
+   "hansen_leg_boundary_K": 377.18951133310344,
+   "chi_model_spread_K": 17.375669724644695,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.525788442770546,
+   "chi_mix_at_boundary": 0.8932249738374471,
+   "ambient_ceiling_K": 312.8,
+   "headroom_K": -81.7652,
+   "sha256": "d8092055df665f67ebd5dbfec93547de9831c74ad3f8fb63ca25988a2cda324b",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A14_cyclohexanone.json",
+   "candidate": "cyclohexanone",
+   "kind": "pure",
+   "declared_chi_a": 1.030758,
+   "declared_chi_b": 1.030758,
+   "verdict": "contradicted",
+   "boundary_K": 398.6769243236543,
+   "band_low_K": 387.1402705139957,
+   "band_high_K": 400.7340342525591,
+   "chi_sensitivity_half_width_K": 6.7968818692817194,
+   "hansen_leg_boundary_K": 387.1402705139957,
+   "chi_model_spread_K": 11.536653809658617,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.537017513314059,
+   "chi_mix_at_boundary": 0.9008044898516658,
+   "ambient_ceiling_K": 428.6,
+   "headroom_K": 29.9231,
+   "sha256": "49dca506a43f1a091e73798464464e9008198d80e795e90c3c46b855f9855b2f",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A15_12dichlorobenzene.json",
+   "candidate": "1,2-dichlorobenzene",
+   "kind": "pure",
+   "declared_chi_a": 1.031873,
+   "declared_chi_b": 1.031873,
+   "verdict": "contradicted",
+   "boundary_K": 399.14232596502563,
+   "band_low_K": 388.4116224567367,
+   "band_high_K": 401.04868367396176,
+   "chi_sensitivity_half_width_K": 6.3185306086125195,
+   "hansen_leg_boundary_K": 388.4116224567367,
+   "chi_model_spread_K": 10.730703508288912,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5394817482463012,
+   "chi_mix_at_boundary": 0.901329021585092,
+   "ambient_ceiling_K": 453.6,
+   "headroom_K": 54.4577,
+   "sha256": "d7e7cd1fbbdd349568a7562aa57fd5b5ca1b2320e9860388c20c98ca9ee0e19a",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A05_tetrahydrofuran.json",
+   "candidate": "tetrahydrofuran",
+   "kind": "pure",
+   "declared_chi_a": 1.156108,
+   "declared_chi_b": 1.156108,
+   "verdict": "contradicted",
+   "boundary_K": 403.7155419563185,
+   "band_low_K": 386.1081320269743,
+   "band_high_K": 406.3375988828036,
+   "chi_sensitivity_half_width_K": 10.114733427914643,
+   "hansen_leg_boundary_K": 386.1081320269743,
+   "chi_model_spread_K": 17.607409929344158,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5307729179743997,
+   "chi_mix_at_boundary": 1.0049555734812796,
+   "ambient_ceiling_K": 339.1,
+   "headroom_K": -64.6155,
+   "sha256": "f3f497d88f4c6f2b34d621c7aca3c6f99c596d5fead269471c5b8a48ecde36d5",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A04_acetone.json",
+   "candidate": "acetone",
+   "kind": "pure",
+   "declared_chi_a": 1.6445,
+   "declared_chi_b": 1.6445,
+   "verdict": "contradicted",
+   "boundary_K": 432.78920143542547,
+   "band_low_K": 398.13609876350665,
+   "band_high_K": 435.9097030576367,
+   "chi_sensitivity_half_width_K": 18.886802147065026,
+   "hansen_leg_boundary_K": 398.13609876350665,
+   "chi_model_spread_K": 34.653102671918816,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5286167124086877,
+   "chi_mix_at_boundary": 1.388700911175468,
+   "ambient_ceiling_K": 329.2,
+   "headroom_K": -103.5892,
+   "sha256": "b7b7e95e0b2501aa3ef06e91723f45f834ed96f900fb409fc193d6a810c85405",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A03_Nmethyl2pyrrolidone.json",
+   "candidate": "N-methyl-2-pyrrolidone",
+   "kind": "pure",
+   "declared_chi_a": 2.323072,
+   "declared_chi_b": 2.323072,
+   "verdict": "contradicted",
+   "boundary_K": 460.1482034780578,
+   "band_low_K": 414.47754983457054,
+   "band_high_K": 462.76449169824946,
+   "chi_sensitivity_half_width_K": 24.14347093183946,
+   "hansen_leg_boundary_K": 414.47754983457054,
+   "chi_model_spread_K": 45.67065364348724,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5349173130877162,
+   "chi_mix_at_boundary": 1.9141456066058287,
+   "ambient_ceiling_K": 477.2,
+   "headroom_K": 17.0518,
+   "sha256": "231381bd3aa9d621759589399c442f7c05cd8fd38b37e10b1c123ef2b40d2aa8",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A02_NNdimethylformamide.json",
+   "candidate": "N,N-dimethylformamide",
+   "kind": "pure",
+   "declared_chi_a": 2.790282,
+   "declared_chi_b": 2.790282,
+   "verdict": "contradicted",
+   "boundary_K": 507.21304342672835,
+   "band_low_K": 429.44083809453105,
+   "band_high_K": 510.86473991295054,
+   "chi_sensitivity_half_width_K": 40.71195090920975,
+   "hansen_leg_boundary_K": 429.44083809453105,
+   "chi_model_spread_K": 77.7722053321973,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5294567924992248,
+   "chi_mix_at_boundary": 2.21523286187281,
+   "ambient_ceiling_K": 426.2,
+   "headroom_K": -81.013,
+   "sha256": "70eca75d7fd9c75586e40cbe3f29cdfb08f2e26079f03dcbc392779953a44fdf",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A08_dimethyl_sulfoxide.json",
+   "candidate": "dimethyl sulfoxide",
+   "kind": "pure",
+   "declared_chi_a": 3.040473,
+   "declared_chi_b": 3.040473,
+   "verdict": "contradicted",
+   "boundary_K": 536.5134923731648,
+   "band_low_K": 438.49285225250225,
+   "band_high_K": 540.7285871116652,
+   "chi_sensitivity_half_width_K": 51.11786742958148,
+   "hansen_leg_boundary_K": 438.49285225250225,
+   "chi_model_spread_K": 98.02064012066256,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5278606403272044,
+   "chi_mix_at_boundary": 2.365058706558306,
+   "ambient_ceiling_K": 462.2,
+   "headroom_K": -74.3135,
+   "sha256": "784220b257ebc7cd2e5f873bb578a414899d7ad1570c81434add3488aa8c1b13",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A09_ethanol.json",
+   "candidate": "ethanol",
+   "kind": "pure",
+   "declared_chi_a": 3.098432,
+   "declared_chi_b": 3.098432,
+   "verdict": "contradicted",
+   "boundary_K": 575.081528847808,
+   "band_low_K": 446.9170218331554,
+   "band_high_K": 580.614779235025,
+   "chi_sensitivity_half_width_K": 66.84887870093482,
+   "hansen_leg_boundary_K": 446.9170218331554,
+   "chi_model_spread_K": 128.16450701465266,
+   "lamellar_melting_point_K": 404.41209775182483,
+   "spinodal_chi": 0.5243043012772638,
+   "chi_mix_at_boundary": 2.3524042911027014,
+   "ambient_ceiling_K": 351.5,
+   "headroom_K": -223.5815,
+   "sha256": "fade2842b9b3a0e08a4f943457a4459073c37ed3680ee4a7c0e8d5155e3cc748",
+   "class": "refused_by_the_engine"
+  },
+  {
+   "record_path": "results/A_pure_solvent_screen/A01_water.json",
+   "candidate": "water",
+   "kind": "pure",
+   "declared_chi_a": 4.099358,
+   "declared_chi_b": 4.099358,
+   "verdict": "out_of_scope",
+   "boundary_K": null,
+   "band_low_K": null,
+   "band_high_K": null,
+   "chi_sensitivity_half_width_K": null,
+   "hansen_leg_boundary_K": null,
+   "chi_model_spread_K": null,
+   "lamellar_melting_point_K": null,
+   "spinodal_chi": null,
+   "chi_mix_at_boundary": null,
+   "ambient_ceiling_K": 373.15,
+   "headroom_K": null,
+   "sha256": "fec7ad6622ca60e825e673f6b1ead536e8fa6be81ddaa6845c4235ed07e064a7",
+   "class": "refused_by_the_engine"
+  }
+ ],
+ "clusters": [
+  {
+   "cluster": "C1",
+   "members": [
+    "toluene",
+    "70% toluene / 30% p-xylene",
+    "50% decalin / 50% toluene",
+    "p-xylene",
+    "50% decalin / 50% p-xylene",
+    "decalin"
+   ],
+   "boundary_span_K": 6.8852,
+   "band_K": [
+    373.0135,
+    383.0995
+   ]
+  }
+ ],
+ "separation": {
+  "pairs_total": 15,
+  "pairs_separated": 7,
+  "pairs_not_separated": 8,
+  "detail": [
+   {
+    "pair": [
+     "toluene",
+     "70% toluene / 30% p-xylene"
+    ],
+    "boundary_gap_K": 1.8465,
+    "band_gap_K": -1.8136,
+    "separated": false
+   },
+   {
+    "pair": [
+     "toluene",
+     "50% decalin / 50% toluene"
+    ],
+    "boundary_gap_K": 4.2501,
+    "band_gap_K": 0.8237,
+    "separated": true
+   },
+   {
+    "pair": [
+     "toluene",
+     "p-xylene"
+    ],
+    "boundary_gap_K": 5.7767,
+    "band_gap_K": 2.2626,
+    "separated": true
+   },
+   {
+    "pair": [
+     "toluene",
+     "50% decalin / 50% p-xylene"
+    ],
+    "boundary_gap_K": 6.6153,
+    "band_gap_K": 3.2703,
+    "separated": true
+   },
+   {
+    "pair": [
+     "toluene",
+     "decalin"
+    ],
+    "boundary_gap_K": 6.8852,
+    "band_gap_K": 3.6794,
+    "separated": true
+   },
+   {
+    "pair": [
+     "70% toluene / 30% p-xylene",
+     "50% decalin / 50% toluene"
+    ],
+    "boundary_gap_K": 2.4036,
+    "band_gap_K": -0.9508,
+    "separated": false
+   },
+   {
+    "pair": [
+     "70% toluene / 30% p-xylene",
+     "p-xylene"
+    ],
+    "boundary_gap_K": 3.9302,
+    "band_gap_K": 0.4881,
+    "separated": true
+   },
+   {
+    "pair": [
+     "70% toluene / 30% p-xylene",
+     "50% decalin / 50% p-xylene"
+    ],
+    "boundary_gap_K": 4.7689,
+    "band_gap_K": 1.4959,
+    "separated": true
+   },
+   {
+    "pair": [
+     "70% toluene / 30% p-xylene",
+     "decalin"
+    ],
+    "boundary_gap_K": 5.0387,
+    "band_gap_K": 1.9049,
+    "separated": true
+   },
+   {
+    "pair": [
+     "50% decalin / 50% toluene",
+     "p-xylene"
+    ],
+    "boundary_gap_K": 1.5266,
+    "band_gap_K": -1.6795,
+    "separated": false
+   },
+   {
+    "pair": [
+     "50% decalin / 50% toluene",
+     "50% decalin / 50% p-xylene"
+    ],
+    "boundary_gap_K": 2.3652,
+    "band_gap_K": -0.6717,
+    "separated": false
+   },
+   {
+    "pair": [
+     "50% decalin / 50% toluene",
+     "decalin"
+    ],
+    "boundary_gap_K": 2.6351,
+    "band_gap_K": -0.2627,
+    "separated": false
+   },
+   {
+    "pair": [
+     "p-xylene",
+     "50% decalin / 50% p-xylene"
+    ],
+    "boundary_gap_K": 0.8386,
+    "band_gap_K": -2.2868,
+    "separated": false
+   },
+   {
+    "pair": [
+     "p-xylene",
+     "decalin"
+    ],
+    "boundary_gap_K": 1.1085,
+    "band_gap_K": -1.8777,
+    "separated": false
+   },
+   {
+    "pair": [
+     "50% decalin / 50% p-xylene",
+     "decalin"
+    ],
+    "boundary_gap_K": 0.2699,
+    "band_gap_K": -2.5457,
+    "separated": false
+   }
+  ]
+ },
+ "common_mode": {
+  "sigma_e_63_to_117_mJ_per_m2": {
+   "decalin_shift_K": 5.3885,
+   "toluene_shift_K": 5.1572,
+   "pxylene_shift_K": 5.3182,
+   "decalin_minus_toluene_gap_K": [
+    7.0013,
+    6.8852,
+    6.7699
+   ],
+   "gap_moves_by_K": 0.2314
+  },
+  "lamella_17p5_to_32p5_nm": {
+   "decalin_shift_K": 5.9234,
+   "toluene_shift_K": 5.6698,
+   "decalin_minus_toluene_gap_K": [
+    6.7208,
+    6.8852,
+    6.9744
+   ],
+   "gap_moves_by_K": 0.2536
+  },
+  "crystallinity_060_to_080": {
+   "decalin_shift_K": -0.1222
+  },
+  "polymer_volume_fraction_002_to_010": {
+   "decalin_shift_K": 0.3155
+  }
+ },
+ "validation": {
+  "D_independent_validation/D1_decalin_enthalpic_fraction_0.json": {
+   "candidate": "decalin",
+   "boundary_K": 382.926588680409,
+   "shift_from_the_declared_enthalpic_split_K": 1.1674,
+   "recovered_heat_of_fusion_J_per_mol": 4109.999999999946,
+   "published_heat_of_fusion_J_per_mol": 4110.0,
+   "relative_deviation": 1.3056006667786562e-14,
+   "recovered_chi_from_the_flory_plot": 0.34996500000006264,
+   "declared_chi": 0.349965
+  },
+  "D_independent_validation/D2_toluene_enthalpic_fraction_0.json": {
+   "candidate": "toluene",
+   "boundary_K": 376.66341824371796,
+   "shift_from_the_declared_enthalpic_split_K": 1.7894,
+   "recovered_heat_of_fusion_J_per_mol": 4109.999999999973,
+   "published_heat_of_fusion_J_per_mol": 4110.0,
+   "relative_deviation": 6.638647458196556e-15,
+   "recovered_chi_from_the_flory_plot": 0.4110860000000322,
+   "declared_chi": 0.411086
+  }
+ }
+}

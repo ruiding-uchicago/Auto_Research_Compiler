@@ -1,0 +1,255 @@
+{
+ "schema": "physroute.molecular_library_build_manifest.v1",
+ "generated": "2026-08-13T23:45:03",
+ "reference_pair": {
+  "receptor_code": 0,
+  "analyte_code": 0,
+  "pose_code": 0
+ },
+ "summary": {
+  "receptors_tested": 166,
+  "analytes_tested": 44359,
+  "entries_tested": 44525,
+  "entries_built": 44482,
+  "entries_failed": 43,
+  "pass_rate": 0.999034,
+  "failure_taxonomy": {
+   "pose_clash": 20,
+   "embedding_failed": 18,
+   "no_donor_hydrogen": 3,
+   "other": 2
+  },
+  "wall_seconds": 462.8,
+  "processes": 16
+ },
+ "taxonomy_explanations": {
+  "smiles_unparseable": "RDKit rejects the SMILES outright",
+  "embedding_failed": "distance geometry produced no conformer",
+  "no_donor_hydrogen": "receptor has neither a polar hydrogen nor a C-H on a charged atom",
+  "no_heavy_atom": "the analyte is a bare proton or otherwise has no heavy atom",
+  "charge_mismatch": "the SMILES embeds at a different formal charge than the library declares",
+  "pose_clash": "the constructed pose puts the fragments closer than 0.75 A",
+  "kekulisation_failed": "RDKit cannot kekulise the aromatic system",
+  "valence_error": "an atom carries more bonds than its valence allows",
+  "build_timeout": "construction did not finish inside the per-entry time budget"
+ },
+ "receptor_failures": {
+  "108": {
+   "name": "tetraphenylphosphonium",
+   "category": "no_donor_hydrogen",
+   "detail": "ValueError: receptor has no hydrogen that can be pointed at an acceptor"
+  },
+  "118": {
+   "name": "triphenylsulfonium",
+   "category": "no_donor_hydrogen",
+   "detail": "ValueError: receptor has no hydrogen that can be pointed at an acceptor"
+  },
+  "119": {
+   "name": "tetraphenylarsonium",
+   "category": "no_donor_hydrogen",
+   "detail": "ValueError: receptor has no hydrogen that can be pointed at an acceptor"
+  }
+ },
+ "analyte_failures": {
+  "2156": {
+   "name": "2,2,2-Trifluoro-1-methylethylidiene sulfurtetrafluoride",
+   "category": "other",
+   "detail": "RuntimeError: Pre-condition Violation\n\tbad params pointer\n\tViolation occurred on line 79 in file Code/ForceField/UFF/AngleBend.cpp\n\tFailed Expression: at2Params\n\tRDKIT: 2025.03.3\n\tBOOST: 1_85\n"
+  },
+  "2414": {
+   "name": "Tricyclo(8.2.2.24,7)hexadeca-4,6,10,12,13,15-hexaene, 2,2,3,3,8,8,9,9,-octafluoro-",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'FC1(F)c2ccc(cc2)C(F)(F)C(F)(F)c2ccc(cc2)C1(F)F': status -1"
+  },
+  "3066": {
+   "name": "1,1,1,1-Tetrakis(trifluoromethyl)-1H-1lambda~6~-thiophene",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'FC(F)(F)S1(C(F)(F)F)(C(F)(F)F)(C(F)(F)F)C=CC=C1': status -1"
+  },
+  "4340": {
+   "name": "NSC349649",
+   "category": "other",
+   "detail": "RuntimeError: Pre-condition Violation\n\tbad params pointer\n\tViolation occurred on line 79 in file Code/ForceField/UFF/AngleBend.cpp\n\tFailed Expression: at2Params\n\tRDKIT: 2025.03.3\n\tBOOST: 1_85\n"
+  },
+  "5412": {
+   "name": "1,3-Cyclohexadien-5-yne, 1,2,3,4-tetrafluoro-",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'Fc1c#cc(F)c(F)c1F': status -1"
+  },
+  "5447": {
+   "name": "1,4-Bis(trifluoromethyl)cyclohexa-1,3-dien-5-yne",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'FC(F)(F)c1c#cc(C(F)(F)F)cc1': status -1"
+  },
+  "8521": {
+   "name": "Hexafluoro-1,2-didehydronaphthalene",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'Fc1c#cc2c(F)c(F)c(F)c(F)c2c1F': status -1"
+  },
+  "8566": {
+   "name": "Methanesulfonamide, 1,1,1-trifluoro-N-sulfinyl-",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'O=S=NS(=O)(=O)C(F)(F)F': status -1"
+  },
+  "9099": {
+   "name": "Trifluoro[(oxo-lambda~4~-sulfanylidene)amino]methane",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'O=S=NC(F)(F)F': status -1"
+  },
+  "9120": {
+   "name": "Trifluoro{[(oxo-lambda~4~-sulfanylidene)amino]sulfanyl}methane",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'O=S=NSC(F)(F)F': status -1"
+  },
+  "10590": {
+   "name": "Cefditorin pivoxil",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.454 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "12060": {
+   "name": "Tricyclo[8.2.2.24,7]hexadeca-4,6,10,12,13,15-hexaene",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'c1cc2ccc1CCc1ccc(cc1)CC2': status -1"
+  },
+  "13536": {
+   "name": "2-Naphthalenecarboxamide, 4-[(2,5-dichlorophenyl)azo]-N-(2,5-dimethoxyphenyl)-3-hydroxy-",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.286 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "14363": {
+   "name": "1,4,5,8-Naphthalenetetracarboxylic acid",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'O=C(O)c1ccc(C(=O)O)c2c(C(=O)O)ccc(C(=O)O)c12': status -1"
+  },
+  "15264": {
+   "name": "Oxazole, 2,2'-(1,4-phenylene)bis[5-phenyl-",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.361 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "18300": {
+   "name": "Benzoic acid, 4-[[[3-[[2-hydroxy-3-[[(2-methoxyphenyl)amino]carbonyl]-1-naphthalenyl]azo]-4-methylphenyl]sulfonyl]oxy...",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.634 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "18674": {
+   "name": "1,10-Phenanthroline-3,8-dicarboxylic acid, 4,7-dihydroxy-, diethyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.580 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "18775": {
+   "name": "1,3-Dioxepin, 5,6-didehydro-2-hexyl-4,7-dihydro-",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'CCCCCCC1OCC#CCO1': status -1"
+  },
+  "20030": {
+   "name": "Benzoic acid, 2-[[3-[[[4-(acetylamino)phenyl]amino]carbonyl]-2-hydroxy-1-naphthalenyl]azo]-4-[[(2,3-dichlorophenyl)am...",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.704 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "20641": {
+   "name": "[1,1'-Biphenyl]-4-carboxylic acid, 4'-pentyl-, 4-pentylphenyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.607 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "22470": {
+   "name": "1,3-Benzenedicarboxylic acid, bis[4-(ethenyloxy)butyl] ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.359 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "23854": {
+   "name": "2-Naphthalenecarboxamide, 4-[(5-chloro-2-methoxyphenyl)azo]-N-(2,5-dimethoxyphenyl)-3-hydroxy-",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.739 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "23958": {
+   "name": "3,6-Etheno-1,8-benzodioxecin-2,7-dione, 9,10,11,12-tetrabromo-",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'O=c1oc2c(Br)c(Br)c(Br)c(Br)c2oc(=O)c2ccc1cc2': status -1"
+  },
+  "24445": {
+   "name": "Benzoic acid, 2-chloro-4-[(4-heptylbenzoyl)oxy]-, 4-octylphenyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.650 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "24454": {
+   "name": "Benzoic acid, 3-chloro-4-[(4-pentylbenzoyl)oxy]-, 4-pentylphenyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.569 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "24472": {
+   "name": "Benzoic acid, 4-butyl-, 4-[(4-butylphenoxy)carbonyl]phenyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.578 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "24795": {
+   "name": "Monomethyl terephthalate 2-cinnamoylhydrazide",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.599 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "28589": {
+   "name": "Tazarotene",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.588 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "29843": {
+   "name": "Noxytiolin [INN:BAN:DCF]",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'CNS#CNCO': status -1"
+  },
+  "32481": {
+   "name": "Hexahelicene",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'c1ccc2c(c1)ccc1ccc3ccc4ccc5ccccc5c4c3c12': status -1"
+  },
+  "34473": {
+   "name": "Benzoic acid, 3-chloro-5-formyl-4,6-dihydroxy-2-methyl-, 3-hydroxy-4-(methoxycarbonyl)-2,5-dimethylphenyl ester",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.716 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "37268": {
+   "name": "Benzo(c)phenanthrene, 1,12-dimethyl- (8CI)(9CI)",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'Cc1cccc2ccc3ccc4cccc(C)c4c3c12': status -1"
+  },
+  "37366": {
+   "name": "Cyclododecyne",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'C1#CCCCCCCCCCC1': status -1"
+  },
+  "38692": {
+   "name": "1-Azabicyclo(2.2.2)oct-2-ene-3-carboxylic acid, methyl ester",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'COC(=O)C1=CN2CCC1CC2': status -1"
+  },
+  "38938": {
+   "name": "2,2'-(1,4-Phenylene)bis(5-(4-methylphenyl)oxazole)",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.360 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "38952": {
+   "name": "2,2'-(Naphthalene-1,4-diyl)bis(5-phenyl-1,3,4-oxadiazole)",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.371 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "40691": {
+   "name": "5,11-Dichlorotricyclo(8.2.2.24,7)hexadeca-4,6,10,12,13,15-hexaene",
+   "category": "embedding_failed",
+   "detail": "RuntimeError: RDKit embedding failed for 'Clc1cc2ccc1CCc1ccc(cc1Cl)CC2': status -1"
+  },
+  "41645": {
+   "name": "Ethyl 1-ethyl-1,4-dihydro-4-oxo-7-(4-pyridyl)quinoline-3-carboxylate",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.419 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "41729": {
+   "name": "Ethyl 7-(2,6-dimethyl-4-pyridyl)-1-ethyl-1,4-dihydro-4-oxoquinoline-3-carboxylate",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.508 A after backing the guest off 10.0 A along the contact axis"
+  },
+  "42094": {
+   "name": "Methyl phenyl terephthalate",
+   "category": "pose_clash",
+   "detail": "RuntimeError: constructed pose still has an interfragment clash at 0.689 A after backing the guest off 10.0 A along the contact axis"
+  }
+ }
+}

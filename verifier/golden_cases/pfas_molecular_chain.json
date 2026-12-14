@@ -1,0 +1,160 @@
+{
+  "schema": "physroute.golden_cases.v1",
+  "cases": [
+    {
+      "id": "pfas_molecular_multifidelity_smoke",
+      "title": "Content-addressed UMA to aqueous xTB to counterpoise DFT PFAS/receptor chain",
+      "scientific_question": "Can one guanidinium/PFOA pose be transferred without geometry ambiguity through CPU MLIP pre-relaxation, implicit-water refinement and lightweight counterpoise DFT?",
+      "nodes": [
+        {
+          "id": "uma_pre_relax",
+          "engine": "uma_complex",
+          "role": "MLIP pre-relaxation and gas-phase screening",
+          "params": {
+            "receptor_code": 0,
+            "analyte_code": 0,
+            "pose_code": 0,
+            "fmax_eV_per_A": 0.08,
+            "max_steps": 160
+          },
+          "expect": {
+            "verdict": "supported",
+            "observable": "gas_phase_frozen_fragment_interaction_energy_eV"
+          }
+        },
+        {
+          "id": "xtb_water_refine",
+          "engine": "xtb_complex",
+          "role": "Implicit-water geometry refinement and solvent screening",
+          "params": {
+            "fmax_eV_per_A": 0.08,
+            "max_steps": 240
+          },
+          "expect": {
+            "verdict": "supported",
+            "observable": "aqueous_frozen_fragment_interaction_energy_eV"
+          }
+        },
+        {
+          "id": "dft_counterpoise",
+          "engine": "pyscf_complex",
+          "role": "Selected-pose electronic delta validation",
+          "params": {
+            "functional_code": 1,
+            "basis_code": 1,
+            "grid_level": 1
+          },
+          "expect": {
+            "verdict": "supported",
+            "observable": "gas_phase_counterpoise_interaction_energy_eV"
+          }
+        },
+        {
+          "id": "electronic_delta",
+          "engine": "binding_delta",
+          "role": "Same-geometry DFT-minus-xTB electronic correction with conservative uncertainty",
+          "params": {
+            "declared_model_discrepancy_eV": 0.5
+          },
+          "expect": {
+            "verdict": "supported",
+            "observable": "delta_corrected_implicit_water_interaction_energy_eV"
+          }
+        }
+      ],
+      "artifact_handoffs": [
+        {
+          "id": "uma_geometry_to_xtb",
+          "source_node": "uma_pre_relax",
+          "target_node": "xtb_water_refine",
+          "source_role": "uma_relaxed_complex_geometry",
+          "kind": "molecular_geometry",
+          "expect": "accepted",
+          "scientific_reason": "The xTB solvent refinement must begin from the exact content-addressed geometry produced by UMA."
+        },
+        {
+          "id": "xtb_geometry_to_dft",
+          "source_node": "xtb_water_refine",
+          "target_node": "dft_counterpoise",
+          "source_role": "xtb_water_relaxed_complex_geometry",
+          "kind": "molecular_geometry",
+          "expect": "accepted",
+          "scientific_reason": "The DFT and xTB gas interactions must refer to the identical xTB-refined coordinates for a defensible electronic delta correction."
+        }
+      ],
+      "handoffs": [
+        {
+          "id": "xtb_aqueous_to_delta",
+          "source_node": "xtb_water_refine",
+          "source_observable": "aqueous_frozen_fragment_interaction_energy_eV",
+          "target_node": "electronic_delta",
+          "target_parameter": "xtb_aqueous_interaction_eV",
+          "expect": "accepted",
+          "apply": true,
+          "context": {
+            "attestations": ["same geometry", "same fragments", "same solvent model"]
+          },
+          "scientific_reason": "The implicit-water baseline is preserved while only the same-geometry gas electronic level is corrected."
+        },
+        {
+          "id": "xtb_gas_to_delta",
+          "source_node": "xtb_water_refine",
+          "source_observable": "gas_phase_frozen_fragment_interaction_energy_eV",
+          "target_node": "electronic_delta",
+          "target_parameter": "xtb_gas_interaction_eV",
+          "expect": "accepted",
+          "apply": true,
+          "context": {
+            "attestations": ["same geometry", "same fragments", "same charge and spin"]
+          },
+          "scientific_reason": "This xTB gas value was evaluated on the exact artifact later consumed by PySCF."
+        },
+        {
+          "id": "dft_gas_to_delta",
+          "source_node": "dft_counterpoise",
+          "source_observable": "gas_phase_counterpoise_interaction_energy_eV",
+          "target_node": "electronic_delta",
+          "target_parameter": "dft_gas_interaction_eV",
+          "expect": "accepted",
+          "apply": true,
+          "context": {
+            "attestations": ["same geometry", "same fragments", "same charge and spin"]
+          },
+          "scientific_reason": "The DFT term and xTB gas term share the same content-addressed coordinates and fragment definition."
+        },
+        {
+          "id": "xtb_pose_uncertainty_to_delta",
+          "source_node": "xtb_water_refine",
+          "source_observable": "aqueous_pose_sensitivity_half_width_eV",
+          "target_node": "electronic_delta",
+          "target_parameter": "xtb_aqueous_pose_half_width_eV",
+          "expect": "accepted",
+          "apply": true,
+          "context": {
+            "attestations": ["same geometry", "same fragments", "same solvent model"]
+          },
+          "scientific_reason": "The measured pose sensitivity is propagated rather than discarded."
+        },
+        {
+          "id": "dft_basis_uncertainty_to_delta",
+          "source_node": "dft_counterpoise",
+          "source_observable": "basis_refinement_half_width_eV",
+          "target_node": "electronic_delta",
+          "target_parameter": "dft_basis_half_width_eV",
+          "expect": "accepted",
+          "apply": true,
+          "context": {
+            "attestations": ["same geometry", "same fragments", "same charge and spin"]
+          },
+          "scientific_reason": "The observed basis sensitivity is propagated rather than treating def2-SVP as exact."
+        }
+      ],
+      "relations": [],
+      "claim_boundary": [
+        "This smoke case validates a molecular multi-fidelity handoff, not a PFAS sensor design.",
+        "The ALPB interaction is not a standard binding free energy; entropy, surface immobilisation and calibration remain absent.",
+        "The counterpoise DFT value is a gas-phase electronic correction on a solvent-refined geometry, not a replacement for the solvent model."
+      ]
+    }
+  ]
+}

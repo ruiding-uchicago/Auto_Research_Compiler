@@ -1,0 +1,17 @@
+{
+ "static_type_rule": "Every graph-materializing dictionary slot must have at least one executable connector template in its routed skeleton; checked by dictionary_connectability_registry.",
+ "instance_rule": "After all local and shared rules, every serialized non-root physical node must have degree >= 1 in the full physical graph.",
+ "optional_degree_zero": "omit from graph and retain as scoped metadata/audit entity; never serialize a decorative isolated node",
+ "required_degree_zero": "quarantine with Q_ORPHAN_NODE or the more specific required-edge/minimum-slot code",
+ "only_zero_edge_root_exception": {
+  "skeleton": "intrinsic_material_system",
+  "variant": "single_material",
+  "conditions": [
+   "one explicit material-bearing canonical root",
+   "auxiliary variant policy",
+   "no fabricated self-edge or context node"
+  ]
+ },
+ "conditions_process_mechanisms": "A connector template establishes type-level connectability only; it emits at instance level solely with local evidence. Mechanism-only connectivity never satisfies a missing physical required edge and is excluded from the default performance view.",
+ "graph_component_rule": "After physical edge realization, the undirected projection of all serialized physical material/medium/species nodes must have exactly one connected component. Process/condition/mechanism-only edges cannot join components. Exception: intrinsic_material_system.single_material with one material root and zero physical edges."
+}

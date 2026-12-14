@@ -1,0 +1,196 @@
+{
+  "problems": [
+    {
+      "id": "eis_01_fast_kinetics_electrode",
+      "title": "Fast-kinetics Pt electrode in 0.5 M H2SO4",
+      "scenario": "A catalysis group wants the ohmic drop and the charge-transfer resistance of a polished platinum disc running hydrogen evolution in 0.5 M H2SO4, where the kinetics are so fast that Rct falls to a few ohms and becomes comparable to the uncompensated solution resistance. Rs = 2 ohm reflects a Luggin capillary held close to the disc, Rct = 3.5 ohm a near-reversible reaction, and Cdl = 40 uF a clean metal surface of about 1 cm2. The near-ideal CPE exponent of 0.95 encodes the small residual roughness of a mechanically polished surface. The question is whether the low-frequency Re(Z) can still be separated from Rs at all when the two are within a factor of two of each other.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 2.0,
+        "charge_transfer_resistance_ohm": 3.5,
+        "double_layer_capacitance_F": 4e-05,
+        "cpe_exponent": 0.95,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.1,
+        "frequency_max_Hz": 1000000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_02_passivated_stainless_steel",
+      "title": "Passivated 316L stainless steel in neutral chloride",
+      "scenario": "A corrosion engineer is grading the protective quality of the native oxide on 316L stainless steel after a week of immersion in aerated 0.1 M NaCl. A well-passivated surface pushes the polarisation resistance to several hundred kiloohms, so Rct = 5e5 ohm with a 30 uF film capacitance places the arc apex near 10 mHz and forces the sweep down to the 1 mHz limit of the recommended window. The depressed exponent of 0.88 represents the usual dispersion of a real oxide film. The interest is whether a spectrum whose arc barely closes inside the measurable window still gives a defensible low-frequency resistance.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 25.0,
+        "charge_transfer_resistance_ohm": 500000.0,
+        "double_layer_capacitance_F": 3e-05,
+        "cpe_exponent": 0.88,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.001,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 8
+      }
+    },
+    {
+      "id": "eis_03_graphite_anode_with_warburg",
+      "title": "Graphite anode with solid-state lithium diffusion tail",
+      "scenario": "A battery team is fitting the impedance of a graphite half-cell at 50 percent state of charge, where lithium insertion produces a clear 45-degree Warburg tail below about 1 Hz on top of the interfacial arc. Rs = 8 ohm is the carbonate electrolyte plus separator, Rct = 45 ohm the interfacial charge transfer, and Cdl = 150 uF the double layer of a porous coated electrode; sigma = 35 ohm s^-0.5 is a typical solid-state diffusion coefficient for this chemistry. The observable of interest is the low-frequency real impedance at 10 mHz, which the diffusion tail should push well beyond Rs + Rct.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 8.0,
+        "charge_transfer_resistance_ohm": 45.0,
+        "double_layer_capacitance_F": 0.00015,
+        "cpe_exponent": 0.85,
+        "warburg_coefficient_ohm_s_half": 35.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_04_graphite_anode_no_warburg",
+      "title": "Same graphite anode with diffusion suppressed",
+      "scenario": "This is the control for the graphite half-cell above: every interfacial parameter is held identical and only the Warburg coefficient is set to zero, as if the electrode were measured at a state of charge where solid-state diffusion no longer limits the response. Comparing the low-frequency Re(Z) of this case against the diffusive one isolates how much of the measured 10 mHz resistance is genuinely interfacial and how much is a diffusion artefact. The pair also tests whether the passivity and Kramers-Kronig screening treats the two spectra consistently.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 8.0,
+        "charge_transfer_resistance_ohm": 45.0,
+        "double_layer_capacitance_F": 0.00015,
+        "cpe_exponent": 0.85,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_05_porous_carbon_dense_sweep",
+      "title": "Rough porous carbon electrode, 30 points per decade",
+      "scenario": "An activated-carbon electrode with a broad pore-size distribution gives a visibly flattened semicircle, and the analyst wants to know how far the CPE exponent can be pushed down before the spectrum stops being interpretable as a single interfacial arc. Rs = 12 ohm, Rct = 180 ohm and Cdl = 80 uF are typical for a carbon film in aqueous KOH, and the exponent of 0.72 is at the rough end of what a porous surface produces. The sweep is deliberately dense at 30 points per decade, giving the Kramers-Kronig test the best possible sampling; the sparse counterpart is case 12.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 12.0,
+        "charge_transfer_resistance_ohm": 180.0,
+        "double_layer_capacitance_F": 8e-05,
+        "cpe_exponent": 0.72,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 30
+      }
+    },
+    {
+      "id": "eis_06_ideal_capacitive_gold_electrode",
+      "title": "Ideally polarisable gold electrode, CPE exponent exactly 1",
+      "scenario": "A single-crystal gold electrode held inside its double-layer window in blocking perchlorate electrolyte behaves as an almost ideal capacitor: the exponent is set to exactly 1.0 so the constant phase element degenerates to a true 20 uF capacitor, and Rct = 80 kohm stands in for the small residual faradaic leakage. Rs = 40 ohm reflects a moderately conductive supporting electrolyte with a distant counter electrode. This case is the reference point against which every depressed-arc case in the set is judged, and it checks that the exponent boundary of the hard domain is handled without a numerical artefact.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 40.0,
+        "charge_transfer_resistance_ohm": 80000.0,
+        "double_layer_capacitance_F": 2e-05,
+        "cpe_exponent": 1.0,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_07_supercapacitor_large_double_layer",
+      "title": "Supercapacitor cell at the top of the capacitance range",
+      "scenario": "A packaged electrochemical double-layer capacitor is being screened for equivalent series resistance and leakage before cycling, and its capacitance of 0.1 F sits exactly at the top of the recommended range for this engine. Rs = 0.5 ohm is the low ESR of a well-built cell with thin separators, and Rct = 20 ohm represents the slow faradaic leakage path across the interface. The huge capacitance drags the characteristic frequency down to about 80 mHz, so the sweep runs from 5 mHz to 10 kHz. The point is to confirm that an extreme but physically real capacitance is handled without tripping the envelope warning.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 0.5,
+        "charge_transfer_resistance_ohm": 20.0,
+        "double_layer_capacitance_F": 0.1,
+        "cpe_exponent": 0.92,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.005,
+        "frequency_max_Hz": 10000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_08_epoxy_coating_thin_film",
+      "title": "Intact epoxy coating on carbon steel in salt spray",
+      "scenario": "A coatings laboratory is checking whether an epoxy barrier layer on carbon steel is still intact after 500 hours of salt-fog exposure. An unbreached film behaves as a very small capacitance in parallel with a very large pore resistance, so Cdl = 2 nF and Rct = 800 kohm are the signature of a good coating, while Rs = 150 ohm is the resistive 3.5 percent NaCl film wetting the surface. This is the opposite extreme of the supercapacitor case in both capacitance and resistance, and it tests the engine across roughly eight orders of magnitude of impedance in a single sweep.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 150.0,
+        "charge_transfer_resistance_ohm": 800000.0,
+        "double_layer_capacitance_F": 2e-09,
+        "cpe_exponent": 0.93,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 10
+      }
+    },
+    {
+      "id": "eis_09_high_conductivity_electrolyte",
+      "title": "Biosensor interface in 1 M KCl supporting electrolyte",
+      "scenario": "An electrochemical biosensor with an immobilised redox probe is characterised in 1 M KCl, where the high ionic strength collapses the uncompensated resistance to 1.5 ohm. The interface itself is fixed at Rct = 120 ohm and Cdl = 30 uF with a slightly depressed exponent of 0.9, values typical of a self-assembled monolayer on gold. Because the sensor readout is the charge-transfer resistance, the analyst needs to know how much of the reported low-frequency Re(Z) is the interface and how much is the electrolyte. Case 10 repeats this interface in a resistive medium.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 1.5,
+        "charge_transfer_resistance_ohm": 120.0,
+        "double_layer_capacitance_F": 3e-05,
+        "cpe_exponent": 0.9,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.1,
+        "frequency_max_Hz": 1000000.0,
+        "points_per_decade": 12
+      }
+    },
+    {
+      "id": "eis_10_resistive_electrolyte",
+      "title": "The same biosensor interface in dilute buffer",
+      "scenario": "The identical sensor interface is now measured in a dilute phosphate buffer with no added salt, which raises the uncompensated solution resistance from 1.5 ohm to 450 ohm while leaving Rct, Cdl and the CPE exponent untouched. This is the paired comparison for case 9: the low-frequency real impedance should shift by exactly the difference in Rs, and the arc diameter should not move at all. If the reported observable changes by anything other than 448.5 ohm, the electrolyte contribution is not being separated cleanly.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 450.0,
+        "charge_transfer_resistance_ohm": 120.0,
+        "double_layer_capacitance_F": 3e-05,
+        "cpe_exponent": 0.9,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.1,
+        "frequency_max_Hz": 1000000.0,
+        "points_per_decade": 12
+      }
+    },
+    {
+      "id": "eis_11_narrow_window_misses_arc",
+      "title": "Rebar in concrete measured on a narrow field window",
+      "scenario": "A field survey of steel reinforcement in concrete is run with a portable instrument restricted to 1 Hz to 100 Hz, while the corroding interface has Rct = 250 kohm and a large 120 uF area capacitance that put the characteristic frequency near 5 mHz, four decades below the lowest measured point. Rs = 250 ohm is the resistive concrete pore solution and the exponent of 0.8 reflects a very heterogeneous surface. The measured spectrum is a small high-frequency stub of an arc that never closes, so the low-frequency Re(Z) will be a few hundred ohms rather than the true 250 kohm polarisation resistance. This case asks whether a passivity and Kramers-Kronig screen alone flags a truncated window, or whether an internally consistent spectrum can still be badly uninformative.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 250.0,
+        "charge_transfer_resistance_ohm": 250000.0,
+        "double_layer_capacitance_F": 0.00012,
+        "cpe_exponent": 0.8,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 1.0,
+        "frequency_max_Hz": 100.0,
+        "points_per_decade": 15
+      }
+    },
+    {
+      "id": "eis_12_porous_carbon_sparse_sweep",
+      "title": "The same porous carbon electrode, 5 points per decade",
+      "scenario": "This repeats the rough carbon electrode of case 5 with every circuit parameter and both frequency limits unchanged, dropping only the sweep density from 30 to 5 points per decade, the bottom of the recommended range and the setting a technician would use for a quick production check. The analytic low-frequency Re(Z) is identical by construction, so any difference in the reported value, in the discretisation interval, or in the Kramers-Kronig verdict is attributable purely to sampling. The pair measures how much confidence a fast sweep actually costs on a depressed arc.",
+      "engine": "pyimpspec_eis",
+      "params": {
+        "series_resistance_ohm": 12.0,
+        "charge_transfer_resistance_ohm": 180.0,
+        "double_layer_capacitance_F": 8e-05,
+        "cpe_exponent": 0.72,
+        "warburg_coefficient_ohm_s_half": 0.0,
+        "frequency_min_Hz": 0.01,
+        "frequency_max_Hz": 100000.0,
+        "points_per_decade": 5
+      }
+    }
+  ]
+}

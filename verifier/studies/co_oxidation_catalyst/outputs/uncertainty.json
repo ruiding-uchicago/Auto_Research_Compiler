@@ -1,0 +1,207 @@
+{
+  "candidates": {
+    "Au": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 3.171251745892559e-11,
+        "0.5": 3.379743086086796e-09,
+        "0.95": 6.195653573980745e-07
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -0.05174410343170521,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": 0.2999999999999998,
+          "literature_periodic_DFT_eV": 0.2999999999999998,
+          "low_eV": -0.08828875422477722
+        },
+        "O": {
+          "UMA_selected_eV": -0.21344797530174375,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -0.10000000000000009,
+          "literature_periodic_DFT_eV": -0.10000000000000009,
+          "low_eV": -0.2381051055431378
+        }
+      },
+      "front_runner_fraction": 0.0,
+      "log10_TOF_quantiles": {
+        "0.05": -10.499162790663423,
+        "0.5": -8.47112002940995,
+        "0.95": -6.208481725931122
+      },
+      "solver_failures": 0
+    },
+    "Cu": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 3.977637057304625e-17,
+        "0.5": 5.6134023614823105e-14,
+        "0.95": 2.3074291356523585e-10
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -0.5782195329666173,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -0.16000000000000014,
+          "literature_periodic_DFT_eV": -0.16000000000000014,
+          "low_eV": -0.6788113415241241
+        },
+        "O": {
+          "UMA_selected_eV": -1.8082732430934918,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.64,
+          "literature_periodic_DFT_eV": -1.64,
+          "low_eV": -1.832656698608396
+        }
+      },
+      "front_runner_fraction": 0.0,
+      "log10_TOF_quantiles": {
+        "0.05": -16.400396974538957,
+        "0.5": -13.250893991593271,
+        "0.95": -9.636977027723516
+      },
+      "solver_failures": 0
+    },
+    "Ni": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 1.662353677294264e-11,
+        "0.5": 2.568078175212133e-06,
+        "0.95": 0.02085019577410416
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -1.8003035783767665,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.1100000000000003,
+          "literature_periodic_DFT_eV": -1.1100000000000003,
+          "low_eV": -2.17108196020126
+        },
+        "O": {
+          "UMA_selected_eV": -2.6604594460964215,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -2.36,
+          "literature_periodic_DFT_eV": -2.36,
+          "low_eV": -2.6784642211437237
+        }
+      },
+      "front_runner_fraction": 0.0,
+      "log10_TOF_quantiles": {
+        "0.05": -10.78493042180528,
+        "0.5": -5.590487178021302,
+        "0.95": -1.6814535979978484
+      },
+      "solver_failures": 0
+    },
+    "Pd": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 2.1556328545020555e-12,
+        "0.5": 0.0029798549049445022,
+        "0.95": 669.8149443787604
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -1.6873341798782313,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.151149034500115,
+          "literature_periodic_DFT_eV": -1.1900000000000002,
+          "low_eV": -2.2235193252563477
+        },
+        "O": {
+          "UMA_selected_eV": -1.4732863179683697,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.16,
+          "literature_periodic_DFT_eV": -1.16,
+          "low_eV": -1.5133411160945904
+        }
+      },
+      "front_runner_fraction": 0.21875,
+      "log10_TOF_quantiles": {
+        "0.05": -11.667472402878051,
+        "0.5": -2.5289504010825308,
+        "0.95": 2.825645342136819
+      },
+      "solver_failures": 0
+    },
+    "Pt": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 0.010389096828629093,
+        "0.5": 24.197283484039513,
+        "0.95": 2147.8650744077636
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -1.4686917066574061,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.0400000000000003,
+          "literature_periodic_DFT_eV": -1.0400000000000003,
+          "low_eV": -1.569826483726498
+        },
+        "O": {
+          "UMA_selected_eV": -1.3222429028987897,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.0899999999999999,
+          "literature_periodic_DFT_eV": -1.0899999999999999,
+          "low_eV": -1.3903316728115094
+        }
+      },
+      "front_runner_fraction": 0.75,
+      "log10_TOF_quantiles": {
+        "0.05": -1.9834222783546172,
+        "0.5": 1.3835142157961506,
+        "0.95": 3.3300440804018754
+      },
+      "solver_failures": 0
+    },
+    "Rh": {
+      "TOF_per_site_per_s_quantiles": {
+        "0.05": 7.385757032016842e-05,
+        "0.5": 0.02376396817403211,
+        "0.95": 0.9100378587119747
+      },
+      "descriptor_envelope": {
+        "CO": {
+          "UMA_selected_eV": -1.6921519041061366,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -1.4000000000000001,
+          "literature_periodic_DFT_eV": -1.4000000000000001,
+          "low_eV": -1.7491089105606115
+        },
+        "O": {
+          "UMA_selected_eV": -2.1714646092891705,
+          "basis": "union of the UMA finite-size/site sensitivity interval and the CatMAP periodic-DFT point; a scenario envelope, not a confidence interval",
+          "high_eV": -2.068834709310533,
+          "literature_periodic_DFT_eV": -2.16,
+          "low_eV": -2.274094509267808
+        }
+      },
+      "front_runner_fraction": 0.03125,
+      "log10_TOF_quantiles": {
+        "0.05": -4.131607062634476,
+        "0.5": -1.6245485422539345,
+        "0.95": -0.04094135722450484
+      },
+      "solver_failures": 0
+    }
+  },
+  "canonical_result_sha256": "bc51d0caef9f44078a09cc0b880ab93f6928cd055f297ea12e7a9583c56ae6f2",
+  "front_runner_counts": {
+    "Pd": 56,
+    "Pt": 192,
+    "Rh": 8
+  },
+  "interpretation": "Quantiles and rank fractions describe this declared scenario ensemble only; they are not calibrated probabilities or confidence intervals.",
+  "robust_ranking_gate": false,
+  "sample_count": 256,
+  "sampling": {
+    "BEP": "paired nonparametric bootstrap over source-metal DFT rows",
+    "descriptors": "independent uniform draws over explicit method-union envelopes",
+    "excluded": [
+      "adsorbate vibrational and lateral-interaction model form",
+      "surface reconstruction and oxidation state",
+      "active-area and deactivation uncertainty",
+      "reactor heat release and internal pore diffusion"
+    ]
+  },
+  "scenario_front_runner": "Pt",
+  "scenario_front_runner_fraction": 0.75,
+  "schema": "catalysis_v2.scenario_propagation.v1",
+  "seed": 20260811
+}

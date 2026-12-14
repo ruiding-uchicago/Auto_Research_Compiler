@@ -1,0 +1,134 @@
+{
+  "attempted": [
+    "Pd",
+    "Pt"
+  ],
+  "completed": [],
+  "completed_reduced_scope": [],
+  "failed": [
+    "Pd",
+    "Pt"
+  ],
+  "results": {
+    "Pd": {
+      "adsorption": {},
+      "bridge_decision": "reject_cluster_as_quantitative_periodic_slab_calibration",
+      "canonical_result_sha256": "715f7d633a68764990a02635d55a79900a29c2eb5f9f5e48b6e09d864ccea40e",
+      "error": {
+        "attempts": [
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -511.48061665147964,
+            "kernel_energy_hartree": -511.48061665147964,
+            "smearing_sigma_hartree": 0.0,
+            "spin_2S": 0,
+            "strategy": "plain_SCF"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -511.61502629298093,
+            "kernel_energy_hartree": -511.61502629298093,
+            "smearing_sigma_hartree": 0.0,
+            "spin_2S": 2,
+            "strategy": "plain_SCF"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -511.63289623948015,
+            "kernel_energy_hartree": -511.5992270437854,
+            "smearing_sigma_hartree": 0.01,
+            "spin_2S": 0,
+            "strategy": "fermi_smearing_fallback"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -511.63289716819685,
+            "kernel_energy_hartree": -511.59922802999597,
+            "smearing_sigma_hartree": 0.01,
+            "spin_2S": 2,
+            "strategy": "fermi_smearing_fallback"
+          }
+        ],
+        "failed_label": "clean_cluster",
+        "message": "no converged PySCF state for clean_cluster: [{'spin_2S': 0, 'strategy': 'plain_SCF', 'energy_hartree': -511.48061665147964, 'kernel_energy_hartree': -511.48061665147964, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.0}, {'spin_2S': 2, 'strategy': 'plain_SCF', 'energy_hartree': -511.61502629298093, 'kernel_energy_hartree': -511.61502629298093, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.0}, {'spin_2S': 0, 'strategy': 'fermi_smearing_fallback', 'energy_hartree': -511.63289623948015, 'kernel_energy_hartree': -511.5992270437854, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.01}, {'spin_2S': 2, 'strategy': 'fermi_smearing_fallback', 'energy_hartree': -511.63289716819685, 'kernel_energy_hartree': -511.59922802999597, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.01}]",
+        "type": "SCFConvergenceError"
+      },
+      "gates": {
+        "all_scf_converged": false,
+        "far_controls_near_zero": false,
+        "periodic_surface_equivalence": false
+      },
+      "primary_M4_attempt": null,
+      "scope": "M4",
+      "scope_reduction": null,
+      "status": "failed"
+    },
+    "Pt": {
+      "adsorption": {},
+      "bridge_decision": "reject_cluster_as_quantitative_periodic_slab_calibration",
+      "canonical_result_sha256": "8049eb33c6653d51121f028bc51ce21e6b8b03d04350514d470154deacf01009",
+      "error": {
+        "attempts": [
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -477.4635945766025,
+            "kernel_energy_hartree": -477.4635945766025,
+            "smearing_sigma_hartree": 0.0,
+            "spin_2S": 0,
+            "strategy": "plain_SCF"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -477.5356987944568,
+            "kernel_energy_hartree": -477.5356987944568,
+            "smearing_sigma_hartree": 0.0,
+            "spin_2S": 2,
+            "strategy": "plain_SCF"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -477.51040961978964,
+            "kernel_energy_hartree": -477.51036779114173,
+            "smearing_sigma_hartree": 0.01,
+            "spin_2S": 0,
+            "strategy": "fermi_smearing_fallback"
+          },
+          {
+            "converged": false,
+            "electron_count": 72,
+            "energy_hartree": -477.50983237653384,
+            "kernel_energy_hartree": -477.5097919860098,
+            "smearing_sigma_hartree": 0.01,
+            "spin_2S": 2,
+            "strategy": "fermi_smearing_fallback"
+          }
+        ],
+        "failed_label": "clean_cluster",
+        "message": "no converged PySCF state for clean_cluster: [{'spin_2S': 0, 'strategy': 'plain_SCF', 'energy_hartree': -477.4635945766025, 'kernel_energy_hartree': -477.4635945766025, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.0}, {'spin_2S': 2, 'strategy': 'plain_SCF', 'energy_hartree': -477.5356987944568, 'kernel_energy_hartree': -477.5356987944568, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.0}, {'spin_2S': 0, 'strategy': 'fermi_smearing_fallback', 'energy_hartree': -477.51040961978964, 'kernel_energy_hartree': -477.51036779114173, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.01}, {'spin_2S': 2, 'strategy': 'fermi_smearing_fallback', 'energy_hartree': -477.50983237653384, 'kernel_energy_hartree': -477.5097919860098, 'converged': False, 'electron_count': 72, 'smearing_sigma_hartree': 0.01}]",
+        "type": "SCFConvergenceError"
+      },
+      "gates": {
+        "all_scf_converged": false,
+        "far_controls_near_zero": false,
+        "periodic_surface_equivalence": false
+      },
+      "primary_M4_attempt": null,
+      "scope": "M4",
+      "scope_reduction": null,
+      "status": "failed"
+    }
+  },
+  "schema": "catalysis_v2.cluster_dft_selection.v1",
+  "selected_metals": [
+    "Pd",
+    "Pt"
+  ],
+  "selection_rule": "top two nominal intrinsic TOFs from periodic-DFT/BEP model"
+}

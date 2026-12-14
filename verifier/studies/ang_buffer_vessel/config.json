@@ -1,0 +1,152 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "ang_buffer_vessel",
+  "source": "studies/ang_buffer_vessel/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "ang_buffer_vessel",
+    "HENRY_PRESSURE_PA": 2000.0,
+    "HENRY_TEMPERATURES_K": [
+      250.0,
+      275.0,
+      300.0,
+      325.0,
+      350.0
+    ],
+    "FILL_PRESSURE_PA": 3500000.0,
+    "BASE_TEMPERATURE_K": 300.0,
+    "WARMED_TEMPERATURES_K": [
+      313.0,
+      325.0
+    ],
+    "FIN_HALF_PITCH_M": [
+      0.005,
+      0.01,
+      0.02,
+      0.03
+    ],
+    "FIN_CONDUCTIVITY_W_PER_M_K": [
+      0.15,
+      0.7,
+      2.0
+    ],
+    "FILL_DURATION_S": [
+      120.0,
+      300.0,
+      900.0,
+      1800.0
+    ],
+    "PARTICLE_DENSITY_KG_PER_M3": 1347.3,
+    "BED_VOID_FRACTION": 0.4,
+    "BED_HEAT_CAPACITY_J_PER_KG_K": 850.0,
+    "DELIVERABLE_LOSS_BUDGET": 0.1,
+    "T95_THREE_DOF": 3.182,
+    "CHANNEL_ASPECT_RATIO": 8.0,
+    "GAS_CONSTANT": 8.31446261815324,
+    "WORKER_TIMEOUT_S": 2400.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 78,
+      "container": "str",
+      "help": ""
+    },
+    "HENRY_PRESSURE_PA": {
+      "type": "number",
+      "line": 81,
+      "container": "float",
+      "help": "--- the van't Hoff leg -------------------------------------------------------------"
+    },
+    "HENRY_TEMPERATURES_K": {
+      "type": "array",
+      "line": 82,
+      "container": "list",
+      "help": ""
+    },
+    "FILL_PRESSURE_PA": {
+      "type": "number",
+      "line": 84,
+      "container": "float",
+      "help": "35 bar"
+    },
+    "BASE_TEMPERATURE_K": {
+      "type": "number",
+      "line": 85,
+      "container": "float",
+      "help": ""
+    },
+    "WARMED_TEMPERATURES_K": {
+      "type": "array",
+      "line": 87,
+      "container": "list",
+      "help": "Temperatures the warmed bed is actually re-run at, so the capacity loss is measured."
+    },
+    "FIN_HALF_PITCH_M": {
+      "type": "array",
+      "line": 89,
+      "container": "list",
+      "help": "--- the design axes, both swept ----------------------------------------------------"
+    },
+    "FIN_CONDUCTIVITY_W_PER_M_K": {
+      "type": "array",
+      "line": 90,
+      "container": "list",
+      "help": "bare bed, ceramic fin, aluminium fin"
+    },
+    "FILL_DURATION_S": {
+      "type": "array",
+      "line": 91,
+      "container": "list",
+      "help": ""
+    },
+    "PARTICLE_DENSITY_KG_PER_M3": {
+      "type": "number",
+      "line": 95,
+      "container": "float",
+      "help": "--- declared bed properties -------------------------------------------------------- Both come from study 1's own registered RUPTURA binding, so the bed is the same object the separation study modelled rather than a fresh set of numbers."
+    },
+    "BED_VOID_FRACTION": {
+      "type": "number",
+      "line": 96,
+      "container": "float",
+      "help": ""
+    },
+    "BED_HEAT_CAPACITY_J_PER_KG_K": {
+      "type": "number",
+      "line": 97,
+      "container": "float",
+      "help": ""
+    },
+    "DELIVERABLE_LOSS_BUDGET": {
+      "type": "number",
+      "line": 98,
+      "container": "float",
+      "help": ""
+    },
+    "T95_THREE_DOF": {
+      "type": "number",
+      "line": 103,
+      "container": "float",
+      "help": "A five-point fit of a slope has THREE degrees of freedom, and t95(3) = 3.182. The GCMC worker's own {n: t95} table returns 2.776 for n = 5, but that table is for a sample mean, where five points leave four degrees of freedom. Borrowing it here would publish an interval 15 % too narrow."
+    },
+    "CHANNEL_ASPECT_RATIO": {
+      "type": "number",
+      "line": 106,
+      "container": "float",
+      "help": "The fin channel is long, not square; see the docstring. Eight is where the solver reaches the analytic limit."
+    },
+    "GAS_CONSTANT": {
+      "type": "number",
+      "line": 107,
+      "container": "float",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 108,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

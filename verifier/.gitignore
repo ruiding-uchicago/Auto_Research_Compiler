@@ -1,0 +1,29 @@
+# local interpreters
+.venv-lane/
+.conda-meep/
+# run outputs written by src/lane.py, tests and golden cases
+runs/
+# rebuilt third-party fixtures and shelves (see THIRD_PARTY.md)
+library/core_mof/
+library/zeolites/
+library/optimade/
+library/datasets/
+data/
+studies/*/sources/raw/
+studies/co2_ch4_separation/fixtures/
+workers/_raspa_library_bulk.tsv
+workers/_sheet_library_bulk.tsv
+workers/_sheet_library_channels.tsv
+workers/_sheet_library_extra.json
+workers/_sheet_library_build_manifest.json
+workers/_polymer_library_bulk.tsv
+workers/_monomer_library_bulk.tsv
+workers/_monomer_library_extra.json
+workers/_colorimetry_spectra_bulk.tsv
+workers/_colorimetry_cmfs_cie_1931_2deg.csv
+workers/_colorimetry_cmfs_cie_2015_2deg.csv
+workers/_colorimetry_illuminant_d65.csv
+workers/_colorimetry_sharma_pairs.csv
+__pycache__/
+*.pyc
+.pytest_cache/

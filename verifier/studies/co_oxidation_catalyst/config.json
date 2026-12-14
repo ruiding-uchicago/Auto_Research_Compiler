@@ -1,0 +1,286 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "co_oxidation_catalyst",
+  "source": "studies/co_oxidation_catalyst/config.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "REACTION": {
+      "name": "carbon_monoxide_oxidation",
+      "overall": "CO(g) + 0.5 O2(g) -> CO2(g)",
+      "surface_mechanism": [
+        "CO(g) + * <-> CO*",
+        "O2(g) + 2* <-> 2O*",
+        "CO* + O* <-> CO2(g) + 2*"
+      ]
+    },
+    "CANDIDATES": [
+      {
+        "id": "Ni111",
+        "symbol": "Ni",
+        "atomic_number": 28
+      },
+      {
+        "id": "Cu111",
+        "symbol": "Cu",
+        "atomic_number": 29
+      },
+      {
+        "id": "Rh111",
+        "symbol": "Rh",
+        "atomic_number": 45
+      },
+      {
+        "id": "Pd111",
+        "symbol": "Pd",
+        "atomic_number": 46
+      },
+      {
+        "id": "Pt111",
+        "symbol": "Pt",
+        "atomic_number": 78
+      },
+      {
+        "id": "Au111",
+        "symbol": "Au",
+        "atomic_number": 79
+      }
+    ],
+    "SURFACE_BASE": {
+      "facet_code": 0,
+      "supercell_size": 2,
+      "n_layers": 4,
+      "free_layers": 2,
+      "vacuum_angstrom": 10.0,
+      "oxygen_reference_code": 0
+    },
+    "ADSORBATES": {
+      "CO": {
+        "adsorbate_code": 0,
+        "site_code": 0
+      },
+      "O": {
+        "adsorbate_code": 2,
+        "site_code": 2
+      }
+    },
+    "CATMAP_FORMATION_E_EV": {
+      "gas": {
+        "CO2": 2.45,
+        "CO": 2.74,
+        "O2": 5.42
+      },
+      "O": {
+        "Ru": -0.07,
+        "Ni": 0.35,
+        "Rh": 0.55,
+        "Cu": 1.07,
+        "Pd": 1.55,
+        "Pt": 1.62,
+        "Ag": 2.05,
+        "Au": 2.61
+      },
+      "CO": {
+        "Ru": 1.3,
+        "Rh": 1.34,
+        "Pd": 1.55,
+        "Ni": 1.63,
+        "Pt": 1.7,
+        "Cu": 2.58,
+        "Ag": 2.99,
+        "Au": 3.04
+      },
+      "TS_O_CO": {
+        "Ru": 2.53,
+        "Rh": 3.1,
+        "Ni": 3.25,
+        "Pt": 4.04,
+        "Cu": 4.18,
+        "Pd": 4.2,
+        "Ag": 5.05,
+        "Au": 5.74
+      },
+      "TS_O_O": {
+        "Ru": 3.34,
+        "Rh": 3.79,
+        "Cu": 4.74,
+        "Pd": 5.34,
+        "Pt": 5.35,
+        "Ag": 5.98,
+        "Au": 7.22
+      }
+    },
+    "SOURCES": {
+      "falsig_2008": {
+        "title": "Trends in the Catalytic CO Oxidation Activity of Nanoparticles",
+        "doi": "10.1002/anie.200801479",
+        "url": "https://doi.org/10.1002/anie.200801479",
+        "role": "primary DFT/microkinetic CO oxidation study"
+      },
+      "catmap_2015": {
+        "title": "CatMAP: A Software Package for Descriptor-Based Microkinetic Mapping of Catalytic Trends",
+        "doi": "10.1007/s10562-015-1495-6",
+        "url": "https://doi.org/10.1007/s10562-015-1495-6",
+        "role": "published descriptor/BEP microkinetic formulation"
+      },
+      "catmap_energy_table": {
+        "title": "CatMAP tutorial 2 CO oxidation energy table",
+        "url": "https://github.com/SUNCAT-Center/catmap/blob/master/tutorials/2-creating_microkinetic_model/energies.txt",
+        "role": "exact machine-readable periodic-DFT formation and transition-state energies"
+      },
+      "catmap_mechanism": {
+        "title": "CatMAP tutorial 2 named CO oxidation mechanism",
+        "url": "https://github.com/SUNCAT-Center/catmap/blob/master/tutorials/2-creating_microkinetic_model/CO_oxidation.mkm",
+        "role": "three-step mechanism, 500 K conditions, and frozen-adsorbate convention"
+      },
+      "wakao_funazkri_1978": {
+        "title": "Effect of fluid dispersion coefficients on particle-to-fluid mass transfer coefficients in packed beds",
+        "doi": "10.1016/0009-2509(78)85120-3",
+        "url": "https://doi.org/10.1016/0009-2509(78)85120-3",
+        "role": "Sh = 2 + 1.1 Re^0.6 Sc^(1/3), reported for Re=15-8500"
+      }
+    },
+    "OPERATING_CONDITIONS": {
+      "temperature_K": 500.0,
+      "pressure_Pa": 101325.0,
+      "mole_fractions": {
+        "CO": 0.01,
+        "O2": 0.006,
+        "CO2": 1e-12,
+        "N2": 0.983999999999
+      }
+    },
+    "CATMAP_RATIO_NEGATIVE_CONTROL_FEED": {
+      "CO": 0.01,
+      "O2": 0.003333333333,
+      "CO2": 1e-12,
+      "N2": 0.986666666666
+    },
+    "REACTOR": {
+      "bed_length_m": 0.1,
+      "cross_section_m2": 0.0001,
+      "particle_diameter_m": 0.001,
+      "bed_void_fraction": 0.4,
+      "inlet_superficial_velocity_m_per_s": 0.8,
+      "max_design_length_m": 5.0,
+      "target_CO_conversion": 0.9,
+      "maximum_target_pressure_drop_fraction": 0.1
+    },
+    "REACTOR_DESIGN_SWEEP": {
+      "particle_diameter_m": [
+        0.001,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "superficial_velocity_m_per_s": [
+        0.3,
+        0.5,
+        0.8,
+        1.2
+      ],
+      "local_robustness_fraction": 0.1,
+      "selection_objective": "maximize converted inlet CO molar flow per target bed volume; then minimize target pressure-drop fraction, target length, metal name, particle diameter, and velocity"
+    },
+    "UNCERTAINTY": {
+      "samples": 256,
+      "seed": 20260811,
+      "bep_bootstrap_samples": 256,
+      "ranking_stability_threshold": 0.8
+    },
+    "CLUSTER_DFT": {
+      "functional": "PBE",
+      "basis": "def2-svp",
+      "cluster_size": 4,
+      "spin_candidates": [
+        0,
+        2
+      ],
+      "height_scan_angstrom": [
+        1.4,
+        1.7,
+        2.0,
+        2.4
+      ],
+      "far_height_angstrom": 8.0,
+      "grid_level": 1,
+      "conv_tol": 1e-07,
+      "max_cycle": 150,
+      "fallback_smearing_sigma_hartree": 0.01,
+      "fallback_level_shift_hartree": 0.2
+    }
+  },
+  "meta": {
+    "REACTION": {
+      "type": "object",
+      "line": 16,
+      "container": "dict",
+      "help": ""
+    },
+    "CANDIDATES": {
+      "type": "array",
+      "line": 26,
+      "container": "list",
+      "help": ""
+    },
+    "SURFACE_BASE": {
+      "type": "object",
+      "line": 35,
+      "container": "dict",
+      "help": ""
+    },
+    "ADSORBATES": {
+      "type": "object",
+      "line": 44,
+      "container": "dict",
+      "help": ""
+    },
+    "CATMAP_FORMATION_E_EV": {
+      "type": "object",
+      "line": 53,
+      "container": "dict",
+      "help": "CatMAP tutorial-2 formation energies (eV), transcribed without modification from the pinned upstream URL in SOURCES. The reference columns in that file attribute the data to Falsig et al. and related DFT work. These are a periodic DFT literature calibration set, not outputs generated by this repository."
+    },
+    "SOURCES": {
+      "type": "object",
+      "line": 96,
+      "container": "dict",
+      "help": ""
+    },
+    "OPERATING_CONDITIONS": {
+      "type": "object",
+      "line": 127,
+      "container": "dict",
+      "help": ""
+    },
+    "CATMAP_RATIO_NEGATIVE_CONTROL_FEED": {
+      "type": "object",
+      "line": 143,
+      "container": "dict",
+      "help": "Diluted form of the CatMAP tutorial's pCO:pO2 = 1:(1/3). It is retained only as a fail-closed preflight control because its CO conversion ceiling is 2/3."
+    },
+    "REACTOR": {
+      "type": "object",
+      "line": 150,
+      "container": "dict",
+      "help": ""
+    },
+    "REACTOR_DESIGN_SWEEP": {
+      "type": "object",
+      "line": 161,
+      "container": "dict",
+      "help": ""
+    },
+    "UNCERTAINTY": {
+      "type": "object",
+      "line": 174,
+      "container": "dict",
+      "help": ""
+    },
+    "CLUSTER_DFT": {
+      "type": "object",
+      "line": 181,
+      "container": "dict",
+      "help": ""
+    }
+  }
+}

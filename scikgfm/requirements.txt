@@ -1,0 +1,14 @@
+# Model, inference, pretraining and evaluation (same stack as ULTRA)
+torch>=2.1.0
+torch-geometric>=2.4.0
+torch-scatter>=2.1.2
+ninja            # ULTRA's rspmm kernel is JIT-compiled with a C++ toolchain on first use
+easydict
+pyyaml
+jinja2
+# Data pipeline core
+numpy
+pandas
+pyarrow
+requests
+# Per-source extras are listed in data_pipeline/README.md

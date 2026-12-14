@@ -1,0 +1,213 @@
+{
+ "adsorbates": {
+  "10": {
+   "definition": "octane.json",
+   "molecule_type": "flexible",
+   "name": "octane",
+   "note": "octane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/octane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/octane.json",
+   "sha256": "86a32a601bec68e935eb4404dd627426c4b9bfacc416608224f6173e83a3a02b",
+   "sites": 8
+  },
+  "11": {
+   "definition": "nonane.json",
+   "molecule_type": "flexible",
+   "name": "nonane",
+   "note": "nonane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/nonane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/nonane.json",
+   "sha256": "7bf865f558c59351aaecd0b614f767a1e157b372bf5db2fcbe83b2c4fce56d59",
+   "sites": 9
+  },
+  "12": {
+   "definition": "2-methylpentane.json",
+   "molecule_type": "flexible",
+   "name": "2-methylpentane",
+   "note": "2-methylpentane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/2-methylpentane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/2-methylpentane.json",
+   "sha256": "a204b1e4f1d770b248fb274691a9246109e39b86d1e5304784f269a11eba3693",
+   "sites": 6
+  },
+  "13": {
+   "definition": "3-methylpentane.json",
+   "molecule_type": "flexible",
+   "name": "3-methylpentane",
+   "note": "3-methylpentane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/3-methylpentane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/3-methylpentane.json",
+   "sha256": "e3b0cc144e81075afbccf6011da34348292fe82e6c18755d56827c79881e3ab0",
+   "sites": 6
+  },
+  "14": {
+   "definition": "22-dimethylbutane.json",
+   "molecule_type": "flexible",
+   "name": "22-dimethylbutane",
+   "note": "22-dimethylbutane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/22-dimethylbutane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/22-dimethylbutane.json",
+   "sha256": "9274a9232038b41d7b69e3375c81569c650dfb9c4d5d98c57dd1a0961770a5db",
+   "sites": 6
+  },
+  "15": {
+   "definition": "23-dimethylbutane.json",
+   "molecule_type": "flexible",
+   "name": "23-dimethylbutane",
+   "note": "23-dimethylbutane, copied verbatim from RASPA3's own examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/23-dimethylbutane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/3_mc_ideal_gas_rosenbluth_weights_c6_isomers_433k/23-dimethylbutane.json",
+   "sha256": "eb80d22dcb2ff7433ba7d523e560bcbd23020b2322b8966234c10664a9d186e6",
+   "sites": 6
+  },
+  "16": {
+   "definition": "benzene.json",
+   "molecule_type": "rigid",
+   "name": "benzene",
+   "note": "benzene, copied verbatim from RASPA3's own examples/non_basic/5_md_benzene_in_irmof_1/benzene.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/non_basic/5_md_benzene_in_irmof_1/benzene.json",
+   "sha256": "58a3f62d1c6935c95f5390042b06b522a3cb483178c6eb94f008af0e8514067e",
+   "sites": 12
+  },
+  "17": {
+   "definition": "C2H2.json",
+   "molecule_type": "rigid",
+   "name": "C2H2",
+   "note": "C2H2, copied verbatim from RASPA3's own examples/density_grids/5_mc_adsorption_of_c2h2_in_cpl_1_split_density_equitable_binning/C2H2.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/density_grids/5_mc_adsorption_of_c2h2_in_cpl_1_split_density_equitable_binning/C2H2.json",
+   "sha256": "03f1eb6fbafaf4afa2e66d47268dfd563a208217c3ed86c040aea0b831154c68",
+   "sites": 4
+  },
+  "18": {
+   "definition": "argon.json",
+   "molecule_type": "rigid",
+   "name": "argon",
+   "note": "single-site Lennard-Jones argon (classic LJ parameters). NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature",
+   "origin": "constructed",
+   "sha256": "41ce71fd3277636c145750fd938fffcaaa9051fe293a17686599d98219bbcb3a",
+   "sites": 1
+  },
+  "19": {
+   "definition": "krypton.json",
+   "molecule_type": "rigid",
+   "name": "krypton",
+   "note": "single-site Lennard-Jones krypton, O. Talu and A. L. Myers, AIChE J. 2001, 47, 1160-1168. NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature",
+   "origin": "constructed",
+   "sha256": "4914a7d152a7f29d26ccb48773c19c08591af53a9b9e087d98d245aba15c7c15",
+   "sites": 1
+  },
+  "2": {
+   "definition": "N2.json",
+   "molecule_type": "rigid",
+   "name": "N2",
+   "note": "three-site N2 with a charged centre-of-mass site. Its pseudo-atoms are already in the built-in MFI force field, so this is the one added adsorbate the pinned fixtures could in principle carry too",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "data/molecules/example_definitions/N2.json",
+   "sha256": "e5629f16b5126c67b6331c52f510a5f4aba03e67a20cad46cd253239caf037eb",
+   "sites": 3
+  },
+  "20": {
+   "definition": "xenon.json",
+   "molecule_type": "rigid",
+   "name": "xenon",
+   "note": "single-site Lennard-Jones xenon, O. Talu and A. L. Myers, AIChE J. 2001, 47, 1160-1168. NOT a RASPA3 file: RASPA3's data directory has no noble gases, so this was written from the cited literature",
+   "origin": "constructed",
+   "sha256": "a17a6edac20875d82eb69830883c98c3d16802c46bc906f7af6f7472ce8bdb57",
+   "sites": 1
+  },
+  "3": {
+   "definition": "water.json",
+   "molecule_type": "rigid",
+   "name": "water",
+   "note": "TIP5P-Ew. Read this one carefully: with ChargeMethod=None a water loading is Lennard-Jones on the oxygen site alone, and water in a polar framework is electrostatics-dominated. It is a humidity axis, not a humidity prediction",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/basic/13_md_rdf_water_box/water.json",
+   "sha256": "1d99dcb5361b902f071ac7d438def0a5cf912edf4e767d85f7caacaeb2fa3d7b",
+   "sites": 5
+  },
+  "4": {
+   "definition": "ethane.json",
+   "molecule_type": "flexible",
+   "name": "ethane",
+   "note": "TraPPE-UA ethane, two CH3 united-atom sites at the TraPPE C-C bond length. NOT a RASPA3 file: RASPA3's data directory has no ethane. The CH3 pseudo-atom and the harmonic bond form are RASPA3's own, taken unmodified from butane.json (M. G. Martin and J. I. Siepmann, J. Phys. Chem. B 1998, 102, 2569-2577)",
+   "origin": "constructed",
+   "sha256": "1133e75e8e36273c51fca1e5f2b2af24d3c3a813b04e61c1037f9ac017082ee3",
+   "sites": 2
+  },
+  "5": {
+   "definition": "propane.json",
+   "molecule_type": "flexible",
+   "name": "propane",
+   "note": "propane, copied verbatim from RASPA3's own examples/basic/4_mc_binary_mixture_propane_butane_in_box/propane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/basic/4_mc_binary_mixture_propane_butane_in_box/propane.json",
+   "sha256": "e8401622f060fc2786a32f4da0776dd1d8dcd56b1577867acb73fcd279376172",
+   "sites": 3
+  },
+  "6": {
+   "definition": "butane.json",
+   "molecule_type": "flexible",
+   "name": "butane",
+   "note": "butane, copied verbatim from RASPA3's own examples/auxiliary/1_mc_ideal_gas_rosenbluth_weight_butane/butane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/1_mc_ideal_gas_rosenbluth_weight_butane/butane.json",
+   "sha256": "4c090ac6e113af70e30784997643169fbb4af6c64efd3bbf72f779bdd28d134f",
+   "sites": 4
+  },
+  "7": {
+   "definition": "pentane.json",
+   "molecule_type": "flexible",
+   "name": "pentane",
+   "note": "pentane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/pentane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/pentane.json",
+   "sha256": "fad9134639c24bb37cbc80747968eb09ce50b051df3ba5d17645559b45c5d464",
+   "sites": 5
+  },
+  "8": {
+   "definition": "hexane.json",
+   "molecule_type": "flexible",
+   "name": "hexane",
+   "note": "hexane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/hexane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/hexane.json",
+   "sha256": "77ddb97f01f633860ab9f398bb36bfc0fd740b822460c18aba3f4abda3007fb1",
+   "sites": 6
+  },
+  "9": {
+   "definition": "heptane.json",
+   "molecule_type": "flexible",
+   "name": "heptane",
+   "note": "heptane, copied verbatim from RASPA3's own examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/heptane.json",
+   "origin": "copied_from_raspa3",
+   "raspa3_path": "examples/auxiliary/2_mc_ideal_gas_rosenbluth_weight_c5_c9_573k/heptane.json",
+   "sha256": "e765cc412a6f96f83a27eff680cb8c2ca452b3eccd02d6bdc863d22e819fda1b",
+   "sites": 7
+  }
+ },
+ "guest_force_field_sha256": "16b9787d4a08207c0d31290fba0ad3675479836a8175fced596bd4d1016bf003",
+ "guest_pseudo_atoms": [
+  "Ar",
+  "C",
+  "CH",
+  "CH2",
+  "CH3",
+  "CH4",
+  "C_benz",
+  "C_co2",
+  "Cx",
+  "H_benz",
+  "Hw",
+  "Hx",
+  "Kr",
+  "Lw",
+  "N_com",
+  "N_n2",
+  "O_co2",
+  "Ow",
+  "Xe"
+ ],
+ "raspa3_source_root": "${PHYSROUTE_WORKSPACES_ROOT}/raspa3/upstream"
+}

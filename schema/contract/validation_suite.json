@@ -1,0 +1,228 @@
+{
+ "status": "STATIC_SCIENTIFIC_CONTRACT_REVIEW_PASS; DOWNSTREAM_EMPIRICAL_QA_NON_AUTHORITATIVE",
+ "validator_scope": "self-contained parse/reference/UID/predicate/endpoint/minimum-fixture/authority/unit/definition/hash checks on the compiled v5 artifact",
+ "structural_results": {
+  "schema_version": "5.0.2",
+  "authority_count": 1,
+  "release_status": "STATICALLY_VERIFIED_EXECUTABLE_WITH_DECLARED_MAJOR_LIMITS",
+  "counts": {
+   "edges": 22,
+   "slots": 231,
+   "coarse_slots": 16,
+   "fine_slots": 215,
+   "skeletons": 13,
+   "variants": 93,
+   "rules": 7716,
+   "forbidden_rules": 412,
+   "evidence_tokens": 1590,
+   "material_entries": 1202,
+   "variant_fixtures": 93
+  },
+  "checks": {
+   "rule_uid_unique_and_non_null": true,
+   "no_exact_duplicate_executable_rule_instances": true,
+   "predicate_ast_closed": true,
+   "legacy_executable_predicate_fields_absent": true,
+   "reference_closure": true,
+   "endpoint_cartesian_legality": true,
+   "all_93_concrete_minimum_fixtures": true,
+   "optical_assay_five_additive_slots_retained": true,
+   "accepted_D02_unconnectable_offerings_removed": true,
+   "acceleration_retained": true,
+   "semiconductor_barrier_formalized": true,
+   "template_rules_have_explicit_mode_gate": true,
+   "source_mode_rules_have_explicit_mode_gate": true,
+   "edge_deduplication_policy_present": true,
+   "dictionary_prior_slot_reference_closure": true,
+   "scientific_regression_suite": true,
+   "single_noncontradictory_authority": true,
+   "canonical_semantic_class_mirror_exact": true,
+   "metric_unit_or_definition_route_closure": true,
+   "measurement_definition_vocabulary_closed": true,
+   "evidence_token_definitions_nonempty_or_explicit_constant": true,
+   "declared_hash_procedures_recomputable": true
+  },
+  "details": {
+   "unknown_references": [],
+   "endpoint_violations": [],
+   "witness_failures": [],
+   "D02_residual_bad_offerings": [],
+   "exact_duplicate_executable_rule_groups": [],
+   "scientific_regression_tests": [
+    {
+     "id": "CORR-W01-PCM-SERIAL",
+     "passed": true,
+     "assertion": "Mushroom/lance PCM uses lower external contact -> in-path heater/contact -> PCM and forbids lower-contact bypass."
+    },
+    {
+     "id": "CORR-G01-PCM-MODES",
+     "passed": true,
+     "assertion": "PCM direct, serial mushroom/lance, lateral and off-path thermal profiles are separated; obsolete disjunction is absent from executable rules."
+    },
+    {
+     "id": "CORR-W02-IONIC-SPECIES",
+     "passed": true,
+     "assertion": "ionic_transport requires explicit mobile-ion/ionic-conduction evidence; neutral redox does not qualify."
+    },
+    {
+     "id": "CORR-W03-JUNCTION-CONTACT",
+     "passed": true,
+     "assertion": "Junction evidence suppresses same-evidence generic contact while independent carrier-passage evidence permits both aspects."
+    },
+    {
+     "id": "CORR-G02-PEC-POLARITY",
+     "passed": true,
+     "assertion": "PEC photoanode, photocathode, bath and unresolved profiles are separate; unresolved polarity emits no canonical electronic adjacency."
+    },
+    {
+     "id": "CORR-M01-HEMT-BARRIER",
+     "passed": true,
+     "assertion": "AlGaN/InAlN HEMT barrier is active-layer semiconductor_barrier, not dielectric."
+    },
+    {
+     "id": "CORR-M02-COATING-SPLIT",
+     "passed": true,
+     "assertion": "Inert epoxy/PU barrier and conducting PANI/PPy passivation roles are separated."
+    },
+    {
+     "id": "CORR-M03-GRAPHITE-POLARITY",
+     "passed": true,
+     "assertion": "Graphite prior is polarity-gated for conventional and dual-ion batteries."
+    },
+    {
+     "id": "CORR-W04-BIOLOGICAL-ENDPOINTS",
+     "passed": true,
+     "assertion": "Organisms/cells/tissues/biofilms are excluded from chemical reaction_conversion endpoints in edge contract and all executable conversion rules."
+    },
+    {
+     "id": "CORR-W05-NO-RELEASE-SURROGATE",
+     "passed": true,
+     "assertion": "phase_contact is not a release or transport surrogate."
+    },
+    {
+     "id": "CORR-M04-CE6-ROLE-GATE",
+     "passed": true,
+     "assertion": "Ce6 is a separate role-gated therapeutic/active/probe prior and is removed from the generic dye alias bucket."
+    },
+    {
+     "id": "CORR-A03-MONOLITHIC-ELECTROTHERMAL",
+     "passed": true,
+     "assertion": "Monolithic electrothermal devices require field transduction; mechanical load transfer requires a distinct body."
+    },
+    {
+     "id": "CORR-A04-OPTIONAL-SCOPE",
+     "passed": true,
+     "assertion": "Optional out-of-scope edges are omitted with metadata; quarantine is reserved for required/last-any-of failure."
+    },
+    {
+     "id": "CORR-A05-ENERGY-DEFINITION",
+     "passed": true,
+     "assertion": "energy_transfer excludes net carrier injection; hot carriers route to interfacial_charge_transfer."
+    },
+    {
+     "id": "CORR-D01-CLOSED-AST",
+     "passed": true,
+     "assertion": "All emission and forbid predicates use one closed AST; no prose-valued executable field survives."
+    },
+    {
+     "id": "CORR-D02-SCOPED-CONNECTABILITY",
+     "passed": true,
+     "assertion": "Eight confirmed unconnectable offerings are removed while five real optical-assay additive roles remain available."
+    },
+    {
+     "id": "X1-EDL-VS-OECT",
+     "passed": true,
+     "assertion": "EDL capacitive and electrochemical/volumetric ionic-gating regimes are mutually resolved on the same pair."
+    },
+    {
+     "id": "X2-CHARGE-VS-ENERGY",
+     "passed": true,
+     "assertion": "Charge and excitation-energy transfer are separated across all endpoint families by mechanism evidence."
+    },
+    {
+     "id": "X3-CONTACT-VS-CAPACITIVE",
+     "passed": true,
+     "assertion": "Explicit insulator/gap forbids electronic contact and selects capacitive coupling."
+    },
+    {
+     "id": "X4-MEMBERSHIP-VS-SUPPORT",
+     "passed": true,
+     "assertion": "A constituent is not an independent support of its own aggregate."
+    },
+    {
+     "id": "X5-MEMBERSHIP-VS-THERMAL",
+     "passed": true,
+     "assertion": "Aggregate membership is not a thermal interface to the aggregate itself."
+    },
+    {
+     "id": "X6-MEA-NEUTRAL-REACTANT",
+     "passed": true,
+     "assertion": "Neutral H2/O2/H2O reactants cannot satisfy ionic_transport by role name alone."
+    },
+    {
+     "id": "X7-THERMALPATH-ELECTRONIC-GUARD",
+     "passed": true,
+     "assertion": "Electronic contact involving thermal-path components requires explicit electronic conductivity/current-carrying evidence."
+    },
+    {
+     "id": "CR-BDS-003-REJECT",
+     "passed": true,
+     "assertion": "Generic antimicrobial cargo action does not corrupt catalytic_activation semantics or force an artificial catalytic/reaction/barrier any-of edge."
+    },
+    {
+     "id": "CR-BDS-004-RETAIN",
+     "passed": true,
+     "assertion": "Explicit bulk implant/scaffold dissolution or degradation remains scoped mass_transport from the actual bulk source."
+    },
+    {
+     "id": "ACCELERATION-RETAIN",
+     "passed": true,
+     "assertion": "Acceleration remains an independent inertial stimulus."
+    },
+    {
+     "id": "NO-UNAUDITED-NEW-EDGES",
+     "passed": true,
+     "assertion": "Candidate new edge types remain disabled pending corpus audit."
+    }
+   ]
+  },
+  "structural_pass": true
+ },
+ "scientific_patch_results": {
+  "material_dictionary": {
+   "narrowed_entries": 13,
+   "entry_count": 1202
+  },
+  "rule_patches": {
+   "removed_rules": 4,
+   "added_rules": 12
+  },
+  "forbid_reconciliation": {
+   "raw_records": 544,
+   "added_direct_forbids": 58,
+   "nonedge_records": 137
+  },
+  "predicate_compilation": {
+   "evidence_tokens": 1590
+  },
+  "rule_uid": {
+   "rule_uids": 7716
+  },
+  "witnesses": {
+   "witnesses_repaired": 92
+  }
+ },
+ "empirical_gates": {
+  "gold_cases_minimum": 372,
+  "shadow_build_minimum_roots": 10000,
+  "preferred_shadow_build_roots": 50000,
+  "independent_review_domains": [
+   "semiconductor_electronic_optoelectronic_devices",
+   "electrochemistry_energy_storage_electrocatalysis",
+   "catalysis_optical_sensing",
+   "mechanics_thermal_structural",
+   "biointerface_delivery_biomaterials"
+  ],
+  "status": "PENDING_EXTERNAL_CORPUS_AND_PANEL"
+ }
+}

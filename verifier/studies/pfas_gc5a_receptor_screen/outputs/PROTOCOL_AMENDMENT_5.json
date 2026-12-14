@@ -1,0 +1,22 @@
+{
+  "payload": {
+    "amendment_scope": "external output-directory record portability",
+    "base_protocol_payload_sha256": "579fc8d72e4acf64d9376229a90c92855038839cad9a4de0e4c946227708014c",
+    "directionality_attestation": "This change affects only how an already-written record path is serialized. It cannot change a scientific result or turn a failed gate into a pass.",
+    "prior_amendment_payload_sha256": "d7c9e19105632ca31f21cbdf5020031485b3706d6a9c405d9b110170a167194f",
+    "reason": "A caller-supplied absolute --output-dir was accepted and written, then the reporting step raised ValueError while forcing the path relative to the study root. The amended reporter preserves study-relative paths and records external paths as absolute paths.",
+    "timing_attestation": "All retained scientific xTB records predate this bookkeeping-only amendment; no energy, geometry, gate, status or decision was recomputed.",
+    "unchanged": [
+      "all molecular inputs and geometries",
+      "GFN2-xTB Hamiltonian, ALPB-water model and numerical settings",
+      "all energies, gates, uncertainty formulas and decisions",
+      "the default in-study output layout and retained records"
+    ],
+    "workers/xtb_stage.py_sha256": {
+      "amended": "b240b349c58b5b6745baa962c3f16e06ae42073938b2ea341e0b361c318b9f08",
+      "prior": "bdb5f427a1edb616cccf92e38ed0c4366a6de47ddd3d9a940b839cbd17304355"
+    }
+  },
+  "payload_sha256": "776527cbc972160337891d16a703b00d7e4a45d8659679656cd6a24d7bdc8ae4",
+  "schema": "pfas_realistic.protocol_amendment.v5"
+}

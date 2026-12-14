@@ -1,0 +1,149 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "sic_companion_die",
+  "source": "studies/sic_companion_die/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "sic_companion_die",
+    "DOPINGS": [
+      1e+16,
+      1e+17,
+      1e+18
+    ],
+    "COLD_K": 300.0,
+    "HOT_K": 475.0,
+    "LADDER_K": [
+      300.0,
+      375.0,
+      425.0,
+      475.0
+    ],
+    "BIAS_LADDER": [
+      0.2,
+      0.5,
+      1.5,
+      2.0,
+      1.0
+    ],
+    "OXIDE_THICKNESS_NM": [
+      3.0,
+      5.0,
+      6.0,
+      10.0
+    ],
+    "OXIDE_PERMITTIVITY": 3.9,
+    "THRESHOLD_BUDGET_V": 0.15,
+    "DIE_EDGE_M": 0.03,
+    "SUBSTRATE_CONDUCTIVITY_W_PER_M_K": 101.0,
+    "COOLANT_K": 350.0,
+    "ELEMENTARY_CHARGE": 1.602176634e-19,
+    "VACUUM_PERMITTIVITY_F_PER_CM": 8.8541878128e-14,
+    "SILICON_PERMITTIVITY": 11.7,
+    "SILICON_GAP_EV": 1.12,
+    "WORKER_TIMEOUT_S": 900.0
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 73,
+      "container": "str",
+      "help": ""
+    },
+    "DOPINGS": {
+      "type": "array",
+      "line": 75,
+      "container": "list",
+      "help": ""
+    },
+    "COLD_K": {
+      "type": "number",
+      "line": 76,
+      "container": "float",
+      "help": ""
+    },
+    "HOT_K": {
+      "type": "number",
+      "line": 77,
+      "container": "float",
+      "help": ""
+    },
+    "LADDER_K": {
+      "type": "array",
+      "line": 78,
+      "container": "list",
+      "help": ""
+    },
+    "BIAS_LADDER": {
+      "type": "array",
+      "line": 81,
+      "container": "list",
+      "help": "Biases tried in order until one yields a supported record. The Fermi potential is the same at every one of them; only the mesh ladder differs."
+    },
+    "OXIDE_THICKNESS_NM": {
+      "type": "array",
+      "line": 89,
+      "container": "list",
+      "help": "The oxide is a DESIGN AXIS, not a constant. An earlier version of this study fixed it at 3 nm and reported it inside the selected design as though it had been chosen, and that one unswept number decided the answer: the body-charge term of the threshold scales as t_ox * sqrt(N_A), so it grows with doping and fights the flattening of 2 phi_F. At 3 nm the highest doping wins; at 5.11 nm it loses to 1"
+    },
+    "OXIDE_PERMITTIVITY": {
+      "type": "number",
+      "line": 90,
+      "container": "float",
+      "help": ""
+    },
+    "THRESHOLD_BUDGET_V": {
+      "type": "number",
+      "line": 92,
+      "container": "float",
+      "help": ""
+    },
+    "DIE_EDGE_M": {
+      "type": "number",
+      "line": 96,
+      "container": "float",
+      "help": "Package facts, declared. The die is a 30 mm square of alumina-backed substrate; the conductivity is that of the substrate, not of silicon, because it is the substrate that carries the heat out."
+    },
+    "SUBSTRATE_CONDUCTIVITY_W_PER_M_K": {
+      "type": "number",
+      "line": 97,
+      "container": "float",
+      "help": ""
+    },
+    "COOLANT_K": {
+      "type": "number",
+      "line": 98,
+      "container": "float",
+      "help": ""
+    },
+    "ELEMENTARY_CHARGE": {
+      "type": "number",
+      "line": 100,
+      "container": "float",
+      "help": ""
+    },
+    "VACUUM_PERMITTIVITY_F_PER_CM": {
+      "type": "number",
+      "line": 101,
+      "container": "float",
+      "help": ""
+    },
+    "SILICON_PERMITTIVITY": {
+      "type": "number",
+      "line": 102,
+      "container": "float",
+      "help": ""
+    },
+    "SILICON_GAP_EV": {
+      "type": "number",
+      "line": 105,
+      "container": "float",
+      "help": "Silicon band gap at 300 K; the n+ polysilicon gate sits at the conduction band edge, so phi_MS = -(E_g/2q + phi_F) for a p-type body."
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 106,
+      "container": "float",
+      "help": ""
+    }
+  }
+}

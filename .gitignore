@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+.conda*/
+.env
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs and backups
+*.log
+*.bak
+*.bak_*
+*.tmp
+
+# Local outputs
+build/
+figures/build/
+sci_expert/graded/

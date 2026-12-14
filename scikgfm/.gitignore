@@ -1,0 +1,8 @@
+data/
+checkpoints_rebuild/
+__pycache__/
+*.pyc
+*.resume.pth
+*.best.pth
+model_epoch_*.pth
+checkpoints_smoke/

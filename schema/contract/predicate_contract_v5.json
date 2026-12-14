@@ -1,0 +1,62 @@
+{
+ "executable_fields": [
+  "normalized_rule_index[*].predicate_ast"
+ ],
+ "logical_operators": [
+  "all",
+  "any",
+  "not",
+  "xor"
+ ],
+ "atomic_predicates": [
+  "const",
+  "variant_is",
+  "mode_selected",
+  "slot_present",
+  "slot_absent",
+  "explicit_role",
+  "evidence_any",
+  "evidence_all",
+  "evidence_none",
+  "evidence_token_present",
+  "occurrence_distinct",
+  "adjacent_in_resolved_order",
+  "same_root",
+  "same_side_binding",
+  "polarity_known",
+  "charge_state_known",
+  "intermediary_present",
+  "edge_already_emitted",
+  "source_sink_roles_resolved",
+  "entity_class_none"
+ ],
+ "prose_execution": "FORBIDDEN",
+ "legacy_clause_policy": "Every legacy string/list/dialect-specific predicate is retained only in the evidence-token registry. The graph builder executes exact token membership and closed Boolean logic; it never interprets prose.",
+ "evidence_compiler_interface": {
+  "input": "paper-local evidence spans, resolved entities/occurrences, routed skeleton and variant",
+  "output": "set of EVC-* token IDs plus standardized atomic facts",
+  "determinism": "same normalized evidence span + same entity/occurrence binding + same spec hash -> same token set",
+  "unknown_token": "fatal preflight error"
+ },
+ "evidence_token_identity": {
+  "token_id_semantics": "stable registry identifier; the EVC suffix is not an executable content-hash claim",
+  "definition_revision_rule": "a patch may repair an empty/invalid definition without renaming the token only when all rule references and intended predicate semantics remain unchanged",
+  "validation": "IDs unique, every reference resolves, and every definition is nonempty or declares an explicit scope-bound constant/placeholder status"
+ },
+ "forbid_condition_legacy_keys_accepted_at_migration": [
+  "when",
+  "condition",
+  "if",
+  "unless",
+  "scope",
+  "gate",
+  "evidence_gate",
+  "applies_when",
+  "forbid_when",
+  "suppress_when",
+  "when_forbidden",
+  "if_present",
+  "guard",
+  "guards"
+ ]
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "code": "Q_ROUTE_NO_ROOT",
+  "stage": "route_skeleton",
+  "fatal": true,
+  "meaning": "No canonical material/system root satisfies any skeleton gate."
+ },
+ {
+  "code": "Q_ROUTE_AMBIGUOUS",
+  "stage": "route_skeleton",
+  "fatal": true,
+  "meaning": "Two skeleton gates remain tied after architecture evidence, core-slot coverage and fixed ladder."
+ },
+ {
+  "code": "Q_VARIANT_UNRESOLVED",
+  "stage": "route_variant",
+  "fatal": true,
+  "meaning": "Skeleton is resolved but no closed variant can be selected deterministically."
+ },
+ {
+  "code": "Q_ENTITY_UNRESOLVED",
+  "stage": "entity_resolution",
+  "fatal": true,
+  "meaning": "Definitionally required entity/role cannot be aligned or safely zero-masked."
+ },
+ {
+  "code": "Q_OCCURRENCE_AMBIGUOUS",
+  "stage": "occurrence_resolution",
+  "fatal": true,
+  "meaning": "Physical occurrences or same-material multi-role instances cannot be separated deterministically."
+ },
+ {
+  "code": "Q_FINE_SLOT_ILLEGAL_FOR_SKELETON",
+  "stage": "slot_assignment",
+  "fatal": true,
+  "meaning": "Resolved fine slot is not allowed for the routed skeleton and no legal coarse fallback exists."
+ },
+ {
+  "code": "Q_REQUIRED_EDGE_MISSING",
+  "stage": "edge_realization",
+  "fatal": true,
+  "meaning": "A required edge has no legal evidenced realization."
+ },
+ {
+  "code": "Q_ANY_OF_EDGE_GROUP_UNSATISFIED",
+  "stage": "edge_realization",
+  "fatal": true,
+  "meaning": "No member of a required any-of edge group is realized."
+ },
+ {
+  "code": "Q_MINIMUM_SLOT_UNSATISFIED",
+  "stage": "variant_validation",
+  "fatal": true,
+  "meaning": "Required coarse/fine slot family or one-of family group is absent."
+ },
+ {
+  "code": "Q_MINIMUM_NODE_UNSATISFIED",
+  "stage": "variant_validation",
+  "fatal": true,
+  "meaning": "Minimum material/total node count is not met."
+ },
+ {
+  "code": "Q_MINIMUM_PHYSICAL_EDGE_UNSATISFIED",
+  "stage": "variant_validation",
+  "fatal": true,
+  "meaning": "Minimum physical edge count is not met."
+ },
+ {
+  "code": "Q_ENDPOINT_PAIR_ILLEGAL",
+  "stage": "edge_validation",
+  "fatal": true,
+  "meaning": "Edge endpoints match neither global pairs nor a routed-skeleton scoped override."
+ },
+ {
+  "code": "Q_SELF_LOOP",
+  "stage": "edge_validation",
+  "fatal": true,
+  "meaning": "Source and target resolve to the same physical occurrence."
+ },
+ {
+  "code": "Q_DUPLICATE_EDGE",
+  "stage": "edge_validation",
+  "fatal": true,
+  "meaning": "Duplicate canonical edge remains after provenance merge."
+ },
+ {
+  "code": "Q_SEMANTIC_EDGE_OVERLAP",
+  "stage": "edge_validation",
+  "fatal": true,
+  "meaning": "Two mutually exclusive edge semantics are emitted for the same pair/event without independent evidence."
+ },
+ {
+  "code": "Q_ORPHAN_NODE",
+  "stage": "graph_validation",
+  "fatal": true,
+  "meaning": "A graph node has no legal physical/constituent/context path and is not explicitly audit-only."
+ },
+ {
+  "code": "Q_GRAPH_DISCONNECTED",
+  "stage": "graph_validation",
+  "fatal": true,
+  "meaning": "The serialized physical graph has more than one connected component after excluding audit-only metadata and the legal intrinsic single-material zero-edge root."
+ },
+ {
+  "code": "Q_CANONICAL_ORDER_AMBIGUOUS",
+  "stage": "ordering",
+  "fatal": true,
+  "meaning": "Adjacency/order is required but explicit order and deterministic partial order cannot resolve it."
+ },
+ {
+  "code": "Q_EXPLICIT_INTERLAYER_UNRESOLVED",
+  "stage": "ordering",
+  "fatal": true,
+  "meaning": "An explicit intermediate component cannot be typed/connected; bridging across it is forbidden."
+ },
+ {
+  "code": "Q_UNIT_INVALID_OR_AMBIGUOUS",
+  "stage": "normalization",
+  "fatal": false,
+  "meaning": "Unit/basis is unsafe or ambiguous; retain the original value and keep it out of normalized numeric fields."
+ },
+ {
+  "code": "Q_CHANGE_REQUEST_PENDING",
+  "stage": "contract_gap",
+  "fatal": true,
+  "meaning": "Architecture requires a deferred/rejected registry or variant change."
+ },
+ {
+  "code": "Q_SOURCE_SCOPE_CONFLICT",
+  "stage": "source_audit",
+  "fatal": true,
+  "meaning": "Source artifacts conflict on a contract item and no precedence rule resolves it."
+ },
+ {
+  "code": "Q_EVIDENCE_INSUFFICIENT",
+  "stage": "evidence_gate",
+  "fatal": true,
+  "meaning": "Local evidence is insufficient for the requested node/edge/route."
+ },
+ {
+  "code": "Q_UNSUPPORTED_ARCHITECTURE",
+  "stage": "route_variant",
+  "fatal": true,
+  "meaning": "Architecture is explicitly outside the closed device families and architectures and has no accepted extension."
+ }
+]

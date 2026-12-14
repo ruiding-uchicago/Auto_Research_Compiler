@@ -1,0 +1,435 @@
+[
+ {
+  "edge": "electronic_contact",
+  "override_id": "CR-EC-04",
+  "skeleton": "electrochemical_cell",
+  "matching_rule_ids": [
+   "EC_corrosion_cell_CR_EC_04_PASSIVE_FILM_ELECTRONIC_PATH",
+   "EC_electrochemical_sensor_CR_EC_04_PASSIVE_FILM_ELECTRONIC_PATH",
+   "EC_three_electrode_CR_EC_04_PASSIVE_FILM_ELECTRONIC_PATH"
+  ],
+  "matching_rule_count": 3,
+  "status": "PASS"
+ },
+ {
+  "edge": "capacitive_coupling",
+  "override_id": "CR-FED-002A",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_biofet_CR_FED_002A_ELECTROLYTE_DIELECTRIC_SERIES",
+   "FED_remote_electrolyte_gated_CR_FED_002A_ELECTROLYTE_DIELECTRIC_SERIES"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "capacitive_coupling",
+  "override_id": "CR-FED-002B",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_CR_FED_002B_MULTILAYER_DIELECTRIC_SERIES"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "ionic_transport",
+  "override_id": "CR-EC-01-SEI",
+  "skeleton": "electrochemical_cell",
+  "matching_rule_ids": [
+   "EC_CR_EC_01_SEI_ELECTRODE_ION_PATH"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "ionic_transport",
+  "override_id": "CR-EC-01-IONOMER",
+  "skeleton": "electrochemical_cell",
+  "matching_rule_ids": [
+   "EC_CR_EC_01_IONOMER_ACTIVE_PHASE_ION_PATH"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "ionic_transport",
+  "override_id": "CR-IFS-01-ION-STRUCT",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "CB_ORGANIC_COATING_ION_TRANSPORT_CR01",
+   "FS_INTERFACE_ION_TRANSPORT_CR01",
+   "PC_COATING_ION_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 18,
+  "status": "PASS"
+ },
+ {
+  "edge": "ionic_transport",
+  "override_id": "CR-IFS-01-ION-REC",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_BRUSH_ION_TRANSPORT_CR01",
+   "AS_INTERFACE_ION_TRANSPORT_CR01",
+   "CB_ORGANIC_COATING_ION_TRANSPORT_CR01",
+   "FS_INTERFACE_ION_TRANSPORT_CR01",
+   "PA_INTERFACE_ION_TRANSPORT_CR01",
+   "PC_COATING_ION_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 74,
+  "status": "PASS"
+ },
+ {
+  "edge": "interfacial_charge_transfer",
+  "override_id": "CR-GLOBAL-ICT-AA",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_CR_GLOBAL_ICT_ACTIVE_ACTIVE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "interfacial_charge_transfer",
+  "override_id": "CR-GLOBAL-ICT-AA",
+  "skeleton": "catalytic_reactor",
+  "matching_rule_ids": [
+   "CAT_CR_GLOBAL_ICT_ACTIVE_ACTIVE_HETEROJUNCTION"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "interfacial_charge_transfer",
+  "override_id": "CR-GLOBAL-ICT-AA",
+  "skeleton": "optical_assay",
+  "matching_rule_ids": [
+   "OA_CR_GLOBAL_ICT_ACTIVE_ACTIVE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "interfacial_charge_transfer",
+  "override_id": "CR-CHATGPT-CAT-ICT-ADDITIVE-ACTIVE",
+  "skeleton": "catalytic_reactor",
+  "matching_rule_ids": [
+   "CAT_PHOTOCATALYTIC_CO_CATALYST_HOST_CHARGE_TRANSFER"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-IFS-01-MASS-SM",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "CB_ORGANIC_COATING_TRANSPORT_CR01",
+   "FS_INTERFACE_TRANSPORT_CR01",
+   "PC_COATING_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 30,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-IFS-01-MASS-SS",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "CB_ORGANIC_COATING_TRANSPORT_CR01",
+   "FS_INTERFACE_TRANSPORT_CR01",
+   "PC_COATING_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 27,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-IFS-01-MASS-RM",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_BRUSH_TRANSPORT_CR01",
+   "AS_INTERFACE_TRANSPORT_CR01",
+   "CB_ORGANIC_COATING_TRANSPORT_CR01",
+   "FS_INTERFACE_TRANSPORT_CR01",
+   "PA_INTERFACE_TRANSPORT_CR01",
+   "PC_COATING_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 86,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-IFS-01-MASS-RS",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_BRUSH_TRANSPORT_CR01",
+   "AS_INTERFACE_TRANSPORT_CR01",
+   "CB_ORGANIC_COATING_TRANSPORT_CR01",
+   "FS_INTERFACE_TRANSPORT_CR01",
+   "PA_INTERFACE_TRANSPORT_CR01",
+   "PC_COATING_TRANSPORT_CR01"
+  ],
+  "matching_rule_count": 107,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-BDS-004-SUPPORT",
+  "skeleton": "biointerface_delivery_scaffold",
+  "matching_rule_ids": [
+   "BDS_CR_BDS_004_SUPPORT_BULK_RELEASE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "mass_transport",
+  "override_id": "CR-BDS-004-STRUCTURAL",
+  "skeleton": "biointerface_delivery_scaffold",
+  "matching_rule_ids": [
+   "BDS_CR_BDS_004_STRUCTURAL_BULK_RELEASE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "surface_binding",
+  "override_id": "CR-FED-001C",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_biofet_CR_FED_001C_DIELECTRIC_TARGET_BINDING",
+   "FED_remote_electrolyte_gated_CR_FED_001C_DIELECTRIC_TARGET_BINDING"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "surface_binding",
+  "override_id": "CR-EM-10",
+  "skeleton": "electromechanical_transducer",
+  "matching_rule_ids": [
+   "EM_CR_EM_10_EXPOSED_ELECTRODE_BINDING",
+   "qcm_contact_or_binding:surface_binding"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "energy_transfer",
+  "override_id": "CR-OA-04A",
+  "skeleton": "optical_assay",
+  "matching_rule_ids": [
+   "OA_fluorescence_CR_OA_04A_PROBE_PROBE_ENERGY_TRANSFER",
+   "OA_photoluminescence_CR_OA_04A_PROBE_PROBE_ENERGY_TRANSFER"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "energy_transfer",
+  "override_id": "CR-OA-04B",
+  "skeleton": "optical_assay",
+  "matching_rule_ids": [
+   "OA_fluorescence_CR_OA_04B_SPECIES_TO_PROBE_ENERGY_TRANSFER",
+   "OA_photoluminescence_CR_OA_04B_SPECIES_TO_PROBE_ENERGY_TRANSFER"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_support",
+  "override_id": "CR-IFS-02-BS",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_STACK_ADJACENCY_CR02",
+   "CB_STACK_ADJACENCY_CR02",
+   "FS_STACK_ADJACENCY_CR02",
+   "PA_STACK_ADJACENCY_CR02",
+   "PC_STACK_ADJACENCY_CR02"
+  ],
+  "matching_rule_count": 30,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_support",
+  "override_id": "CR-IFS-02-SS",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_STACK_ADJACENCY_CR02",
+   "AS_STACK_ADJACENCY_CR02",
+   "CB_STACK_ADJACENCY_CR02",
+   "FS_STACK_ADJACENCY_CR02",
+   "PC_STACK_ADJACENCY_CR02"
+  ],
+  "matching_rule_count": 30,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_support",
+  "override_id": "CR-IFS-02-BB",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_STACK_ADJACENCY_CR02",
+   "CB_STACK_ADJACENCY_CR02",
+   "FS_STACK_ADJACENCY_CR02",
+   "PA_STACK_ADJACENCY_CR02",
+   "PC_STACK_ADJACENCY_CR02"
+  ],
+  "matching_rule_count": 10,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_support",
+  "override_id": "CR-IFS-02-BR",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_STACK_ADJACENCY_CR02",
+   "CB_STACK_ADJACENCY_CR02",
+   "FS_STACK_ADJACENCY_CR02",
+   "PA_STACK_ADJACENCY_CR02",
+   "PC_STACK_ADJACENCY_CR02"
+  ],
+  "matching_rule_count": 40,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_support",
+  "override_id": "CR-IFS-02-AR",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "AF_STACK_ADJACENCY_CR02",
+   "AS_STACK_ADJACENCY_CR02",
+   "FS_STACK_ADJACENCY_CR02"
+  ],
+  "matching_rule_count": 35,
+  "status": "PASS"
+ },
+ {
+  "edge": "mechanical_load_transfer",
+  "override_id": "CR-EM-04",
+  "skeleton": "electromechanical_transducer",
+  "matching_rule_ids": [
+   "EM_qcm_CR_EM_04_RESONATOR_SENSING_FILM_LOAD",
+   "EM_saw_CR_EM_04_RESONATOR_SENSING_FILM_LOAD"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "thermal_transport",
+  "override_id": "CR-TM-03B",
+  "skeleton": "thermal_management_system",
+  "matching_rule_ids": [
+   "TM_phase_change_thermal_CR_TM_03B_MATRIX_FILLER_INTERFACE",
+   "TM_thermal_interface_CR_TM_03B_MATRIX_FILLER_INTERFACE"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "thermal_transport",
+  "override_id": "CR-CHATGPT-STM-MD-THERMAL",
+  "skeleton": "selective_transport_module",
+  "matching_rule_ids": [
+   "STM_MD_CR_CHATGPT_CROSS_MEMBRANE_THERMAL_PATH"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "protective_barrier",
+  "override_id": "CR-CHATGPT-IFS-PB-STRUCT-SUPPORT",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "IFS_corrosion_barrier_STRUCTURAL_PROTECTIVE_BARRIER_TO_SUPPORT",
+   "IFS_passivation_STRUCTURAL_PROTECTIVE_BARRIER_TO_SUPPORT",
+   "IFS_protective_coating_STRUCTURAL_PROTECTIVE_BARRIER_TO_SUPPORT"
+  ],
+  "matching_rule_count": 3,
+  "status": "PASS"
+ },
+ {
+  "edge": "protective_barrier",
+  "override_id": "CR-CHATGPT-IFS-PB-STRUCT-STRUCT",
+  "skeleton": "interfacial_functional_surface",
+  "matching_rule_ids": [
+   "IFS_corrosion_barrier_STRUCTURAL_PROTECTIVE_BARRIER_TO_STRUCTURAL",
+   "IFS_passivation_STRUCTURAL_PROTECTIVE_BARRIER_TO_STRUCTURAL",
+   "IFS_protective_coating_STRUCTURAL_PROTECTIVE_BARRIER_TO_STRUCTURAL"
+  ],
+  "matching_rule_count": 3,
+  "status": "PASS"
+ },
+ {
+  "edge": "phase_contact",
+  "override_id": "CR-TM-01",
+  "skeleton": "thermal_management_system",
+  "matching_rule_ids": [
+   "TM_CR_TM_01_THERMAL_PATH_FLUID_CONTACT"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-FED-001A",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_BIOFET_CR_FED_001A_RECOGNITION_ON_DIELECTRIC"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-FED-001B",
+  "skeleton": "field_effect_device",
+  "matching_rule_ids": [
+   "FED_BIOFET_CR_FED_001B_RECOGNITION_ON_EXTENDED_GATE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-EC-03A",
+  "skeleton": "electrochemical_cell",
+  "matching_rule_ids": [
+   "EC_CR_EC_03A_ADDITIVE_IN_COMPOSITE_ELECTROLYTE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-EC-03B",
+  "skeleton": "electrochemical_cell",
+  "matching_rule_ids": [
+   "EC_CR_EC_03B_ELECTROLYTE_COMPONENT_IN_COMPOSITE"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-TM-03A",
+  "skeleton": "thermal_management_system",
+  "matching_rule_ids": [
+   "TM_phase_change_thermal_CR_TM_03A_COMPOSITE_MEMBERSHIP",
+   "TM_thermal_interface_CR_TM_03A_COMPOSITE_MEMBERSHIP"
+  ],
+  "matching_rule_count": 2,
+  "status": "PASS"
+ },
+ {
+  "edge": "constituent_of",
+  "override_id": "CR-CHATGPT-JSD-DOPED-TRANSPORT",
+  "skeleton": "junction_stack_device",
+  "matching_rule_ids": [
+   "JSD_CR_CHATGPT_DOPANT_IN_TRANSPORT_LAYER"
+  ],
+  "matching_rule_count": 1,
+  "status": "PASS"
+ }
+]

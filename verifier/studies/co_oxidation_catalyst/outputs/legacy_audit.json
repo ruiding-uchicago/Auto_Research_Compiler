@@ -1,0 +1,47 @@
+{
+  "audit_passed": true,
+  "conclusion": "not_scientifically_recommendatory: the legacy ranking joins a UMA electronic adsorption descriptor to an uncalibrated linear mapping, a synthetic reversible A<=>B worker, and a synthetic transport overlay.",
+  "files": {
+    "ACCEPTANCE.md": {
+      "bytes": 2241,
+      "sha256": "9eed9c1971ad5d5553f501ada6124cc468a125d7040135d6c3c67c20a2a24ab5"
+    },
+    "INTEGRATION.md": {
+      "bytes": 2263,
+      "sha256": "6cab8d24175456ef37a22c5455829c99e1c7f33cc1d235c8f1a8f57befd79244"
+    },
+    "bridge.py": {
+      "bytes": 4424,
+      "sha256": "1d02e5f9f4373a380ebd0f380096370197849e5e142030ed6f4e88f382db6ad7"
+    },
+    "run_catalysis.py": {
+      "bytes": 12582,
+      "sha256": "049d0134851ebcb3e305507fd9f437bbda42503bf0b1ba8f72a9981393e3d0ef"
+    }
+  },
+  "findings": {
+    "synthetic_reaction": {
+      "matched_phrases": [
+        "A<=>B"
+      ],
+      "present": true
+    },
+    "synthetic_transport": {
+      "matched_phrases": [
+        "synthetic one-dimensional",
+        "synthetic network"
+      ],
+      "present": true
+    },
+    "uncalibrated_bridge": {
+      "matched_phrases": [
+        "uncalibrated",
+        "not_calibrated"
+      ],
+      "present": true
+    }
+  },
+  "legacy_directory": "provenance/legacy_prototype",
+  "read_only": true,
+  "schema": "catalysis_v2.legacy_audit.v1"
+}

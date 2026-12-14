@@ -1,0 +1,184 @@
+{
+  "problems": [
+    {
+      "id": "ads_01_co2_n2_flue_gas",
+      "title": "Post-combustion CO2/N2 capture on an open-metal-site MOF",
+      "scenario": "A capture group has synthesised an open-metal-site MOF and measured CO2 and N2 Langmuir parameters at flue-gas temperature (313 K, 40 C after the quench tower). They want the IAST CO2/N2 selectivity at 1 bar total pressure and 14% CO2, the composition leaving a coal-fired boiler. The CO2 affinity is high (22 1/bar) because of the coordinatively unsaturated metal, while N2 stays deep in the Henry regime at 1 bar. The question is whether this material clears the ~200 selectivity threshold usually quoted as the entry ticket for post-combustion duty.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 313.0,
+        "saturation_A_mol_per_kg": 7.5,
+        "affinity_A_per_bar": 22.0,
+        "saturation_B_mol_per_kg": 9.0,
+        "affinity_B_per_bar": 0.045,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.14
+      }
+    },
+    {
+      "id": "ads_02_co2_ch4_pipeline_upgrading",
+      "title": "CO2/CH4 natural-gas sweetening at wellhead pressure",
+      "scenario": "A sour gas stream must be upgraded to pipeline spec (<2% CO2) and the operator wants to avoid re-compression, so the adsorber runs at the 30 bar wellhead pressure with 40% CO2. The candidate is a zeolite-like adsorbent whose CO2 affinity (5.5 1/bar) is an order of magnitude above methane's (0.42 1/bar). At 30 bar the CO2 partial pressure is 12 bar, far past the knee of the CO2 isotherm, so the pore volume is largely full and the separation is driven by displacement rather than by the Henry ratio. The engineer wants the IAST selectivity at actual operating pressure, not the low-pressure figure quoted in the paper.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 298.0,
+        "saturation_A_mol_per_kg": 5.8,
+        "affinity_A_per_bar": 5.5,
+        "saturation_B_mol_per_kg": 6.4,
+        "affinity_B_per_bar": 0.42,
+        "total_pressure_bar": 30.0,
+        "bulk_fraction_A": 0.40
+      }
+    },
+    {
+      "id": "ads_03_ultramicroporous_high_selectivity_low_capacity",
+      "title": "Trade-off, arm 1: ultramicroporous sieve, huge selectivity, tiny capacity",
+      "scenario": "Two adsorbents are being screened head-to-head for the identical duty as problem 1 (313 K, 1 bar, 15% CO2). This first arm is an ultramicroporous pillared material whose 3.5 A window binds CO2 extremely strongly (140 1/bar) but whose pore volume caps CO2 uptake at only 2.1 mol/kg. Nitrogen is almost excluded (0.03 1/bar). The screening question is whether an enormous selectivity can compensate for a saturation loading that limits the achievable working capacity per cycle.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 313.0,
+        "saturation_A_mol_per_kg": 2.1,
+        "affinity_A_per_bar": 140.0,
+        "saturation_B_mol_per_kg": 2.4,
+        "affinity_B_per_bar": 0.03,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.15
+      }
+    },
+    {
+      "id": "ads_04_activated_carbon_high_capacity_low_selectivity",
+      "title": "Trade-off, arm 2: high-surface-area carbon, big capacity, weak selectivity",
+      "scenario": "Same duty and same conditions as problem 3 (313 K, 1 bar, 15% CO2), but the competing candidate is a 3000 m2/g activated carbon: CO2 saturation loading of 18 mol/kg with a weak, purely dispersive affinity of 0.85 1/bar, and nitrogen adsorbs almost as readily (0.11 1/bar). This pair is the textbook capacity-versus-selectivity trade-off, and running both through the same IAST model at the same composition is the only fair way to compare them. The expectation is a selectivity one to three orders of magnitude below arm 1 with far more adsorbed CO2 per kilogram.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 313.0,
+        "saturation_A_mol_per_kg": 18.0,
+        "affinity_A_per_bar": 0.85,
+        "saturation_B_mol_per_kg": 20.0,
+        "affinity_B_per_bar": 0.11,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.15
+      }
+    },
+    {
+      "id": "ads_05_propylene_propane_close_affinities",
+      "title": "Propylene/propane split where the two affinities nearly coincide",
+      "scenario": "Replacing the 150-tray propylene/propane superfractionator with a PSA unit requires an adsorbent that can tell two molecules of nearly identical size and polarisability apart. This candidate binds propylene through a weak pi-complexation (9.2 1/bar) against propane's 5.8 1/bar at 323 K, an equimolar cracker-effluent split at 1 bar. The saturation loadings are also almost equal because both fill the same pore volume. The point of the calculation is to see how little selectivity survives once IAST accounts for the two species competing for the same sites.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 323.0,
+        "saturation_A_mol_per_kg": 4.3,
+        "affinity_A_per_bar": 9.2,
+        "saturation_B_mol_per_kg": 4.1,
+        "affinity_B_per_bar": 5.8,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.50
+      }
+    },
+    {
+      "id": "ads_06_cryogenic_n2_ar_77K",
+      "title": "Cryogenic N2/Ar separation on a carbon molecular sieve at 77 K",
+      "scenario": "Argon purification from a cryogenic air-separation side stream is being attempted at liquid-nitrogen temperature on a carbon molecular sieve, where both N2 and Ar adsorb very strongly (42 and 28 1/bar). At 77 K and 1 bar total pressure with an equimolar feed, both components are far past the isotherm knee and the micropores are essentially full. The interesting physics is that a Henry-limit selectivity near 1.6 need not survive to 1 bar, because saturation compresses the two loadings toward the same pore-filling limit. The engineer wants the IAST answer at operating pressure rather than the zero-coverage ratio.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 77.0,
+        "saturation_A_mol_per_kg": 11.5,
+        "affinity_A_per_bar": 42.0,
+        "saturation_B_mol_per_kg": 11.0,
+        "affinity_B_per_bar": 28.0,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.50
+      }
+    },
+    {
+      "id": "ads_07_trace_voc_scrubbing_from_air",
+      "title": "Trace toluene removal from a ventilation air stream",
+      "scenario": "A solvent-recovery bed must strip 1200 ppmv of toluene from a nitrogen-rich ventilation stream at ambient conditions, so the contaminant partial pressure is only 1.2 mbar even though the total pressure is 1 bar. Toluene binds to the activated carbon very strongly (500 1/bar) while the nitrogen carrier is essentially non-adsorbing (0.03 1/bar). At this partial pressure the toluene isotherm is around the knee, so the bed still holds a useful loading despite the dilution. The question is the equilibrium selectivity that sets the length of the mass-transfer zone and hence the breakthrough time.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 298.0,
+        "saturation_A_mol_per_kg": 4.0,
+        "affinity_A_per_bar": 500.0,
+        "saturation_B_mol_per_kg": 8.0,
+        "affinity_B_per_bar": 0.03,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.0012
+      }
+    },
+    {
+      "id": "ads_08_high_pressure_ch4_n2_storage",
+      "title": "Adsorbed natural gas storage at 80 bar with both species near saturation",
+      "scenario": "An adsorbed-natural-gas tank is charged to 80 bar at 298 K with a 90% CH4 / 10% N2 pipeline gas, and the designer needs to know how much of the pore volume the nitrogen steals. At 72 bar methane partial pressure the CH4 isotherm is ~96% saturated, and even the 8 bar of nitrogen fills roughly 40% of its own capacity, so the mixture sits deep in the saturation regime where IAST spreading pressures, not Henry constants, decide the split. The Henry-limit selectivity of about 4 is expected to collapse substantially at this loading. The result feeds directly into a deliverable-capacity estimate.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 298.0,
+        "saturation_A_mol_per_kg": 14.0,
+        "affinity_A_per_bar": 0.30,
+        "saturation_B_mol_per_kg": 12.0,
+        "affinity_B_per_bar": 0.085,
+        "total_pressure_bar": 80.0,
+        "bulk_fraction_A": 0.90
+      }
+    },
+    {
+      "id": "ads_09_h2_psa_co_polishing",
+      "title": "CO polishing from PSA hydrogen, where the weak component owns the bulk phase",
+      "scenario": "A refinery hydrogen PSA runs at 22 bar and must polish 3% CO out of a stream that is 97% hydrogen, so the weakly adsorbed component overwhelmingly dominates the gas phase while the strongly adsorbed one is the minor species. The candidate carries Cu(I) sites that bind CO at 8 1/bar, against hydrogen's near-negligible 0.015 1/bar at 303 K. Because the CO partial pressure is only 0.66 bar the CO isotherm is still on its rising branch, but the 21 bar of hydrogen is no longer strictly in the Henry regime and does compete for sites. The number of interest is whether selectivity holds up when the diluent is present at 30x the pressure of the target.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 303.0,
+        "saturation_A_mol_per_kg": 3.6,
+        "affinity_A_per_bar": 8.0,
+        "saturation_B_mol_per_kg": 8.0,
+        "affinity_B_per_bar": 0.015,
+        "total_pressure_bar": 22.0,
+        "bulk_fraction_A": 0.03
+      }
+    },
+    {
+      "id": "ads_10_n2_ar_near_unity_control",
+      "title": "Near-symmetric N2/Ar pair: a deliberate selectivity-near-one control",
+      "scenario": "Nitrogen and argon at room temperature on a plain siliceous zeolite are famously almost inseparable: same kinetic diameter, both quadrupole-poor on a non-polar surface. The measured parameters here are deliberately near-symmetric (equal saturation loadings, affinities of 0.32 and 0.30 1/bar) for an equimolar feed at 1 bar and 303 K. This is a control case: any physically sound IAST implementation must return a selectivity just above 1, close to the ratio of Henry constants, because there is nothing left to break the symmetry. A result far from unity would indicate a modelling error rather than a real separation.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 303.0,
+        "saturation_A_mol_per_kg": 5.6,
+        "affinity_A_per_bar": 0.32,
+        "saturation_B_mol_per_kg": 5.6,
+        "affinity_B_per_bar": 0.30,
+        "total_pressure_bar": 1.0,
+        "bulk_fraction_A": 0.50
+      }
+    },
+    {
+      "id": "ads_11_cryo_h2_storage_n2_poisoning_edge",
+      "title": "Edge of envelope: 77 K, 100 bar hydrogen storage poisoned by 1000 ppm N2",
+      "scenario": "A cryo-adsorptive hydrogen tank is charged to 100 bar at 77 K on a high-surface-area MOF, and the safety case asks what 1000 ppm of residual nitrogen in the feed does to the usable capacity. This case deliberately sits on the boundary of the engine's recommended envelope on two axes at once: the temperature is exactly the 77 K lower recommended limit and the bulk fraction is exactly the 0.999 upper recommended limit, so warning gates are expected and are part of the test. Physically, hydrogen at 77 K is still a weak adsorbate (0.055 1/bar) while nitrogen at 77 K is essentially condensing (450 1/bar), so even 0.1 bar of N2 partial pressure saturates the pores. The expected outcome is an A-over-B selectivity far below one, which is the quantitative statement that the impurity, not the hydrogen, owns the adsorbed phase.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 77.0,
+        "saturation_A_mol_per_kg": 22.0,
+        "affinity_A_per_bar": 0.055,
+        "saturation_B_mol_per_kg": 14.0,
+        "affinity_B_per_bar": 450.0,
+        "total_pressure_bar": 100.0,
+        "bulk_fraction_A": 0.999
+      }
+    },
+    {
+      "id": "ads_12_air_separation_vsa_subambient",
+      "title": "Sub-ambient VSA air separation on a Li-exchanged low-silica X zeolite",
+      "scenario": "A medical oxygen concentrator uses a vacuum-swing cycle on Li-LSX, where nitrogen is retained by cation-quadrupole interaction and oxygen passes through as product. The evaluation point here is the 0.30 bar sub-ambient end of the cycle with a 78% N2 feed, because that is where the residual nitrogen loading determines the purity of the oxygen product on the next half-cycle. Nitrogen's affinity of 1.05 1/bar sits about three times oxygen's 0.33 1/bar, and at 0.23 bar N2 partial pressure both components are still well below saturation. The engineer wants the IAST selectivity in this low-pressure regime, where it should approach but not exactly equal the Henry-constant ratio.",
+      "engine": "pygaps_isotherm",
+      "params": {
+        "temperature_K": 298.0,
+        "saturation_A_mol_per_kg": 4.6,
+        "affinity_A_per_bar": 1.05,
+        "saturation_B_mol_per_kg": 4.8,
+        "affinity_B_per_bar": 0.33,
+        "total_pressure_bar": 0.30,
+        "bulk_fraction_A": 0.78
+      }
+    }
+  ]
+}

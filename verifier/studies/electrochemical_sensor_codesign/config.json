@@ -1,0 +1,284 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "electrochemical_sensor_codesign",
+  "source": "studies/electrochemical_sensor_codesign/run_study.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "ANALYTES": {
+      "0": [
+        "pfoa",
+        "perfluorooctanoate (PFOA)"
+      ],
+      "1": [
+        "pfba",
+        "perfluorobutanoate (PFBA)"
+      ],
+      "2": [
+        "acetate",
+        "acetate"
+      ]
+    },
+    "RECEPTOR_CODE": 0,
+    "POSE_CODE": 0,
+    "SIGNAL_THRESHOLD": 0.1,
+    "VACUUM_PERMITTIVITY_F_PER_M": 8.8541878128e-12,
+    "ELEMENTARY_CHARGE_C": 1.602176634e-19,
+    "K_B_EV_PER_K": 8.617333262145e-05,
+    "HANDOFF_CONTEXT": {
+      "attestations": [
+        "same geometry",
+        "same fragments",
+        "same charge and spin",
+        "same solvent model",
+        "same receptor",
+        "declared analyte identity",
+        "same free-energy correction protocol",
+        "same solution composition",
+        "same receptor surface",
+        "same electrolyte",
+        "same temperature",
+        "same charge convention"
+      ]
+    },
+    "MOLECULAR_UMA_PARAMS": {
+      "fmax_eV_per_A": 0.08,
+      "max_steps": 200
+    },
+    "MOLECULAR_XTB_PARAMS": {
+      "fmax_eV_per_A": 0.08,
+      "max_steps": 300
+    },
+    "MOLECULAR_PYSCF_PARAMS": {
+      "functional_code": 0,
+      "basis_code": 1,
+      "grid_level": 1
+    },
+    "DECLARED_MODEL_DISCREPANCY_EV": 0.15,
+    "PFBA_CONCENTRATION_M": 1e-12,
+    "ACETATE_CONCENTRATION_M": 1e-12,
+    "ASSAY_TEMPERATURE_K": 298.15,
+    "DIFFERENTIAL_CORRECTION_HALF_WIDTH_EV": 0.08,
+    "BLANK_PFOA_CONCENTRATION_M": 1e-18,
+    "TARGET_PFOA_CONCENTRATION_M": 5e-07,
+    "REFUTED_CORRECTION_EV": 0.35,
+    "REFUTED_CORRECTION_HALF_WIDTH_EV": 0.15,
+    "SOLUTION_PARAMS": {
+      "concentration_mol_per_L": 0.01,
+      "temperature_K": 298.15,
+      "salt_code": 0
+    },
+    "TRANSDUCTION_CONSTANTS": {
+      "receptor_density_per_nm2": 0.5,
+      "effective_bound_charge_e": -1.0,
+      "charge_centroid_distance_nm": 1.0,
+      "interfacial_capacitance_F_per_m2": 0.1,
+      "declared_transduction_relative_half_width": 0.35
+    },
+    "MOSCAP_CONSTANTS": {
+      "base_gate_voltage_V": 0.15,
+      "acceptor_density_cm3": 1e+16,
+      "oxide_thickness_nm": 2.0,
+      "silicon_thickness_um": 2.0,
+      "temperature_K": 298.15,
+      "oxide_relative_permittivity": 3.9
+    },
+    "EIS_CONSTANTS": {
+      "electrode_area_cm2": 0.05,
+      "electrode_spacing_m": 0.0005,
+      "redox_electron_count": 1.0,
+      "blank_exchange_current_density_A_per_cm2": 5e-06,
+      "barrier_transfer_coefficient": 0.5,
+      "cpe_exponent": 0.92,
+      "warburg_coefficient_ohm_s_half": 8.0,
+      "frequency_min_Hz": 0.1,
+      "frequency_max_Hz": 100000.0,
+      "points_per_decade": 10
+    },
+    "DEGENERATE_SPECTRUM_RCT_RATIO_FLOOR": 1.01,
+    "DEFAULT_TIMEOUT_S": 1800.0
+  },
+  "meta": {
+    "ANALYTES": {
+      "type": "object",
+      "line": 51,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The three analytes: the PFOA target plus PFBA and acetate interferents."
+    },
+    "RECEPTOR_CODE": {
+      "type": "number",
+      "line": 56,
+      "container": "int",
+      "file": "run_study.py",
+      "help": "receptor index in the shared molecular library (guanidinium)"
+    },
+    "POSE_CODE": {
+      "type": "number",
+      "line": 57,
+      "container": "int",
+      "file": "run_study.py",
+      "help": "pose index in the shared molecular library"
+    },
+    "SIGNAL_THRESHOLD": {
+      "type": "number",
+      "line": 64,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "The low-frequency impedance contrast a readout must produce to be worth fabricating. It used to be a pass/fail on the modelled guanidinium electrode; it is now inverted into a requirement ON THE RECEPTOR, because with the correction calibrated the modelled receptor misses it by nine decades and the threshold itself is the only part of that claim that survived."
+    },
+    "VACUUM_PERMITTIVITY_F_PER_M": {
+      "type": "number",
+      "line": 65,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "CODATA vacuum permittivity"
+    },
+    "ELEMENTARY_CHARGE_C": {
+      "type": "number",
+      "line": 66,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "CODATA elementary charge"
+    },
+    "K_B_EV_PER_K": {
+      "type": "number",
+      "line": 67,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "CODATA Boltzmann constant in eV/K"
+    },
+    "HANDOFF_CONTEXT": {
+      "type": "object",
+      "line": 69,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The attestations every typed handoff in this study carries."
+    },
+    "MOLECULAR_UMA_PARAMS": {
+      "type": "object",
+      "line": 98,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The molecular recognition ladder: UMA pre-relaxation, then implicit-water xTB, then a two-basis counterpoise PySCF check, on the same pose for all three analytes."
+    },
+    "MOLECULAR_XTB_PARAMS": {
+      "type": "object",
+      "line": 99,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "implicit-water xTB refinement of the UMA pose"
+    },
+    "MOLECULAR_PYSCF_PARAMS": {
+      "type": "object",
+      "line": 100,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "STO-3G to def2-SVP counterpoise HF validation"
+    },
+    "DECLARED_MODEL_DISCREPANCY_EV": {
+      "type": "number",
+      "line": 103,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "The caller-declared model discrepancy handed to `binding_delta` on top of the measured pose and basis half-widths it receives as typed handoffs."
+    },
+    "PFBA_CONCENTRATION_M": {
+      "type": "number",
+      "line": 106,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "trace interferent"
+    },
+    "ACETATE_CONCENTRATION_M": {
+      "type": "number",
+      "line": 107,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "trace interferent"
+    },
+    "ASSAY_TEMPERATURE_K": {
+      "type": "number",
+      "line": 108,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "assay temperature, K"
+    },
+    "DIFFERENTIAL_CORRECTION_HALF_WIDTH_EV": {
+      "type": "number",
+      "line": 111,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "Still declared, not calibrated. Every member of the calibration set is acetate, so the set calibrates the COMMON term and says nothing about species dependence."
+    },
+    "BLANK_PFOA_CONCENTRATION_M": {
+      "type": "number",
+      "line": 112,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "the blank arm: PFOA effectively absent"
+    },
+    "TARGET_PFOA_CONCENTRATION_M": {
+      "type": "number",
+      "line": 113,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "the target arm: 500 nM PFOA"
+    },
+    "REFUTED_CORRECTION_EV": {
+      "type": "number",
+      "line": 118,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "The negative control: the SAME competitive model at the correction this study used to declare. It MUST come back `contradicted`; if it ever came back `supported` that would itself be the finding."
+    },
+    "REFUTED_CORRECTION_HALF_WIDTH_EV": {
+      "type": "number",
+      "line": 119,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "the half-width that went with the refuted +0.35 eV correction"
+    },
+    "SOLUTION_PARAMS": {
+      "type": "object",
+      "line": 122,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The supporting electrolyte, 10 mM NaCl."
+    },
+    "TRANSDUCTION_CONSTANTS": {
+      "type": "object",
+      "line": 125,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "Receptor layer and interface, handed to `chemfet_transduction`."
+    },
+    "MOSCAP_CONSTANTS": {
+      "type": "object",
+      "line": 134,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The electrostatic device: 2 nm SiO2 on p-Si, handed to `devsim_moscap`."
+    },
+    "EIS_CONSTANTS": {
+      "type": "object",
+      "line": 145,
+      "container": "dict",
+      "file": "run_study.py",
+      "help": "The readout: a Randles spectrum whose Rs, Rct and CPE magnitude come from the electrolyte and the two DEVSIM solves."
+    },
+    "DEGENERATE_SPECTRUM_RCT_RATIO_FLOOR": {
+      "type": "number",
+      "line": 160,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "`derive_eis_requests` refuses a spectrum pair whose target Rct is within 1% of the blank's -- a degenerate spectrum is not a design. Asked here first, in its own arithmetic, so the study can record WHY it abstains instead of dying inside a handoff."
+    },
+    "DEFAULT_TIMEOUT_S": {
+      "type": "number",
+      "line": 162,
+      "container": "float",
+      "file": "run_study.py",
+      "help": "per-solver wall clock ceiling, seconds"
+    }
+  }
+}

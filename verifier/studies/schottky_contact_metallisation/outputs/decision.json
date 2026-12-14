@@ -1,0 +1,507 @@
+{
+ "schema": "physroute.application_decision.v1",
+ "study_id": "schottky_contact_metallisation",
+ "decision_status": "design_selected",
+ "validation_status": "in_silico_candidate_for_wet_lab",
+ "selection_objective": {
+  "direction": "Choose a contact metallisation -- which is to say a zero-field barrier height -- and the activated donor density to pair it with, such that the specific contact resistivity of a metal/n-semiconductor contact is at or below a declared ohmic target of 1.0e-6 ohm cm^2 at 300 K; and locate the barrier height at which that ohmic window closes. Ranked on rho_c, lowest first.",
+  "the_declared_target": "rho_c <= 1.0e-6 ohm cm^2, fixed before the grid ran. It is the ordinary source/drain ohmic bar for a device whose contacts must not dominate its on-resistance. The relaxed 1.0e-5 tier is present in every row of outputs/ohmic_window_grid.csv and is NOT what is selected on.",
+  "hard_constraints": [
+   "rho_c at or below 1.0e-6 ohm cm^2 at 300 K, read off the engine's primary observable specific_contact_resistivity_ohm_cm2",
+   "the evidence must be a `supported` contract record from this engine: every applicable gate passed, result_sha256 verifying, and a finite observable. A `contradicted` or `out_of_scope` cell is not a quiet zero, it is published as a refusal in the grid CSV",
+   "phi_b is the ZERO-FIELD barrier at image_force_code = 0, which is the convention the engine's own reference gates are defined in; the image-force branch is run separately and reported, never mixed into the ranking",
+   "the donor density must be one the engine will accept at 300 K, which caps the silicon grid at 1e20 cm^-3 and rules out every III-V doping on the shelf",
+   "A METALLISATION IS ONLY SELECTED IF IT CLEARS THE TARGET AT THE SHELF TUNNELLING MASS *AND* AT THE SHELF MASS RAISED 30 %. Clearing at the shelf mass alone is published as a TIE, not as a pass, because no gate in this engine constrains that mass",
+   "no metal is named from a work function anywhere in this study, because this engine has no Schottky-Mott relation and no pinning branch; the design variable is a barrier height and the mapping from a barrier height to a particular silicide is the reader's, not this study's"
+  ],
+  "explicitly_not_the_objective": "a named metal, a measured rho_c, an anneal or silicidation recipe, a full I-V, an ideality factor, a contact area, a transfer length or a spreading resistance. Nothing here is compared against a measured contact: this lane holds no rho_c datum, and the engine's own tunnelling-law gate confronts the Padovani-Stratton closed form rather than any published measurement."
+ },
+ "selected_design": {
+  "what_is_selected": "two contact metallisation windows -- one on n-Si, one on n-4H-SiC -- each a CEILING on the zero-field barrier height at a stated activated donor density and 300 K, together with the barrier height at which each window closes and how far that edge moves under the one shelf constant the engine does not gate",
+  "primary_selection_n_Si": {
+   "semiconductor": "n-Si",
+   "donor_density_cm3": 8e+19,
+   "temperature_K": 300.0,
+   "barrier_height_ceiling_eV": 0.7,
+   "rho_c_at_the_ceiling_shelf_mass_ohm_cm2": 3.224777e-07,
+   "rho_c_at_the_ceiling_worst_case_mass_ohm_cm2": 6.759948e-07,
+   "margin_to_the_target_at_the_worst_case": "a factor 1.48 inside 1.0e-6",
+   "ohmic_window_edge_eV_shelf_mass": 0.832,
+   "ohmic_window_edge_eV_mass_plus_30_percent": 0.7403,
+   "ohmic_window_edge_eV_mass_minus_30_percent": "not certifiable -- the engine returns `contradicted` on every cell of that line, see risk_flags",
+   "why_this_doping": "8e19 cm^-3 is the lowest donor density on the grid at which the ohmic window is still open at 0.70 eV after the tunnelling mass has been moved 30 % in the unfavourable direction. At 5e19 the 30 % move shuts the window at 0.60 eV; at 1e20 the engine begins refusing cells as too ohmic to rectify."
+  },
+  "secondary_selection_n_4H_SiC": {
+   "semiconductor": "n-4H-SiC",
+   "donor_density_cm3": 1e+20,
+   "temperature_K": 300.0,
+   "barrier_height_ceiling_eV": 0.8,
+   "rho_c_at_the_ceiling_shelf_mass_ohm_cm2": 3.553096e-07,
+   "rho_c_at_the_ceiling_worst_case_mass_ohm_cm2": 8.366916e-07,
+   "ohmic_window_edge_eV_shelf_mass": 0.9206,
+   "ohmic_window_edge_eV_mass_plus_30_percent": 0.8183,
+   "ohmic_window_edge_eV_mass_minus_30_percent": 1.0836,
+   "why_it_is_secondary": "the whole SiC window sits on a shelf tunnelling mass of 0.29 m0 that the engine's own exclusions name as the least certain entry in its table, and the +/-30 % band on it is 0.27 eV wide at this doping (0.8183 to 1.0836 eV). The selection is real -- 0.80 eV clears at all three masses -- but the edge is not located to better than a quarter of an eV."
+  },
+  "tier_1_selected_ceilings_n_Si_300K": [
+   {
+    "donor_density_cm3": 1e+19,
+    "barrier_ceiling_eV": 0.25,
+    "rho_c_shelf": 2.839222e-07,
+    "rho_c_mass_plus_30": 4.103e-07
+   },
+   {
+    "donor_density_cm3": 2e+19,
+    "barrier_ceiling_eV": 0.35,
+    "rho_c_shelf": 3.757898e-07,
+    "rho_c_mass_plus_30": 6.398e-07
+   },
+   {
+    "donor_density_cm3": 5e+19,
+    "barrier_ceiling_eV": 0.55,
+    "rho_c_shelf": 3.607495e-07,
+    "rho_c_mass_plus_30": 7.169291e-07
+   },
+   {
+    "donor_density_cm3": 8e+19,
+    "barrier_ceiling_eV": 0.7,
+    "rho_c_shelf": 3.224777e-07,
+    "rho_c_mass_plus_30": 6.759948e-07
+   }
+  ],
+  "published_ties_not_selected": [
+   {
+    "case": "n-Si 5e19 cm^-3, phi_b = 0.60 eV",
+    "rho_c_shelf_mass": 6.154957e-07,
+    "rho_c_mass_plus_30_percent": 1.313232e-06,
+    "rho_c_mass_minus_30_percent": 2.489891e-07,
+    "verdict": "UNDECIDED against a 1.0e-6 target. The full +/-30 % mass band is a factor 5.27 wide and straddles the target line."
+   },
+   {
+    "case": "n-Si 2e19 cm^-3, phi_b = 0.40 eV",
+    "rho_c_shelf_mass": 8.368e-07,
+    "rho_c_mass_plus_30_percent": 1.568e-06,
+    "verdict": "UNDECIDED"
+   },
+   {
+    "case": "n-Si 1e19 cm^-3, phi_b = 0.30 eV",
+    "rho_c_shelf_mass": 7.96e-07,
+    "rho_c_mass_plus_30_percent": 1.275e-06,
+    "verdict": "UNDECIDED"
+   },
+   {
+    "case": "n-Si 8e19 cm^-3, phi_b = 0.75 to 0.83 eV",
+    "rho_c_shelf_mass": "4.946e-07 to 9.826e-07",
+    "rho_c_mass_plus_30_percent": "1.099e-06 and above",
+    "verdict": "UNDECIDED across the whole strip between the two window edges"
+   },
+   {
+    "case": "n-4H-SiC 1e20 cm^-3, phi_b = 0.90 eV",
+    "rho_c_shelf_mass": 8.371442e-07,
+    "rho_c_mass_plus_30_percent": 2.214095e-06,
+    "verdict": "UNDECIDED"
+   }
+  ],
+  "where_the_ohmic_window_closes": {
+   "quantity": "the zero-field barrier height at which rho_c crosses 1.0e-6 ohm cm^2, log-interpolated between the two bracketing supported runs",
+   "n_Si_300K_shelf_mass": {
+    "1e19": 0.3109,
+    "2e19": 0.4111,
+    "5e19": 0.6452,
+    "8e19": 0.832
+   },
+   "n_Si_300K_mass_plus_30_percent": {
+    "1e19": 0.2893,
+    "2e19": 0.3749,
+    "5e19": 0.5775,
+    "8e19": 0.7403
+   },
+   "n_Si_300K_mass_minus_30_percent": {
+    "1e19": 0.3459,
+    "2e19": 0.4692,
+    "5e19": 0.7534,
+    "8e19": "refused, not certifiable"
+   },
+   "n_4H_SiC_300K_shelf_mass": {
+    "2e19": 0.4085,
+    "5e19": 0.6344,
+    "1e20": 0.9206
+   },
+   "slope": "the shelf-mass silicon edge moves 0.521 eV between 1e19 and 8e19 cm^-3, i.e. about 0.57 eV per decade of activated doping. The +/-30 % tunnelling-mass band is 0.057 eV wide at 1e19 and 0.176 eV wide at 5e19, so at the dopings a real contact uses the ungated constant is worth a third of a decade of doping.",
+   "table": "outputs/ohmic_window_edges.csv"
+  },
+  "the_single_actionable_row": "phi_b = 0.60 eV on n-Si at 5e19 cm^-3 is the pairing a contact engineer is most likely to ask this engine about, and it is the one the engine cannot decide. It reads rho_c = 6.154957e-07 ohm cm^2 -- comfortably inside a 1e-6 target, with a published interval of 4.2e-06 RELATIVE, which invites the reader to believe the number to six figures. Move the tunnelling mass by the 30 % that two published silicon values differ by and the same contact reads 1.313232e-06 ohm cm^2 and fails. Every applicable gate passes in both runs. The engine will not tell you which is right, and it does not warn you that it cannot: escalation_required is False on both records.",
+  "grid_extent": {
+   "runs": 329,
+   "supported": 274,
+   "contradicted": 30,
+   "out_of_scope": 25,
+   "semiconductors_attempted": [
+    "n-Si",
+    "n-4H-SiC",
+    "n-GaAs",
+    "n-In0.53Ga0.47As"
+   ],
+   "semiconductors_selected_on": [
+    "n-Si",
+    "n-4H-SiC"
+   ],
+   "table": "outputs/ohmic_window_grid.csv"
+  }
+ },
+ "selection_margin": {
+  "the_engine_measured_interval_this_rests_on": {
+   "kind": "discretization_interval",
+   "what_it_is": "the three-rung sub-barrier energy-grid ladder the engine publishes on every run: rho_c re-solved at n/4, n/2 and n energy points, the interval being the observed spread",
+   "at_the_selected_point": {
+    "energy_grid_points": 1201,
+    "ladder_ohm_cm2": [
+     3.2248086e-07,
+     3.2247834e-07,
+     3.224777e-07
+    ],
+    "relative_half_width": 4.89e-06,
+    "monotone": true,
+    "degenerate": false
+   },
+   "over_the_whole_grid": "relative half-width 9.5e-07 to 6.6e-06 on the 274 supported runs",
+   "it_is_a_real_measurement_and_it_responds_to_its_own_knob": "at the selected point, energy_grid_points 401 / 801 / 1201 / 2401 / 4801 give relative half-widths 4.0912e-05 / 1.0803e-05 / 4.8903e-06 / 1.2463e-06 / 3.1484e-07 while rho_c moves only from 3.2247940e-07 to 3.2247750e-07. Two decades of response, and the value converged."
+  },
+  "what_that_interval_does_resolve": "everything the grid is ordered by. The ladder half-width is 5e-06 relative and adjacent grid cells differ by a factor 1.4 to 2.9, so the RANKING of all 274 supported runs is numerically decided, and so is the position of each ohmic window edge: the 0.830 / 0.840 eV bracket at the selected doping differs by 9 % in rho_c against a 0.0005 % interval, which locates the edge to the ten-meV step of the scan.",
+  "what_that_interval_does_not_resolve_and_the_bar_that_actually_decides": "THE PUBLISHED INTERVAL IS FIVE ORDERS OF MAGNITUDE NARROWER THAN THE DECISION. It is a statement about the energy quadrature and nothing else. The quantity that decides this selection is the tunnelling mass that sets E_00, and the engine measures its leverage itself: at the selected point a +30 % move gives a factor 2.096 in rho_c (3.224777e-07 -> 6.759948e-07) and at the tie point a +/-30 % band gives a factor 5.27. The engine's own barrier-height sensitivity secondary says the same thing on the other input axis: rho_c_sensitivity_to_barrier_height_factor is 1.18638 per +/-20 meV at the selected 8e19 cm^-3 / 0.70 eV point, 1.23901 at the 5e19 / 0.60 eV tie and 1.50585 at 1e19 / 0.25 eV, rising to 1.555 at 1e19 / 0.60 eV, so a 20 meV disagreement in a reported barrier height -- the scale on which two measurements of one metal/semiconductor pair differ -- is worth up to 56 % in the observable. Neither of these is a discretization error and neither is reported as one.",
+  "the_tie_is_published_rather_than_broken": "five metallisations clear the target at the shelf tunnelling mass and miss it at the shelf mass raised 30 %. They are listed under selected_design.published_ties_not_selected and they are NOT selected. There is nothing in this engine, and nothing in this lane, that can break those ties: E_00 is defined by the tunnelling mass, both Padovani-Stratton references and the depletion-field identity read the same shelf entry, and no measured rho_c exists here to confront. A measurement is what breaks them.",
+  "the_selection_survives_the_band_it_can_be_given": "the four tier-1 ceilings and the SiC ceiling clear 1.0e-6 ohm cm^2 at both the shelf mass and the shelf mass raised 30 %, and the selected silicon point also clears it at every temperature from 220 to 450 K (worst value 3.701407e-07 at 220 K, a factor 1.61 spread across the range). That is what is being claimed, and it is claimed with the engine's own numbers on both axes."
+ },
+ "risk_flags": [
+  {
+   "flag": "NO GATE CONSTRAINS THE ABSOLUTE SCALE OF E_00, AND IT IS WORTH A FACTOR 8 IN THE OBSERVABLE. This is the engine's own exclusion, quoted verbatim below, and it is the single largest risk to this selection.",
+   "engine_exclusion_verbatim": "NO GATE CONSTRAINS THE ABSOLUTE SCALE OF E_00, i.e. of the tunnelling mass. The two Padovani-Stratton gates build their reference out of the engine's own E_00 -- it appears both in T_F = exp(-(V_bi/E_00) h(a_F)) and in E_t = E_00/arccosh(1/a_F) -- so a scale error propagates into both sides and cancels: they confront the SHAPE of T(E), not the SCALE of the tunnelling energy. The gate `the_tunnelling_energy_scale_agrees_with_the_depletion_field` was added to close the part of this that is a code error: it re-derives E_00 from the depletion field as (hbar/2) E_max sqrt(q/(2 m_t V_bi)), which is algebraically identical but shares no line with the engine's (q hbar/2) sqrt(N_d^+/(m_t eps)), and it fires on a 1.3x mutation of E_00 (worth a factor 8.37 in rho_c: 6.184817e-05 instead of 5.175893e-04 ohm cm^2; before this gate existed that mutation passed 16 of 16 applicable gates with the verdict `supported`, and it now returns `inconclusive` with escalation_required = True). What remains ungated, and cannot be gated from inside this engine, is the tunnelling MASS: m_tunnel enters both spellings from the same shelf entry, so a wrong value -- or the caller's tunnelling_mass_override -- moves reference and value together. MEASURED: m_tunnel = 5.0 m0 takes the reference case from 5.175893e-04 to 3.5561 ohm cm^2, four orders of magnitude, with every applicable gate passing; a 30 % error in m_tunnel (published silicon values disagree by about that much) is worth roughly a factor 8 in rho_c. No independent route exists -- E_00 is DEFINED by that mass and this lane holds no measured rho_c to confront -- so this is a documented hole and not a gated quantity. The override exists precisely so the reader owns it.",
+   "detail": "MEASURED IN THIS STUDY, on the design surface rather than on the engine's reference case: a +30 % move in the silicon tunnelling mass multiplies rho_c by 2.096 at the selected point and by 2.134 at the tie point, and it moves the ohmic window edge from 0.8320 to 0.7403 eV at 8e19 cm^-3 and from 0.6452 to 0.5775 eV at 5e19. The band is therefore 0.09 to 0.18 eV wide -- comparable to or wider than the spread between the silicide barrier heights a process engineer is choosing between. Every one of those runs is `supported` with every applicable gate passing and escalation_required = False. The selection is defined to survive this band; the ties are published because they do not. On 4H-SiC, whose tunnelling mass the engine's exclusions call the least certain entry in its shelf, the same band is 0.27 eV wide."
+  },
+  {
+   "flag": "THE ENGINE REFUSES THE DEEPEST-OHMIC CORNER OF ITS OWN DESIGN SPACE, SO THE CERTIFIABLE REGION SHRINKS AS THE CONTACT GETS BETTER.",
+   "detail": "the physical gate `the_contact_rectifies` demands a forward/reverse current ratio >= 1 - 1e-9 at a test bias clamped to 0.8 V_bi. A genuinely ohmic contact does not rectify: at n-Si 1e20 cm^-3 and phi_b = 0.30 eV the ratio is 0.709491 and the run returns `contradicted` with rho_c = 7.809491e-09 ohm cm^2, the best contact anywhere in this grid. 30 of 329 runs are refused this way and every one of them is in the low-barrier heavily-doped corner -- the corner a contact designer is aiming at. The ratio approaches 1 from BELOW as the test bias falls (0.6310 at 0.2 V, 0.7912 at 0.05 V, 0.9529 at 0.01 V at 1e20 / 0.40 eV), so the caller's `rectification_test_voltage_V` knob cannot rescue the cell; the threshold itself is hardcoded and is not a caller parameter. CONSEQUENCE FOR THIS STUDY: the minus-30 % tunnelling-mass branch at the selected doping is entirely refused, so the lower edge of the selected window's mass band is not certifiable and is reported as such rather than filled in. The gate's own detail text says a ratio near unity 'means the contact is effectively ohmic, which is the intended outcome of a heavily doped contact and not a defect' -- and then fails the run anyway. See FINDINGS/S1_the_rectification_gate_refuses_the_design_target.md."
+  },
+  {
+   "flag": "THE BARRIER-HEIGHT AXIS IS A CONVENTION, AND THE CONVENTION IS WORTH A FACTOR 6.",
+   "detail": "the whole grid is computed at image_force_code = 0, the zero-field barrier, because that is the convention the engine's Richardson and Padovani-Stratton reference gates are defined in. Turning the Schottky lowering on at the selected point drops the effective barrier from 0.700 to 0.48798 eV and rho_c from 3.224777e-07 to 5.348780e-08 ohm cm^2, a factor 6.029. A barrier height extracted from a measured I-V already contains that lowering, so the phi_b axis of this study and a literature-reported phi_b are not the same quantity and must not be compared without deciding which convention is meant. Every window edge in this study is a zero-field edge."
+  },
+  {
+   "flag": "NO METAL IS IDENTIFIED. THE DESIGN VARIABLE IS A BARRIER HEIGHT, NOT A METALLISATION.",
+   "detail": "the engine has no Schottky-Mott relation and no charge-neutrality-level pinning branch -- its exclusions say so, and its registry fragment records under DEFERRED_SHARED_FILE_EDITS that a pinning branch would need metal_work_function_eV and pinning_factor_S together plus a cross_parameter_gates() entry in a shared file. This study therefore deliberately names no silicide and quotes no literature barrier height for one. Mapping 0.70 eV onto a particular metal is the reader's step, it is where Fermi-level pinning lives, and on silicon that mapping is worth more uncertainty than anything measured here."
+  },
+  {
+   "flag": "THE DONOR-IONISATION PHYSICS IS SWITCHED OFF ACROSS THE ENTIRE DESIGN SPACE, SO THE FREEZE-OUT GATE CANNOT BITE ON ANY SELECTED ROW.",
+   "detail": "MEASURED: ionised_donor_fraction is exactly 1.0 on 327 of the 329 records, because every grid doping is above the Mott density (3e18 cm^-3 for phosphorus in silicon, 2e19 for nitrogen in 4H-SiC) where the engine asserts full ionisation by construction. The engine's exclusions name the resulting STEP in N_d^+/N_d at N_Mott -- 0.83 just below, 1.00 just above for silicon -- as a real, unsmoothed discontinuity in the model. This study never crosses that step on a selected row, which is a reason the selection is clean and also a reason its `donors_are_not_frozen_out` gate verified nothing here. The two exceptions are deliberate refusals: 0.978156 at 1e17 cm^-3 and 300 K, and 0.00579 at 1e17 cm^-3 and 30 K, which is the freeze-out control."
+  },
+  {
+   "flag": "THE ENGINE'S ABSOLUTE PREFACTOR IS NOT TESTED AGAINST ANYTHING, ONLY AGAINST A SECOND SPELLING OF ITSELF -- AND THIS STUDY IS 100 % TUNNELLING, WHERE THAT PREFACTOR SCALES rho_c LINEARLY.",
+   "detail": "the engine's own corrected exclusion states that the Richardson gate 'does NOT test the shelf number behind it. Its closed form takes A* from the same shelf entry m_richardson = 0.93 that the engine's prefactor uses'. A mutation substituting the density-of-states mass is caught by that gate and by nothing else; a WRONG SHELF VALUE is caught by nothing. At every point in this study's selection tunnelling_fraction_of_the_zero_bias_conductance is 1.000000 -- the thermionic branch contributes nothing -- so the Richardson gate is running on a probe (1e15 cm^-3, 500 K) that has no physics in common with the design space, and the prefactor 4 pi q^3 m*/h^3 multiplies every number here linearly and unconfronted."
+  },
+  {
+   "flag": "ONE OF THIS ENGINE'S REFERENCE GATES IS WEAKER THAN ITS NAME AND reference_kind SUGGEST, AND THE FIX IS IN A SHARED FILE.",
+   "detail": "the engine's exclusions record that `the_supply_function_quadrature_matches_its_closed_form` is routed through `_wire.reference_gate`, whose `below_reference_precision` branch passes any disagreement at or below 1e-4 relative without asking the refinement ladder anything; an independent reviewer injected a 1e-5 relative error into the T = 1 quadrature and the gate passed, while a 50 % error fails it. Read it as a check at the 1e-4 level. That gate is `passed` on all 274 supported records of this study, so 274 of this study's passes carry that weakness. The edit needed is `_wire.py`, which neither the engine nor this study may touch."
+  },
+  {
+   "flag": "THE TUNNELLING-LAW GATE CONFRONTS A CLOSED FORM, NOT A MEASUREMENT, AND NOTHING IN THIS STUDY IS COMPARED WITH A MEASURED CONTACT.",
+   "detail": "the gate was renamed after review from `yu_1970_tunnelling_law_at_three_doping_points` to `padovani_stratton_tunnelling_law_at_three_doping_points` precisely because the old name would have made a reader of any roll-up record 'Yu (1970) reproduced' when what is confronted is the Padovani-Stratton closed form the engine already contains. The caller-facing knob keeps its historical key `yu_tolerance_factor`. This study inherits that situation exactly: every rho_c here is a from-scratch quadrature checked against analytic limits of itself, and there is NO experimental validation anywhere behind the selection. The engine's own model_validity block says so on every record: experimental_validation = 'not performed'."
+  },
+  {
+   "flag": "THE ENGINE'S OWN WRITE-UP MISREPORTED TWO REFUSAL DIAGNOSTICS, AND THIS STUDY'S GRID CONFIRMS THE CORRECTED VALUES.",
+   "detail": "an independent reviewer found that the engine's report claimed eta = 6.9 for n-Si at 2e21 cm^-3 and eta = 5.9 for n-GaAs at 5e18 cm^-3 where the engine reports 20.5 and 6.016. Reproduced here on the same engine build: G_mat1_nd5e+18 returns eta = 6.01557 and refuses. The conclusions did not change, but a reader reproducing the engine's report from its prose hits a mismatch, and the corrected numbers are what this study's CSV carries."
+  },
+  {
+   "flag": "THE SELECTION IS BOUNDED ABOVE AND BELOW BY THE ENGINE'S ENVELOPE, AND ONE WHOLE MATERIAL CLASS IS WITHDRAWN.",
+   "detail": "upwards, n-Si at 2e20 cm^-3 and above is refused `out_of_scope` on `doping_below_the_heavy_degeneracy_limit` at eta = 4.22 against the default ceiling of 4, so nothing here speaks to the >1e20 cm^-3 in-situ doped contacts of an advanced logic node -- and note that the engine's own internal tunnelling-law probe evaluates ITSELF at 2e20 cm^-3 and 300 K, a point it refuses to accept from a caller. Downwards, a barrier at or below the bulk Fermi level is refused as an accumulation contact. Sideways, both III-V entries on the shelf are refused at every doping a real low-barrier contact uses -- n-GaAs above 2e18 cm^-3 and n-In0.53Ga0.47As above 1e18 cm^-3 -- because a 0.04-0.07 m0 density-of-states mass makes the bulk degenerate two decades below silicon. The III-V half of the original question is WITHDRAWN, not answered."
+  },
+  {
+   "flag": "EVERYTHING THE DEPLETION APPROXIMATION LEAVES OUT IS LEFT OUT, AND AT 8e19 cm^-3 THE DEPLETION REGION IS A FEW NANOMETRES WIDE.",
+   "detail": "the engine's exclusions name no self-consistent Poisson solution, no quantum confinement of the interface electrons, no Debye tail, no abrupt edge correction, no interface states, no interfacial oxide, no barrier-height inhomogeneity and no series spreading resistance. At the selected point the depletion width is 3.4849 nm and the peak field is 4.312e+06 V/cm; a depletion approximation with an abrupt edge at three and a half nanometres is being used where the Debye length and the electron wavelength are not much smaller than the barrier itself. A real measured contact whose rho_c is set by a patchy barrier or by an unintended interlayer is outside what any of this can be asked."
+  },
+  {
+   "flag": "THE PUBLISHED INTERVAL WILL BE MISREAD AS AN ACCURACY CLAIM IF THIS BLOCK IS NOT READ WITH IT.",
+   "detail": "the engine's exclusions say it directly: 'The published interval is the discretization spread of the sub-barrier energy quadrature and is therefore very small -- eight to nine orders below the value. It is NOT an accuracy claim about rho_c.' On this study's grid it is five to six orders below the value and five orders below the factor-2 decision the selection turns on. A reader who quotes '6.154957e-07 +/- 4.2e-06 relative' for the 0.60 eV tie has quoted the engine correctly and concluded the opposite of the truth."
+  }
+ ],
+ "claim_boundary": "TWO OHMIC-WINDOW CEILINGS and a located window edge, both in silico, both at 300 K, both on the engine's own shelf constants, and neither compared with any measurement. SELECTED: n-Si at 8e19 cm^-3 activated donors with a zero-field barrier at or below 0.70 eV (rho_c = 3.22e-07 ohm cm^2 at the shelf tunnelling mass, 6.76e-07 at the shelf mass raised 30 %, against a declared 1.0e-6 target), and n-4H-SiC at 1e20 cm^-3 with a barrier at or below 0.80 eV. The silicon window closes at 0.8320 eV at the shelf mass and at 0.7403 eV if the tunnelling mass is 30 % heavier. NOT CLAIMED: any named metal -- there is no barrier-height model in this engine, so a metallisation here is a barrier height and nothing else; any measured rho_c -- no experimental datum enters this study at any point and the engine's own reference gates confront closed forms and analytic limits of itself; any III-V contact -- both shelf III-Vs are refused out_of_scope at every useful doping and that half of the question is withdrawn; anything above 1e20 cm^-3 in silicon; anything about interface states, an interfacial oxide, barrier patchiness or spreading resistance; and any full I-V, ideality factor or anneal recipe. FIVE METALLISATIONS ARE PUBLISHED AS TIES rather than selected, including the 0.60 eV on 5e19 cm^-3 pairing that is the most likely thing to be asked, because a 30 % move in a shelf constant that NO GATE IN THIS ENGINE CONSTRAINS flips them from pass to fail. The published interval is the energy-grid discretization ladder and is five orders narrower than that decision; it is reported as the interval because it is the interval the engine measures, not because it is the bar.",
+ "engine_evidence": [
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/A_si_barrier_doping_grid/A_Si_nd8e19_phi070.json",
+   "sha256": "f6f47dc8e0322a65f745c44660c8724ac1085b7e1f636bd5fd03cdac20ba76e4",
+   "application_relevance": "THE SELECTED DESIGN POINT. n-Si at N_d = 8e19 cm^-3 and 300 K against a phi_b = 0.70 eV metallisation gives rho_c = 3.224777e-07 ohm cm^2, a factor 3.1 inside the declared 1e-6 ohm cm^2 ohmic target, with the three-rung energy-grid ladder at a relative half-width of 4.890e-06. Tunnelling carries 100 % of the zero-bias conductance here. This is the row the selection is made on.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/D_tunnelling_mass_band/F_m247_nd8e19_phi700.json",
+   "sha256": "ca6842e98307a650fbe1284875cb4ab6a03212c283be2fdec9e128383c458e30",
+   "application_relevance": "THE SELECTED DESIGN POINT AT THE WORST CASE OF THE TUNNELLING MASS. The same contact re-solved with tunnelling_mass_override = 0.247 (the shelf value 0.19 m0 raised 30 %, the direction that makes tunnelling harder) gives rho_c = 6.759948e-07 ohm cm^2, still inside the 1e-6 target -- a factor 2.096 above the shelf-mass value. Surviving this is what promotes 8e19 / 0.70 eV from a shortlist entry to the selection, because no gate in this engine constrains the scale of the tunnelling mass.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.247
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "negative_control",
+   "record_path": "results/D_tunnelling_mass_band/F_m133_nd8e19_phi700.json",
+   "sha256": "75170a13850887b9056a6415e151883ff76b06b705f6600a4b39c2cc217bf444",
+   "application_relevance": "THE BEST-CASE MASS BRANCH AT THE SELECTED POINT IS REFUSED, NOT CERTIFIED. tunnelling_mass_override = 0.133 at 8e19 / 0.70 eV returns `contradicted` on the physical gate `the_contact_rectifies` -- forward/reverse ratio 0.951669 against a demanded >= 1 -- because a contact this ohmic carries more reverse than forward current at the clamped test bias. The lower half of the mass band at the selected doping is therefore outside what this engine will certify, and the selection rests on the shelf and worst-case sides only.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.133
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/A_si_barrier_doping_grid/A_Si_nd5e19_phi060.json",
+   "sha256": "29caf385d57581af64f26a9e2f8c2cab171f896bf1e35fc6fcd4a3b5aa3bb20b",
+   "application_relevance": "THE PUBLISHED TIE, SHELF SIDE. n-Si at N_d = 5e19 cm^-3 against phi_b = 0.60 eV gives rho_c = 6.154957e-07 ohm cm^2, inside the 1e-6 target at the shelf tunnelling mass, with a ladder relative half-width of 4.204e-06.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.6,
+    "donor_density_cm3": 5e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/D_tunnelling_mass_band/D_m247_phi600.json",
+   "sha256": "80207c6b3b46a70ff69a121389e33390f245feaf898da822c613a2411ecb426c",
+   "application_relevance": "THE PUBLISHED TIE, OTHER SIDE. The identical 5e19 / 0.60 eV contact with tunnelling_mass_override = 0.247 gives rho_c = 1.313232e-06 ohm cm^2, OUTSIDE the same target. The pass/fail of this metallisation is decided by a shelf constant that no gate in this engine constrains, so the study publishes it as a tie rather than selecting it.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.6,
+    "donor_density_cm3": 5e+19,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.247
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/D_tunnelling_mass_band/D_m133_phi600.json",
+   "sha256": "093d0772b5fee4f68c0e065f9429defc2ce3003764b3f3475ddf385da57a527a",
+   "application_relevance": "THE PUBLISHED TIE, THIRD CORNER. The same 5e19 / 0.60 eV contact at tunnelling_mass_override = 0.133 gives rho_c = 2.489891e-07 ohm cm^2. The full +/-30 % mass band on this one metallisation is [2.489891e-07, 1.313232e-06] ohm cm^2, a factor 5.27 wide and straddling the target line; the engine's published discretization interval on the same point is 4.204e-06 relative, five orders narrower.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.6,
+    "donor_density_cm3": 5e+19,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.133
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/B_si_window_edge_fine/I_Si_nd8e19_phi830.json",
+   "sha256": "aaca708288007acd11233050d51ce6aab6e9da7ad548d6fb25c2c7bcc87d2d67",
+   "application_relevance": "THE OHMIC WINDOW EDGE AT THE SELECTED DOPING, LAST CLEARING POINT. phi_b = 0.830 eV at 8e19 cm^-3 and 300 K gives rho_c = 9.825897e-07 ohm cm^2, the last point on this line inside the target.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.83,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/B_si_window_edge_fine/I_Si_nd8e19_phi840.json",
+   "sha256": "6a8f517f6dcbc26aeba8c697f35464311b782f6af5f607f1cf145760dd5ba01a",
+   "application_relevance": "THE OHMIC WINDOW EDGE AT THE SELECTED DOPING, FIRST MISSING POINT. phi_b = 0.840 eV gives rho_c = 1.070826e-06 ohm cm^2. With the point above it this brackets the window edge at 0.8320 eV, i.e. the window is located to a ten-meV step, which the ladder's 5e-06 relative half-width resolves five orders over.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.84,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/A_si_barrier_doping_grid/A_Si_nd5e19_phi055.json",
+   "sha256": "4a044e0aaa162c43bfc6b9f0a10a406b5612c632afbd507a0a887e18175d8ebb",
+   "application_relevance": "THE TIER-1 CEILING AT 5e19 cm^-3: phi_b <= 0.55 eV gives rho_c = 3.607495e-07 ohm cm^2, and the same point at the 1.3x tunnelling mass gives 7.169291e-07 -- both inside the target, which is exactly what the 0.60 eV row one step up fails to do.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.55,
+    "donor_density_cm3": 5e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/A_si_barrier_doping_grid/A_Si_nd2e19_phi035.json",
+   "sha256": "2b867bf6bdcdbf168e8008127915a6c2bf6e18c64bbb2479c3af1269801cb2a4",
+   "application_relevance": "THE TIER-1 CEILING AT 2e19 cm^-3: phi_b <= 0.35 eV gives rho_c = 3.757898e-07 ohm cm^2. The shelf-mass window edge at this doping is 0.4111 eV, which excludes every mid-gap silicide, and that is why 2e19 is not the selected doping.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.35,
+    "donor_density_cm3": 2e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/A_si_barrier_doping_grid/A_Si_nd1e19_phi025.json",
+   "sha256": "8b45c5250f135784939703f16b0d6256e67fc375f742548425dcdf6e438bda12",
+   "application_relevance": "THE TIER-1 CEILING AT 1e19 cm^-3: phi_b <= 0.25 eV gives rho_c = 2.839222e-07 ohm cm^2. The shelf-mass window edge here is 0.3109 eV -- only a rare-earth-silicide-class low barrier can be ohmic at this doping -- and that is the lower boundary of the selected design space.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.25,
+    "donor_density_cm3": 1e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/E_other_semiconductors/K_SiC_m290_phi0800.json",
+   "sha256": "e7ceb73a3bb72b1e2c23b137825cae90c834e6e4b4447e9e9669901f5edd00cb",
+   "application_relevance": "THE SELECTED SECOND-SEMICONDUCTOR DESIGN. n-4H-SiC at N_d = 1e20 cm^-3 against phi_b = 0.80 eV gives rho_c = 3.553096e-07 ohm cm^2 at the shelf tunnelling mass 0.29 m0.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.8,
+    "donor_density_cm3": 1e+20,
+    "semiconductor_code": 4,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.29
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/E_other_semiconductors/K_SiC_m377_phi0800.json",
+   "sha256": "5bab13bc9c930efec75152c8d5f35d9cf0b5cfb85efa1eb6405de5ac89a83940",
+   "application_relevance": "THE SELECTED 4H-SiC DESIGN AT THE WORST CASE OF ITS TUNNELLING MASS. tunnelling_mass_override = 0.377 (0.29 raised 30 %; the engine's own exclusions call the 4H-SiC tunnelling mass the least certain entry in its shelf) still gives rho_c = 8.366916e-07 ohm cm^2, inside the target. This is why 0.80 eV and not 0.90 eV is the selected SiC ceiling.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.8,
+    "donor_density_cm3": 1e+20,
+    "semiconductor_code": 4,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.377
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "decision_path",
+   "record_path": "results/E_other_semiconductors/K_SiC_m377_phi0900.json",
+   "sha256": "e1940eb40d10806113bae6989fa9ecc8500aa54a782d408f39aa5bc4d4342b37",
+   "application_relevance": "WHERE THE 4H-SiC WINDOW CLOSES ONCE THE MASS IS ALLOWED TO MOVE. phi_b = 0.90 eV at 1e20 cm^-3 clears the target at the shelf mass (8.371442e-07 ohm cm^2) and misses it at the 1.3x mass (2.214095e-06 ohm cm^2, this record). The 4H-SiC window edge is therefore 0.9206 eV at the shelf mass and 0.8183 eV at 1.3x -- a 0.10 eV band on a quantity the engine does not gate.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.9,
+    "donor_density_cm3": 1e+20,
+    "semiconductor_code": 4,
+    "temperature_K": 300.0,
+    "tunnelling_mass_override": 0.377
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "independent_validation",
+   "record_path": "results/C_temperature_band/J_selected_T220.json",
+   "sha256": "f7248ccafd948a7b06e6d37dc0522229448fb221aa0da21e8d269c7d9b1882ab",
+   "application_relevance": "THE SELECTION HOLDS AT THE COLD END OF AN AUTOMOTIVE RANGE. The selected 8e19 / 0.70 eV contact at 220 K gives rho_c = 3.701407e-07 ohm cm^2 -- the worst value over 220-450 K, still a factor 2.7 inside the target. rho_c FALLS with rising temperature here, which is the tunnelling-dominated signature (a thermionic contact would improve with heat), so the cold end is the binding case and it passes.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 220.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "independent_validation",
+   "record_path": "results/C_temperature_band/J_selected_T450.json",
+   "sha256": "2e1d3d03856476268c36a9e6ea443037927026518d58b6a05a02782b14e6a486",
+   "application_relevance": "THE SELECTION HOLDS AT THE HOT END: 2.304697e-07 ohm cm^2 at 450 K. Over the whole 220-450 K band the selected contact moves by a factor 1.606, smaller than the factor 2.096 that a +30 % tunnelling mass moves it at fixed temperature. Temperature is not the axis that decides this design.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "temperature_K": 450.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "independent_validation",
+   "record_path": "results/F_convention_and_grid/M_grid4801.json",
+   "sha256": "3595b7a4954028846ec079dde6a26e63f7b0f227e0d75ead01f6b7c104f10f1d",
+   "application_relevance": "THE PUBLISHED INTERVAL IS A REAL, KNOB-RESPONSIVE CONVERGENCE MEASUREMENT AND NOT A DECLARED BAR. The selected point re-solved with energy_grid_points = 4801 returns rho_c = 3.224775e-07 ohm cm^2 against 3.224777e-07 at the default 1201, while the ladder's relative half-width falls from 4.0912e-05 at 401 points to 3.1484e-07 at 4801 -- two decades of response to its own knob, with the value unchanged to six figures. It is also five orders narrower than the factor-2.1 decision this study is being asked to make, which is stated in selection_margin rather than hidden.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "energy_grid_points": 4801,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "independent_validation",
+   "record_path": "results/F_convention_and_grid/L_if1_phi700.json",
+   "sha256": "d2a16a62a327458c58768b2caaeac2014daa8c8960eb594d1347a9f1952fb5b0",
+   "application_relevance": "THE BARRIER-HEIGHT AXIS IS A CONVENTION AND THE CONVENTION IS WORTH A FACTOR 6. The selected contact re-solved with image_force_code = 1 has its effective barrier lowered from 0.700 to 0.48798 eV by the depletion field, and rho_c drops from 3.224777e-07 to 5.348780e-08 ohm cm^2, a factor 6.029. Every row of the selection grid was computed at image_force_code = 0, the convention the engine's reference gates are defined in, so the phi_b axis of this study is the ZERO-FIELD barrier and not the barrier a measured I-V would return.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.7,
+    "donor_density_cm3": 8e+19,
+    "image_force_code": 1,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "negative_control",
+   "record_path": "results/N_refusals/N7_the_contact_is_too_ohmic_to_rectify.json",
+   "sha256": "0751b6d9a69e949466be0e6e794c7abc19125280aef76ae8e745f34545b816e3",
+   "application_relevance": "THE ENGINE REFUSES THE DEEPEST-OHMIC CORNER OF ITS OWN DESIGN SPACE. n-Si at 1e20 cm^-3 and phi_b = 0.30 eV gives rho_c = 7.809491e-09 ohm cm^2 -- two orders inside the target and the best contact anywhere in this grid -- and comes back `contradicted`, because the physical gate `the_contact_rectifies` demands a forward/reverse ratio >= 1 and gets 0.709491. 30 of 329 runs are refused this way, all in the low-barrier heavily-doped corner, so the region this engine will certify shrinks exactly as the contact gets better. This record is a deliberate re-run of the A-grid cell A_Si_nd1e20_phi030 under its own case name and carries the identical result_sha256.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.3,
+    "donor_density_cm3": 1e+20,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "negative_control",
+   "record_path": "results/N_refusals/N4_heavy_degeneracy_ceiling.json",
+   "sha256": "8b546c3aa0095cbb9439e41dd6af8150bea32c697c37272cdb1709ed9d4da6b8",
+   "application_relevance": "THE UPPER DOPING BOUND OF THE CLAIM. n-Si at 3e20 cm^-3 is refused `out_of_scope` on `doping_below_the_heavy_degeneracy_limit`. The grid therefore stops at 1e20 cm^-3 and the selection says nothing about the >1e20 cm^-3 in-situ-doped contacts of an advanced logic node.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.4,
+    "donor_density_cm3": 3e+20,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "negative_control",
+   "record_path": "results/N_refusals/N1_accumulation_contact.json",
+   "sha256": "ce5c2355da595567e65687aae228273acff1ec5863e954ea0d692d0fcae6c44e",
+   "application_relevance": "THE LOWER BARRIER BOUND OF THE CLAIM. phi_b = 0.02 eV at 1e19 cm^-3 is refused `out_of_scope` on `the_contact_is_depleted_rather_than_accumulated`: V_bi = phi_b + xi <= 0 and the depletion approximation has no depletion region left to approximate. A genuinely barrier-free contact is outside what this engine can be asked, so the selection is a statement about small barriers and not about no barrier.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.02,
+    "donor_density_cm3": 1e+19,
+    "temperature_K": 300.0
+   }
+  },
+  {
+   "engine_id": "schottky_contact_transport",
+   "role": "negative_control",
+   "record_path": "results/E_other_semiconductors/G_mat3_nd2e18.json",
+   "sha256": "5434d758085d55b1ab2e31ad6fc7d15bb29f3d8d2a17fdf4013a2834b71a7247",
+   "application_relevance": "THE III-V HALF OF THE ORIGINAL QUESTION IS WITHDRAWN. n-In0.53Ga0.47As at 2e18 cm^-3 and 300 K is already refused `out_of_scope` at eta = 5.30 against the engine's ceiling of 4, because a 0.041 m0 density-of-states mass makes the bulk degenerate two decades below silicon. Every III-V doping a real low-barrier contact uses is outside the envelope, so no InGaAs or GaAs metallisation is selected here.",
+   "application_input_bindings": {
+    "barrier_height_eV": 0.25,
+    "donor_density_cm3": 2e+18,
+    "semiconductor_code": 3,
+    "temperature_K": 300.0
+   }
+  }
+ ],
+ "decision_sha256": "b24708957d54a3c3099a7969da0f2158c03cd950d1d88b7347d9f8eeb972e955"
+}

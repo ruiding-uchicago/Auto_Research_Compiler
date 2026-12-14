@@ -1,0 +1,84 @@
+{
+  "engine": "devsim_fet",
+  "params": {
+    "effective_gate_voltage_shift_V": 0.1,
+    "effective_gate_shift_half_width_V": 0.02,
+    "drain_voltage_V": 0.05,
+    "gate_sweep_min_V": -0.8,
+    "gate_sweep_max_V": 0.8,
+    "gate_point_count": 5,
+    "current_floor_A_per_cm": 1e-6
+  },
+  "handoff_provenance": [
+    {
+      "target_engine": "devsim_fet",
+      "parameter": {
+        "name": "effective_gate_voltage_shift_V",
+        "value": 0.1,
+        "unit": "V",
+        "semantic": {
+          "quantity_id": "chemfet.effective_gate_voltage_shift",
+          "definition": "Effective ChemFET gate shift supplied to the DEVSIM transfer calculation.",
+          "basis": "screened_surface_charge_over_interfacial_capacitance",
+          "normalization": "per_device_area",
+          "thermodynamic_level": "equilibrium_electrostatic_transduction",
+          "state_variables": [],
+          "context_requirements": ["same receptor surface", "same electrolyte", "same charge convention"],
+          "unit": "V"
+        }
+      },
+      "handoff": {
+        "source_request_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "source_result_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "source_semantic": {
+          "quantity_id": "chemfet.effective_gate_voltage_shift",
+          "definition": "Effective gate shift from Debye-screened bound analyte charge in the declared capacitor model.",
+          "basis": "screened_surface_charge_over_interfacial_capacitance",
+          "normalization": "per_device_area",
+          "thermodynamic_level": "equilibrium_electrostatic_transduction",
+          "state_variables": [],
+          "context_requirements": ["same receptor surface", "same electrolyte", "same charge convention"],
+          "unit": "V",
+          "provenance": {"engine_id": "chemfet_transduction", "source": "worker_output"}
+        },
+        "context_attestations": ["same receptor surface", "same electrolyte", "same charge convention"],
+        "test_fixture_only": true
+      }
+    },
+    {
+      "target_engine": "devsim_fet",
+      "parameter": {
+        "name": "effective_gate_shift_half_width_V",
+        "value": 0.02,
+        "unit": "V",
+        "semantic": {
+          "quantity_id": "uncertainty.chemfet_effective_gate_shift.total_half_width",
+          "definition": "Effective-gate-shift model-envelope half-width supplied to DEVSIM.",
+          "basis": "binding_interval_plus_transduction_model_discrepancy",
+          "normalization": "per_device_area",
+          "thermodynamic_level": "equilibrium_electrostatic_transduction",
+          "state_variables": [],
+          "context_requirements": ["same receptor surface", "same electrolyte", "same charge convention"],
+          "unit": "V"
+        }
+      },
+      "handoff": {
+        "source_request_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "source_result_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "source_semantic": {
+          "quantity_id": "uncertainty.chemfet_effective_gate_shift.total_half_width",
+          "definition": "Half-width of the propagated ChemFET effective-gate-shift model envelope.",
+          "basis": "binding_interval_plus_transduction_model_discrepancy",
+          "normalization": "per_device_area",
+          "thermodynamic_level": "equilibrium_electrostatic_transduction",
+          "state_variables": [],
+          "context_requirements": ["same receptor surface", "same electrolyte", "same charge convention"],
+          "unit": "V",
+          "provenance": {"engine_id": "chemfet_transduction", "source": "worker_output"}
+        },
+        "context_attestations": ["same receptor surface", "same electrolyte", "same charge convention"],
+        "test_fixture_only": true
+      }
+    }
+  ]
+}

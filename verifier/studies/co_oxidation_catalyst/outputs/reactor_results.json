@@ -1,0 +1,345 @@
+{
+  "canonical_result_sha256": "474887c8e31ec873ee9a340a152fc18ae54c17396ee735381f382a577efeec25",
+  "primary_feed_preflight": {
+    "checks": {
+      "CO_present": true,
+      "dilute_reactant_film_closure": true,
+      "mole_fractions_sum_to_one": true,
+      "nonnegative_mole_fractions": true,
+      "target_stoichiometrically_feasible": true
+    },
+    "fail_closed": false,
+    "feed_mole_fractions": {
+      "CO": 0.01,
+      "CO2": 1e-12,
+      "N2": 0.983999999999,
+      "O2": 0.006
+    },
+    "minimum_O2_mole_fraction_for_target_at_fixed_CO": 0.0045000000000000005,
+    "passed": true,
+    "schema": "catalysis_v2.reactor_preflight.v1",
+    "stoichiometric_CO_conversion_limit": 1.0,
+    "target_CO_conversion": 0.9
+  },
+  "records": {
+    "Au": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.9999999999998516,
+      "nominal_CO_conversion": 2.7111757283648785e-11,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895524
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.02480481698867687,
+      "record_sha256": "11b0de7d6ecc4c39a3f877ddc243ae1485e85d8e18647856afe69f7d6a3c7acf",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    },
+    "Cu": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.0,
+      "nominal_CO_conversion": 0.0,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895524
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.024804816988678757,
+      "record_sha256": "cb66497923954aca1ed9f6e65fe96d995dcf706688a3094751d7b0c85a48f6bc",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    },
+    "Ni": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.9999999999962178,
+      "nominal_CO_conversion": 6.929866680494001e-10,
+      "particle_Re_range": [
+        20.912022794895513,
+        20.912022794895528
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.024804816988635126,
+      "record_sha256": "adc9b4a91e26ef7046fc841f3ccb8be1be52ff5ea70dc1d134b45e8f9bc83c22",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    },
+    "Pd": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.9973595952288038,
+      "nominal_CO_conversion": 0.3283879325534981,
+      "particle_Re_range": [
+        20.91202279489551,
+        20.912022794895524
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.024782485755268424,
+      "record_sha256": "6994725581f9b1f713f702bea0094029d478620cf709b66787201d34be78c0e4",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    },
+    "Pt": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.999447605748784,
+      "nominal_CO_conversion": 0.08220052278396761,
+      "particle_Re_range": [
+        20.91202279489551,
+        20.912022794895528
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.024799547432903246,
+      "record_sha256": "e6b19c23dad83e858c48aa3d73edb49581edcf29c61d1fe552a1172e3027740c",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    },
+    "Rh": {
+      "gates": {
+        "all_external_film_roots_bracketed": true,
+        "dilute_reactant_film_closure": true,
+        "film_effectiveness_numerically_physical": true,
+        "nominal_pressure_drop_below_10_percent": true,
+        "preflight_passed": true,
+        "solver_converged": true,
+        "target_stoichiometrically_feasible": true,
+        "wakao_reported_Re_domain": true
+      },
+      "length_for_90_percent_conversion_m": null,
+      "minimum_film_effectiveness": 0.9999994079585559,
+      "nominal_CO_conversion": 8.987673855098688e-05,
+      "particle_Re_range": [
+        20.912022794895506,
+        20.91202279489553
+      ],
+      "pressure_drop_at_90_percent_conversion": null,
+      "pressure_drop_fraction": 0.024804811357931444,
+      "record_sha256": "e47e82b3541ed217d959dab27c0378cbfcb3ae25545e7ecc22bb14fd42347ea7",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_design_gates": {
+        "all_external_film_roots_bracketed": true,
+        "feed_preflight": true,
+        "film_effectiveness_numerically_physical": true,
+        "pressure_drop_at_target_below_declared_limit": false,
+        "solver_converged": true,
+        "target_conversion_reached": false,
+        "target_length_within_declared_maximum": false,
+        "wakao_reported_Re_domain": true
+      },
+      "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+      "target_stoichiometrically_feasible": true
+    }
+  },
+  "schema": "catalysis_v2.reactor_screen.v1",
+  "stoichiometric_infeasibility_negative_control": {
+    "checks": {
+      "CO_present": true,
+      "dilute_reactant_film_closure": true,
+      "mole_fractions_sum_to_one": true,
+      "nonnegative_mole_fractions": true,
+      "target_stoichiometrically_feasible": false
+    },
+    "control_passed": true,
+    "expected": "fail because 90% exceeds the 2/3 stoichiometric CO-conversion ceiling",
+    "fail_closed": true,
+    "feed_mole_fractions": {
+      "CO": 0.01,
+      "CO2": 1e-12,
+      "N2": 0.986666666666,
+      "O2": 0.003333333333
+    },
+    "minimum_O2_mole_fraction_for_target_at_fixed_CO": 0.0045000000000000005,
+    "passed": false,
+    "schema": "catalysis_v2.reactor_preflight.v1",
+    "stoichiometric_CO_conversion_limit": 0.6666666666,
+    "target_CO_conversion": 0.9
+  },
+  "zero_active_area_negative_control": {
+    "active_external_area_per_bed_volume_m2_per_m3": 0.0,
+    "bed_inputs": {
+      "bed_length_m": 0.1,
+      "bed_void_fraction": 0.4,
+      "cross_section_m2": 0.0001,
+      "inlet_superficial_velocity_m_per_s": 0.8,
+      "max_design_length_m": 5.0,
+      "maximum_target_pressure_drop_fraction": 0.1,
+      "particle_diameter_m": 0.001,
+      "target_CO_conversion": 0.9
+    },
+    "control_passed": true,
+    "converted_CO_productivity_mol_per_m3_bed_s": null,
+    "gates": {
+      "all_external_film_roots_bracketed": true,
+      "dilute_reactant_film_closure": true,
+      "film_effectiveness_numerically_physical": true,
+      "nominal_pressure_drop_below_10_percent": true,
+      "preflight_passed": true,
+      "solver_converged": true,
+      "target_stoichiometrically_feasible": true,
+      "wakao_reported_Re_domain": true
+    },
+    "integration_end_m": 0.3877997805216452,
+    "integration_stop_reason": "pressure_drop_limit_reached",
+    "integration_stopped_by_pressure_gate": true,
+    "length_for_target_conversion_m": null,
+    "maximum_target_pressure_drop_fraction": 0.1,
+    "minimum_film_effectiveness": 1.0,
+    "minimum_inlet_O2_mole_fraction_for_target_at_fixed_CO": 0.0045000000000000005,
+    "model": "isothermal PFR + Wakao-Funazkri film + Ergun pressure drop",
+    "nominal_CO_conversion": 0.0,
+    "nominal_length_m": 0.1,
+    "nominal_outlet_mole_fractions": {
+      "CO": 0.01,
+      "CO2": 1e-12,
+      "N2": 0.983999999999,
+      "O2": 0.006
+    },
+    "nominal_pressure_drop_fraction": 0.024804816988678757,
+    "particle_Re_range": [
+      20.912022794895513,
+      20.912022794895524
+    ],
+    "preflight": {
+      "checks": {
+        "CO_present": true,
+        "dilute_reactant_film_closure": true,
+        "mole_fractions_sum_to_one": true,
+        "nonnegative_mole_fractions": true,
+        "target_stoichiometrically_feasible": true
+      },
+      "fail_closed": false,
+      "feed_mole_fractions": {
+        "CO": 0.01,
+        "CO2": 1e-12,
+        "N2": 0.983999999999,
+        "O2": 0.006
+      },
+      "minimum_O2_mole_fraction_for_target_at_fixed_CO": 0.0045000000000000005,
+      "passed": true,
+      "schema": "catalysis_v2.reactor_preflight.v1",
+      "stoichiometric_CO_conversion_limit": 1.0,
+      "target_CO_conversion": 0.9
+    },
+    "schema": "catalysis_v2.packed_bed.v1",
+    "scope": "Nonporous spherical particles with external metal(111) sites only. No internal pore diffusion, heat release, axial dispersion, support, deactivation, or measured surface area is represented.",
+    "stoichiometric_CO_conversion_limit": 1.0,
+    "target_conversion": 0.9,
+    "target_conversion_achieved": null,
+    "target_design_gates": {
+      "all_external_film_roots_bracketed": true,
+      "feed_preflight": true,
+      "film_effectiveness_numerically_physical": true,
+      "pressure_drop_at_target_below_declared_limit": false,
+      "solver_converged": true,
+      "target_conversion_reached": false,
+      "target_length_within_declared_maximum": false,
+      "wakao_reported_Re_domain": true
+    },
+    "target_nonachievement_reason": "pressure_drop_limit_reached before target conversion",
+    "target_pressure_drop_fraction": null,
+    "target_stoichiometrically_feasible": true
+  }
+}

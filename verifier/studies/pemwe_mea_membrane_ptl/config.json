@@ -1,0 +1,320 @@
+{
+  "schema": "physroute.studio.study_config.v1",
+  "study": "pemwe_mea_membrane_ptl",
+  "source": "studies/pemwe_mea_membrane_ptl/run_pipeline.py",
+  "note": "Module-level inputs lifted out of the pipeline. Every value is editable and nothing is validated; an out-of-envelope value is reported by the engine's own gate, not rejected here. Delete this file and the pipeline falls back to its in-source literals.",
+  "values": {
+    "STUDY_ID": "pemwe_mea_membrane_ptl",
+    "TRANSPORT_ENGINE": "openpnm_transport",
+    "FIELD_ENGINE": "skfem_poisson",
+    "MECHANICAL_ENGINE": "skfem_elasticity",
+    "FARADAY": 96485.33212,
+    "ELECTRONS_PER_O2": 4,
+    "ELECTRONS_PER_H2": 2,
+    "TEMPERATURE_K": 353.15,
+    "RATED_CURRENT_DENSITY_A_PER_M2": 20000.0,
+    "CATHODE_H2_PRESSURE_PA": 3000000.0,
+    "MEMBRANE_H2_PERMEABILITY_MOL_PER_M_S_PA": 3e-14,
+    "MEMBRANE_H2_SOLUBILITY_MOL_PER_M3_PA": 2e-05,
+    "MEMBRANE_PROTON_CONDUCTIVITY_S_PER_M": 10.0,
+    "RECOMBINATION_RATE_CONSTANT_PER_S": 0.2,
+    "CATALYST_LAYER_THICKNESS_M": 1.7e-06,
+    "CATALYST_LAYER_CONDUCTIVITY_S_PER_M": 2000.0,
+    "LFL_H2_IN_O2_VOL_FRACTION": 0.04,
+    "REQUIRED_SAFETY_MARGIN": 1.25,
+    "ANODE_OHMIC_ALLOWANCE_V": 0.45,
+    "MEMBRANE_THICKNESSES_M": [
+      2.5e-05,
+      5e-05,
+      0.0001,
+      0.000125,
+      0.00018,
+      0.0002,
+      0.00025
+    ],
+    "MINIMUM_LOADS_A_PER_M2": [
+      5000.0,
+      10000.0,
+      15000.0,
+      20000.0
+    ],
+    "PTL_OPENINGS_M": [
+      0.0001,
+      0.0002,
+      0.0003,
+      0.0004,
+      0.0006,
+      0.0007,
+      0.0008
+    ],
+    "PTL_OPENING_ASPECT_RATIOS": [
+      1.0,
+      2.0,
+      4.0,
+      10.0
+    ],
+    "PERMEABILITY_SCALES": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "RECOMBINATION_ACTIVITIES_PER_S": [
+      0.0,
+      0.05,
+      0.2,
+      0.8
+    ],
+    "TRANSPORT_AREA_M2": 0.0001,
+    "NOMINAL_N_PORES": 41,
+    "CROSS_CHECK_N_PORES": 81,
+    "NOMINAL_REFINEMENT_LEVEL": 5,
+    "CROSS_CHECK_REFINEMENT_LEVEL": 6,
+    "LENGTH_SCALE": 1000.0,
+    "CONTROL_LENGTH_SCALE": 500.0,
+    "DENSE_POROSITY": 1.0,
+    "DENSE_TORTUOSITY": 1.0,
+    "RESCALE_POROSITY": 0.8,
+    "WORKER_TIMEOUT_S": 1200.0,
+    "ACCEPTED_ENVELOPE_WARNINGS": [
+      "porosity_within_recommended_range"
+    ],
+    "LADDER_GATE": "the_refinement_ladder_measured_something",
+    "STRIP_POISSON_COEFFICIENT": 0.125
+  },
+  "meta": {
+    "STUDY_ID": {
+      "type": "string",
+      "line": 129,
+      "container": "str",
+      "help": ""
+    },
+    "TRANSPORT_ENGINE": {
+      "type": "string",
+      "line": 130,
+      "container": "str",
+      "help": ""
+    },
+    "FIELD_ENGINE": {
+      "type": "string",
+      "line": 131,
+      "container": "str",
+      "help": ""
+    },
+    "MECHANICAL_ENGINE": {
+      "type": "string",
+      "line": 132,
+      "container": "str",
+      "help": ""
+    },
+    "FARADAY": {
+      "type": "number",
+      "line": 135,
+      "container": "float",
+      "help": "C/mol"
+    },
+    "ELECTRONS_PER_O2": {
+      "type": "number",
+      "line": 136,
+      "container": "int",
+      "help": ""
+    },
+    "ELECTRONS_PER_H2": {
+      "type": "number",
+      "line": 137,
+      "container": "int",
+      "help": ""
+    },
+    "TEMPERATURE_K": {
+      "type": "number",
+      "line": 140,
+      "container": "float",
+      "help": "80 C"
+    },
+    "RATED_CURRENT_DENSITY_A_PER_M2": {
+      "type": "number",
+      "line": 143,
+      "container": "float",
+      "help": "2.0 A/cm^2"
+    },
+    "CATHODE_H2_PRESSURE_PA": {
+      "type": "number",
+      "line": 146,
+      "container": "float",
+      "help": "Differential-pressure operation: hydrogen delivered at 30 bar, anode near ambient. This is the pressure that drives the crossover and it is declared, not selected."
+    },
+    "MEMBRANE_H2_PERMEABILITY_MOL_PER_M_S_PA": {
+      "type": "number",
+      "line": 153,
+      "container": "float",
+      "help": "--- the membrane, as three declared measured properties ---------------------------------- Hydrogen permeability of a hydrated PFSA membrane at 80 C. This single number divides every crossover flux in the study, so a sensitivity ladder over it is retained and the selection is re-derived on each rung. Decomposed as P = D*S because the engine wants a diffusivity and a concentration; only the product"
+    },
+    "MEMBRANE_H2_SOLUBILITY_MOL_PER_M3_PA": {
+      "type": "number",
+      "line": 154,
+      "container": "float",
+      "help": ""
+    },
+    "MEMBRANE_PROTON_CONDUCTIVITY_S_PER_M": {
+      "type": "number",
+      "line": 162,
+      "container": "float",
+      "help": "Through-plane proton conductivity of a fully hydrated PFSA membrane at 80 C. A single declared number that divides every membrane ohmic loss here; it is NOT decomposed into a water-domain conductivity and a tortuosity closure, because two named closures for that disagree by a factor of five and would put the ohmic loss between 0.09 and 0.43 ohm cm^2, which is a wider claim than this study needs or"
+    },
+    "RECOMBINATION_RATE_CONSTANT_PER_S": {
+      "type": "number",
+      "line": 165,
+      "container": "float",
+      "help": "Distributed platinum recombination activity, first order in dissolved hydrogen. Declared, not selected: this study does not derive a platinum loading, which would need real kinetics."
+    },
+    "CATALYST_LAYER_THICKNESS_M": {
+      "type": "number",
+      "line": 170,
+      "container": "float",
+      "help": "--- the anode catalyst layer, as two declared properties ---------------------------------- 1 mg/cm^2 of iridium oxide at about half porosity. The sheet conductance sigma*t is what resists in-plane current collection across an uncontacted PTL opening."
+    },
+    "CATALYST_LAYER_CONDUCTIVITY_S_PER_M": {
+      "type": "number",
+      "line": 171,
+      "container": "float",
+      "help": ""
+    },
+    "LFL_H2_IN_O2_VOL_FRACTION": {
+      "type": "number",
+      "line": 176,
+      "container": "float",
+      "help": "--- the safety rule ------------------------------------------------------------------------ Lower flammability limit of hydrogen in oxygen, the standard 4 vol%. The declared design limit is half of it, the usual alarm threshold, and a further margin is required on top."
+    },
+    "REQUIRED_SAFETY_MARGIN": {
+      "type": "number",
+      "line": 178,
+      "container": "float",
+      "help": ""
+    },
+    "ANODE_OHMIC_ALLOWANCE_V": {
+      "type": "number",
+      "line": 183,
+      "container": "float",
+      "help": "The anode-side ohmic allowance in a 2 A/cm^2 loss breakdown: membrane through-plane plus catalyst-layer in-plane current collection."
+    },
+    "MEMBRANE_THICKNESSES_M": {
+      "type": "array",
+      "line": 186,
+      "container": "list",
+      "help": "--- the axes -------------------------------------------------------------------------------"
+    },
+    "MINIMUM_LOADS_A_PER_M2": {
+      "type": "array",
+      "line": 187,
+      "container": "list",
+      "help": ""
+    },
+    "PTL_OPENINGS_M": {
+      "type": "array",
+      "line": 188,
+      "container": "list",
+      "help": ""
+    },
+    "PTL_OPENING_ASPECT_RATIOS": {
+      "type": "array",
+      "line": 189,
+      "container": "list",
+      "help": ""
+    },
+    "PERMEABILITY_SCALES": {
+      "type": "array",
+      "line": 190,
+      "container": "list",
+      "help": ""
+    },
+    "RECOMBINATION_ACTIVITIES_PER_S": {
+      "type": "array",
+      "line": 191,
+      "container": "list",
+      "help": ""
+    },
+    "TRANSPORT_AREA_M2": {
+      "type": "number",
+      "line": 194,
+      "container": "float",
+      "help": "1 cm^2"
+    },
+    "NOMINAL_N_PORES": {
+      "type": "number",
+      "line": 195,
+      "container": "int",
+      "help": ""
+    },
+    "CROSS_CHECK_N_PORES": {
+      "type": "number",
+      "line": 196,
+      "container": "int",
+      "help": ""
+    },
+    "NOMINAL_REFINEMENT_LEVEL": {
+      "type": "number",
+      "line": 197,
+      "container": "int",
+      "help": ""
+    },
+    "CROSS_CHECK_REFINEMENT_LEVEL": {
+      "type": "number",
+      "line": 198,
+      "container": "int",
+      "help": ""
+    },
+    "LENGTH_SCALE": {
+      "type": "number",
+      "line": 202,
+      "container": "float",
+      "help": "The Poisson problem depends only on q*L^2/sigma, so the whole problem may be restated at a different length scale with the source divided by its square. LENGTH_SCALE puts every parameter inside the engine's recommended range; the control scale measures that it is exact."
+    },
+    "CONTROL_LENGTH_SCALE": {
+      "type": "number",
+      "line": 203,
+      "container": "float",
+      "help": ""
+    },
+    "DENSE_POROSITY": {
+      "type": "number",
+      "line": 206,
+      "container": "float",
+      "help": "The dense-membrane setting: no porous reduction at all. The rescaling control divides the porosity and multiplies the diffusivity, which cannot change D*porosity/tortuosity."
+    },
+    "DENSE_TORTUOSITY": {
+      "type": "number",
+      "line": 207,
+      "container": "float",
+      "help": ""
+    },
+    "RESCALE_POROSITY": {
+      "type": "number",
+      "line": 208,
+      "container": "float",
+      "help": ""
+    },
+    "WORKER_TIMEOUT_S": {
+      "type": "number",
+      "line": 209,
+      "container": "float",
+      "help": ""
+    },
+    "ACCEPTED_ENVELOPE_WARNINGS": {
+      "type": "array",
+      "line": 218,
+      "container": "tuple",
+      "help": "The one envelope warning this study accepts, and the reason it is inert. A dense polymer membrane is the engine's own documented \"porosity 1 is an open channel\" configuration: there is no porous reduction to apply, so a warning that the porosity is above the range recommended for porous MEDIA is a statement about the intended application and not about validity. It is identical on every transport a"
+    },
+    "LADDER_GATE": {
+      "type": "string",
+      "line": 220,
+      "container": "str",
+      "help": ""
+    },
+    "STRIP_POISSON_COEFFICIENT": {
+      "type": "number",
+      "line": 300,
+      "container": "float",
+      "help": "exact 1-D limit, q*L^2/(8*sigma)"
+    }
+  }
+}
