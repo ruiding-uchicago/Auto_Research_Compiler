@@ -3,30 +3,25 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.08604-b31b1b.svg)](https://arxiv.org/abs/2612.08604)
 
 <p align="center">
-  <img src="docs/images/arc_closed_loop.png" alt="ARC system topology: the orchestrator dispatches work to Globus, DToR, Sci-Expert, the device twin, SciKGFM and OmniPhysVerifier, with calls and span-hours per module" width="100%">
+  <img src="docs/images/arc_overview.png" alt="ARC overview: 1.39M full-text papers compiled into 5.55M typed device graphs, an orchestrator coordinating DToR, Sci-Expert, SciKGFM, Globus and the device twin, and OmniPhysVerifier as the only module that can approve a claim" width="100%">
 </p>
 <p align="center">
-  ARC's closed research loop: the orchestrator dispatches work to six specialist modules and OmniPhysVerifier alone returns verdicts, shown with each module's calls and span-hours (paper, Figure 1).
+  ARC compiles 1.39M full-text papers into 5.55M typed device graphs across 13 device families and 93 device architectures. An orchestrator coordinates DToR, Sci-Expert, SciKGFM, Globus and the device twin, and OmniPhysVerifier, with 49 engines across nine physics domains, is the only module that can approve a claim.
 </p>
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/images/benchmark_scores.png" alt="Mean physics-refereed co-design score on 25 problems: ARC 94.71, gpt-5.6-sol 74.38, claude-fable-5 70.30" width="100%"><br>
-      On the same 25 co-design problems refereed by the same physics engines, ARC scores 94.71 against 74.38 for <code>gpt-5.6-sol</code> and 70.30 for <code>claude-fable-5</code>, and neither frontier model abstained once in 50 responses.
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/images/verifier_census.png" alt="OmniPhysVerifier verdict census over 11,574 swept records beside the ordered decision rule" width="100%"><br>
-      OmniPhysVerifier's 49 fail-closed engines across nine physics domains return 9,962 <code>supported</code> verdicts over 11,574 swept records, and every <code>out_of_scope</code> and <code>contradicted</code> verdict names the check behind it.
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/images/codesign_new_bests.png" alt="Verified new best designs: 4.04x deliverable methane, 1.825 C sustained battery rate, 33.3x certified PEM electrolyzer turndown" width="100%"><br>
-      Widening the declared candidate space yields verified new best designs on 7 of the 25 co-design studies, including a 33.3× jump in certified PEM electrolyzer turndown.
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/images/benchmark_scores.png" alt="Physics-refereed co-design scores on the same 25 problems: ARC 94.71, gpt-5.6-sol 74.38, claude-fable-5 70.30" width="80%">
+</p>
+<p align="center">
+  On the same 25 co-design problems refereed by the same physics engines, ARC scores 94.71 against 74.38 for <code>gpt-5.6-sol</code> and 70.30 for <code>claude-fable-5</code>, and neither frontier model abstained once in 50 responses.
+</p>
+
+<p align="center">
+  <img src="docs/images/codesign_new_bests.png" alt="Verified new best designs: 4.04x deliverable methane, 1.825 C sustained battery rate, 33.3x certified PEM electrolyzer turndown" width="100%">
+</p>
+<p align="center">
+  Widening the declared candidate space yields verified new best designs on 7 of the 25 co-design studies, including a 33.3× jump in certified PEM electrolyzer turndown.
+</p>
 
 Paper: *The Autonomous Research Compiler for Physics-Verified Device Design*,
 [arXiv:2612.08604](https://arxiv.org/abs/2612.08604).
