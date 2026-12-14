@@ -34,7 +34,9 @@ field-effect sensor device graph of the `target` layer (46,454 triples, held out
 public and has no build script here. Folds A through E carry it in their training mixture; fold F
 does not. Every source URL, license and build script is listed in
 [`DATA_SOURCES.md`](DATA_SOURCES.md), and the full per-graph panel with its evaluation columns is in
-[`results/panel_150_graphs.csv`](results/panel_150_graphs.csv).
+[`results/panel_150_graphs.csv`](results/panel_150_graphs.csv). Its `mean_rr` column is each graph's
+MRR on the 36,560-query confidence panel (pooled 0.364); the 0.3224 median MRR below comes from the
+zero-shot panel evaluation (`evaluation/run_zero_shot_panel.py`).
 
 Pretraining hyperparameters are frozen in [`configs/folds.json`](configs/folds.json): graph-uniform
 multigraph collator, 300,000 steps, batch 8, 32 negatives, AdamW at learning rate 5e-4, adversarial
@@ -74,8 +76,8 @@ paired control. Across the full panel the unconditional median shifts are near z
 and +0.0100, improving 78, 89 and 86 of 150 graphs. In the high-accuracy band where SciKGFM is
 strongest (base MRR 0.68 to 0.84, eleven graphs covering nanomaterials, electrocatalysis,
 electrolyzers, fuel cells and process design), unconditional reranking is destructive in **all 33 of
-33 graph-vendor cells**, with per-vendor medians of -0.208, -0.189 and -0.182 and a worst case of
--0.382 ([`results/rerank_strong_band.csv`](results/rerank_strong_band.csv)).
+33 graph-vendor cells**, with a median of -0.195 across all 33 cells (per-vendor medians -0.208,
+-0.189 and -0.182) and a worst case of -0.382 ([`results/rerank_strong_band.csv`](results/rerank_strong_band.csv)).
 
 A label-free per-query agreement gate reverses this. Each vendor scores every query twice, once with
 candidates in retriever order and once reversed, and the reranking is accepted only when both
@@ -158,7 +160,7 @@ candidate instead of a ranking. From Python:
 from scikgfm.model import load_model
 from scikgfm.inference import load_tsv, predict
 
-model = load_model("A")
+model = load_model("F")
 graph = load_tsv("path/to/triples.tsv")
 out = predict(model, graph, head=graph.ent_text.index("mof:zif-8"),
               rel=graph.rel_text.index("contains_element"), topk=20)
@@ -188,8 +190,8 @@ python evaluation/run_zero_shot_panel.py --device cuda \
     --comparator ultra_50g=path/to/ultra_50g.pth --comparator ultra_3g=path/to/ultra_3g.pth
 python evaluation/collect_zero_shot.py
 
-# 6. Confidence gate: query panel (seed 20260726, 150 test triples x 2 directions
-#    per graph = 36,560 queries), top-20 dump, risk-coverage curve
+# 6. Confidence gate: query panel (seed 20260726, up to 150 test triples x 2 directions
+#    per graph, 36,560 queries in total), top-20 dump, risk-coverage curve
 python evaluation/build_queries.py
 python evaluation/dump_topm.py --all
 python evaluation/confidence_gate.py

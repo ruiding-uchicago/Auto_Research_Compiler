@@ -1,33 +1,21 @@
 #!/usr/bin/env python3
-"""Selection-level gates: did the answer come from inside the question?
+"""Selection-level checks: did the answer come from inside the question?
 
-Every engine in this lane declares envelope, physical and numerical gates, and those
-answer "is this run trustworthy?". None of them answers the two questions that decided
-nine independent expert reviews of the application studies:
+The envelope, physical and numerical checks of every engine grade a single run. The two
+checks here grade a selection, a study-level act:
 
-  1. Did the selected candidate sit in the INTERIOR of the set it was selected from, or
-     on its edge? Seven of nine studies picked the winner of an enumerated grid without
-     ever asking, and in all seven the edge was the answer -- the separation objective is
-     monotone in ln(P) so the pressure grid's lower bound was the optimum, the photonic
-     period grid never sampled below the Rayleigh cutoff so the winner was simply the
-     smallest period tried, the solar absorber sat on the top edge of a two-point grid
-     leaking 11% of its photons out the back.
+  1. Interior of the candidate set. The selected candidate must sit in the interior of the
+     set it was selected from on every design axis; a winner on the edge of an enumerated
+     grid means the optimum may lie outside the grid.
 
-  2. Does each material-like input correspond to something REAL, or is it a literal
-     someone typed? Five of nine rest on a fiction, and because the fiction is not
-     uniform across candidates it moves rankings rather than values: substituting a
-     tabulated crystalline silicon for the photonic study's n=3.5/k=0 moves the incumbent
-     +13.0 points and its rival +0.1, against a rank-1-to-rank-2 gap of 8.3.
+  2. Real material inputs. Each material-like input must correspond to a tabulated
+     material rather than a typed literal, because a literal that is not uniform across
+     candidates moves rankings rather than values.
 
-Both are cheap, mechanical, and would have fired before any of those reviews ran. They
-belong in the contract, not in nine separate study pipelines.
+They are emitted in the same shape as engine checks, so a study can put them in the same
+list and `decide_verdict` can weigh them; nothing here reads or writes an engine record.
 
-A note on scope. These gates grade a SELECTION, which is a study-level act, whereas the
-engine gates grade a single run. They are emitted in the same shape so a study can put
-them in the same list and `decide_verdict` can weigh them, but nothing here reads or
-writes an engine record.
-
-Both gates are also available as a read-only auditor over the studies as they stand:
+Both checks are also available as a read-only auditor over the registered studies:
 
     python3 -B src/selection.py audit
 """

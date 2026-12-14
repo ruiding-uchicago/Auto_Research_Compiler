@@ -1,38 +1,31 @@
 #!/usr/bin/env python3
-"""PhysLite — a Tier -1 analytic gate. Zero dependencies, milliseconds, no solver.
+"""PhysLite: a Tier -1 analytic screen. Zero dependencies, milliseconds, no solver.
 
-The candidate lane answers "is this number consistent with the physics this solver
-models", and it costs seconds to minutes per call. A great many proposed numbers can
-be killed before any of that runs, using nothing but dimensional analysis and laws
-that admit no exceptions. That is what this file does.
+The engines answer "is this number consistent with the physics this solver models", at
+seconds to minutes per call. Many proposed numbers can be refuted before any engine runs,
+using dimensional analysis and laws that admit no exceptions. PhysLite performs that screen
+and returns one of four verdicts:
 
-PhysLite has four verdicts, and one more is deliberately missing:
+    refuted            a law with no known physical exception is violated; the claim
+                       cannot be right.
+    implausible        a bound that holds for ordinary materials and devices is crossed,
+                       and the bound has documented real exceptions; the result is flagged
+                       and never reported as a contradiction.
+    admissible         no applicable law refutes the claim. This is a screen result, not
+                       support.
+    insufficient_input no applicable law could be checked.
 
-    refuted            a law with NO known physical exception is violated. The claim
-                       cannot be right, and running a solver on it is a waste of time.
-    implausible        a bound was crossed that holds for ordinary materials and devices
-                       but has documented real exceptions. Reported loudly; never a
-                       contradiction, because the exception may be exactly what the
-                       caller is working on.
-    admissible         nothing cheap refuted it. THIS IS NOT SUPPORT. It means the
-                       claim survived a screen that costs a millisecond.
-    insufficient_input nothing applicable could be checked, so nothing was learned.
+The `implausible` tier holds the bounds with documented exceptions: EQE above 1 in singlet
+fission (109 %, Congreve 2013) and multiple-exciton generation (114 %, Semonin 2011);
+negative absolute entropy of tabulated aqueous ions under the H+ convention
+(S(Mg2+,aq) = -138.1 J/mol/K); negative pressure in xylem and Berthelot tubes
+(-140 MPa, Zheng 1991); negative activation energy for 2NO + O2 (-4.7 kJ/mol); a wall-plug
+efficiency of 230 % for a thermoelectrically pumped LED (Santhanam 2012); the Betz limit,
+beaten by tandem discs (16/25) and ducted rotors; and Poisson's ratio, unbounded for
+anisotropic media (Ting 2005).
 
-The `implausible` tier exists because an independent review demonstrated that about half
-of what this file originally called objective was not. EQE above 1 is real in singlet
-fission (109 %, Congreve 2013) and multiple-exciton generation (114 %, Semonin 2011).
-Absolute entropy is negative for tabulated aqueous ions under the H+ convention
-(S(Mg2+,aq) = -138.1 J/mol/K). Pressure is negative in xylem and in Berthelot tubes
-(-140 MPa, Zheng 1991). Activation energy is negative for 2NO + O2 (-4.7 kJ/mol).
-Wall-plug efficiency above 1 was measured at 230 % for a thermoelectrically pumped LED
-(Santhanam 2012). The Betz limit is beaten by tandem discs (16/25) and by ducted rotors.
-Poisson's ratio is provably unbounded for anisotropic media (Ting 2005). Each of those was
-being returned as physically impossible.
-
-There is no `supported`. PhysLite cannot support anything; establishing support is
-what the candidate lane and, above it, the accepted verifier set are for. Anyone who
-reads `admissible` as endorsement has misread it, and the string was chosen to make
-that misreading hard.
+PhysLite has no `supported` verdict: support is established only by the OmniPhysVerifier
+engines.
 
 Every check here is objective. A bound that depends on a judgement call about the
 system under study does not belong in this file — it belongs in an engine's envelope,

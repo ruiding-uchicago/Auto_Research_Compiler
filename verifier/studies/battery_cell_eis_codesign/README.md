@@ -25,13 +25,14 @@ source values, uncertainty ranges, source/target hashes, and limitations are ret
 `outputs/handoffs/`. Moderate uncertainty is a wet-lab priority, not an automatic reason
 to abstain from selecting an in-silico candidate.
 
-Run and verify locally:
+Run the study, then write and verify its manifest:
 
 ```sh
-../../.venv-lane/bin/python -B run_study.py
-../../.venv-lane/bin/python -B test_study.py
-../../.venv-lane/bin/python -B make_manifest.py --verify
+$PHYSROUTE_LANE_PYTHON -B run_study.py
+$PHYSROUTE_LANE_PYTHON -B make_manifest.py
+$PHYSROUTE_LANE_PYTHON -B make_manifest.py --verify
 ```
 
-The primary result is `outputs/decision.json`; `outputs/MANIFEST.json` covers every
-durable file except itself.
+The primary result is `outputs/decision.json`. A run writes the contract records and
+handoffs under `outputs/`, and `outputs/MANIFEST.json` covers every durable file except
+itself.

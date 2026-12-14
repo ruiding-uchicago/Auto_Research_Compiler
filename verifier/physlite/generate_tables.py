@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate `_tables.py` for PhysLite from reference data that exists on this machine.
+"""Generate `_tables.py` for PhysLite from the ASTM G173-03 reference spectrum.
 
 PhysLite itself must stay zero-dependency and instantaneous, so it carries its
 reference curves as literal Python. Those literals must not be typed from memory.
-This generator derives them from the ASTM G173-03 reference spectrum that ships
-inside the Solcore checkout the accepted verifier set already uses, records that
+This generator derives them from the ASTM G173-03 reference spectrum distributed with
+Solcore (located through PHYSROUTE_ASTMG173_CSV or PHYSROUTE_WORKSPACES_ROOT), records that
 file's SHA-256, and re-derives two curves that PhysLite treats as hard bounds:
 
   photon_flux_above_gap(Eg)  photons per m^2 per s available to a cell with gap Eg
@@ -211,7 +211,7 @@ def main() -> int:
     with open(out, "w", encoding="utf-8") as fh:
         fh.write('"""Reference curves for PhysLite. GENERATED — do not edit by hand.\n\n')
         fh.write("Produced by generate_tables.py from the ASTM G173-03 reference spectrum\n")
-        fh.write("bundled with the Solcore checkout in this repository.\n\n")
+        fh.write("distributed with Solcore.\n\n")
         fh.write(f"  source            {SPECTRUM}\n")
         fh.write(f"  source sha256     {digest}\n")
         fh.write(f"  spectral points   {len(lam)} from {lam[0]:.1f} to {lam[-1]:.1f} nm\n")

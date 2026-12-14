@@ -9,7 +9,8 @@
     # path explanation for one candidate
     python -m scikgfm.predict --tsv my_graph.tsv --head "mat:sio2" --relation has_bandgap --explain "bin:bandgap_q4"
 
-Choose the fold with --fold A..F. For a graph from the pretraining panel, use the fold that held it
+Choose the fold with --fold: F is the released checkpoint, and A..E are available after
+rebuilding them with training/. For a graph from the pretraining panel, use the fold that held it
 out (configs/folds.json) so the prediction stays zero-shot; any fold works for a new graph.
 """
 from __future__ import annotations

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Engine registry for the candidate lane.
+"""Engine registry of OmniPhysVerifier.
 
 Each engine declares:
-  - the already-installed interpreter it borrows (read-only) from the accepted set
+  - the interpreter it runs under (resolved from the environment variables in ENVIRONMENTS.md)
   - its worker script
   - its input parameters, with units and hard applicability bounds
   - the scope statement and exclusions that go into every result
@@ -10,7 +10,7 @@ Each engine declares:
 The bounds here are OBJECTIVE ones only: physical impossibility, numerical
 domain limits, and documented model-validity limits.  Where a boundary is a
 matter of scientific judgement it is declared as a `soft` bound: exceeding it
-does not fail the run, it is recorded as a warning gate and the caller decides.
+does not fail the run, it is recorded as a warning check and the caller decides.
 """
 
 from __future__ import annotations

@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""PhysRoute candidate lane: submit an arbitrary candidate, get a physical number back.
-
-This is deliberately the mirror image of the accepted verifier set:
-
-  accepted set : fixed inputs, hash-pinned, answers "did anything drift?"
-  candidate lane: arbitrary inputs, code pinned, answers "what does the physics say?"
+"""OmniPhysVerifier driver: submit a candidate, get a contract record back.
 
 Usage
 -----

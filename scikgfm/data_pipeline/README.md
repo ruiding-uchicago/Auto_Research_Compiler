@@ -80,9 +80,9 @@ When a value depends on temperature, pressure, solvent, method or instrument, th
 node (`meas:`) with `measures_property`, `at_temperature_bin`, `has_value_bin`, `used_method`
 edges, instead of condition-specific relation ids. Unconditional properties stay plain triples.
 
-### 5. Trajectories: final state only
+### 5. Relaxation datasets: final state only
 
-Relaxation trajectory datasets (OC20, OC22, ODAC23, OMat24 and similar) contribute the final or
+Structure-relaxation datasets (OC20, OC22, ODAC23, OMat24 and similar) contribute the final or
 relaxed state only, one value per (system, adsorbate, site).
 
 ### 6. What is not harvested

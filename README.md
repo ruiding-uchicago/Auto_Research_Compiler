@@ -89,7 +89,9 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff).
 - Code and documentation: MIT, see [`LICENSE`](LICENSE).
 - Data: CC BY 4.0, see [`LICENSE-DATA`](LICENSE-DATA), which lists the data paths (the
   schema, the benchmark briefs, answers and scores, the sweep records, the figure inputs, the
-  SciKGFM checkpoints, fold configuration and result tables, and the verifier's study
-  registry, decision summaries and candidate tables).
+  SciKGFM fold configuration and result tables, and the verifier's study registry, decision
+  summaries and candidate tables).
+- SciKGFM fold-F checkpoint: CC BY-SA 4.0, because its pretraining mixture includes
+  ShareAlike sources (see [`LICENSE-DATA`](LICENSE-DATA)).
 - Third-party code and data keep the licenses of their sources, listed in
   [`THIRD_PARTY.md`](THIRD_PARTY.md).

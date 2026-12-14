@@ -2,8 +2,8 @@
 
 WHAT THIS IS FOR
 ----------------
-Junhong Chen's group builds graphene and reduced-graphene-oxide FET sensors for water
-contaminants. Two engines in this lane answer the two questions that come first -- which
+Graphene and reduced-graphene-oxide FET sensors for water contaminants are the target
+devices here. Two engines in this lane answer the two questions that come first -- which
 channel material, and what does the bare channel already stick to -- and both of them were
 born with a hard-coded table of two or five materials. `uma_sheet_adsorption` knew graphene
 and h-BN; `sheet_gate_capacitance` knew graphene, rGO, MoS2, WS2 and a metallic control.

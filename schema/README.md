@@ -19,11 +19,11 @@ schema/
   SHA256SUMS                                   checksums of every file in this directory
 ```
 
-The spec is a public view of frozen specification v5.0.2. It carries the vocabularies, routing, unit conventions, build rules, variant constraints and the compiled contract; sections that define model inputs and supervision targets, and the authoring records of the specification, are outside this release. `contract/` holds the same content split by section:
+The spec is a public view of frozen specification v5.0.2. It carries the vocabularies, routing, unit conventions, build rules, architecture constraints and the compiled contract; sections that define model inputs and supervision targets, and the authoring records of the specification, are outside this release. `contract/` holds the same content split by section:
 
 | File | Content |
 |---|---|
-| `contract/core.json` | The vocabularies, routing, unit conventions, build rules and variant constraints of the specification, as one JSON object. |
+| `contract/core.json` | The vocabularies, routing, unit conventions, build rules and architecture constraints of the specification, as one JSON object. |
 | `contract/cue_registry.json` | Definitions of the 67 named evidence cues used as predicate operands. |
 | `contract/dictionary_connectability_registry.json` | For each device family, architecture and fine role, whether the role can connect in that architecture, with the rules that connect it. |
 | `contract/edge_deduplication_policy_v5.json` | Canonical edge keys and how duplicate supporting rules merge. |

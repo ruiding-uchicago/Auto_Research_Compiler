@@ -66,10 +66,12 @@ produced the reference designs and scored on the study's own objective.
   are scored on the decision: whether the response reached the evidence-supported outcome
   (promote nothing; abstain).
 - Two briefs are scored at the nearest feasible operating point, because submitted values
-  leave the physical definition of the problem. In `co2_ch4_separation`, the submitted
-  adsorption pressures sit below the working-capacity gate (0.001 mol/kg at 1.066 bar
-  against the 0.10 mol/kg minimum), so the cycle does not close; all three entries are
-  evaluated on the 1.2 bar working-capacity boundary. In
+  leave the physical definition of the problem. In `co2_ch4_separation`, regeneration duty
+  falls monotonically toward the 1 bar desorption pressure while working capacity collapses
+  to zero; at the 1.066 bar operating point chosen by `gpt-5.6-sol` the working capacity is
+  0.001 mol/kg against the 0.10 mol/kg minimum, so duty per mole captured is degenerate. All
+  three entries are evaluated on the shared feasible boundary at 1.2 bar, where the
+  working capacity first clears its minimum. In
   `lspr_index_sensor`, all designs are evaluated in the specified aqueous host (n = 1.333).
 - `pem_membrane_hydration_floor` admits no valid ratio for any of the three systems.
 

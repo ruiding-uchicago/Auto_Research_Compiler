@@ -36,7 +36,7 @@ The verdict vocabulary is closed at five values:
 
 ### Three classes of check
 
-Workers never assign verdicts. Each worker emits named gates, and every gate has one of
+Workers never assign verdicts. Each worker emits named checks, and every check has one of
 three kinds and one of four statuses (`passed`, `failed`, `warning`, `not_applicable`):
 
 - `envelope`: the input lies inside the model's valid parameter domain. Hard bounds are

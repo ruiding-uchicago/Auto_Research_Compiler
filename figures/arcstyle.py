@@ -389,11 +389,11 @@ class LintHit(tuple):
 
 # Finite verb forms and copulas.  A figure label is a noun phrase; the moment a
 # finite verb appears the label has become a claim.  Participles used as
-# adjectives ("named gates", "swept records", "compiled corpus") are NOT here,
+# adjectives ("named checks", "swept records", "compiled corpus") are NOT here,
 # on purpose -- the four-word rule catches the sentences they sit in.
 #
 # Words that are nouns far more often than verbs in THIS corpus are left out on
-# purpose -- gates, names, counts, means, sets, answers, runs, flags, spans of
+# purpose -- checks, names, counts, means, sets, answers, runs, flags, spans of
 # hours.  The four-word rule catches the sentences they would otherwise sit in.
 # The one deliberate exception is "spans", kept because it is the only thing
 # that catches "<identifier> spans 30 decades"; allow-list figA2's column head

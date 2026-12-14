@@ -19,7 +19,7 @@ SciKGFM code runs without a separate checkout.
 | `LICENSE` | upstream license, verbatim |
 
 Upstream configs, checkpoints, assets and the other `script/` entry points are not vendored. The
-released ULTRA checkpoints (`ultra_3g.pth`, `ultra_4g.pth`, `ultra_50g.pth`) used as comparators
+released ULTRA checkpoints (`ultra_3g.pth`, `ultra_50g.pth`) used as comparators
 are available from the upstream repository.
 
 ## Changes made for SciKGFM

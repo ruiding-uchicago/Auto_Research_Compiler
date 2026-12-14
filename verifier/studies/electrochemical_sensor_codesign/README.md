@@ -1,9 +1,11 @@
 # PFOA electrochemical sensor co-design
 
-This positive application study designs a concrete impedimetric PFOA sensor from
-molecular recognition through the electrical readout. The selected candidate is a
-guanidinium-terminated, 2 nm SiO2/p-Si electrode operated in 10 mM NaCl at 298.15 K,
-with a 500 nM PFOA challenge and ferri/ferrocyanide EIS from 0.1 Hz to 100 kHz.
+This study is a conditional abstention. It carries an impedimetric PFOA sensor from
+molecular recognition through the electrical readout and withdraws the sensor selection:
+no sensor is claimed. What it publishes is the receptor requirement, Ka >= 1.87e4 M^-1,
+together with the electrode, electrolyte and blank readout that set it: a 2 nm SiO2/p-Si
+electrode in 10 mM NaCl at 298.15 K, a 500 nM PFOA challenge, and ferri/ferrocyanide EIS
+from 0.1 Hz to 100 kHz.
 
 The executed chain is:
 
@@ -19,25 +21,26 @@ The executed chain is:
 6. `device_electrostatics_to_randles.v1` derives Rs, Rct, and CPE magnitude from the
    solution and DEVSIM outputs, then `pyimpspec_eis` evaluates the spectra.
 
-No target/blank Rct contrast is supplied by hand. The regenerated result has nominal
-PFOA occupancy 0.0376, a 20.7 mV DEVSIM surface-potential displacement, and a 49.2%
-low-frequency impedance increase. A phase-scrambled copy of the target spectrum is
-retained and rejected by the Kramers-Kronig gate.
+No target/blank Rct contrast is supplied by hand. With the non-electronic correction
+calibrated against the measured guanidinium/acetate association (Springs and Haake,
+Ka = 0.37 M^-1), PFOA occupancy at 500 nM is 1.38e-08 and the impedance increase is
+1.5e-07, so the modelled monovalent guanidinium receptor misses the requirement by 5.8
+decades. A phase-scrambled copy of the target spectrum is retained and rejected by the
+Kramers-Kronig check.
 
 Run the complete local solver chain from this directory:
 
 ```sh
-../../.venv-lane/bin/python -B run_study.py --timeout 1800
+$PHYSROUTE_LANE_PYTHON -B run_study.py --timeout 1800
 ```
 
-Validate the retained evidence and manifest with:
+Then write and verify the manifest:
 
 ```sh
-../../.venv-lane/bin/python -B test_study.py
-../../.venv-lane/bin/python -B make_manifest.py --verify
+$PHYSROUTE_LANE_PYTHON -B make_manifest.py
+$PHYSROUTE_LANE_PYTHON -B make_manifest.py --verify
 ```
 
-The primary result is `outputs/decision.json`. Candidate-lane records are under
-`outputs/records/`; the two recomputable content-addressed handoffs are under
-`outputs/handoffs/`. This remains an in-silico candidate for wet-lab validation, not a
-claim of an experimentally calibrated limit of detection.
+The primary result is `outputs/decision.json`. A run writes the contract records under
+`outputs/records/` and the two recomputable content-addressed handoffs under
+`outputs/handoffs/`.

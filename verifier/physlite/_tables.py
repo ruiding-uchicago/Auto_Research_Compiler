@@ -1,7 +1,7 @@
 """Reference curves for PhysLite. GENERATED — do not edit by hand.
 
 Produced by generate_tables.py from the ASTM G173-03 reference spectrum
-bundled with the Solcore checkout in this repository.
+distributed with Solcore.
 
   source            solcore5/solcore/light_source/astmg173.csv (ASTM G173-03, as bundled with Solcore)
   source sha256     146b900164fb3f9df0b5a517994c37778952b0f4e31f3d04fb0052596043ff5f

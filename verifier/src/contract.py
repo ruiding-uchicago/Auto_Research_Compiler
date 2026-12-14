@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Unified candidate-result contract for the PhysRoute candidate lane.
+"""Unified candidate-result contract of OmniPhysVerifier.
 
-This is the "readout gauge" the accepted verifier set does not have: every run
-returns a physical value, a unit, an explicit uncertainty statement, the
-applicability gates that were evaluated, and a verdict that separates
-"out of envelope" from "physically contradicted" from "supported".
+Every run returns a physical value, a unit, an explicit uncertainty statement, the
+named checks that were evaluated, and a verdict that separates out_of_scope from
+contradicted from supported.
 """
 
 from __future__ import annotations
@@ -122,13 +121,14 @@ def uncertainty(kind: str, **fields: Any) -> dict[str, Any]:
 
 def decide_verdict(gates, engine_ok: bool, engine_note: str = "",
                    budget_exceeded: bool = False) -> tuple[str, str]:
-    """Map gate outcomes onto the four verdicts.
+    """Map check outcomes onto the five verdicts.
 
-    Fails closed. The earlier version asked only whether any gate had `failed`, so an
-    empty gate list and a list of nothing but `not_applicable` both returned `supported`
-    with the reason "All declared gates passed" -- a sentence that was false in both
-    cases. A run in which the single independent confrontation with a reference did not
-    happen was reported identically to one in which it happened and succeeded.
+    The rule fails closed and applies its exits in order: an envelope failure returns
+    out_of_scope before the solver result is read; an unusable worker returns
+    budget_exceeded when the wall clock ran out and inconclusive otherwise; a physical
+    failure returns contradicted; a numerical failure returns inconclusive; a check list
+    with no passed check (empty, or only warnings and not_applicable items) returns
+    inconclusive; every other list returns supported.
     """
     failed = [g for g in gates if g.status == "failed"]
     passed = [g for g in gates if g.status == "passed"]

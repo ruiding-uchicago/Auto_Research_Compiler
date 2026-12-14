@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Candidate-lane self test: contract shape, envelope semantics, and reproduction
-of a value the accepted verifier set already produced.
+"""OmniPhysVerifier self test: contract shape, envelope semantics, and reproduction
+of an independent Solcore -> ngspice reference value.
 
 Runs every engine once on its defaults, then exercises the abstention paths.
-No accepted workspace is written to.
 """
 
 from __future__ import annotations
@@ -352,7 +351,7 @@ def main() -> int:
           rec["recommended_next_action"]["escalation_required"] is True,
           str(rec["recommended_next_action"]))
 
-    print("\n== agrees with a value the accepted verifier set already produced ==")
+    print("\n== agrees with an independent Solcore -> ngspice reference value ==")
     rec = lane("run", "--engine", "solcore_optics", "--run-id", "selftest")
     jsc = rec["observable"]["value"]
     unc = rec["observable"]["uncertainty"]

@@ -69,11 +69,11 @@ BOUNDARY = OOS_BY_STUDY[0][1] + OOS_BY_STUDY[1][1]
 #: the ten checks with the most firings, then the rest folded into one row
 N_NAMED = 10
 _CHECKS = _REFUSED["checks"]
-GATES = [(c["name"], dict(c["by_verdict"])) for c in _CHECKS[:N_NAMED]]
+CHECK_ROWS = [(c["name"], dict(c["by_verdict"])) for c in _CHECKS[:N_NAMED]]
 _tail = collections.Counter()
 for _c in _CHECKS[N_NAMED:]:
     _tail.update(_c["by_verdict"])
-GATE_TAIL = ("%d further named checks" % len(_CHECKS[N_NAMED:]), dict(_tail))
+CHECK_TAIL = ("%d further named checks" % len(_CHECKS[N_NAMED:]), dict(_tail))
 
 # ---------------------------------------------------------------------------
 # (c) the coverage web
@@ -127,7 +127,7 @@ if __name__ == "__main__":
     print("census: %d records, %s, never reached %d (gas screen %d, not_dispatched %d)"
           % (TOTAL, VERDICTS, UNREACHED, PRESCREEN, NOT_DISPATCHED))
     print("out_of_scope by study: %s" % OOS_BY_STUDY)
-    print("named checks: %d shown, tail %s" % (len(GATES), GATE_TAIL))
+    print("named checks: %d shown, tail %s" % (len(CHECK_ROWS), CHECK_TAIL))
     print("engines %d over %d domains; studies %d over %d families"
           % (N_ENGINE, N_DOMAIN, N_STUDY, N_FAMILY))
     print("coverage: %d records over %d engine-study pairs; no coverage: %s"

@@ -6,9 +6,9 @@ rectangular blocks it reuses.
 
   _census_rows(...)  the ordered decide_verdict rule and its five exits on a shared
                      logarithmic count axis
-  gates(...)         the named checks carried by the refused records, ranked on the
+  check_rows(...)    the named checks carried by the refused records, ranked on the
                      same axis
-  gate_key(...)      the three-value key shared by both blocks
+  check_key(...)      the three-value key shared by both blocks
 
 Nothing here invents a value; every number arrives from radialdata.
 """
@@ -55,7 +55,7 @@ W = A.TEXT_WIDTH_IN            # 5.5 in, authored at the width it is placed at
 LM = 0.09
 RM = W - 0.09
 
-#: the one shared logarithmic count axis, so a dot in the gate block is
+#: the one shared logarithmic count axis, so a dot in the check block is
 #: directly comparable with a dot in the census block
 TX0, TX1 = 3.30, 4.92
 VMIN, VMAX = 1.0, 20000.0
@@ -200,35 +200,35 @@ CENSUS_ALLOW = ["envelope check failed", "clock exhausted", "no usable result",
 # ===========================================================================
 # BLOCK 2 -- the named checks
 # ===========================================================================
-GATE_PITCH = 0.1075
-GATE_AXIS = 0.155
+CHECK_PITCH = 0.1075
+CHECK_AXIS = 0.155
 
 
-def gates_h(n_rows):
-    return n_rows * GATE_PITCH + GATE_AXIS
+def check_rows_h(n_rows):
+    return n_rows * CHECK_PITCH + CHECK_AXIS
 
 
-def gates(sh, y_top, n_rows=11):
+def check_rows(sh, y_top, n_rows=11):
     """The named checks carried by the refused records, ranked on the
     shared log axis.  `n_rows` rows are drawn; the rest, if any, fold into the
     tail row, whose count is recomputed so the block still closes."""
-    rows = list(D.GATES) + [D.GATE_TAIL]
+    rows = list(D.CHECK_ROWS) + [D.CHECK_TAIL]
     if n_rows < len(rows):
         keep = rows[:n_rows - 1]
         rest = rows[n_rows - 1:]
         tail = {}
         n_named = 0
         for name, dist in rest:
-            n_named += int(name.split()[0]) if name == D.GATE_TAIL[0] else 1
+            n_named += int(name.split()[0]) if name == D.CHECK_TAIL[0] else 1
             for k, v in dist.items():
                 tail[k] = tail.get(k, 0) + v
         rows = keep + [("%d further named checks" % n_named, tail)]
     rows_top = y_top
-    y_axis = rows_top - len(rows) * GATE_PITCH
+    y_axis = rows_top - len(rows) * CHECK_PITCH
     sh.gridlines(y_axis, rows_top)
     name_x = TX0 - 0.09
     for i, (name, dist) in enumerate(rows):
-        yc = rows_top - (i + 0.5) * GATE_PITCH
+        yc = rows_top - (i + 0.5) * CHECK_PITCH
         is_tail = (i == len(rows) - 1) and name.endswith("named checks")
         sh.txt(name_x, yc, name, size=FS_SMALL,
                color=MUTED if is_tail else INK, ha="right", tag="g%d" % i)
@@ -240,12 +240,12 @@ def gates(sh, y_top, n_rows=11):
         sh.txt(RM, yc, " + ".join(str(n) for _, n in order),
                color=MUTED if is_tail else INK, ha="right", tag="gc%d" % i)
     sh.count_axis(y_axis)
-    return y_axis - GATE_AXIS, [name for name, _ in rows]
+    return y_axis - CHECK_AXIS, [name for name, _ in rows]
 
 
-def gate_key(sh, y, verdicts=("contradicted", "inconclusive", "out_of_scope"),
+def check_key(sh, y, verdicts=("contradicted", "inconclusive", "out_of_scope"),
              side="right", x0=None):
-    """The three-value key the gate block shares with the census block: the dot
+    """The three-value key the check block shares with the census block: the dot
     carries the hue, the name is set in ink."""
     if side == "right":
         x = RM if x0 is None else x0

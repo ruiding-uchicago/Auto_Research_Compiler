@@ -6,7 +6,6 @@ LiF's 0.633 eV — seven decades of ionic conductivity at 298 K.**
 ```
 python3 -B run_pipeline.py          # runs four CI-NEBs, ~1 h
 python3 -B run_pipeline.py --reuse  # reuses verified retained records
-python3 -B verify.py                # re-checks the decision, no solver
 ```
 
 ## The decision
@@ -45,8 +44,8 @@ fluorine is the most electronegative element there is, no lithium binary can eve
 Δχ = 3.0: **the rule selects LiF against any candidate set that could be put in front of
 it.** That is a property of the scoring function, not of the materials.
 
-`verify.py` recomputes those scores from the published expression rather than quoting them,
-so the contradiction is reproducible rather than asserted.
+Both scores follow directly from the published expression, so the contradiction is
+reproducible from the formula above.
 
 Study 6 is not edited. Its `coupling.py` is byte-hashed into its own MANIFEST and into all
 four of its retained handoffs, so this study sits beside it as an independent look at the

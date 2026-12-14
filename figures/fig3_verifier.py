@@ -72,8 +72,8 @@ S.CENSUS_ROW = {"out_of_scope": 0.135, "budget_exceeded": 0.135,
                 "inconclusive": 0.280, "contradicted": 0.135,
                 "supported": 0.135}
 S.CENSUS_AXIS = 0.145
-S.GATE_PITCH = 0.105
-S.GATE_AXIS = 0.145
+S.CHECK_PITCH = 0.105
+S.CHECK_AXIS = 0.145
 
 # ---------------------------------------------------------------------------
 # vertical layout -- blocks top-down, so the page height is derived
@@ -87,8 +87,8 @@ B = [
     ("gap1",     0.028),
     ("b_row1",   0.108),   # letter b | the two small studies
     ("b_strip",  0.130),   # 834 out_of_scope by study
-    ("b_rows",   11 * S.GATE_PITCH),
-    ("b_axis",   S.GATE_AXIS),   # ticks + the three-value gate key
+    ("b_rows",   11 * S.CHECK_PITCH),
+    ("b_axis",   S.CHECK_AXIS),   # ticks + the three-value check key
     ("gap2",     0.028),
     ("ring",     None),    # filled below
     ("gap3",     0.026),
@@ -185,9 +185,9 @@ for i, (_study, _n) in enumerate(D.OOS_BY_STUDY[:2]):
 _tiny = (oos_edges[2][0] + oos_edges[-1][1]) / 2.0
 sh.vline(by1, b1c - 0.050, _tiny, color=FAINT, lw=0.5, z=2)
 
-# the named gates (arcsheet block, verbatim), then the three-value key
-_y, _rows = S.gates(sh, Y["b_rows"], n_rows=11)
-S.gate_key(sh, Y["b_axis"] - 0.095, side="left", x0=LM)
+# the named checks (arcsheet block, verbatim), then the three-value key
+_y, _rows = S.check_rows(sh, Y["b_rows"], n_rows=11)
+S.check_key(sh, Y["b_axis"] - 0.095, side="left", x0=LM)
 
 # ===========================================================================
 # PANEL c -- the coverage ring
@@ -439,12 +439,12 @@ sh.txt(LM + 0.97, yB, "certified", tag="d-cert")
 sh.txt(LM + 1.45, yB, "%s vol %%" % D.H2_2TO1, size=FS_SMALL, color=MUTED, tag="d-2v")
 
 # ===========================================================================
-# Gates: the austerity lint, the reduction check, the layout audit
+# Quality checks: the austerity lint, the reduction check, the layout audit
 # ===========================================================================
 # `allow` carries only verbatim identifiers, the rule's own clauses as category
 # names, the labels whose unit genuinely contains `%`, and the one application
 # family whose own name in the study writeup runs to five words.
-ALLOW = ([name for name, _ in D.GATES] + [D.GATE_TAIL[0]]
+ALLOW = ([name for name, _ in D.CHECK_ROWS] + [D.CHECK_TAIL[0]]
          + S.CENSUS_ALLOW + S.INTERVAL_ALLOW
          + [SMALL_OOS_LABEL, UNREACHED_LABEL,
             "Fuel cells, electrolysers and membranes",
