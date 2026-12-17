@@ -26,6 +26,8 @@
 Paper: *The Autonomous Research Compiler for Physics-Verified Device Design*,
 [arXiv:2612.08604](https://arxiv.org/abs/2612.08604).
 
+Presented at the 2026 MRS Fall Meeting (poster MT01.08.24, December 2, 2026, Boston).
+
 The Autonomous Research Compiler (ARC) compiles 1,388,735 full-text scientific papers into
 5,550,692 typed device graphs and runs a physics-verified closed research loop over them.
 Before reading any paper, ARC fixes a schema of 13 device families, 93 device architectures,
