@@ -63,16 +63,47 @@ from math import comb
 
 JUDGE_MODEL = os.environ.get("ARC_JUDGE_MODEL", "google/gemma-4-26b-a4b-it")
 JUDGE_BASE_URL = os.environ.get("ARC_JUDGE_BASE_URL", "https://openrouter.ai/api/v1")
-BOX = re.compile(r"\\boxed\{(.*?)\}", re.S)
+BOX = re.compile(r"\\boxed\{")
 EXACT_STAGES = ("exact", "tail")
 
 
 # --------------------------------------------------------------------------- stages 1 and 2
 
+def _boxed_spans(s):
+    """Contents of every complete \\boxed{...} span, in order.
+
+    A balanced-brace scan, because a non-greedy regex stops at the first
+    closing brace and truncates an answer such as \\boxed{\\frac{1}{2}}
+    to \\frac{1, which exact-matches \\boxed{\\frac{1}{3}}. Escaped
+    braces (\\{ and \\}) do not change the nesting depth, and an unclosed
+    \\boxed{ yields no span.
+    """
+    spans = []
+    for m in BOX.finditer(s):
+        depth, i = 1, m.end()
+        while i < len(s) and depth:
+            c = s[i]
+            if c == "\\":
+                j = i
+                while j < len(s) and s[j] == "\\":
+                    j += 1
+                # An odd run of backslashes escapes the brace that follows.
+                i = j + 1 if j < len(s) and s[j] in "{}" and (j - i) % 2 else j
+                continue
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if not depth:
+                    spans.append(s[m.end():i])
+            i += 1
+    return spans
+
+
 def norm(s):
     """Normalize an answer string for stage 1 and stage 2 comparison."""
     s = (s or "").strip()
-    b = BOX.findall(s)
+    b = _boxed_spans(s)
     if b:
         s = b[-1]
     s = s.replace("$", "").replace("\\left", "").replace("\\right", "")
